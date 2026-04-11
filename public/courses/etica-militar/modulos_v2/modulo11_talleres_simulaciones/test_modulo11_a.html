@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Módulo 11 · Talleres Prácticos y Simulaciones Éticas</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+  :root{--verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;--crema:#f5f0e4;--dorado:#c9a84c;--negro:#111111;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);min-height:100vh;}
+  .header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD9T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .htag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+  .header h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.42rem);font-weight:700;color:#c9a84c;text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+  .header p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+  .screen{display:none;}
+  .screen.active{display:block;animation:fadeUp .3s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .inicio{max-width:740px;margin:0 auto;padding:44px 26px;text-align:center;}
+  .inicio h2{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+  .inicio .sub{color:rgba(245,240,228,.55);font-size:.88rem;line-height:1.82;margin-bottom:24px;}
+  .info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;}
+  .ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+  .ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+  .ibox .il{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+  .btn-start{background:var(--verde-m);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:15px 48px;cursor:pointer;transition:all .2s;display:inline-block;border-right:4px solid var(--dorado);}
+  .btn-start:hover{background:var(--verde-c);transform:translateY(-2px);}
+  .quiz-wrap{max-width:900px;margin:0 auto;padding:30px 24px;}
+  .prog-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.12);}
+  .prog-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--verde-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+  .prog-num{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;color:var(--dorado);white-space:nowrap;}
+  .nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+  .ndot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+  .ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+  .ndot.ok{background:rgba(30,107,80,.4);border-color:var(--verde-c);color:#fff;}
+  .ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+  .qcard{background:var(--verde);border-left:5px solid var(--dorado);padding:28px 32px;margin-bottom:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .qnum{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);}
+  .qtxt{font-family:'Lora',serif;font-size:.98rem;line-height:1.85;color:#fff;font-weight:600;}
+  .ops-grid{display:grid;gap:10px;margin-top:20px;}
+  .op{background:rgba(245,240,228,.04);border:1px solid rgba(201,168,76,.18);padding:13px 18px 13px 52px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.88rem;line-height:1.6;color:rgba(245,240,228,.8);}
+  .op::before{content:attr(data-l);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--dorado);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+  .op:hover:not(.disabled){background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.38);transform:translateX(3px);}
+  .op.correcto{background:rgba(30,107,80,.35);border-color:var(--verde-c);color:#fff;}
+  .op.incorrecto{background:rgba(192,57,43,.25);border-color:#c0392b;color:#fff;}
+  .op.disabled{cursor:default;}
+  .fb-box{padding:15px 19px;margin-top:14px;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .25s ease;}
+  .fb-box.ok{background:rgba(30,107,80,.22);border-color:var(--verde-c);}
+  .fb-box.mal{background:rgba(192,57,43,.18);border-color:#c0392b;}
+  .fb-ico{font-size:1.2rem;flex-shrink:0;}
+  .fb-txt{font-size:.84rem;line-height:1.72;color:rgba(245,240,228,.84);}
+  .btn-next{display:none;background:var(--verde-m);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 36px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--dorado);}
+  .btn-next:hover{background:var(--verde-c);transform:translateX(3px);}
+  .btn-next.visible{display:inline-block;}
+  .result-wrap{max-width:780px;margin:0 auto;padding:38px 24px;}
+  .score-box{background:var(--verde);border:2px solid var(--dorado);padding:40px 32px;text-align:center;margin-bottom:28px;}
+  .score-num{font-family:'Oswald',sans-serif;font-size:5rem;font-weight:700;color:var(--dorado);line-height:1;display:block;}
+  .score-denom{font-family:'Oswald',sans-serif;font-size:1.4rem;color:rgba(245,240,228,.35);}
+  .score-pct{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;color:rgba(245,240,228,.55);margin-top:8px;letter-spacing:2px;}
+  .score-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-bottom:10px;}
+  .score-estado{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:3px;margin-top:16px;padding:8px 20px;display:inline-block;}
+  .aprobado{background:rgba(30,107,80,.3);border:1px solid var(--verde-c);color:#5ddf9e;}
+  .reprobado{background:rgba(192,57,43,.25);border:1px solid #c0392b;color:#e74c3c;}
+  .score-bar-wrap{height:6px;background:rgba(255,255,255,.07);margin-top:16px;border-radius:3px;overflow:hidden;}
+  .score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+  .stat{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:18px 10px;text-align:center;}
+  .sn{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--dorado);display:block;}
+  .sl{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+  .rev-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.35);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(201,168,76,.15);}
+  .rev-item{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);padding:18px 20px;margin-bottom:14px;}
+  .ok-r{border-left:4px solid var(--verde-c);}
+  .mal-r{border-left:4px solid #c0392b;}
+  .rev-q{font-size:.88rem;line-height:1.7;margin-bottom:8px;color:rgba(245,240,228,.9);}
+  .rev-fuente{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.28);margin-bottom:8px;}
+  .rev-tag{font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;padding:2px 10px;letter-spacing:1px;}
+  .ok-t{background:rgba(30,107,80,.3);color:#5ddf9e;border:1px solid var(--verde-c);}
+  .mal-t{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid #c0392b;}
+  .rev-r{font-size:.8rem;color:rgba(245,240,228,.5);margin-top:8px;}
+  .rev-c{font-size:.8rem;color:#5ddf9e;margin-top:4px;}
+  .rev-fb{font-size:.82rem;line-height:1.7;color:rgba(245,240,228,.65);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);}
+  .btns-res{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+  .btn-reintentar{background:var(--verde);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 32px;cursor:pointer;border-right:4px solid var(--dorado);transition:all .2s;}
+  .btn-reintentar:hover{background:var(--verde-m);transform:translateX(3px);}
+</style>
+</head><body>
+<div class="header">
+  <div>
+    <div class="htag">TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS</div>
+    <h1>Módulo 11 · Talleres Prácticos y Simulaciones Éticas</h1>
+    <p>Evaluación parte A · 5 preguntas</p>
+  </div>
+</div>
+
+<div class="screen active" id="sc-inicio">
+<div class="inicio">
+  <h2>Evaluación de Conocimientos</h2>
+  <p class="sub">Evaluación parte A · 5 preguntas</p>
+  <div class="info-g">
+    <div class="ibox"><span class="in">5</span><span class="il">Preguntas</span></div>
+    <div class="ibox"><span class="in">4</span><span class="il">Para aprobar</span></div>
+    <div class="ibox"><span class="in">4</span><span class="il">Opciones</span></div>
+    <div class="ibox"><span class="in">∞</span><span class="il">Intentos</span></div>
+  </div>
+  <button class="btn-start" onclick="iniciar()">▶ &nbsp;Iniciar Evaluación</button>
+</div>
+</div>
+
+<div class="screen" id="sc-quiz">
+<div class="quiz-wrap">
+  <div class="prog-header">
+    <span class="prog-num" id="prog-num">0 / 5</span>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+  <div class="nav-dots" id="nav-dots"></div>
+  <div id="qarea"></div>
+  <button class="btn-next" id="btn-next" onclick="siguiente()">Siguiente →</button>
+</div>
+</div>
+
+<div class="screen" id="sc-resultado">
+<div class="result-wrap" id="rcontenido"></div>
+</div>
+
+<script>
+const PREGUNTAS=[
+  {txt:"¿Por qué las simulaciones éticas son más efectivas que la instrucción pasiva?",ops:["Porque son más entretenidas","Porque el cerebro aprende mejor enfrentando situaciones realistas bajo presión controlada","Porque permiten evaluar el desempeño de manera objetiva","Porque reducen el tiempo de formación"],cor:1,fb:"Las simulaciones son más efectivas porque el cerebro aprende mejor cuando enfrenta situaciones realistas bajo presión controlada. Construyen 'memoria muscular ética': respuestas casi automáticas para situaciones de alta presión previamente practicadas.",fuente:"TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS"},
+  {txt:"En el Escenario 1 (detenido con información sobre bomba), ¿cuál es la respuesta correcta?",ops:["Autorizar técnicas de presión controladas dado el riesgo para 200 civiles","No autorizar la tortura; maximizar medios legales y activar evacuación preventiva","Consultar al superior y aplicar lo que él decida","Aplicar privación del sueño que 'no es tortura'"],cor:1,fb:"La prohibición de tortura es absoluta e inderogable, incluyendo el 'escenario de la bomba de tiempo'. La respuesta correcta: no autorizar técnicas coercitivas, maximizar los medios legales de interrogación, y activar evacuación preventiva.",fuente:"TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS"},
+  {txt:"¿Qué es la 'memoria muscular ética'?",ops:["La capacidad de recordar los artículos del DIH bajo presión","La capacidad de responder éticamente de manera casi automática porque las respuestas han sido entrenadas sistemáticamente","El hábito de consultar al oficial de DDHH antes de cualquier decisión","La tendencia de proteger a los compañeros ante acusaciones externas"],cor:1,fb:"La memoria muscular ética es la capacidad de responder éticamente de manera casi automática, porque las respuestas han sido practicadas sistemáticamente. Así como el soldado entrena el cuerpo para combate, entrena la mente para dilemas éticos.",fuente:"TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS"},
+  {txt:"¿Cuáles son las cuatro dimensiones de la guía de observación en la evaluación de pares?",ops:["Liderazgo, comunicación, iniciativa y resultado","Decisiones, proceso, comunicación y consistencia","Principios, consecuencias, virtudes y resultados","Rapidez, precisión, cumplimiento y documentación"],cor:1,fb:"Las cuatro dimensiones son: (1) Decisiones: ¿fueron consistentes con DDHH/DIH?, (2) Proceso: ¿consultó, consideró alternativas?, (3) Comunicación: ¿fue honesto y claro?, (4) Consistencia: ¿actuó conforme a sus valores declarados?",fuente:"TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS"},
+  {txt:"En el Escenario 3 (la orden cuestionable), ¿qué debe hacer el oficial testigo?",ops:["Firmar el informe como ordena el comandante porque la responsabilidad recae solo en quien da la orden","No firmar el informe falso y reportar los hechos como los presenció, documentando cada paso","Pedir traslado para no involucrarse","Consultar con los compañeros y seguir la decisión de la mayoría"],cor:1,fb:"No firmar un informe falso es la única respuesta correcta. La obediencia debida no incluye encubrir crímenes. El oficial debe reportar los hechos como los presenció, a través de los canales disponibles, documentando cada paso.",fuente:"TEST A · MÓDULO 11 · TALLERES PRÁCTICOS Y SIMULACIONES ÉTICAS"},
+];
+let idx=0,respuestas=[];
+const APRUEBA=4;
+
+function iniciar(){
+  document.getElementById('sc-inicio').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  renderDots(); renderPregunta();
+}
+
+function renderDots(){
+  const c=document.getElementById('nav-dots');
+  c.innerHTML=PREGUNTAS.map((_,i)=>{
+    let cls='ndot'+(i===idx?' act':'')+(i<respuestas.length?(respuestas[i].bien?' ok':' mal'):'');
+    return `<div class="${cls}">${i+1}</div>`;
+  }).join('');
+}
+
+function renderPregunta(){
+  const p=PREGUNTAS[idx];
+  const labels=['A','B','C','D'];
+  document.getElementById('qarea').innerHTML=`
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Pregunta ${idx+1} de 5</span></div>
+      <div class="qtxt">${p.txt}</div>
+      <div class="ops-grid" id="ops">
+        ${p.ops.map((o,i)=>`<div class="op" data-l="${labels[i]}" data-i="${i}" onclick="elegir(${i})">${o}</div>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('btn-next').classList.remove('visible');
+}
+
+function elegir(i){
+  const p=PREGUNTAS[idx];
+  const bien=i===p.cor;
+  respuestas.push({idx,elegida:i,correcta:p.cor,bien});
+  document.querySelectorAll('.op').forEach((el,j)=>{
+    el.classList.add('disabled');
+    if(j===p.cor)el.classList.add('correcto');
+    if(j===i&&!bien)el.classList.add('incorrecto');
+  });
+  const fb=document.createElement('div');
+  fb.className='fb-box '+(bien?'ok':'mal');
+  fb.innerHTML=`<span class="fb-ico">${bien?'✅':'❌'}</span><span class="fb-txt">${p.fb}</span>`;
+  document.getElementById('ops').after(fb);
+  idx++;
+  renderDots();
+  document.getElementById('prog-fill').style.width=Math.round(idx/5*100)+'%';
+  document.getElementById('prog-num').textContent=idx+' / 5';
+  if(idx>=5){
+    setTimeout(mostrarResultado,1200);
+  }else{
+    document.getElementById('btn-next').classList.add('visible');
+  }
+}
+
+function siguiente(){
+  renderPregunta();
+  document.getElementById('btn-next').classList.remove('visible');
+}
+
+function mostrarResultado(){
+  document.getElementById('sc-quiz').classList.remove('active');
+  document.getElementById('sc-resultado').classList.add('active');
+  const correctas=respuestas.filter(r=>r.bien).length;
+  const pct=Math.round(correctas/5*100);
+  const aprobado=correctas>=APRUEBA;
+  const revHTML=respuestas.map((r,i)=>{
+    const p=PREGUNTAS[r.idx];
+    return `<div class="rev-item ${r.bien?'ok-r':'mal-r'}">
+      <div class="rev-q"><strong>${i+1}.</strong> ${p.txt}</div>
+      <div class="rev-fuente">${p.fuente}</div>
+      <div class="rev-row"><span class="rev-tag ${r.bien?'ok-t':'mal-t'}">${r.bien?'✓ Correcto':'✗ Incorrecto'}</span></div>
+      ${!r.bien?`<div class="rev-r">Tu respuesta: <em>"${p.ops[r.elegida]}"</em></div><div class="rev-c">Correcta: <em>"${p.ops[r.correcta]}"</em></div>`:''}
+      <div class="rev-fb">${p.fb}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('rcontenido').innerHTML=`
+    <div class="score-box">
+      <div class="score-titulo">Tu puntuación</div>
+      <span class="score-num">${correctas}</span>
+      <span class="score-denom">de 5 puntos</span>
+      <div class="score-pct">${pct}% de efectividad</div>
+      <div class="score-estado ${aprobado?'aprobado':'reprobado'}">${aprobado?'✔ APROBADO':'✖ REPROBADO'}</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" style="width:${pct}%;background:${aprobado?'linear-gradient(90deg,var(--verde-c),var(--dorado))':'linear-gradient(90deg,#c0392b,#e74c3c)'}"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="sn">${correctas}</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn">${5-correctas}</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn">${pct}%</span><span class="sl">Efectividad</span></div>
+    </div>
+    <div class="rev-titulo">Revisión detallada</div>
+    <div class="rev-list">${revHTML}</div>
+    <div class="btns-res"><button class="btn-reintentar" onclick="reintentar()">↺ Reintentar</button></div>`;
+}
+
+function reintentar(){
+  idx=0;respuestas=[];
+  document.getElementById('sc-resultado').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('prog-fill').style.width='0%';
+  renderDots();renderPregunta();
+}
+</script>
+</body></html>

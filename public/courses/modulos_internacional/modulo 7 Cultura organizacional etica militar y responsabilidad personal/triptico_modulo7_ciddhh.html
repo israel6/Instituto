@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 7 — Ética, DDHH y Fuerzas Armadas · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700;
+    color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95);
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5);
+    color: #c9a84c;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── BARRA PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+    width: 20%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRID ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel {
+    padding: 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: 0.055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES ─── */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: rgba(255,255,255,0.8); }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* ─── TIPOGRAFÍA ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+  }
+  p { font-size: 0.84rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 13px; }
+  li {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-size: 0.75rem;
+    top: 7px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 3px;
+    margin: 14px 0 20px;
+  }
+
+  /* ─── PORTADA HERO ─── */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+  }
+  .portada-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo em {
+    display: block;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.58em;
+    color: rgba(255,255,255,0.6);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+  .portada-desc {
+    font-size: 0.84rem;
+    line-height: 1.72;
+    color: rgba(255,255,255,0.62);
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+  .portada-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .chip {
+    background: rgba(201,168,76,0.14);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--dorado);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  /* ─── CARD ─── */
+  .card-item {
+    background: rgba(0,0,0,0.2);
+    padding: 13px 16px;
+    margin-bottom: 11px;
+    border-left: 3px solid var(--dorado);
+  }
+  .card-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 5px;
+  }
+  .card-item p { font-size: 0.8rem; margin: 0; line-height: 1.62; }
+
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* ─── HIGHLIGHT ─── */
+  .highlight-box {
+    background: rgba(232,96,42,0.12);
+    border: 1px solid rgba(232,96,42,0.32);
+    padding: 13px 17px;
+    margin: 14px 0;
+  }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(232,96,42,0.08); }
+
+  /* ─── DORADO HIGHLIGHT ─── */
+  .gold-box {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 13px 17px;
+    margin: 14px 0;
+  }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); }
+
+  /* ─── TIMELINE ─── */
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon {
+    font-size: 1.2rem;
+    min-width: 32px;
+    padding-top: 2px;
+    text-align: center;
+  }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* ─── STAT BOXES ─── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: rgba(0,0,0,0.2);
+    padding: 14px 10px;
+    text-align: center;
+    border-top: 2px solid var(--dorado);
+  }
+  .stat-box .sn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--dorado);
+    display: block;
+    line-height: 1;
+  }
+  .stat-box .sl {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.4;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* ─── REF ITEMS ─── */
+  .ref-item {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    gap: 12px;
+  }
+  .p-verde .ref-item, .p-verde-m .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    white-space: nowrap;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── PRINCIPIO ITEM ─── */
+  .principio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .p-crema .principio-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .principio-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dorado);
+    line-height: 1;
+    min-width: 28px;
+  }
+  .p-crema .principio-num { color: var(--verde-oscuro); }
+  .principio-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Módulo 7 — Ética, DDHH y Fuerzas Armadas</h1>
+    <p>CIDDHH · Curso de Derechos Humanos · el ámbito internacional</p>
+  </div>
+  <div class="header-badge">Módulo 7</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- ── TABS ── -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Ética Militar</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · DDHH y FF.AA.</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Responsabilidad</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Marco Legal</button>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 1 · PORTADA                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column: 1/3;">
+      <div class="portada-eyebrow">CIDDHH · Módulo 7 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Ética Militar y Derechos Humanos
+        <em>Fundamentos para el ejercicio legítimo de la fuerza</em>
+      </div>
+      <p class="portada-desc">
+        Las las Fuerzas Armadas e instituciones de seguridad están llamadas a ejercer la fuerza dentro de un marco constitucional
+        y ético riguroso. Este módulo examina los principios que garantizan que la defensa de la soberanía
+        nacional sea siempre compatible con el respeto irrestricto a la dignidad humana.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Ética Profesional</span>
+        <span class="chip">DIH</span>
+        <span class="chip">Constitucionalismo</span>
+        <span class="chip">Responsabilidad</span>
+        <span class="chip">Valores Militares</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo 7</span></div>
+      <div class="panel-bgnum">7</div>
+      <div class="panel-label">Contenidos del módulo</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Ética militar:</strong> fundamentos filosóficos y su relación con la legitimidad institucional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>DDHH en las FF.AA.:</strong> rol constitucional y obligaciones internacionales del personal militar.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Marco normativo:</strong> Constitución de los Estados y marcos jurídicos internacionales, Manual de Ética y tratados internacionales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👤</span>
+        <p class="tl-body"><strong>Responsabilidad personal:</strong> toma de decisiones éticas bajo presión y en situaciones de conflicto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Derecho Internacional Humanitario:</strong> principios aplicables a operaciones militares nacionales e internacionales.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 7 · Portada</span>
+    <span><span class="pie-dot"></span>Ética · Derechos Humanos · las Fuerzas Armadas e instituciones de seguridad</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 2 · ÉTICA MILITAR                             -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Base filosófica</div>
+      <h2>La Ética como Fundamento del Profesionalismo Militar</h2>
+      <div class="divider"></div>
+      <p>La profesión militar se define y rige en gran parte por su ética: las reglas y comportamientos que establecen estándares de conducta para sus miembros. Un marco ético robusto no es una opción, es un <strong>imperativo institucional</strong>.</p>
+      <p>A diferencia de otras profesiones, la militar opera en contextos donde las decisiones pueden costar vidas. Esta realidad exige un nivel de formación moral que vaya más allá del simple cumplimiento de órdenes.</p>
+
+      <div class="card-item">
+        <h4>Ética vs. Obediencia ciega</h4>
+        <p>La ética militar no implica obediencia ilimitada. El militar tiene el deber de desobedecer órdenes manifiestamente ilegales o contrarias a los derechos humanos. La obediencia debida no exime de responsabilidad penal.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio clave:</strong> La legitimidad de toda acción militar depende del cumplimiento correcto de las normas internacionales y del respeto a los derechos fundamentales de las personas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Valores institucionales</div>
+      <h2>El Ethos Militar Ecuatoriano</h2>
+      <div class="divider"></div>
+      <p>El <strong>ethos militar</strong> es la identidad ética de la organización, manifestada en el comportamiento cotidiano de sus miembros. Se construye sobre una visión compartida de la historia, los valores y el sentido de pertenencia institucional.</p>
+
+      <h3>Principios del Manual de Ética FF.AA. el ámbito internacional</h3>
+
+      <div class="principio-item">
+        <span class="principio-num">01</span>
+        <span class="principio-body"><strong>Inclusión y no discriminación:</strong> todos los actos militares deben respetar la igualdad de trato sin distinción de etnia, género, condición social o creencia.</span>
+      </div>
+      <div class="principio-item">
+        <span class="principio-num">02</span>
+        <span class="principio-body"><strong>Igualdad:</strong> todos los ciudadanos son iguales ante la ley. Las FF.AA. garantizan este principio también en sus operaciones internas.</span>
+      </div>
+      <div class="principio-item">
+        <span class="principio-num">03</span>
+        <span class="principio-body"><strong>Cohesión institucional:</strong> la unidad interna depende de que todos los miembros compartan y practiquen los mismos valores éticos.</span>
+      </div>
+      <div class="principio-item">
+        <span class="principio-num">04</span>
+        <span class="principio-body"><strong>Rendición de cuentas:</strong> cada miembro es responsable de sus actos. La impunidad destruye la confianza institucional y la legitimidad ante la ciudadanía.</span>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Virtudes militares</div>
+      <h2>Valores y Virtudes en la Práctica</h2>
+      <div class="divider"></div>
+
+      <h3>Valores del miembro de las FF.AA.</h3>
+      <ul>
+        <li>Integridad y honestidad en toda actuación</li>
+        <li>Valentía: física y moral ante situaciones difíciles</li>
+        <li>Espíritu militar: vocación de servicio y sacrificio</li>
+        <li>Perseverancia ante la adversidad</li>
+        <li>Justicia en el trato a superiores, pares y civiles</li>
+      </ul>
+
+      <h3>Virtudes militares esenciales</h3>
+      <ul>
+        <li>Liderazgo ético y ejemplar</li>
+        <li>Disciplina con apego a principios, no solo a normas</li>
+        <li>Subordinación dentro del Estado de Derecho</li>
+        <li>Responsabilidad en la toma de decisiones</li>
+        <li>Patriotismo compatible con el respeto a los DDHH</li>
+        <li>Prudencia: evaluar las consecuencias antes de actuar</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Nota:</strong> La práctica de valores es la base primordial de la profesión militar según el Manual de Ética de las FF.AA. de los sistemas jurídicos internacionales.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 7 · Tema I · Ética Militar</span>
+    <span><span class="pie-dot"></span>Profesionalismo · Ethos · Valores · Virtudes</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 3 · DDHH Y FF.AA.                             -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.1</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Rol constitucional</div>
+      <h2>Las FF.AA. como Garantes de los DDHH</h2>
+      <div class="divider"></div>
+      <p>El respeto a los derechos humanos no es ajeno a la misión militar: <strong>es su condición de legitimidad</strong>. La Constitución de los sistemas jurídicos internacionales establece que las Fuerzas Armadas tienen como misión fundamental la defensa de la soberanía e integridad territorial, siempre dentro del orden jurídico.</p>
+      <p>Los instrumentos militares dependen de la autoridad civil y deben operar enmarcados en un orden jurídico cuyas bases reposan en la Constitución. Los derechos humanos forman parte esencial de la estructura jurídica constitucional, y la fuerza pública es responsable de su vigencia.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1948</span>
+          <span class="sl">Declaración Universal de DDHH · Referencia obligatoria</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">2008</span>
+          <span class="sl">Constitución de los Estados y marcos jurídicos internacionales · Marco vigente FF.AA.</span>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio constitucional:</strong> Desconocer o atropellar los derechos humanos equivale a desobedecer puniblemente el mandato de la Carta Fundamental dlos Estados parte de los tratados.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">DIH en operaciones</div>
+      <h2>Vínculo entre Ética, DDHH y Derecho Internacional Humanitario</h2>
+      <div class="divider"></div>
+      <p>Los principios éticos universales se centran en valores como la <strong>dignidad humana, la justicia, la igualdad y la solidaridad</strong>, que son fundamentales para el respeto de los DDHH y el DIH. Una sólida base ética en las fuerzas armadas es crucial para evitar violaciones sistemáticas.</p>
+
+      <h3>Principios básicos del DIH</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>Distinción:</strong> separar en todo momento combatientes de civiles y bienes protegidos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Proporcionalidad:</strong> los daños colaterales no deben ser excesivos respecto a la ventaja militar esperada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Precaución:</strong> tomar todas las medidas posibles para evitar daños a civiles antes y durante las operaciones.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Humanidad:</strong> tratar con dignidad a toda persona fuera de combate, incluidos prisioneros de guerra y heridos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Formación y prevención</div>
+      <h2>Educación en DDHH para el Personal Militar</h2>
+      <div class="divider"></div>
+      <p>Inculcar el respeto por los derechos humanos en la mentalidad de mandos y tropas es una responsabilidad institucional permanente. Desde las academias militares, el respeto a los DDHH debe enseñarse como parte central del currículo, y reforzarse en el servicio activo.</p>
+
+      <h3>Tres ejes de formación ética</h3>
+      <div class="card-item">
+        <h4>Aspecto Moral</h4>
+        <p>La persona humana es intangible e inviolable. Incluso el individuo que comete un delito es sujeto de derecho y conserva su dignidad fundamental.</p>
+      </div>
+      <div class="card-item">
+        <h4>Aspecto Jurídico-Político</h4>
+        <p>Existe un ordenamiento jurídico basado en la Constitución que la fuerza pública debe conocer, respetar, cumplir y defender en todo momento.</p>
+      </div>
+      <div class="card-item">
+        <h4>Aspecto Práctico</h4>
+        <p>En confrontaciones internas, las luchas se ganan con el respaldo de la población civil. Atropellar sus derechos la arroja al lado del adversario y deslegitima la misión.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 7 · Tema II · DDHH y Fuerzas Armadas</span>
+    <span><span class="pie-dot"></span>Constitución · DIH · Formación Ética · Prevención</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 4 · RESPONSABILIDAD                           -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-2col">
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.1</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Responsabilidad personal</div>
+      <h2>El Militar como Agente Moral Responsable</h2>
+      <div class="divider"></div>
+      <p>La profesión militar enfrenta sistemáticamente ciclos de toma de decisiones de los cuales dependen vidas e integridades. El grado de <strong>responsabilidad moral y social</strong> en el ejercicio militar es excepcional: implica un servicio esencial para la sociedad, el que conlleva consecuencias directas para terceros.</p>
+      <p>La responsabilidad como virtud militar implica el cumplimiento cabal de una misión, orden o deber, mediante decisiones conscientes y con apego a la normativa vigente. El militar que actúa con responsabilidad:</p>
+      <ul>
+        <li>Conoce, respeta y aplica el Manual de Ética institucional</li>
+        <li>Maneja la información pública y los recursos de forma honesta</li>
+        <li>Evalúa las consecuencias de sus acciones antes de ejecutarlas</li>
+        <li>Reporta violaciones que presencie sin importar el rango del infractor</li>
+        <li>Acepta las consecuencias de sus decisiones ante la autoridad competente</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Obligación legal:</strong> Todo integrante de las FF.AA. de los sistemas jurídicos internacionales se compromete formalmente a asumir la responsabilidad de conocer, respetar, cumplir y aplicar el Manual de Ética en todas sus actuaciones.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Decisiones bajo presión</div>
+      <h2>Toma de Decisiones Éticas en Situaciones Críticas</h2>
+      <div class="divider"></div>
+      <p>El planeamiento militar tradicional frecuentemente omite consideraciones éticas relacionadas con el proceso decisional en sí mismo, reduciendo el margen de corrección a la ejecución rigurosa de instrucciones. Esta omisión puede transferir riesgos y dilemas éticos a unidades en el terreno.</p>
+
+      <h3>¿Cómo tomar decisiones éticas bajo presión?</h3>
+
+      <div class="tl-item">
+        <span class="tl-icon">🧠</span>
+        <p class="tl-body"><strong>Claridad de valores:</strong> el militar que conoce profundamente sus valores institucionales actúa con mayor coherencia incluso bajo estrés extremo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Legalidad y ética conjuntas:</strong> la mejor decisión táctica siempre será la que sea simultáneamente legal y éticamente justificable.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Autorregulación:</strong> el militar debe cultivar la capacidad de reconocer sus propios sesgos, temores e impulsos antes de actuar.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Consulta oportuna:</strong> cuando el tiempo lo permite, consultar con superiores o asesores jurídicos antes de ejecutar acciones que puedan afectar vidas civiles.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Documentación:</strong> registrar las circunstancias de las decisiones tomadas en campo garantiza la rendición de cuentas posterior y protege al propio militar.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Liderazgo ético:</strong> los comandantes son los principales responsables de crear entornos donde la disciplina y la ética coexistan, y donde el personal inferior se sienta seguro al reportar irregularidades.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 7 · Tema III · Responsabilidad</span>
+    <span><span class="pie-dot"></span>Decisiones Éticas · Responsabilidad Personal · Liderazgo</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 5 · MARCO LEGAL Y CONCLUSIONES               -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Marco Legal</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Normativa aplicable</div>
+      <h2>Marco Jurídico del Módulo 7</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Constitución de los sistemas jurídicos internacionales (2008) — Arts. 1, 3, 11, 158-163: derechos fundamentales y misión de las Fuerzas Armadas.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Convenios de Ginebra I-IV (1949) y Protocolos Adicionales — Normas de conducta en conflictos armados de aplicación universal.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Manual de Ética para los Miembros de las Fuerzas Armadas e instituciones de seguridad — Principios, valores y virtudes institucionales.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Declaración Universal de DDHH (1948) — Estándar mínimo que toda operación militar debe respetar incondicionalmente.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Estatuto de Roma (1998) — Define crímenes de guerra y lesa humanidad. Los militares s están sujetos a su jurisdicción.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 06</span>
+        Convención contra la Tortura (1984) — Prohíbe absolutamente cualquier forma de trato cruel en situaciones de detención y conflicto.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 07</span>
+        Reglas de Enganche (ROE) de las FF.AA. de los sistemas jurídicos internacionales — Marco operativo que traduce las obligaciones internacionales a directrices tácticas.
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Síntesis del módulo</div>
+      <h2>Reflexiones Finales</h2>
+      <div class="divider"></div>
+
+      <p>La profesión militar, que ostenta el legítimo uso de la fuerza por parte del Estado, requiere un <strong>marco ético sólido y coherente</strong> para asegurar la legitimidad de sus acciones. Esta ética está intrínsecamente ligada al respeto de los derechos humanos y el derecho internacional humanitario.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body">Una base ética sólida <strong>previene violaciones sistemáticas</strong> de DDHH, que son un deber constitucional e internacional para los Estados parte de los tratados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body">Las violaciones, además de ser intrínsecamente incorrectas, <strong>erosionan la legitimidad institucional</strong> y la confianza pública en las Fuerzas Armadas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💡</span>
+        <p class="tl-body">Comprender el <strong>ethos militar</strong>, el liderazgo ético y la responsabilidad personal es esencial para el correcto ejercicio de las funciones militares.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📚</span>
+        <p class="tl-body">Este módulo equipa a los <strong>defensores y gestores de DDHH</strong> con el conocimiento necesario para dialogar con las fuerzas armadas y promover la observancia del DIH.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌿</span>
+        <p class="tl-body">El objetivo final es que la <strong>fuerza del Estado se ejerza siempre de manera legítima, profesional y ética</strong>, contribuyendo a la paz y la convivencia democrática.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Puntos clave</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Para recordar siempre</div>
+      <h2>Ideas Esenciales del Módulo 7</h2>
+      <div class="divider"></div>
+
+      <div class="card-item">
+        <h4>Ética = Legitimidad</h4>
+        <p>Sin ética, el uso de la fuerza carece de legitimidad legal y moral, independientemente del resultado táctico obtenido.</p>
+      </div>
+      <div class="card-item">
+        <h4>Constitución es norma suprema</h4>
+        <p>Conocer, respetar y aplicar la Constitución de los Estados y marcos jurídicos internacionales no es opcional: es el compromiso fundamental de todo integrante de las FF.AA.</p>
+      </div>
+      <div class="card-item">
+        <h4>No hay órdenes que justifiquen torturas</h4>
+        <p>La prohibición de la tortura y los tratos inhumanos es absoluta. Ninguna orden superior, estado de emergencia o situación de conflicto la suspende.</p>
+      </div>
+      <div class="card-item">
+        <h4>La impunidad destruye instituciones</h4>
+        <p>Cada violación sin consecuencia genera una cultura de impunidad que a largo plazo corroe la moral, la disciplina y la legitimidad de toda la institución militar.</p>
+      </div>
+      <div class="card-item">
+        <h4>Civiles: aliados estratégicos</h4>
+        <p>El apoyo de la población civil es indispensable para el éxito de cualquier misión. Respetar sus derechos no es solo un deber ético: es también una necesidad estratégica.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 7 · Marco Legal y Conclusiones</span>
+    <span><span class="pie-dot"></span>Constitución · Manual de Ética · DIH · CIDDHH Internacional</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

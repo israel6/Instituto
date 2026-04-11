@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lectura 3 — Fuerzas Armadas y Derechos Humanos · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem); font-weight: 700;
+    color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px; text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem;
+    letter-spacing: 2.5px; text-transform: uppercase; margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 16.6%;
+  }
+
+  /* TABS */
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 110px; padding: 13px 14px;
+    background: transparent; border: none; color: rgba(255,255,255,0.38);
+    font-family: 'Oswald', sans-serif; font-size: 0.66rem; letter-spacing: 1.4px;
+    text-transform: uppercase; font-weight: 400; cursor: pointer;
+    transition: all 0.25s; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active { color: var(--dorado); border-bottom-color: var(--dorado); background: rgba(201,168,76,0.07); font-weight: 600; }
+
+  /* SECTIONS */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  /* PANELS */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* PANEL VARIANTS */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: rgba(255,255,255,0.8); }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* TYPOGRAPHY */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 18px 0 8px; }
+  p { font-size: 0.84rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 13px; }
+  li { font-size: 0.82rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* PORTADA HERO */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  /* CARD */
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.8rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(232,96,42,0.12); border: 1px solid rgba(232,96,42,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(232,96,42,0.08); }
+
+  /* GOLD BOX */
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+
+  /* TIMELINE */
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* STATS */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* REF ITEMS */
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0;
+    background: rgba(0,0,0,0.15);
+  }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* TIMELINE NUMBERED */
+  .step-item { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* PIE */
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🏛️</div>
+  <div class="header-text">
+    <h1>Lectura 3 — Fuerzas Armadas y Derechos Humanos</h1>
+    <p>General Álvaro Valencia Tovar · CIDDHH · Instituto Interamericano de DDHH</p>
+  </div>
+  <div class="header-badge">Lectura 3</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:16.6%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · Trasfondo Histórico</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · DIH y Conflictos</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · FF.AA. y Democracia</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Mando y Docencia</button>
+  <button class="nav-tab"        onclick="ir(6,this)">VI · Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 1 · PORTADA                       -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 3 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Fuerzas Armadas y Derechos Humanos
+        <em>Una reflexión sobre ética, legitimidad y la defensa del Estado democrático</em>
+      </div>
+      <p class="portada-desc">
+        El General Álvaro Valencia Tovar analiza la tensión histórica entre el ejercicio de la fuerza
+        y el respeto a los derechos humanos. A través de un recorrido desde la Carta Magna hasta
+        los conflictos ideológicos del siglo XX, esta lectura establece por qué la ética no puede
+        separarse del oficio militar sin destruir la legitimidad que lo justifica.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Trasfondo Histórico</span>
+        <span class="chip">DIH</span>
+        <span class="chip">Contrainsurgencia</span>
+        <span class="chip">Liderazgo Ético</span>
+        <span class="chip">Democracia</span>
+        <span class="chip">Docencia Militar</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 3</span></div>
+      <div class="panel-bgnum">3</div>
+      <div class="panel-label">Estructura de la lectura</div>
+      <h2>¿Qué aborda este texto?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">📖</span>
+        <p class="tl-body"><strong>Historia de los DDHH:</strong> desde la Carta Magna (1215) hasta la Declaración Universal de 1948.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚔️</span>
+        <p class="tl-body"><strong>Guerras ideológicas:</strong> cómo los conflictos del siglo XX transformaron la relación entre ejércitos y derechos humanos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Democracia y fuerza pública:</strong> el reto de transformar ejércitos autoritarios en instrumentos del Estado de Derecho.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎖️</span>
+        <p class="tl-body"><strong>Mando y liderazgo:</strong> el papel del comandante como garante del respeto a los DDHH en operaciones.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎓</span>
+        <p class="tl-body"><strong>Docencia militar:</strong> por qué la formación en DDHH desde las academias es indispensable.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Portada</span>
+    <span><span class="pie-dot"></span>Valencia Tovar · IIDH · Estudios de Derechos Humanos Tomo I</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 2 · TRASFONDO HISTÓRICO           -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Origen histórico</div>
+      <h2>La Lucha Milenaria por los Derechos</h2>
+      <div class="divider"></div>
+      <p>La búsqueda de la libertad y la justicia es consustancial a la condición humana. Los derechos no se obtuvieron como concesiones gratuosas del poder: fueron conquistas arrancadas mediante la protesta, la rebeldía y, en muchos casos, la revolución sangrienta.</p>
+
+      <h3>Hitos fundacionales en Occidente</h3>
+      <div class="step-item">
+        <span class="step-num">1215</span>
+        <span class="step-body"><strong>Carta Magna (Inglaterra):</strong> primera limitación del poder absoluto del rey. Establece que los gobernantes también están sujetos a reglas.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">1628</span>
+        <span class="step-body"><strong>Petición de Derechos:</strong> amplía las restricciones a la Corona e introduce garantías contra la detención arbitraria.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">1689</span>
+        <span class="step-body"><strong>Código de Derechos inglés:</strong> consolida el gobierno constitucional y los derechos del Parlamento frente al monarca.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">1776</span>
+        <span class="step-body"><strong>Independencia de EE.UU.:</strong> primera democracia moderna con reconocimiento formal de derechos individuales inalienables.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">1789</span>
+        <span class="step-body"><strong>Revolución Francesa:</strong> proclama la Declaración de los Derechos del Hombre y del Ciudadano; su lema <em>liberté, égalité, fraternité</em> cambia el mundo.</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">América Latina</div>
+      <h2>El Difícil Camino Iberoamericano</h2>
+      <div class="divider"></div>
+      <p>Para los iberoamericanos, la transición hacia la democracia fue un <strong>cambio traumático</strong> y no un proceso gradual. Las repúblicas surgieron de guerras de independencia, con caudillos militares como gobernantes, sin tradición democrática consolidada.</p>
+      <p>La milicia, como la monarquía, era autoritaria. Hace de la disciplina la columna medular de su existencia y no admite objeciones. Esta cultura se transvasa hacia los pueblos que los generales gobernaron en ausencia de una clase política que la guerra no había dado tiempo de formar.</p>
+
+      <div class="card-item">
+        <h4>El péndulo latinoamericano</h4>
+        <p>Los derechos se consagraban en las constituciones y se desconocían en la vida cotidiana. Los períodos democráticos eran apenas pausas entre dictaduras militares o de caudillos civiles apoyados en las armas.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1948</span>
+          <span class="sl">Declaración Universal de DDHH · ONU · 10 de diciembre</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">1863</span>
+          <span class="sl">Primera Conferencia de Ginebra · Origen del DIH moderno</span>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Punto clave:</strong> La Declaración Universal de 1948 surgió como respuesta a la hecatombe de la II Guerra Mundial. Comprometió a todas las naciones signatarias a respetar y hacer respetar los derechos fundamentales dentro de sus fronteras.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Origen del DIH</div>
+      <h2>De Solferino a los Convenios de Ginebra</h2>
+      <div class="divider"></div>
+      <p>La batalla de Solferino (24 de junio de 1859) dejó más de 35.000 muertos y el doble de heridos. El filántropo Henri Dunant, testigo de esa carnicería, impulsó la primera Conferencia de Ginebra en 1863, que dio origen jurídico al <strong>Derecho Internacional Humanitario.</strong></p>
+      <p>Tanto el DIH como los DDHH modernos tienen, paradójicamente, una <strong>cuna castrense</strong>: ambos apuntan a los ejércitos para humanizar la guerra y reducir el sufrimiento de civiles y combatientes capturados.</p>
+
+      <h3>Principios cardinales del DIH</h3>
+      <ul>
+        <li>Distinción entre combatientes y no combatientes</li>
+        <li>Trato humano a prisioneros, heridos y desertores</li>
+        <li>Proporcionalidad en el uso de la fuerza</li>
+        <li>Prohibición de armas que causen sufrimiento innecesario</li>
+        <li>Protección de bienes civiles indispensables para la vida</li>
+      </ul>
+
+      <div class="quote-block">
+        <p>"Las fuerzas armadas son depositarias de la fuerza del Estado, pero el empleo de esos instrumentos letales no puede hacerse sin sujeción a una ética universal."</p>
+        <p class="quote-attr">— Valencia Tovar, Lectura 3</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema I · Trasfondo Histórico</span>
+    <span><span class="pie-dot"></span>Historia · Carta Magna · Declaración Universal · DIH</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 3 · DIH Y CONFLICTOS              -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Guerras ideológicas</div>
+      <h2>Los DDHH en la Era de los Conflictos Asimétricos</h2>
+      <div class="divider"></div>
+      <p>La II Guerra Mundial elevó la guerra de guerrillas a categoría estratégica. La confrontación Este-Oeste de la posguerra introdujo el terrorismo como arma política a escala global, y los países latinoamericanos se convirtieron en escenarios de estas luchas ideológicas.</p>
+
+      <h3>Características de los conflictos asimétricos</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🕵️</span>
+        <p class="tl-body"><strong>Insurgencia clandestina:</strong> opera sin uniformes ni estructura regular, lo que dificulta la aplicación estricta del DIH convencional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💥</span>
+        <p class="tl-body"><strong>Terrorismo como arma:</strong> ataques deliberados a civiles para generar terror psicológico y erosionar la legitimidad del Estado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📣</span>
+        <p class="tl-body"><strong>Guerra de narrativas:</strong> la manipulación del discurso de DDHH para desacreditar a las fuerzas estatales se vuelve parte central de la estrategia insurgente.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body"><strong>Población civil como campo de batalla:</strong> conseguir o perder el apoyo de las comunidades define el resultado del conflicto más que la victoria táctica.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">La trampa de la polarización</div>
+      <h2>Politización de los Derechos Humanos</h2>
+      <div class="divider"></div>
+      <p>Valencia Tovar advierte que los movimientos insurgentes han convertido el discurso de los derechos humanos en <strong>arma política</strong>. La estrategia de polarización sigue un patrón reconocible y calculado:</p>
+
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <span class="step-body">Campañas de desinformación para crear la percepción de violaciones sistemáticas, aunque estas sean aisladas.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <span class="step-body">Dar alcance global a incidentes locales, logrando presión internacional sobre el gobierno.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <span class="step-body">Conseguir embargos de armamento, sanciones económicas y aislamiento diplomático del Estado.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">4</span>
+        <span class="step-body">Una vez instalada la mala reputación, mantenerla magnificando cualquier nuevo incidente, aunque sea mínimo.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>El efecto doble:</strong> las organizaciones defensoras de DDHH pierden credibilidad en los países afectados, y los ejércitos acusados desarrollan actitudes de hipersensibilidad y rechazo que dificultan el diálogo constructivo.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Lo que diferencia al Estado democrático de quienes pretenden vulnerarlo pertenece a la órbita moral. No hay, no puede haber, excepciones."</p>
+        <p class="quote-attr">— Valencia Tovar</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Estrategia contrainsurgente</div>
+      <h2>Más Allá de la Fuerza: La Respuesta Integral</h2>
+      <div class="divider"></div>
+      <p>El error más común de los Estados ante una insurgencia es tratar la guerrilla como causa y no como <strong>consecuencia</strong> de factores socioeconómicos, políticos y étnicos más profundos. Responder solo con fuerza puede ser contraproducente.</p>
+
+      <div class="card-item">
+        <h4>El círculo vicioso</h4>
+        <p>El conflicto que crece exige más gasto militar, que reduce la inversión social. Sin inversión social, la marginación que alimenta la insurgencia persiste. El Estado queda atrapado en un ciclo que se autoalimenta.</p>
+      </div>
+      <div class="card-item">
+        <h4>La clave: apoyo civil</h4>
+        <p>La máxima de Mao Tse-Tung resume la realidad táctica: "la población es a la guerrilla lo que el agua al pez." Quien gana la mente y el corazón de las comunidades, gana el conflicto.</p>
+      </div>
+      <div class="card-item">
+        <h4>DDHH como estrategia</h4>
+        <p>Respetar los derechos humanos en zonas de conflicto no es solo un deber moral: es la herramienta más efectiva para aislar a la insurgencia de su base de apoyo civil y consolidar la legitimidad del Estado.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema II · DIH y Conflictos Ideológicos</span>
+    <span><span class="pie-dot"></span>Guerras Asimétricas · Politización · Contrainsurgencia</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 4 · FF.AA. Y DEMOCRACIA           -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Transformación institucional</div>
+      <h2>Fuerzas Armadas y el Estado Democrático</h2>
+      <div class="divider"></div>
+      <p>En gran parte de Iberoamérica, las fuerzas armadas pasaron directamente de las dictaduras a las repúblicas sin un proceso de democratización interna. La democracia no puede construirse sobre ejércitos que desconocen la filosofía democrática y el Estado de Derecho.</p>
+      <p>El camino lógico para la plena observancia de los derechos humanos por parte de la fuerza pública es <strong>la democracia misma.</strong> Dentro de ella, los instrumentos militar y policial dependen de la autoridad civil y operan encuadrados en un orden jurídico constitucional del que son garantes.</p>
+
+      <h3>¿Qué implica democratizar las FF.AA.?</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Subordinación constitucional:</strong> al jurar fidelidad a la Constitución, la fuerza pública asume el compromiso de tutelar los derechos y libertades de todos los ciudadanos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Control civil democrático:</strong> los militares no pueden actuar con autonomía de la autoridad civil en un régimen democrático. La supervisión civil no es interferencia sino condición de legitimidad.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Filosofía de vida democrática:</strong> la democracia debe entenderse más como filosofía y forma de vida que como simple organización política del Estado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Límites absolutos:</strong> ninguna autoridad puede violar la ley con el pretexto de defenderla. Si la democracia requiriera métodos repudiables para sobrevivir, significaría que no realiza el bien común.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio irrenunciable:</strong> La fuerza pública puede verse sometida a actos de barbarie, pero jamás debe responder con las mismas armas, so pena de desconceptualizarse y perder toda legitimidad moral.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Enfrentamientos internos</div>
+      <h2>DDHH en Situaciones de Conflicto Interno</h2>
+      <div class="divider"></div>
+      <p>Para las fuerzas militares que enfrentan levantamientos armados y conflictos internos, la salvaguardia de los derechos humanos debe ser <strong>guía de conducta institucional</strong>, no una consideración secundaria subordinada a los objetivos tácticos.</p>
+
+      <h3>Efectos adversos de violar los DDHH en conflictos</h3>
+
+      <div class="card-item">
+        <h4>Descrédito estatal</h4>
+        <p>La población civil que ve atropellados sus derechos por las fuerzas del orden halla en ello una razón más para cuestionar y enfrentar al Estado.</p>
+      </div>
+      <div class="card-item">
+        <h4>Solidificación con la insurgencia</h4>
+        <p>Las comunidades tienden a identificar al ejército estatal con un enemigo y a ver en la guerrilla su "propio ejército". El abuso crea simpatizantes involuntarios para la causa insurgente.</p>
+      </div>
+      <div class="card-item">
+        <h4>Pérdida de imagen internacional</h4>
+        <p>Las violaciones se traducen en rechazo al régimen legítimo, embargo de armamento, sanciones económicas y apoyo internacional a los movimientos rebeldes.</p>
+      </div>
+      <div class="card-item">
+        <h4>Intensificación del conflicto</h4>
+        <p>La escalada de represalias polariza a las partes y la crueldad se retroalimenta, haciendo cada vez más difícil encontrar una salida negociada.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Lección histórica:</strong> donde se usaron métodos humanitarios, la insurgencia fue erradicada. Donde se recurrió al atropello y la arbitrariedad, el problema se agigantó hasta tornarse insoluble.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema III · FF.AA. y Democracia</span>
+    <span><span class="pie-dot"></span>Estado de Derecho · Control Civil · Conflicto Interno</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 5 · MANDO Y DOCENCIA              -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Responsabilidad de mando</div>
+      <h2>El Mando Militar ante los Derechos Humanos</h2>
+      <div class="divider"></div>
+      <p>El mando militar debe revestirse de máxima resolución para hacer cumplir las normas éticas con el mismo nivel de intensidad que cualquier otra línea de esfuerzo operativo. Control, supervisión y vigilancia permanente son las bases para que los estratos inferiores de la cadena de mando no se desvíen.</p>
+
+      <div class="card-item">
+        <h4>Tolerancia cero con la impunidad</h4>
+        <p>Cualquier violación debe sancionarse con máxima energía. Un solo atropello impune basta para que se instale la percepción de violaciones sistemáticas y generaliza das, dañando irreversiblemente la imagen institucional.</p>
+      </div>
+      <div class="card-item">
+        <h4>Convicción moral y sentido práctico</h4>
+        <p>El mando debe estar convencido de proteger los DDHH tanto por certidumbre moral como por razón práctica: negar al adversario el recurso de descrédito y convertir a la población civil en aliada estratégica.</p>
+      </div>
+      <div class="card-item">
+        <h4>Conducción por el ejemplo</h4>
+        <p>Nada es más persuasivo para los subordinados que ver al comandante tratar con dignidad y humanidad a heridos, prisioneros y sospechosos. El mando se replica hacia abajo: la tropa actúa como el oficial actúa.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Responsabilidad de mando:</strong> el comandante que permite o ignora violaciones por parte de sus subordinados incurre en responsabilidad de mando según el derecho internacional, aunque no haya ordenado los actos directamente.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Educación en DDHH</div>
+      <h2>Docencia Militar sobre Derechos Humanos</h2>
+      <div class="divider"></div>
+      <p>Cambiar prácticas institucionales contrarias a los derechos humanos requiere un <strong>cambio de actitud fundamental</strong>, que debe comenzar en las academias militares y sostenerse a lo largo de toda la carrera del soldado.</p>
+      <p>La formación debe abordarse desde tres ángulos complementarios que no pueden desvincularse:</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Aspecto moral:</strong> la persona humana es intangible. Aun el peor criminal es sujeto de derecho. Nadie puede ser atropellado sin que ello constituya un delito del perpetrador, sin importar su rango o misión.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Aspecto jurídico-político:</strong> existe un ordenamiento constitucional que la fuerza pública está obligada a defender. Desconocer los DDHH equivale a desobedecer puniblemente la Carta Fundamental de la nación.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Aspecto práctico:</strong> las insurgencias solo se vencen con el apoyo de la población civil. Atropellar los derechos de las comunidades destruye esa alianza y entrega a los pobladores en manos de la subversión.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Prioridad formativa:</strong> el énfasis debe ponerse en los mandos porque de ellos dependerá la conducta de sus subordinados. Un oficial con convicciones éticas sólidas multiplica ese estándar hacia toda su unidad.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Liderazgo ejemplar</div>
+      <h2>Liderazgo Ético y Don de Mando</h2>
+      <div class="divider"></div>
+      <p>El liderazgo militar auténtico se mide no solo en la capacidad de conducir operaciones, sino en la habilidad de mantener estándares éticos bajo la presión más extrema. La fatiga de la guerra prolongada, el terror del adversario y la rabia ante la barbarie son los momentos donde se prueba el carácter del comandante.</p>
+
+      <h3>Atributos del liderazgo ético militar</h3>
+      <ul>
+        <li>Integridad constante, independientemente de si hay testigos</li>
+        <li>Firmeza para rechazar órdenes manifiestamente ilegales</li>
+        <li>Capacidad de mantener serenidad en situaciones de estrés extremo</li>
+        <li>Trato digno a prisioneros y sospechosos incluso bajo provocación</li>
+        <li>Disposición a sancionar a subordinados que cometan abusos</li>
+        <li>Identificar y reportar violaciones cometidas por propias tropas</li>
+      </ul>
+
+      <div class="quote-block">
+        <p>"El liderazgo debe hacerse persuasivo y convincente en el manejo de temas de difícil asimilación. La tendencia a impacientarse acaba violando los derechos del adversario."</p>
+        <p class="quote-attr">— Valencia Tovar, Lectura 3</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema IV · Mando, Docencia y Liderazgo</span>
+    <span><span class="pie-dot"></span>Responsabilidad de Mando · Formación · Liderazgo Ético</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 6 · CONCLUSIONES Y REFERENCIAS    -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Síntesis del autor</div>
+      <h2>Reflexiones Finales de Valencia Tovar</h2>
+      <div class="divider"></div>
+      <p>La autoridad y el poder deben ejercerse con respeto irrestricto a la dignidad humana. Esta no es una concesión al ciudadano, sino <strong>un deber consagrado en las constituciones democráticas</strong> y en los convenios internacionales que vinculan al Estado.</p>
+      <p>Los derechos humanos no son incompatibles con la eficacia militar: son su condición de legitimidad. Un ejército que los viola no defiende la democracia: la destruye desde adentro.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body">El <strong>objetivo de la guerra revolucionaria es la mente del hombre.</strong> Quien gana el respaldo de la población civil, define el resultado del conflicto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body">La <strong>democracia auténtica</strong> es un consenso de voluntades para vivir en libertad dentro de una ética de conducta que tiene el bien común como resultado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body">La <strong>diferencia moral</strong> entre el Estado legítimo y quienes pretenden derribarlo por la fuerza es la única justificación para el ejercicio de la autoridad.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📚</span>
+        <p class="tl-body">La <strong>formación permanente en DDHH</strong> desde las academias militares, con énfasis en mandos, es el mecanismo más eficaz de prevención de violaciones.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Ideas clave</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Para el examen y la práctica</div>
+      <h2>Conceptos Esenciales de la Lectura 3</h2>
+      <div class="divider"></div>
+
+      <div class="card-item">
+        <h4>Los DDHH no son una concesión</h4>
+        <p>Son un deber constitucional e internacional. Respetarlos no depende de la voluntad del militar individual: es una obligación jurídica vinculante.</p>
+      </div>
+      <div class="card-item">
+        <h4>La impunidad tiene efecto multiplicador</h4>
+        <p>Un solo atropello tolerado siembra la cultura de la impunidad. Las instituciones se construyen un acto a la vez — hacia arriba o hacia abajo.</p>
+      </div>
+      <div class="card-item">
+        <h4>Fuerza ≠ Solución única</h4>
+        <p>La guerrilla es síntoma, no causa. Sin atender las raíces socioeconómicas del conflicto, la fuerza sola es insuficiente y puede ser contraproducente.</p>
+      </div>
+      <div class="card-item">
+        <h4>La barbarie no se combate con barbarie</h4>
+        <p>Responder al terrorismo con torturas o métodos ilegales destruye la legitimidad del Estado y entrega al adversario el recurso propagandístico que más necesita.</p>
+      </div>
+      <div class="card-item">
+        <h4>El comandante es el primer responsable</h4>
+        <p>La responsabilidad de mando en el DIH es objetiva: el comandante responde por lo que sus subordinados hacen si no lo previno, ordenó o sancionó.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Marco normativo citado</div>
+      <h2>Fuentes y Marco Jurídico</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">AUTOR</span>
+        Valencia Tovar, Álvaro (General). "Fuerzas Armadas y Derechos Humanos." En Serie: Estudios de Derechos Humanos, Tomo I. Instituto Interamericano de Derechos Humanos (IIDH).
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Declaración Universal de Derechos Humanos (1948) — Proclamada por la ONU el 10 de diciembre; marco de referencia mínimo universal.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Carta Magna (1215) · Petición de Derechos (1628) · Bill of Rights (1689) — Fundamentos históricos del constitucionalismo democrático.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Primera Conferencia de Ginebra (1863) — Origen del Derecho Internacional Humanitario; impulso de Henri Dunant tras la batalla de Solferino.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Convenios de Ginebra I-IV (1949) — Marco vinculante sobre trato a heridos, prisioneros y población civil en conflictos armados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Constituciones democráticas iberoamericanas — Bases jurídicas de las obligaciones de la fuerza pública en materia de DDHH.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 06</span>
+        Estatuto de Roma (1998) — Define responsabilidad penal individual por crímenes de guerra, incluyendo la responsabilidad de mando.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 07</span>
+        Protocolos Adicionales I y II (1977) — Extensión de las protecciones del DIH a conflictos armados no internacionales.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Conclusiones y Referencias</span>
+    <span><span class="pie-dot"></span>DDHH · Legitimidad · Ética Militar · IIDH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'16%','2':'33%','3':'50%','4':'66%','5':'83%','6':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

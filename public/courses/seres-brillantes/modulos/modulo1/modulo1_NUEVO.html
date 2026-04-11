@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 SER UN ESTUDIANTE BRILLANTE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --azul: #2563EB;
+      --azul2: #1D4ED8;
+      --celeste: #60A5FA;
+      --verde: #10B981;
+      --verde2: #059669;
+      --menta: #6EE7B7;
+      --amarillo: #FBBF24;
+      --naranja: #F97316;
+      --naranja2: #EA580C;
+      --rosa: #EC4899;
+      --rosa2: #BE185D;
+      --lila: #F0ABFC;
+      --morado: #8B5CF6;
+      --morado2: #6D28D9;
+      --uva: #7C3AED;
+      --rojo: #EF4444;
+      --turquesa: #06B6D4;
+      --bg: #F0F9FF;
+      --blanco: #fff;
+      --texto: #1E293B;
+      --gris: #64748B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--texto);
+      overflow-x: hidden
+    }
+
+    /* ========== PARTÍCULAS FLOTANTES ========== */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 1.4rem;
+      animation: floatUp linear infinite;
+      opacity: 0.4
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.4
+      }
+
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0
+      }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, #1E40AF 0%, #7C3AED 40%, #EC4899 75%, #F97316 100%);
+      padding: 60px 20px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='2' fill='white' fill-opacity='0.1'/%3E%3C/svg%3E");
+      animation: bgMove 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: 0 0
+      }
+
+      100% {
+        background-position: 200px 200px
+      }
+    }
+
+    .hero-floats {
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    .hf {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: hfloat 6s ease-in-out infinite
+    }
+
+    @keyframes hfloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg)
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(5deg)
+      }
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50px;
+      padding: 8px 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: white;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+    }
+
+    .hero-emoji-main {
+      font-size: 7rem;
+      display: block;
+      margin: 10px auto;
+      animation: superBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes superBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-25px) scale(1.1)
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: white;
+      line-height: 1;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      padding: 10px 20px;
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s;
+    }
+
+    .stat-pill:hover {
+      transform: scale(1.05)
+    }
+
+    .progress-wrap {
+      max-width: 500px;
+      margin: 25px auto 0
+    }
+
+    .progress-label {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .progress-track {
+      height: 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      position: relative
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #FCD34D, #F97316);
+      width: 0%;
+      transition: width 1s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '⭐';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+    }
+
+    /* ========== WAVE SEPARATOR ========== */
+    .wave {
+      width: 100%;
+      height: 60px;
+      margin-top: -2px
+    }
+
+    /* ========== NAV ========== */
+    .nav-wrap {
+      background: white;
+      padding: 15px 15px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .nav-tab {
+      padding: 9px 18px;
+      border-radius: 50px;
+      border: 2px solid #E2E8F0;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1)
+    }
+
+    .nav-tab.active {
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px)
+    }
+
+    .nav-tab[data-sec="s11"].active {
+      background: linear-gradient(135deg, #2563EB, #7C3AED)
+    }
+
+    .nav-tab[data-sec="s12"].active {
+      background: linear-gradient(135deg, #7C3AED, #EC4899)
+    }
+
+    .nav-tab[data-sec="s13"].active {
+      background: linear-gradient(135deg, #10B981, #2563EB)
+    }
+
+    .nav-tab[data-sec="s14"].active {
+      background: linear-gradient(135deg, #F97316, #8B5CF6)
+    }
+
+    .nav-tab[data-sec="s15"].active {
+      background: linear-gradient(135deg, #EC4899, #F97316)
+    }
+
+    .nav-tab[data-sec="s16"].active {
+      background: linear-gradient(135deg, #8B5CF6, #2563EB)
+    }
+
+    .nav-tab[data-sec="quiz"].active {
+      background: linear-gradient(135deg, #10B981, #2563EB)
+    }
+
+    /* ========== CONTAINER ========== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1
+    }
+
+    .section {
+      display: none;
+      animation: revealSection 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)
+    }
+
+    .section.active {
+      display: block
+    }
+
+    @keyframes revealSection {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    /* ========== SECTION HEADERS ========== */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 8px;
+    }
+
+    .sec-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sec-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.9rem;
+      color: var(--texto)
+    }
+
+    .sec-desc {
+      color: var(--gris);
+      font-size: 15px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      line-height: 1.5
+    }
+
+    /* ========== CARDS ========== */
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+      border: 2px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      opacity: 0.04;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12)
+    }
+
+    /* ========== PERSONAJE INTRO ========== */
+    .char-intro {
+      background: linear-gradient(135deg, #EFF6FF, #F0F9FF);
+      border-radius: 24px;
+      padding: 25px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin: 20px 0;
+      border: 2px solid #BFDBFE;
+    }
+
+    .char-avatar-big {
+      font-size: 5rem;
+      flex-shrink: 0;
+      animation: superBounce 3s ease-in-out infinite;
+    }
+
+    .char-speech {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .char-speech::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 20px;
+      border: 6px solid transparent;
+      border-right-color: white;
+    }
+
+    /* ========== HIGHLIGHT BOXES ========== */
+    .hbox {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 15px 0;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .hbox-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1
+    }
+
+    .hbox-text {
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600
+    }
+
+    .hbox.blue {
+      background: #EFF6FF;
+      border-left: 5px solid #2563EB
+    }
+
+    .hbox.green {
+      background: #ECFDF5;
+      border-left: 5px solid #10B981
+    }
+
+    .hbox.yellow {
+      background: #FFFBEB;
+      border-left: 5px solid #FBBF24
+    }
+
+    .hbox.purple {
+      background: #F5F3FF;
+      border-left: 5px solid #8B5CF6
+    }
+
+    .hbox.pink {
+      background: #FDF2F8;
+      border-left: 5px solid #EC4899
+    }
+
+    .hbox.orange {
+      background: #FFF7ED;
+      border-left: 5px solid #F97316
+    }
+
+    /* ========== PRINCIPIOS ========== */
+    .p-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0
+    }
+
+    @media(min-width:600px) {
+      .p-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .p-card {
+      border-radius: 22px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .p-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .p-card:hover {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2)
+    }
+
+    .p-card:hover::after {
+      opacity: 1
+    }
+
+    .p-card.selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px white, 0 0 0 7px currentColor
+    }
+
+    .p-emoji {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: superBounce 3s ease-in-out infinite
+    }
+
+    .p-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: white;
+      line-height: 1.2
+    }
+
+    .p-hint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 6px
+    }
+
+    .p-detail {
+      display: none;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 15px;
+      animation: revealSection 0.4s ease;
+    }
+
+    .p-detail.show {
+      display: block
+    }
+
+    .p-detail h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      margin-bottom: 10px
+    }
+
+    .p-detail p {
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .p-quote {
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-top: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      color: white;
+      text-align: center;
+    }
+
+    /* ========== CARRUSEL DERECHOS ========== */
+    .carousel-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12)
+    }
+
+    .c-slide {
+      display: none;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: slideInRight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0)
+      }
+    }
+
+    .c-slide.active {
+      display: block
+    }
+
+    .c-big-emoji {
+      font-size: 7rem;
+      display: block;
+      margin-bottom: 20px;
+      animation: wiggle 2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      100% {
+        transform: rotate(-8deg) scale(1)
+      }
+
+      50% {
+        transform: rotate(8deg) scale(1.1)
+      }
+    }
+
+    .c-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: white;
+      margin-bottom: 12px
+    }
+
+    .c-desc {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 400px;
+      margin: 0 auto 15px;
+      line-height: 1.6;
+      font-weight: 600
+    }
+
+    .c-fun {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 800;
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .c-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.15)
+    }
+
+    .c-btn {
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .c-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05)
+    }
+
+    .c-dots {
+      display: flex;
+      gap: 8px
+    }
+
+    .c-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s
+    }
+
+    .c-dot.active {
+      background: white;
+      transform: scale(1.4)
+    }
+
+    /* ========== BRAIN ========== */
+    .brain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    @media(min-width:600px) {
+      .brain-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .brain-card {
+      border-radius: 20px;
+      padding: 22px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .brain-card:hover {
+      transform: scale(1.06) rotate(1deg);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18)
+    }
+
+    .brain-emoji {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .brain-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: white
+    }
+
+    .brain-fun {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 5px
+    }
+
+    .brain-popup {
+      display: none;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 12px;
+      animation: revealSection 0.3s ease;
+      border: 3px solid;
+    }
+
+    .brain-popup.show {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start
+    }
+
+    .bp-icon {
+      font-size: 3rem;
+      flex-shrink: 0
+    }
+
+    .bp-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 6px
+    }
+
+    .bp-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--gris)
+    }
+
+    .neuro-steps {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    .n-step {
+      background: white;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+      border-left: 5px solid;
+    }
+
+    .n-step:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1)
+    }
+
+    .n-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .n-content h4 {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 4px
+    }
+
+    .n-content p {
+      font-size: 13px;
+      color: var(--gris);
+      line-height: 1.5
+    }
+
+    /* ========== EMOCIONES ========== */
+    .emotions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    @media(max-width:400px) {
+      .emotions-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .emo-btn {
+      border-radius: 20px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+      border: 3px solid #E2E8F0;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+    }
+
+    .emo-btn:hover {
+      transform: scale(1.06) rotate(-2deg)
+    }
+
+    .emo-btn.picked {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15)
+    }
+
+    .emo-face {
+      font-size: 3rem;
+      display: block;
+      animation: superBounce 3s ease-in-out infinite
+    }
+
+    .emo-label {
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 8px
+    }
+
+    .emo-detail {
+      display: none;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 15px;
+      animation: revealSection 0.4s ease;
+      text-align: center;
+    }
+
+    .emo-detail.show {
+      display: block
+    }
+
+    .emo-d-face {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: superBounce 2s ease-in-out infinite
+    }
+
+    .emo-d-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 8px
+    }
+
+    .emo-d-text {
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600
+    }
+
+    .emo-tip {
+      margin-top: 15px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ========== RESPIRACIÓN ========== */
+    .breath-wrap {
+      text-align: center;
+      padding: 35px;
+      border-radius: 24px;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #EFF6FF, #F0F9FF);
+      border: 2px solid #BFDBFE;
+    }
+
+    .breath-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #8B5CF6);
+      margin: 20px auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+      transition: transform 0.5s ease;
+    }
+
+    .breath-ring.exp {
+      animation: expandRing 4s ease-in-out forwards
+    }
+
+    .breath-ring.ctr {
+      animation: contractRing 4s ease-in-out forwards
+    }
+
+    @keyframes expandRing {
+      to {
+        transform: scale(1.7);
+        box-shadow: 0 0 0 40px rgba(37, 99, 235, 0)
+      }
+    }
+
+    @keyframes contractRing {
+      from {
+        transform: scale(1.7)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    .breath-big {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: #2563EB;
+      margin-top: 12px
+    }
+
+    .breath-hint {
+      font-size: 13px;
+      color: var(--gris);
+      margin-top: 6px
+    }
+
+    .breath-start {
+      background: linear-gradient(135deg, #2563EB, #8B5CF6);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .breath-start:hover {
+      transform: scale(1.06)
+    }
+
+    /* ========== METAS ========== */
+    .goal-zone {
+      background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+      border-radius: 22px;
+      padding: 28px;
+      margin: 20px 0;
+      border: 2px solid #C4B5FD;
+    }
+
+    .goal-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #5B21B6;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .goal-in {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid #C4B5FD;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.3s;
+      background: white;
+    }
+
+    .goal-in:focus {
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1)
+    }
+
+    .goal-btn {
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .goal-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4)
+    }
+
+    .g-item {
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: revealSection 0.3s ease;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    .g-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #8B5CF6;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .g-check.done {
+      background: #8B5CF6;
+      color: white;
+      border-color: #8B5CF6
+    }
+
+    .g-text {
+      flex: 1;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .g-time {
+      font-size: 12px;
+      color: var(--gris);
+      margin-top: 3px
+    }
+
+    .g-del {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--gris);
+      transition: color 0.3s
+    }
+
+    .g-del:hover {
+      color: var(--rojo)
+    }
+
+    .commit-box {
+      background: linear-gradient(135deg, #1E40AF, #7C3AED, #EC4899);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      color: white;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .commit-box::before {
+      content: '⭐ 🌟 ✨ 💫 ⭐ 🌟 ✨ 💫';
+      position: absolute;
+      top: 10px;
+      font-size: 1rem;
+      letter-spacing: 15px;
+      opacity: 0.2;
+      animation: scrollStars 15s linear infinite;
+    }
+
+    @keyframes scrollStars {
+      from {
+        transform: translateX(-200px)
+      }
+
+      to {
+        transform: translateX(200px)
+      }
+    }
+
+    /* ========== QUIZ ========== */
+    .quiz-wrap {
+      background: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .q-header {
+      text-align: center;
+      margin-bottom: 25px
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gris);
+      margin-bottom: 10px
+    }
+
+    .q-track {
+      height: 14px;
+      border-radius: 50px;
+      background: #F1F5F9;
+      overflow: hidden
+    }
+
+    .q-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #10B981, #2563EB);
+      transition: width 0.6s ease;
+    }
+
+    .q-emoji {
+      font-size: 4rem;
+      display: block;
+      text-align: center;
+      margin: 15px 0;
+      animation: superBounce 2s ease-in-out infinite
+    }
+
+    .q-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--texto);
+      text-align: center;
+      margin: 15px 0;
+      line-height: 1.3;
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0
+    }
+
+    .opt {
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2.5px solid #E2E8F0;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      transform: translateX(6px);
+    }
+
+    .opt.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46
+    }
+
+    .opt.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B
+    }
+
+    .opt-let {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .opt.correct .opt-let {
+      background: #10B981;
+      color: white
+    }
+
+    .opt.wrong .opt-let {
+      background: #EF4444;
+      color: white
+    }
+
+    .q-fb {
+      display: none;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin: 12px 0;
+      animation: revealSection 0.3s ease;
+    }
+
+    .q-fb.show {
+      display: block
+    }
+
+    .q-fb.c {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 2px solid #10B981
+    }
+
+    .q-fb.w {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 2px solid #EF4444
+    }
+
+    .q-next {
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: none;
+      margin-top: 10px;
+    }
+
+    .q-next.show {
+      display: block
+    }
+
+    .q-next:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4)
+    }
+
+    .q-result {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      animation: revealSection 0.5s ease
+    }
+
+    .q-result.show {
+      display: block
+    }
+
+    .r-emoji {
+      font-size: 6rem;
+      display: block;
+      margin: 15px 0;
+      animation: superBounce 1s ease-in-out infinite
+    }
+
+    .r-score {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.5rem;
+      color: var(--azul)
+    }
+
+    .r-stars {
+      font-size: 2.5rem;
+      margin: 10px 0
+    }
+
+    .r-msg {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gris);
+      margin: 8px 0 25px
+    }
+
+    .r-retry {
+      background: linear-gradient(135deg, #F97316, #EF4444);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .r-retry:hover {
+      transform: scale(1.05)
+    }
+
+    /* ========== FUENTES ========== */
+    .sources {
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 2px dashed #CBD5E1;
+    }
+
+    .sources h4 {
+      color: var(--gris);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .src {
+      font-size: 12px;
+      color: var(--gris);
+      margin: 5px 0;
+      line-height: 1.5
+    }
+
+    .src::before {
+      content: "📚 "
+    }
+
+    /* ========== CONFETTI ========== */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    /* ========== GRADIENT BACKGROUNDS ========== */
+    .bg-blue {
+      background: linear-gradient(135deg, #1E40AF, #2563EB)
+    }
+
+    .bg-purple {
+      background: linear-gradient(135deg, #6D28D9, #8B5CF6)
+    }
+
+    .bg-green {
+      background: linear-gradient(135deg, #065F46, #10B981)
+    }
+
+    .bg-orange {
+      background: linear-gradient(135deg, #EA580C, #F97316)
+    }
+
+    .bg-pink {
+      background: linear-gradient(135deg, #BE185D, #EC4899)
+    }
+
+    .bg-yellow {
+      background: linear-gradient(135deg, #D97706, #FBBF24)
+    }
+
+    .bg-teal {
+      background: linear-gradient(135deg, #0E7490, #06B6D4)
+    }
+
+    @media(max-width:500px) {
+      .p-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .card {
+        padding: 20px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PARTÍCULAS -->
+  <div id="particles"></div>
+
+  <!-- ========== HERO ========== -->
+  <div class="hero">
+    <div class="hero-floats">
+      <span class="hf" style="left:5%;top:15%;animation-delay:0s">🌟</span>
+      <span class="hf" style="left:88%;top:20%;animation-delay:1s">✨</span>
+      <span class="hf" style="left:12%;top:65%;animation-delay:2s">📚</span>
+      <span class="hf" style="left:80%;top:60%;animation-delay:1.5s">🧠</span>
+      <span class="hf" style="left:45%;top:10%;animation-delay:0.5s">💫</span>
+      <span class="hf" style="left:70%;top:80%;animation-delay:2.5s">🎯</span>
+      <span class="hf" style="left:25%;top:80%;animation-delay:3s">❤️</span>
+    </div>
+
+    <div class="module-pill">🎓 MÓDULO 1 DE 12</div>
+    <span class="hero-emoji-main">🧠</span>
+    <h1>¡SER ESTUDIANTE!</h1>
+    <p class="hero-sub">Conoce tus derechos, descubre tu cerebro y aprende a manejar tus emociones 🚀</p>
+    <a href="../dashboard/dashboard.html"
+      style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️
+      Volver al Dashboard</a>
+    <br>
+
+
+
+    <div class="hero-stats">
+      <div class="stat-pill">📜 1) Principios</div>
+      <div class="stat-pill">⭐ 2) Derechos</div>
+      <div class="stat-pill">🧠 3) Neurociencia</div>
+      <div class="stat-pill">❤️ 4) Emociones</div>
+      <div class="stat-pill">🎮 5) Quiz</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">Tu avance en el módulo: <span id="pct">0%</span></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="pBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F0F9FF" />
+  </svg>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-sec="s11" onclick="show('s11',this)">📜 Derechos</button>
+      <button class="nav-tab" data-sec="s12" onclick="show('s12',this)">🏛️ Principios</button>
+      <button class="nav-tab" data-sec="s13" onclick="show('s13',this)">⭐ Mis Derechos</button>
+      <button class="nav-tab" data-sec="s14" onclick="show('s14',this)">🧠 Cerebro</button>
+      <button class="nav-tab" data-sec="s15" onclick="show('s15',this)">❤️ Emociones</button>
+      <button class="nav-tab" data-sec="s16" onclick="show('s16',this)">🎯 Mis Metas</button>
+      <button class="nav-tab" data-sec="quiz" onclick="show('quiz',this)">🎮 Quiz</button>
+    </div>
+  </div>
+
+  <!-- ========== CONTENIDO ========== -->
+  <div class="container">
+
+    <!-- 1.1 DERECHOS -->
+    <div class="section active" id="s11">
+      <div class="sec-head">
+        <div class="sec-icon bg-blue">📜</div>
+        <div>
+          <div class="sec-title">Conociendo tus Derechos</div>
+        </div>
+      </div>
+      <div class="sec-desc">¿Sabías que tienes un escudo mágico desde que naciste? ¡Descúbrelo!</div>
+
+      <div class="card">
+        <div class="hbox blue">
+          <div class="hbox-icon">🌍</div>
+          <div class="hbox-text">Los <strong>derechos humanos</strong> son como un escudo que te protege. Todos los
+            niños del mundo los tienen, sin importar cómo se ven, qué idioma hablan o de dónde vienen. <strong>¡Son
+              tuyos desde que naciste!</strong></div>
+        </div>
+        <div class="hbox yellow">
+          <div class="hbox-icon">📅</div>
+          <div class="hbox-text">El <strong>20 de noviembre de 1989</strong>, países de todo el mundo firmaron la
+            <strong>Convención sobre los Derechos del Niño</strong> — ¡el documento más importante del mundo para ti!
+            Hoy <strong>192 países</strong> la han firmado.
+          </div>
+        </div>
+        <div class="hbox green">
+          <div class="hbox-icon">📖</div>
+          <div class="hbox-text">Tiene <strong>54 artículos</strong> con todos tus derechos: civiles, políticos,
+            económicos y culturales. <strong>¡Todos son igual de importantes y son tuyos!</strong></div>
+        </div>
+      </div>
+
+      <div class="char-intro">
+        <div class="char-avatar-big">🧒🏽</div>
+        <div class="char-speech">
+          <strong style="color:#2563EB;font-family:'Fredoka One',cursive;font-size:1.1rem;">¡Hola! Soy Lucía
+            👋</strong><br><br>
+          "Yo también aprendí mis derechos y ¡me sentí súper poderosa! Antes no sabía que tenía un escudo que me
+          protegía. Ahora te lo voy a enseñar a ti. ¡Vamos juntos en esta aventura! 🌟"
+        </div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#1E40AF,#7C3AED);color:white;text-align:center">
+        <div style="font-size:3rem;margin-bottom:15px">💬</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;margin-bottom:10px">"Un niño que conoce sus
+          derechos es un SER BRILLANTE capaz de construir un mundo más justo, digno y en paz."</div>
+        <div style="font-size:12px;opacity:0.8;margin-top:10px">— Programa SER BRILLANTE</div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes Bibliográficas</h4>
+        <div class="src">UNICEF (1989). Convención sobre los Derechos del Niño. Asamblea General ONU, 20 de noviembre.
+        </div>
+        <div class="src">UNICEF Ecuador (2024). 10 derechos fundamentales de los niños, niñas y adolescentes.
+          unicef.org/ecuador</div>
+        <div class="src">Naciones Unidas (2024). Infancia — Derechos del niño. un.org/es/global-issues/children</div>
+      </div>
+    </div>
+
+    <!-- 1.2 PRINCIPIOS -->
+    <div class="section" id="s12">
+      <div class="sec-head">
+        <div class="sec-icon bg-purple">🏛️</div>
+        <div>
+          <div class="sec-title">Los 4 Principios Fundamentales</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡Toca cada principio para explorar! Son las 4 reglas más poderosas de tus derechos 💥</div>
+
+      <div class="p-grid">
+        <div class="p-card bg-blue" onclick="toggleP('p1',this)">
+          <span class="p-emoji">🚫</span>
+          <div class="p-name">Sin Discriminación</div>
+          <div class="p-hint">👆 ¡Tócame!</div>
+        </div>
+        <div class="p-card bg-green" onclick="toggleP('p2',this)">
+          <span class="p-emoji">⭐</span>
+          <div class="p-name">Tu Interés es Primero</div>
+          <div class="p-hint">👆 ¡Tócame!</div>
+        </div>
+        <div class="p-card bg-orange" onclick="toggleP('p3',this)">
+          <span class="p-emoji">🌱</span>
+          <div class="p-name">Vida y Desarrollo</div>
+          <div class="p-hint">👆 ¡Tócame!</div>
+        </div>
+        <div class="p-card bg-pink" onclick="toggleP('p4',this)">
+          <span class="p-emoji">🗣️</span>
+          <div class="p-name">Tu Opinión Importa</div>
+          <div class="p-hint">👆 ¡Tócame!</div>
+        </div>
+      </div>
+
+      <div class="p-detail" id="p1" style="background:#EFF6FF;border:3px solid #2563EB">
+        <h3 style="color:#1E40AF">🚫 NO DISCRIMINACIÓN</h3>
+        <p>Todos los niños tienen <strong>TODOS</strong> estos derechos, sin excepción alguna. No importa si eres niño o
+          niña, tu color de piel, tu idioma, si tienes alguna discapacidad o de dónde vienes. <strong>¡Todos somos
+            iguales en derechos!</strong></p>
+        <div class="p-quote" style="background:#2563EB">"Todos los niños del mundo son especiales e importantes — sin
+          excepción ninguna." — ONU, 1989</div>
+      </div>
+      <div class="p-detail" id="p2" style="background:#ECFDF5;border:3px solid #10B981">
+        <h3 style="color:#065F46">⭐ INTERÉS SUPERIOR</h3>
+        <p>Cuando los adultos toman decisiones que te afectan — en la escuela, el hospital, el gobierno — <strong>lo
+            primero en que deben pensar es en ti y en tu bienestar</strong>. ¡Tú eres lo más importante para ellos!</p>
+        <div class="p-quote" style="background:#10B981">"Las personas adultas siempre deben pensar primero en lo mejor
+          para ti." — UNICEF</div>
+      </div>
+      <div class="p-detail" id="p3" style="background:#FFF7ED;border:3px solid #F97316">
+        <h3 style="color:#EA580C">🌱 VIDA Y DESARROLLO</h3>
+        <p>Tienes derecho a <strong>vivir, crecer y desarrollarte</strong> de forma sana y feliz — física, mental,
+          espiritual y socialmente. Esto incluye salud, educación, juego y familia. <strong>¡Todo lo que necesitas para
+            florecer!</strong></p>
+        <div class="p-quote" style="background:#F97316">"Mereces crecer sano, fuerte, feliz y aprendiendo cada día." —
+          Convención Derechos del Niño, Art. 6</div>
+      </div>
+      <div class="p-detail" id="p4" style="background:#FDF2F8;border:3px solid #EC4899">
+        <h3 style="color:#BE185D">🗣️ PARTICIPACIÓN</h3>
+        <p>Tienes derecho a <strong>expresar tu opinión</strong> en todo lo que te afecte y a que los adultos te
+          escuchen y te tomen en cuenta. Tu voz tiene poder en tu escuela, tu familia y tu comunidad.</p>
+        <div class="p-quote" style="background:#EC4899">"Tu voz importa. Tienes derecho a ser escuchado y escuchada." —
+          CDN, Art. 12</div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">UNICEF Chile (2021). Principios de la CDN. Serie de Formación sobre el Enfoque Basado en
+          Derechos de la Niñez.</div>
+        <div class="src">Comité de Derechos del Niño, Observación General N°12, ONU (2009).</div>
+        <div class="src">Naciones Unidas (1989). Convención sobre los Derechos del Niño. Artículos 2, 3, 6 y 12.</div>
+      </div>
+    </div>
+
+    <!-- 1.3 MIS DERECHOS -->
+    <div class="section" id="s13">
+      <div class="sec-head">
+        <div class="sec-icon bg-teal">⭐</div>
+        <div>
+          <div class="sec-title">Descubriendo mis Derechos</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡Desliza y descubre! Todos estos derechos son solo tuyos 🎠</div>
+
+      <div class="carousel-wrap">
+        <div class="c-slide active" style="background:linear-gradient(135deg,#1E40AF,#3B82F6)">
+          <span class="c-big-emoji">📛</span>
+          <div class="c-title">Derecho a un Nombre</div>
+          <div class="c-desc">Desde que naciste tienes un nombre y una nacionalidad que te pertenecen para siempre.
+            ¡Nadie puede quitarte tu identidad!</div>
+          <span class="c-fun">📜 Artículo 7 de la CDN</span>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#065F46,#10B981)">
+          <span class="c-big-emoji">📚</span>
+          <div class="c-title">Derecho a la Educación</div>
+          <div class="c-desc">Tienes derecho a ir a la escuela y aprender. La educación básica debe ser gratuita para
+            todos los niños del mundo sin excepción.</div>
+          <span class="c-fun">📜 Artículo 28 de la CDN</span>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#6D28D9,#8B5CF6)">
+          <span class="c-big-emoji">🔐</span>
+          <div class="c-title">Derecho a la Privacidad</div>
+          <div class="c-desc">Tu diario, tus mensajes y tu vida privada son solo tuyos. Nadie puede meterse en ellos sin
+            tu permiso. ¡Tu intimidad es sagrada!</div>
+          <span class="c-fun">📜 Artículo 16 de la CDN</span>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#B45309,#FBBF24)">
+          <span class="c-big-emoji">🎭</span>
+          <div class="c-title">Derecho a la Cultura</div>
+          <div class="c-desc">Puedes celebrar tu cultura, hablar tu idioma y practicar tus tradiciones. ¡Tu identidad
+            cultural es un tesoro que nadie puede quitarte!</div>
+          <span class="c-fun">📜 Artículo 30 de la CDN</span>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#991B1B,#EF4444)">
+          <span class="c-big-emoji">🛡️</span>
+          <div class="c-title">Derecho a la Protección</div>
+          <div class="c-desc">Mereces estar protegido contra el maltrato, el abuso y el abandono. Siempre puedes pedir
+            ayuda a un adulto de confianza. ¡No estás solo!</div>
+          <span class="c-fun">📜 Artículo 19 de la CDN</span>
+        </div>
+        <div class="c-nav">
+          <button class="c-btn" onclick="cPrev()">← Atrás</button>
+          <div class="c-dots" id="cDots">
+            <div class="c-dot active" onclick="cGo(0)"></div>
+            <div class="c-dot" onclick="cGo(1)"></div>
+            <div class="c-dot" onclick="cGo(2)"></div>
+            <div class="c-dot" onclick="cGo(3)"></div>
+            <div class="c-dot" onclick="cGo(4)"></div>
+          </div>
+          <button class="c-btn" onclick="cNext()">Siguiente →</button>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">UNICEF (2024). Convención sobre los Derechos del Niño: guía para niños y niñas. unicef.org/es
+        </div>
+        <div class="src">Naciones Unidas (1989). Convención sobre los Derechos del Niño, Artículos 7, 28, 16, 30, 19.
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.4 CEREBRO -->
+    <div class="section" id="s14">
+      <div class="sec-head">
+        <div class="sec-icon bg-purple">🧠</div>
+        <div>
+          <div class="sec-title">Conociendo tu Cerebro</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡Tu cerebro es el órgano más increíble del universo! Toca cada parte para descubrirla 🔬
+      </div>
+
+      <div class="card">
+        <div class="hbox purple">
+          <div class="hbox-icon">💡</div>
+          <div class="hbox-text">Tu cerebro tiene más de <strong>86,000 millones de neuronas</strong> — ¡más que las
+            estrellas visibles en el cielo! Cada vez que aprendes algo nuevo, tu cerebro crea conexiones nuevas. Esto se
+            llama <strong>plasticidad neuronal</strong> y significa que tu cerebro puede mejorar siempre. 🧬</div>
+        </div>
+
+        <div class="brain-grid">
+          <div class="brain-card bg-purple" onclick="showBrain('b1')">
+            <span class="brain-emoji">⚖️</span>
+            <div class="brain-name">Cerebelo</div>
+            <div class="brain-fun">¡Tócame!</div>
+          </div>
+          <div class="brain-card bg-blue" onclick="showBrain('b2')">
+            <span class="brain-emoji">🤔</span>
+            <div class="brain-name">Lóbulo Frontal</div>
+            <div class="brain-fun">¡Tócame!</div>
+          </div>
+          <div class="brain-card bg-orange" onclick="showBrain('b3')">
+            <span class="brain-emoji">😨</span>
+            <div class="brain-name">Amígdala</div>
+            <div class="brain-fun">¡Tócame!</div>
+          </div>
+          <div class="brain-card bg-green" onclick="showBrain('b4')">
+            <span class="brain-emoji">📖</span>
+            <div class="brain-name">Hipocampo</div>
+            <div class="brain-fun">¡Tócame!</div>
+          </div>
+        </div>
+
+        <div class="brain-popup" id="b1" style="background:#F5F3FF;border-color:#8B5CF6">
+          <div class="bp-icon">⚖️</div>
+          <div>
+            <div class="bp-title" style="color:#6D28D9">Cerebelo</div>
+            <div class="bp-text">Controla tu <strong>equilibrio y coordinación</strong>. Gracias a él puedes andar en
+              bici, bailar y escribir sin caerte. ¡Es tu copiloto del movimiento! Sin él, caminar sería imposible. 🚴
+            </div>
+          </div>
+        </div>
+        <div class="brain-popup" id="b2" style="background:#EFF6FF;border-color:#2563EB">
+          <div class="bp-icon">🤔</div>
+          <div>
+            <div class="bp-title" style="color:#1E40AF">Lóbulo Frontal</div>
+            <div class="bp-text">¡Tu centro de <strong>decisiones y control</strong>! Aquí piensas, planeas y controlas
+              tus impulsos. Cuando dices "voy a estudiar antes de jugar" — ¡es tu lóbulo frontal tomando el mando! 💪
+            </div>
+          </div>
+        </div>
+        <div class="brain-popup" id="b3" style="background:#FFF7ED;border-color:#F97316">
+          <div class="bp-icon">😨</div>
+          <div>
+            <div class="bp-title" style="color:#EA580C">Amígdala</div>
+            <div class="bp-text">¡El centro de alarma <strong>emocional</strong>! Detecta el peligro y activa el miedo o
+              el enojo. Cuando algo te asusta, ella es la primera en reaccionar. ¡También procesa la alegría y el amor!
+              ❤️</div>
+          </div>
+        </div>
+        <div class="brain-popup" id="b4" style="background:#ECFDF5;border-color:#10B981">
+          <div class="bp-icon">📖</div>
+          <div>
+            <div class="bp-title" style="color:#065F46">Hipocampo</div>
+            <div class="bp-text">¡Tu disco duro personal! Convierte lo que aprendes en <strong>memoria a largo
+                plazo</strong>. Por eso repasar antes de dormir te ayuda a recordar mejor al día siguiente. ¡Cuídalo
+              durmiendo bien! 💤</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:15px">
+          <div class="sec-icon bg-teal">⚡</div>
+          <div>
+            <div class="sec-title" style="font-size:1.4rem">Cómo aprende tu cerebro</div>
+          </div>
+        </div>
+        <div class="neuro-steps">
+          <div class="n-step" style="border-color:#2563EB">
+            <div class="n-num bg-blue">1</div>
+            <div class="n-content">
+              <h4>🔁 Repetición = Superautopista</h4>
+              <p>Cuando repites algo, la conexión entre neuronas se hace más gruesa y rápida. Es como un camino de
+                tierra que se convierte en autopista. ¡Por eso practicar importa!</p>
+            </div>
+          </div>
+          <div class="n-step" style="border-color:#10B981">
+            <div class="n-num bg-green">2</div>
+            <div class="n-content">
+              <h4>😴 Dormir bien = Aprender más</h4>
+              <p>Mientras duermes, tu hipocampo organiza todo lo que aprendiste. ¡El sueño de 8 a 10 horas es tu
+                superpoder secreto de estudiante!</p>
+            </div>
+          </div>
+          <div class="n-step" style="border-color:#F97316">
+            <div class="n-num bg-orange">3</div>
+            <div class="n-content">
+              <h4>🎮 Jugar también enseña</h4>
+              <p>Cuando juegas, tu cerebro libera dopamina y aprende más rápido. ¡El juego no es perder el tiempo — es
+                ciencia aplicada!</p>
+            </div>
+          </div>
+          <div class="n-step" style="border-color:#EC4899">
+            <div class="n-num bg-pink">4</div>
+            <div class="n-content">
+              <h4>💪 ¡Mentalidad de Crecimiento!</h4>
+              <p>La inteligencia no es fija. Con esfuerzo y práctica puedes mejorar en cualquier cosa. Nunca digas "no
+                puedo" — ¡di "no puedo TODAVÍA"!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">Dweck, C. (2006). Mindset: The New Psychology of Success. Random House. (Mentalidad de
+          crecimiento)</div>
+        <div class="src">Goleman, D. (1995). Inteligencia Emocional. Editorial Kairós.</div>
+        <div class="src">Jensen, E. (2008). Brain-Based Learning. Corwin Press.</div>
+        <div class="src">Siegel, D.J. & Bryson, T.P. (2011). The Whole-Brain Child. Delacorte Press.</div>
+      </div>
+    </div>
+
+    <!-- 1.5 EMOCIONES -->
+    <div class="section" id="s15">
+      <div class="sec-head">
+        <div class="sec-icon bg-pink">❤️</div>
+        <div>
+          <div class="sec-title">Mis Emociones</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡Todas las emociones son válidas e importantes! Toca la que sientes hoy 👆</div>
+
+      <div class="card">
+        <div class="emotions-grid">
+          <div class="emo-btn" onclick="pickEmo('alegria',this)" style="border-color:#FBBF24">
+            <span class="emo-face">😄</span>
+            <div class="emo-label" style="color:#D97706">Alegría</div>
+          </div>
+          <div class="emo-btn" onclick="pickEmo('tristeza',this)" style="border-color:#60A5FA">
+            <span class="emo-face">😢</span>
+            <div class="emo-label" style="color:#2563EB">Tristeza</div>
+          </div>
+          <div class="emo-btn" onclick="pickEmo('enojo',this)" style="border-color:#FCA5A5">
+            <span class="emo-face">😡</span>
+            <div class="emo-label" style="color:#DC2626">Enojo</div>
+          </div>
+          <div class="emo-btn" onclick="pickEmo('miedo',this)" style="border-color:#C4B5FD">
+            <span class="emo-face">😨</span>
+            <div class="emo-label" style="color:#7C3AED">Miedo</div>
+          </div>
+          <div class="emo-btn" onclick="pickEmo('calma',this)" style="border-color:#6EE7B7">
+            <span class="emo-face">😌</span>
+            <div class="emo-label" style="color:#059669">Calma</div>
+          </div>
+          <div class="emo-btn" onclick="pickEmo('sorpresa',this)" style="border-color:#FDE68A">
+            <span class="emo-face">😮</span>
+            <div class="emo-label" style="color:#B45309">Sorpresa</div>
+          </div>
+        </div>
+
+        <div class="emo-detail" id="ed-alegria"
+          style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #FBBF24">
+          <span class="emo-d-face">😄</span>
+          <div class="emo-d-title" style="color:#D97706">¡Alegría!</div>
+          <div class="emo-d-text">Cuando estás feliz, tu cerebro libera <strong>dopamina</strong> — ¡el químico de la
+            felicidad! Aprendes más rápido y recuerdas mejor. La alegría es contagiosa. <strong>¡Compártela hoy con
+              alguien!</strong> 🌟</div>
+          <div class="emo-tip" style="background:#FBBF24;color:#1E1B4B">💡 TIP: Dibuja lo que te hace feliz hoy</div>
+        </div>
+        <div class="emo-detail" id="ed-tristeza"
+          style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:2px solid #60A5FA">
+          <span class="emo-d-face">😢</span>
+          <div class="emo-d-title" style="color:#2563EB">Tristeza — también es válida</div>
+          <div class="emo-d-text">Sentirse triste es completamente normal. No tienes que esconderlo. <strong>Habla con
+              alguien de confianza</strong>, escucha música suave o dibuja cómo te sientes. La tristeza siempre pasa 💙
+          </div>
+          <div class="emo-tip" style="background:#60A5FA;color:white">💡 TIP: Escribe cómo te sientes en un papel</div>
+        </div>
+        <div class="emo-detail" id="ed-enojo"
+          style="background:linear-gradient(135deg,#FEF2F2,#FEE2E2);border:2px solid #FCA5A5">
+          <span class="emo-d-face">😡</span>
+          <div class="emo-d-title" style="color:#DC2626">Enojo — ¡contrólalo!</div>
+          <div class="emo-d-text">El enojo nos avisa que algo no está bien. Antes de actuar: <strong>respira profundo 5
+              veces</strong>, cuenta hasta 10, y luego habla con calma. ¡No lastimes a nadie con tu enojo! 🔥</div>
+          <div class="emo-tip" style="background:#EF4444;color:white">💡 TIP: Usa la técnica de respiración 4-4-4</div>
+        </div>
+        <div class="emo-detail" id="ed-miedo"
+          style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border:2px solid #C4B5FD">
+          <span class="emo-d-face">😨</span>
+          <div class="emo-d-title" style="color:#7C3AED">Miedo — tu cerebro te cuida</div>
+          <div class="emo-d-text">El miedo nos protege del peligro. Tu amígdala lo activa para cuidarte. A veces
+            sentimos miedo de cosas que no nos van a hacer daño. <strong>Nómbralo, háblalo, enfréntalo poco a
+              poco.</strong> ¡Eres valiente! 💜</div>
+          <div class="emo-tip" style="background:#8B5CF6;color:white">💡 TIP: Cuéntale tu miedo a alguien de confianza
+          </div>
+        </div>
+        <div class="emo-detail" id="ed-calma"
+          style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:2px solid #6EE7B7">
+          <span class="emo-d-face">😌</span>
+          <div class="emo-d-title" style="color:#059669">Calma — ¡ideal para aprender!</div>
+          <div class="emo-d-text">La calma es el estado ideal para estudiar y tomar buenas decisiones. Tu lóbulo frontal
+            trabaja mejor cuando estás tranquilo. <strong>¡Mantén esa energía increíble!</strong> 🌿</div>
+          <div class="emo-tip" style="background:#10B981;color:white">💡 TIP: ¡Aprovecha este momento para estudiar!
+          </div>
+        </div>
+        <div class="emo-detail" id="ed-sorpresa"
+          style="background:linear-gradient(135deg,#FFFBEB,#FEF9C3);border:2px solid #FDE68A">
+          <span class="emo-d-face">😮</span>
+          <div class="emo-d-title" style="color:#B45309">¡Sorpresa!</div>
+          <div class="emo-d-text">La sorpresa nos prepara para algo inesperado. <strong>Respira y observa</strong> antes
+            de reaccionar. La curiosidad nace de la sorpresa — ¡es la chispa del aprendizaje! ✨</div>
+          <div class="emo-tip" style="background:#FBBF24;color:#1E1B4B">💡 TIP: Pregunta "¿por qué?" cuando algo te
+            sorprenda</div>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid #BFDBFE">
+        <div class="sec-head" style="margin-bottom:10px">
+          <div class="sec-icon bg-teal">🌬️</div>
+          <div>
+            <div class="sec-title" style="font-size:1.4rem">Técnica 4-4-4 para calmarte</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--gris);margin-bottom:5px;font-weight:600">Cuando sientas emociones fuertes,
+          usa esta técnica. ¡Toca el círculo para empezar! 👇</p>
+        <div class="breath-wrap">
+          <div class="breath-ring" id="bRing" onclick="startBreath()">¡Tócame!</div>
+          <div class="breath-big" id="bBig">Respiración 4-4-4</div>
+          <div class="breath-hint" id="bHint">Toca el círculo azul para comenzar</div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">Goleman, D. (1995). La Inteligencia Emocional. Editorial Kairós. Barcelona.</div>
+        <div class="src">Ekman, P. (1972). Universals and Cultural Differences in Facial Expressions of Emotion.
+          Nebraska Symposium.</div>
+        <div class="src">Siegel, D.J. & Bryson, T.P. (2011). The Whole-Brain Child. Delacorte Press.</div>
+      </div>
+    </div>
+
+    <!-- 1.6 METAS -->
+    <div class="section" id="s16">
+      <div class="sec-head">
+        <div class="sec-icon bg-purple">🎯</div>
+        <div>
+          <div class="sec-title">Mi Plan de Metas</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡Los grandes campeones tienen metas claras! Escribe las tuyas aquí 🏆</div>
+
+      <div class="card">
+        <div class="hbox yellow">
+          <div class="hbox-icon">💡</div>
+          <div class="hbox-text">Una meta <strong>SMART</strong> es: <strong>S</strong>específica,
+            <strong>M</strong>edible, <strong>A</strong>lcanzable, <strong>R</strong>ealista y con
+            <strong>T</strong>iempo definido. ¡Las metas vagas no se cumplen, las metas claras sí!
+          </div>
+        </div>
+
+        <div class="goal-zone">
+          <h3 style="font-family:'Fredoka One',cursive;color:#5B21B6;margin-bottom:18px">✍️ Crea tu Meta:</h3>
+          <label class="goal-label">¿Qué quieres lograr?</label>
+          <input class="goal-in" id="gIn" placeholder="Ej: Mejorar mis notas en matemáticas" />
+          <label class="goal-label">¿Cuándo y cómo lo harás?</label>
+          <input class="goal-in" id="gTime" placeholder="Ej: Estudiar 20 minutos cada tarde" />
+          <button class="goal-btn" onclick="addGoal()">✨ ¡Agregar mi Meta!</button>
+          <div id="gList" style="margin-top:15px"></div>
+        </div>
+
+        <div class="commit-box">
+          <div style="font-size:4rem;margin-bottom:12px;position:relative;z-index:1">🏆</div>
+          <div
+            style="font-family:'Fredoka One',cursive;font-size:1.6rem;margin-bottom:10px;position:relative;z-index:1">
+            ¡Mi Compromiso de Brillante!</div>
+          <p
+            style="font-size:14px;opacity:0.92;line-height:1.7;position:relative;z-index:1;max-width:500px;margin:0 auto">
+            "Me comprometo a esforzarme cada día, a aprender de mis errores y a celebrar mis logros, porque soy un
+            estudiante BRILLANTE capaz de alcanzar mis sueños."</p>
+          <div style="font-size:2.5rem;margin-top:15px;position:relative;z-index:1">⭐ ⭐ ⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="quiz">
+      <div class="sec-head">
+        <div class="sec-icon bg-green">🎮</div>
+        <div>
+          <div class="sec-title">Quiz del Módulo 1</div>
+        </div>
+      </div>
+      <div class="sec-desc">5 preguntas — ¿Estás listo para demostrar todo lo que aprendiste? ¡Dale! 💪</div>
+
+      <div class="quiz-wrap">
+        <div id="qBody">
+          <div class="q-header">
+            <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+            <div class="q-track">
+              <div class="q-fill" id="qFill" style="width:20%"></div>
+            </div>
+          </div>
+          <span class="q-emoji" id="qEmoji">🌍</span>
+          <div class="q-text" id="qText"></div>
+          <div class="opts" id="qOpts"></div>
+          <div class="q-fb" id="qFb"></div>
+          <button class="q-next" id="qNext" onclick="nextQ()">Siguiente →</button>
+        </div>
+        <div class="q-result" id="qRes">
+          <span class="r-emoji" id="rEmoji">🏆</span>
+          <div class="r-score" id="rScore"></div>
+          <div class="r-stars" id="rStars"></div>
+          <div class="r-msg" id="rMsg"></div>
+          <button class="r-retry" onclick="retryQ()">🔄 ¡Intentar de nuevo!</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="../dashboard/dashboard.html"
+        style="padding:12px 25px; border-radius:50px; border:2px solid #E2E8F0; background:white; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; cursor:pointer; transition:all 0.3s; color:#1E293B; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">⬅️
+        Volver al Dashboard</a>
+    </div>
+  </div><!-- /container -->
+
+  <script>
+    // ===== PARTÍCULAS =====
+    const emojis = ['⭐', '🌟', '✨', '💫', '📚', '🧠', '❤️', '🎯', '🌈', '💡'];
+    const pWrap = document.getElementById('particles');
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s`;
+      pWrap.appendChild(p);
+    }
+
+    // ===== PROGRESO =====
+    const MOD = 'module1';
+    const secs = ['s11', 's12', 's13', 's14', 's15', 's16', 'quiz'];
+    let visited = new Set(['s11']);
+
+    function saveProgress() {
+      const p = Math.round(visited.size / secs.length * 100);
+      localStorage.setItem(MOD + '_progress', p);
+      localStorage.setItem(MOD + '_visited', JSON.stringify([...visited]));
+      document.getElementById('pBar').style.width = p + '%';
+      document.getElementById('pct').textContent = p + '%';
+    }
+
+    // ===== NAV =====
+    function show(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      visited.add(id);
+      saveProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== PRINCIPIOS =====
+    function toggleP(id, card) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('show');
+      document.querySelectorAll('.p-detail').forEach(d => d.classList.remove('show'));
+      document.querySelectorAll('.p-card').forEach(c => c.classList.remove('selected'));
+      if (!isOpen) { el.classList.add('show'); card.classList.add('selected') }
+    }
+
+    // ===== CARRUSEL =====
+    let cIdx = 0, cLen = 5;
+    function cNext() { cIdx = (cIdx + 1) % cLen; cSet() }
+    function cPrev() { cIdx = (cIdx - 1 + cLen) % cLen; cSet() }
+    function cGo(i) { cIdx = i; cSet() }
+    function cSet() {
+      document.querySelectorAll('.c-slide').forEach((s, i) => s.classList.toggle('active', i === cIdx));
+      document.querySelectorAll('.c-dot').forEach((d, i) => d.classList.toggle('active', i === cIdx));
+    }
+
+    // ===== CEREBRO =====
+    const bData = {
+      b1: { icon: '⚖️', title: 'Cerebelo', color: '#6D28D9', text: 'Controla tu <strong>equilibrio y coordinación</strong>. Gracias a él puedes andar en bici, bailar y escribir. ¡Es tu copiloto del movimiento! 🚴' },
+      b2: { icon: '🤔', title: 'Lóbulo Frontal', color: '#1E40AF', text: '¡Tu centro de <strong>decisiones y control</strong>! Aquí piensas, planeas y controlas tus impulsos. Cuando dices "estudiaré antes de jugar" — ¡es él hablando! 💪' },
+      b3: { icon: '😨', title: 'Amígdala', color: '#EA580C', text: '¡El centro de alarma <strong>emocional</strong>! Detecta el peligro y activa el miedo o el enojo. ¡También procesa la alegría y el amor! ❤️' },
+      b4: { icon: '📖', title: 'Hipocampo', color: '#065F46', text: '¡Tu disco duro personal! Convierte lo que aprendes en <strong>memoria a largo plazo</strong>. Por eso repasar antes de dormir te ayuda. ¡Cuídalo durmiendo bien! 💤' }
+    };
+    function showBrain(id) {
+      document.querySelectorAll('.brain-popup').forEach(p => p.classList.remove('show'));
+      const d = bData[id]; const el = document.getElementById(id);
+      el.innerHTML = `<div class="bp-icon">${d.icon}</div><div><div class="bp-title" style="color:${d.color}">${d.title}</div><div class="bp-text">${d.text}</div></div>`;
+      el.classList.add('show');
+    }
+
+    // ===== EMOCIONES =====
+    function pickEmo(name, btn) {
+      document.querySelectorAll('.emo-btn').forEach(b => b.classList.remove('picked'));
+      document.querySelectorAll('.emo-detail').forEach(d => d.classList.remove('show'));
+      btn.classList.add('picked');
+      document.getElementById('ed-' + name).classList.add('show');
+    }
+
+    // ===== RESPIRACIÓN =====
+    let bRunning = false;
+    const bSteps = [
+      { text: '¡Inhala!', hint: 'Respira lento por la nariz... 1, 2, 3, 4', cls: 'exp', dur: 4000 },
+      { text: '¡Aguanta!', hint: 'Mantén el aire... 1, 2, 3, 4', cls: '', dur: 4000 },
+      { text: '¡Exhala!', hint: 'Suelta el aire por la boca... 1, 2, 3, 4', cls: 'ctr', dur: 4000 },
+    ];
+    async function startBreath() {
+      if (bRunning) return; bRunning = true;
+      const ring = document.getElementById('bRing');
+      const big = document.getElementById('bBig');
+      const hint = document.getElementById('bHint');
+      for (let r = 0; r < 3; r++) {
+        for (const s of bSteps) {
+          ring.className = 'breath-ring ' + s.cls;
+          ring.textContent = s.text;
+          big.textContent = s.text;
+          hint.textContent = s.hint;
+          await new Promise(res => setTimeout(res, s.dur));
+        }
+      }
+      ring.className = 'breath-ring'; ring.textContent = '¡Lo lograste! 🌟';
+      big.textContent = '¡Excelente trabajo!';
+      hint.textContent = '¿Cómo te sientes ahora? ¡Mucho mejor, verdad?';
+      setTimeout(() => { ring.textContent = '¡Tócame!'; big.textContent = 'Respiración 4-4-4'; hint.textContent = 'Toca el círculo azul para comenzar'; bRunning = false }, 3500);
+    }
+
+    // ===== METAS =====
+    const goals = [];
+    function addGoal() {
+      const inp = document.getElementById('gIn').value.trim();
+      const time = document.getElementById('gTime').value.trim();
+      if (!inp) return;
+      goals.push({ t: inp, time, done: false });
+      renderGoals();
+      document.getElementById('gIn').value = '';
+      document.getElementById('gTime').value = '';
+    }
+    function renderGoals() {
+      document.getElementById('gList').innerHTML = goals.map((g, i) => `
+    <div class="g-item">
+      <div class="g-check ${g.done ? 'done' : ''}" onclick="toggleGoal(${i})">${g.done ? '✓' : ''}</div>
+      <div style="flex:1">
+        <div class="g-text" style="${g.done ? 'text-decoration:line-through;color:var(--gris)' : ''}">${g.t}</div>
+        ${g.time ? `<div class="g-time">⏰ ${g.time}</div>` : ''}
+      </div>
+      <button class="g-del" onclick="delGoal(${i})">🗑️</button>
+    </div>
+  `).join('');
+    }
+    function toggleGoal(i) { goals[i].done = !goals[i].done; renderGoals() }
+    function delGoal(i) { goals.splice(i, 1); renderGoals() }
+
+    // ===== QUIZ =====
+    const Qs = [
+      { e: '🌍', q: '¿En qué año se creó la Convención sobre los Derechos del Niño?', opts: ['1959', '1979', '1989', '2000'], c: 2, ok: '¡Correcto! El 20 de noviembre de 1989, la ONU firmó el documento más importante del mundo para los niños. 🌟', no: 'Fue en 1989. El 20 de noviembre de ese año cambió la historia para todos los niños del mundo.' },
+      { e: '🛡️', q: '¿Cuántos principios fundamentales tiene la Convención de los Derechos del Niño?', opts: ['2 principios', '4 principios', '6 principios', '10 principios'], c: 1, ok: '¡Exacto! Son 4: No discriminación, Interés superior, Vida y desarrollo, y Participación. ¡Los 4 pilares que te protegen! 💪', no: 'Son 4 principios: No discriminación, Interés superior, Vida y desarrollo, y Participación.' },
+      { e: '🧠', q: '¿Cuántas neuronas tiene tu cerebro aproximadamente?', opts: ['1 millón', '86 millones', '86,000 millones', '1 billón'], c: 2, ok: '¡Increíble y correcto! Tu cerebro tiene ¡86,000 millones de neuronas! ¡Más que estrellas visibles en el cielo! 🌟', no: 'Tu cerebro tiene ¡86,000 millones de neuronas! Una cantidad asombrosa que te hace único.' },
+      { e: '❤️', q: '¿Qué parte del cerebro controla las emociones como el miedo?', opts: ['El hipocampo', 'El cerebelo', 'La amígdala', 'El lóbulo frontal'], c: 2, ok: '¡Muy bien! La amígdala es el centro emocional — detecta el peligro y activa respuestas como el miedo. 😊', no: 'Es la AMÍGDALA — el centro de alarma emocional. ¡Ella es la primera en reaccionar ante el peligro!' },
+      { e: '🎯', q: '¿Qué significa una meta SMART?', opts: ['Una meta muy difícil', 'Una meta específica, medible y con tiempo definido', 'Una meta solo para los más inteligentes', 'Una meta muy larga y ambiciosa'], c: 1, ok: '¡Excelente! SMART = Específica, Medible, Alcanzable, Realista y con Tiempo. ¡Así se logran las metas! 🏆', no: 'SMART = Específica, Medible, Alcanzable, Realista y con Tiempo. ¡Escribe tus metas así!' },
+    ];
+    let qIdx = 0, qScore = 0, qAnswered = false;
+
+    function renderQ() {
+      const q = Qs[qIdx];
+      document.getElementById('qNum').textContent = `Pregunta ${qIdx + 1} de 5`;
+      document.getElementById('qFill').style.width = ((qIdx + 1) / 5 * 100) + '%';
+      document.getElementById('qEmoji').textContent = q.e;
+      document.getElementById('qText').textContent = q.q;
+      const lets = ['A', 'B', 'C', 'D'];
+      document.getElementById('qOpts').innerHTML = q.opts.map((o, i) => `
+    <button class="opt" onclick="pickOpt(${i})" id="opt${i}">
+      <div class="opt-let">${lets[i]}</div>${o}
+    </button>
+  `).join('');
+      document.getElementById('qFb').className = 'q-fb';
+      document.getElementById('qFb').textContent = '';
+      document.getElementById('qNext').className = 'q-next';
+      qAnswered = false;
+    }
+
+    function pickOpt(i) {
+      if (qAnswered) return; qAnswered = true;
+      const q = Qs[qIdx];
+      document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+      const fb = document.getElementById('qFb');
+      const next = document.getElementById('qNext');
+      if (i === q.c) {
+        qScore++;
+        document.getElementById('opt' + i).classList.add('correct');
+        fb.textContent = '✅ ' + q.ok; fb.className = 'q-fb show c';
+        launchConfetti();
+      } else {
+        document.getElementById('opt' + i).classList.add('wrong');
+        document.getElementById('opt' + q.c).classList.add('correct');
+        fb.textContent = '❌ ' + q.no; fb.className = 'q-fb show w';
+      }
+      next.textContent = qIdx < 4 ? 'Siguiente pregunta →' : '¡Ver mi resultado! 🏆';
+      next.className = 'q-next show';
+    }
+
+    function nextQ() {
+      qIdx++;
+      if (qIdx >= 5) showResult();
+      else renderQ();
+    }
+
+    function showResult() {
+      document.getElementById('qBody').style.display = 'none';
+      const res = document.getElementById('qRes');
+      res.classList.add('show');
+      const em = ['😢', '🤔', '😊', '🌟', '🏆', '🏆'];
+      const msg = ['¡No te rindas, inténtalo de nuevo!', '¡Vas bien! Repasa y vuelve.', '¡Buen trabajo! Ya casi.', '¡Excelente! Lo tienes casi todo.', '¡PERFECTO! ¡Eres un SER BRILLANTE! 🌟'];
+      const stars = ['☆', '⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'];
+      document.getElementById('rEmoji').textContent = em[qScore];
+      document.getElementById('rScore').textContent = `${qScore}/5`;
+      document.getElementById('rStars').textContent = stars[qScore];
+      document.getElementById('rMsg').textContent = msg[Math.min(qScore, 4)];
+      if (qScore >= 4) {
+        launchConfetti();
+        localStorage.setItem(MOD + '_quiz_done', 'true');
+      }
+      visited.add('quiz');
+      saveProgress();
+    }
+
+    function retryQ() {
+      qIdx = 0; qScore = 0;
+      document.getElementById('qBody').style.display = 'block';
+      document.getElementById('qRes').className = 'q-result';
+      renderQ();
+    }
+
+    // ===== CONFETTI =====
+    function launchConfetti() {
+      const colors = ['#FBBF24', '#10B981', '#2563EB', '#EC4899', '#8B5CF6', '#F97316'];
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${1 + Math.random() * 2}s;animation-delay:${Math.random() * 0.5}s;border-radius:${Math.random() > 0.5 ? '50%' : '2px'}`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    // INIT
+    const savedVisited = JSON.parse(localStorage.getItem(MOD + '_visited') || '[]');
+    if (savedVisited.length > 0) visited = new Set(savedVisited);
+    saveProgress();
+    renderQ();
+  </script>
+</body>
+
+</html>

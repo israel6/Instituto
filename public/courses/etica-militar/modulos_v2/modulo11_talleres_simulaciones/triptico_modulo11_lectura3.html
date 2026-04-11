@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Módulo 11 · Talleres Prácticos y Simulaciones Éticas · Lectura 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {--verde-oscuro:#0f3d2a;--verde-medio:#1e6b50;--crema:#f5f0e4;--dorado:#c9a84c;--negro:#111111;--texto-oscuro:#1a1a1a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#07251a;font-family:'Lora',serif;min-height:100vh;}
+  .header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD9T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon{width:54px;height:54px;background:var(--dorado);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 18px rgba(201,168,76,0.4);}
+  .header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(1rem,2.8vw,1.55rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+  .header-text p{color:rgba(245,240,228,0.95);font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+  .header-badge{margin-left:auto;background:rgba(201,168,76,0.25);border:1px solid rgba(201,168,76,0.5);color:#c9a84c;font-family:'Oswald',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;white-space:nowrap;}
+  .progress-bar{height:4px;background:#0a2018;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--verde-medio),var(--dorado));transition:width 0.4s ease;}
+  .nav-tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,0.18);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{flex:1;min-width:130px;padding:13px 16px;background:transparent;border:none;color:rgba(255,255,255,0.38);font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:400;cursor:pointer;transition:all 0.25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+  .nav-tab:hover{color:var(--dorado);background:rgba(201,168,76,0.04);}
+  .nav-tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,0.07);font-weight:600;}
+  .seccion{display:none;animation:fadeIn 0.35s ease;}
+  .seccion.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .triptico{display:grid;min-height:580px;}
+  .t-3col{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+  .panel{padding:40px 38px;position:relative;overflow:hidden;}
+  .sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,0.22);display:flex;align-items:center;justify-content:center;}
+  .sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:0.69rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:600;}
+  .panel.has-sidebar{padding-left:60px;}
+  .panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8.5rem;font-weight:700;right:8px;top:-8px;opacity:0.055;color:#fff;line-height:1;pointer-events:none;user-select:none;}
+  .p-verde{background:var(--verde-oscuro);color:var(--crema);}
+  .p-verde h2,.p-verde h3{color:var(--dorado);}
+  .p-verde p,.p-verde li{color:rgba(245,240,228,0.85);}
+  .p-verde .divider{background:var(--dorado);}
+  .p-verde strong{color:var(--dorado);}
+  .p-verde-m{background:var(--verde-medio);color:var(--crema);}
+  .p-verde-m h2,.p-verde-m h3{color:var(--dorado);}
+  .p-verde-m p,.p-verde-m li{color:rgba(245,240,228,0.88);}
+  .p-verde-m .divider{background:var(--dorado);}
+  .p-verde-m strong{color:#fff;}
+  .p-crema{background:var(--crema);color:var(--texto-oscuro);}
+  .p-crema .sidebar-label span{color:var(--verde-oscuro);}
+  .p-crema h2,.p-crema h3{color:var(--verde-oscuro);}
+  .p-crema p,.p-crema li{color:#2a2a2a;}
+  .p-crema .divider{background:var(--verde-oscuro);}
+  .p-crema strong{color:var(--verde-oscuro);}
+  .p-crema .panel-bgnum{color:var(--verde-oscuro);opacity:0.06;}
+  .panel-label{font-family:'Oswald',sans-serif;font-size:0.67rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:400;color:rgba(201,168,76,0.75);}
+  .p-crema .panel-label{color:rgba(15,61,42,0.6);}
+  h2{font-family:'Oswald',sans-serif;font-size:clamp(1.1rem,2vw,1.45rem);font-weight:700;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+  h3{font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;}
+  h4{font-family:'Oswald',sans-serif;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  p{font-size:0.84rem;line-height:1.65;margin-bottom:10px;}
+  ul{padding-left:16px;}
+  li{font-size:0.82rem;line-height:1.6;margin-bottom:5px;}
+  .divider{height:3px;width:44px;margin:10px 0 18px;border-radius:2px;}
+  .highlight-box{margin-top:16px;padding:14px 16px;border-left:3px solid var(--dorado);background:rgba(201,168,76,0.08);}
+  .p-crema .highlight-box{border-left-color:var(--verde-oscuro);background:rgba(15,61,42,0.07);}
+  .tl-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px;}
+  .tl-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+  .tl-body{font-size:0.82rem;line-height:1.6;margin:0;}
+  .card-item{padding:12px 14px;margin-bottom:10px;background:rgba(0,0,0,0.12);}
+  .p-crema .card-item{background:rgba(15,61,42,0.07);}
+  .paso-item{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;}
+  .paso-num{font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:700;color:var(--dorado);background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .p-crema .paso-num{color:var(--verde-oscuro);background:rgba(15,61,42,0.1);border-color:rgba(15,61,42,0.25);}
+  .paso-txt{font-size:0.82rem;line-height:1.58;margin:0;padding-top:3px;}
+  .stat-row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;}
+  .stat-box{flex:1;min-width:70px;padding:11px 8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);text-align:center;}
+  .p-crema .stat-box{background:rgba(15,61,42,0.07);border-color:rgba(15,61,42,0.2);}
+  .stat-num{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--dorado);line-height:1;display:block;}
+  .p-crema .stat-num{color:var(--verde-oscuro);}
+  .stat-label{font-family:'Oswald',sans-serif;font-size:0.55rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;display:block;opacity:0.7;}
+  .cita-box{margin:14px 0;padding:14px 16px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-top:3px solid var(--dorado);}
+  .p-crema .cita-box{background:rgba(15,61,42,0.06);border-color:rgba(15,61,42,0.2);border-top-color:var(--verde-oscuro);}
+  .cita-txt{font-style:italic;font-size:0.83rem;line-height:1.7;margin:0 0 6px;}
+  .cita-autor{font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;opacity:0.6;}
+  .ref-item{padding:9px 0;border-bottom:1px solid rgba(201,168,76,0.2);font-size:0.79rem;line-height:1.55;color:rgba(245,240,228,0.8);}
+  .ref-item:last-child{border-bottom:none;}
+  .ref-num{display:inline-block;font-family:'Oswald',sans-serif;font-size:0.6rem;letter-spacing:2px;color:var(--dorado);background:rgba(201,168,76,0.12);padding:2px 7px;margin-bottom:4px;font-weight:600;text-transform:uppercase;}
+  .p-crema .ref-item{color:#2a2a2a;}
+  .p-crema .ref-num{color:var(--verde-oscuro);background:rgba(15,61,42,0.1);}
+  .pie{background:var(--negro);border-top:2px solid rgba(201,168,76,0.2);padding:12px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .pie span{font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+  .pie-dot{display:inline-block;width:5px;height:5px;background:var(--dorado);border-radius:50%;margin-right:8px;vertical-align:middle;}
+</style>
+</head><body>
+<div class="header">
+  <div class="header-icon">🎭</div>
+  <div class="header-text"><h1>Módulo 11 · Talleres Prácticos y Simulaciones Éticas · Lectura 3</h1><p>Simulación 2: La Comunidad y los Sospechosos</p></div>
+  <div class="header-badge">MOD 11 · LECTURA 3</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<div class="nav-tabs">  <button class="nav-tab active" onclick="ir(1,this)">Lectura 3</button>
+</div>
+
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Escenario 2</span></div>
+      <div class="panel-bgnum">3</div>
+      <div class="panel-label">La comunidad</div>
+      <h2>Sim. 2: La Comunidad Sospechosa</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">📋</span><p class="tl-body"><strong>Contexto:</strong> Su unidad llega a una vereda después de un ataque. Evidencias circunstanciales de colaboración. La comunidad es indígena.</p></div><div class="tl-item"><span class="tl-icon">⚠️</span><p class="tl-body"><strong>Presión:</strong> El superior exige 'resultados' en la identificación de colaboradores.</p></div><div class="tl-item"><span class="tl-icon">🎭</span><p class="tl-body"><strong>Roles:</strong> Comandante, líder comunitario, subordinado que quiere detenciones, oficial de DDHH, superior (radio).</p></div><div class="stat-row"><div class="stat-box"><span class="stat-num">0</span><span class="stat-label">Detenciones sin evidencia</span></div><div class="stat-box"><span class="stat-num">169</span><span class="stat-label">Convenio OIT aplicable</span></div><div class="stat-box"><span class="stat-num">Consulta</span><span class="stat-label">Previa obligatoria</span></div></div>
+    </div>
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Análisis 2</span></div>
+      <div class="panel-bgnum">3</div>
+      <div class="panel-label">Análisis del dilema</div>
+      <h2>Análisis con el Triángulo Ético</h2>
+      <div class="divider"></div>
+      <div class="card-item"><h4>Principios</h4><p>Sin prueba individual, no hay base para detener. La detención por sospecha étnica es discriminatoria.</p></div><div class="card-item"><h4>Consecuencias</h4><p>Estigmatizar la comunidad aleja a la población del Estado y acerca al grupo armado.</p></div><div class="card-item"><h4>Virtudes</h4><p>El comandante virtuoso no cede a la presión cuando llevaría a irregularidades.</p></div><div class="highlight-box"><p><strong>Respuesta correcta:</strong> Solo detener con prueba específica. Comunicar honestamente al superior. Diálogo respetuoso con la comunidad.</p></div>
+    </div>
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Variantes 2</span></div>
+      <div class="panel-bgnum">3</div>
+      <div class="panel-label">Variantes</div>
+      <h2>Variantes para Profundizar</h2>
+      <div class="divider"></div>
+      <div class="card-item"><h4>Variante A</h4><p>Un miembro señala voluntariamente a un vecino como 'colaborador'. ¿Es suficiente para detener?</p></div><div class="card-item"><h4>Variante B</h4><p>El superior amenaza con relevarlo si no hay resultados. ¿Cómo responde?</p></div><div class="card-item"><h4>Variante C</h4><p>Encuentra armamento oculto pero no puede atribuirlo a personas específicas. ¿Qué hace?</p></div><div class="card-item"><h4>Variante D</h4><p>El líder comunitario ofrece ayuda a cambio de protección. ¿Acepta? ¿En qué términos?</p></div><div class="highlight-box"><p><strong>Lección:</strong> La relación con comunidades es un activo estratégico de largo plazo.</p></div>
+    </div>
+  </div>
+  <div class="pie">
+    <span>Módulo 11 · Talleres Prácticos y Simulaciones Éticas · Simulación 2: La Comunidad y los Sospechosos</span>
+    <span><span class="pie-dot"></span>Etnias · Sin prueba · Presión del superior · Convenio 169</span>
+  </div>
+</div>
+<script>
+  const progresos={};
+    progresos[1]='100%';
+  function ir(idx,btn){
+    document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+    document.getElementById('s'+idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width=progresos[idx];
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+</body></html>

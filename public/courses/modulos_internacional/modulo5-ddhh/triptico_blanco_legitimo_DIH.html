@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Criterios para identificar un Blanco Legítimo · DIH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.5);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:130px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.86rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.84rem;line-height:1.82;padding-left:18px;position:relative;margin-bottom:6px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* TARJETA REQUISITO (especial para los 3 requisitos acumulativos) */
+.req-card{border:1px solid rgba(201,168,76,.25);padding:18px 20px;margin-bottom:16px;position:relative;}
+.req-card:last-child{margin-bottom:0;}
+.pc .req-card{border-color:rgba(15,61,42,.2);}
+.pn .req-card{border-color:rgba(255,255,255,.25);}
+.req-num{position:absolute;top:-14px;left:18px;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;}
+.pc .req-num{background:var(--naranja);}
+.req-titulo{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 10px;}
+.pc .req-titulo{color:var(--verde);}
+.pn .req-titulo{color:#fff;}
+.req-cita{font-style:italic;font-size:.83rem;line-height:1.72;color:rgba(245,240,228,.78);border-left:3px solid var(--dorado);padding-left:12px;margin-bottom:10px;}
+.pc .req-cita{color:#444;border-left-color:var(--naranja);}
+.pn .req-cita{color:rgba(255,255,255,.9);border-left-color:rgba(255,255,255,.4);}
+.req-desc{font-size:.83rem;line-height:1.78;color:rgba(245,240,228,.78);}
+.pc .req-desc{color:#444;}
+.pn .req-desc{color:rgba(255,255,255,.9);}
+
+/* TARJETA normal */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:13px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.87rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:8px;}
+.pc .card-t{color:var(--verde);}
+.card-row{display:flex;gap:10px;margin-bottom:5px;}
+.tag{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;height:fit-content;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(232,96,42,.1);color:var(--naranja);border-color:rgba(232,96,42,.25);}
+.card-txt{font-size:.82rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.83rem;color:rgba(245,240,228,.75);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+
+/* ESQUEMA ACUMULATIVO (diagrama visual) */
+.acumulativo{display:flex;align-items:stretch;gap:0;margin:16px 0;}
+.acum-item{flex:1;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);padding:14px 12px;text-align:center;position:relative;}
+.acum-item:not(:last-child)::after{content:'✚';position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--dorado);z-index:2;background:var(--negro);padding:2px 3px;font-family:'Oswald',sans-serif;}
+.acum-n{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:5px;}
+.acum-t{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;}
+.acum-eq{text-align:center;font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.45);margin:10px 0 6px;}
+.acum-result{background:rgba(232,96,42,.15);border:1px solid rgba(232,96,42,.3);padding:8px 14px;text-align:center;font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:#f4956a;text-transform:uppercase;letter-spacing:.5px;}
+.pc .acum-item{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.18);}
+.pc .acum-item::after{background:var(--crema);}
+.pc .acum-n{color:var(--naranja);}
+.pc .acum-t{color:var(--verde);}
+.pc .acum-result{background:rgba(232,96,42,.1);border-color:rgba(232,96,42,.25);color:var(--naranja);}
+
+/* CONCLUSIÓN STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:26px 34px;display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.8rem;color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.3);margin-top:8px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.28);}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Tríptico · Derecho Internacional Humanitario · Derecho Operacional</div>
+    <h1>Criterios para identificar un "Blanco Legítimo" a la luz del DIH</h1>
+    <p>Teniente Cesar Augusto Sarache Silva · Juez 32 de Instrucción Penal Militar · Ministerio de Defensa Nacional</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">🎯 Principio de Distinción · DIH</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 Contexto y Principios</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">⚖️ Los 3 Requisitos Acumulativos</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🎯 Aplicación Práctica</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">📋 Conclusiones y Síntesis</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA A — CONTEXTO Y PRINCIPIOS                        -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo: contexto -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Introducción y Contexto</div>
+      <h2>El Problema del Blanco Legítimo en Conflictos Asimétricos</h2>
+      <div class="div"></div>
+
+      <div class="cita">
+        <p>"No vamos a deshonrar nuestro combate con un acto salvaje, con una crueldad, o una cobardía con el vencido. Los resultados nos legitiman ante el pueblo por el que luchamos, la justicia nos justificará ante el mundo y ante la posteridad."</p>
+        <div class="fuente">General (R) Fredy Padilla de León</div>
+      </div>
+
+      <p>La preocupación que siempre ha existido cuando se inicia una confrontación bélica resulta del análisis del <strong>objetivo militar</strong> y de los daños que con ocasión del desarrollo de las hostilidades puede sufrir la <strong>población civil</strong>, la cual goza de inmunidad frente a los ataques directos, salvo si participa directamente en las hostilidades.</p>
+
+      <p>El problema surge especialmente en conflictos de carácter no internacional —como el que afecta a contextos de postconflicto—, donde se presenta la muerte de una persona que no tiene las características visibles atribuidas a un combatiente (uniformes, armas de largo alcance), sino que se encuentra vestida de civil, con armas cortas o incluso únicamente portando radios u otros medios de comunicación.</p>
+
+      <h3>El desafío: combatientes camuflados en la población civil</h3>
+      <ul>
+        <li>Milicias que cumplen su función desde la misma población civil, hostigando unidades militares o policiales durante la noche.</li>
+        <li>Personas disfrazadas de campesinos que activan cargas explosivas al paso de la tropa mediante celular o radio.</li>
+        <li>Personas que camuflan explosivos, municiones y provisiones en remesas y mercados, abasteciendo estructuras armadas.</li>
+        <li>Informantes que suministran datos sobre defensas, dispositivos y capacidad bélica de unidades militares.</li>
+      </ul>
+      <div class="bib">Fuente: Sarache Silva, C. A. — "Criterios para identificar un Blanco Legítimo" · Ministerio de Defensa Nacional, pp. 54-55</div>
+    </div>
+
+    <!-- Panel derecho: principio de distinción y marco normativo -->
+    <div class="panel pc">
+      <div class="lbl">Marco normativo · Principio rector</div>
+      <h2>El Principio de Distinción: Eje Central</h2>
+      <div class="div"></div>
+      <p>El <strong>principio de distinción</strong> es el eje central a partir del cual se planean las operaciones, se ubican los recursos necesarios para el cumplimiento de la misión y se utiliza la fuerza legítima, en procura de atacar un objetivo previamente establecido y delimitado con base en la información de inteligencia disponible.</p>
+
+      <div class="card">
+        <div class="card-n">Fundamento normativo</div>
+        <div class="card-t">Artículo 3o. común a los 4 Convenios de Ginebra</div>
+        <div class="card-row"><span class="tag tag-a">CAI y CANI</span></div>
+        <div class="card-txt">Es a partir del Art. 3o. común donde se introduce en el DIH el ámbito de protección para todas aquellas personas que no hagan parte activa en el desarrollo de la confrontación. La participación directa en las hostilidades se constituye en una <strong>excepción de protección</strong> contenida en dicho artículo.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Norma específica · Protocolo II</div>
+        <div class="card-t">Artículo 13.3 del Protocolo Adicional II (1949)</div>
+        <div class="card-row"><span class="tag tag-b">Conflictos no internacionales</span></div>
+        <div class="card-txt">"Las personas civiles gozarán de la protección que confiere este Título, <strong>salvo si participan directamente en las hostilidades y mientras dure esta participación</strong>." La pérdida de protección es temporal: solo dura mientras se participa activamente.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Doctrina CICR · 2010</div>
+        <div class="card-t">Guía de Nils Melzer — CICR</div>
+        <div class="card-row"><span class="tag tag-a">Fuente de interpretación autorizada</span></div>
+        <div class="card-txt">La <em>"Guía para interpretar la noción de participación directa en las hostilidades según el derecho internacional humanitario"</em>, escrita por Nils Melzer, asesor jurídico del CICR (2010), establece los tres requisitos acumulativos para determinar quién participa directamente en las hostilidades y pierde la protección como civil.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Corte Constitucional contextos de postconflicto</div>
+        <div class="card-t">Sentencia C-291 de 2007</div>
+        <div class="card-row"><span class="tag tag-b">Magistrado Ponente: Manuel José Cepeda</span></div>
+        <div class="card-txt">En su sentido genérico, el término <strong>"combatientes"</strong> hace referencia a las personas que, por formar parte de las fuerzas armadas y los grupos armados irregulares, o tomar parte en las hostilidades, no gozan de las protecciones contra los ataques asignadas a los civiles.</div>
+      </div>
+      <div class="bib">Fuente: Sarache Silva, C.A. — p. 56 · Melzer, N. — Guía de participación directa en hostilidades, CICR, 2010, p. 46</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA B — LOS 3 REQUISITOS ACUMULATIVOS                -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g3">
+
+    <!-- Columna 1: Requisito 1 — Umbral de daño -->
+    <div class="panel pv">
+      <div class="pbg">1</div>
+      <div class="lbl">Requisito 1 de 3 · Acumulativo</div>
+      <h2>Umbral de Daño</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 1 · Literal (Melzer, 2010)</div>
+        <div class="req-cita">"Debe haber probabilidades de que el acto tenga efectos adversos sobre las operaciones militares o sobre la capacidad militar de una parte en un conflicto, o bien, de que cause la muerte, heridas o destrucción a las personas o los bienes protegidos contra los ataques directos."</div>
+      </div>
+
+      <h3>Dos elementos del umbral de daño</h3>
+      <p>El primer elemento guarda relación con los <strong>efectos adversos a las operaciones militares o sobre la capacidad militar</strong>, que involucran todas las actividades realizadas al interior de la fuerza militar en cumplimiento de la misión constitucional:</p>
+      <ul>
+        <li>No solo las directamente relacionadas con el combate, sino también el control territorial, el abastecimiento de tropas y el mantenimiento de posiciones defensivas.</li>
+        <li>Una persona que ingresa a una base para suministrar información sobre defensas, dispositivo y capacidad bélica puede alcanzar el umbral cuando de dicha información deviene la probabilidad de un ataque concreto.</li>
+      </ul>
+
+      <p>El segundo elemento determina si el acto a valorar puede <strong>causar la muerte, heridas o daños a personas o bienes protegidos</strong> por el DIH, sin equiparar tal acción a los métodos comúnmente utilizados para hacer la guerra:</p>
+      <ul>
+        <li>Destrucción de infraestructura eléctrica.</li>
+        <li>Instalación de minas antipersonales.</li>
+        <li>Envenenamiento de aguas.</li>
+        <li>Retenciones ilegales con quema de vehículos, realizadas por personal sin uniforme ni armas visibles.</li>
+      </ul>
+      <div class="bib">Fuente: Sarache Silva, C.A. — pp. 56-57 · Melzer, N. — op. cit., p. 46</div>
+    </div>
+
+    <!-- Columna 2: Requisito 2 — Causalidad directa -->
+    <div class="panel pvm">
+      <div class="pbg">2</div>
+      <div class="lbl">Requisito 2 de 3 · Acumulativo</div>
+      <h2>Causalidad Directa</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 2 · Literal (Melzer, 2010)</div>
+        <div class="req-cita">"Debe haber un vínculo causal directo entre el acto y el daño que pueda resultar de ese acto o de la operación militar coordinada de la que el acto constituye parte integrante."</div>
+      </div>
+
+      <p>La causalidad directa se comprueba desde la perspectiva de la <strong>conducción de las hostilidades</strong>, donde están enmarcadas aquellas actividades que contribuyen de manera eficaz al esfuerzo principal de la confrontación.</p>
+
+      <h3>Características del vínculo causal directo</h3>
+      <ul>
+        <li>Las tareas deben guardar una <strong>proximidad temporal y geográfica</strong> con el esfuerzo principal de la confrontación.</li>
+        <li>Deben formar parte de una <strong>operación concreta y coordinada</strong> orientada a la derrota del adversario.</li>
+      </ul>
+
+      <h3>Ejemplos de actos con causalidad directa</h3>
+      <ul>
+        <li><strong>Identificación de objetivos</strong> para una operación planificada.</li>
+        <li><strong>Guía de artefactos explosivos improvisados</strong> (cilindros bomba) lanzados contra estaciones de policía, incluso desde viviendas del casco urbano.</li>
+        <li><strong>Transporte de municiones o explosivos</strong> para aprovisionar el frente de combate, por parte del conductor vestido de civil.</li>
+        <li><strong>Escudos humanos voluntarios</strong> que con su presencia pretenden impedir el ataque o la defensa efectiva de una posición, siempre y cuando se analice la ventaja militar concreta que resulte de la neutralización del blanco.</li>
+      </ul>
+      <div class="bib">Fuente: Sarache Silva, C.A. — p. 57 · Melzer, N. — op. cit., p. 46</div>
+    </div>
+
+    <!-- Columna 3: Requisito 3 — Nexo beligerante -->
+    <div class="panel pc">
+      <div class="lbl">Requisito 3 de 3 · Acumulativo</div>
+      <h2>Nexo Beligerante</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 3 · Literal (Melzer, 2010)</div>
+        <div class="req-cita">"El propósito específico del acto debe causar directamente el umbral exigido de daño en apoyo de una parte en conflicto y en menoscabo de otra."</div>
+      </div>
+
+      <p>El nexo beligerante está relacionado con el <strong>propósito del acto</strong>, el cual debe estar orientado a lograr algún tipo de apoyo a la organización beligerante en detrimento de la fuerza militar.</p>
+
+      <h3>Alcance del nexo beligerante</h3>
+      <p>La actuación debe estar dirigida a afectar los intereses de la fuerza militar y los bienes y recursos que hacen parte de la población civil. El ataque es permitido incluso para aquellas personas que son <strong>obligadas a participar en las hostilidades</strong>, como en el caso del reclutamiento de menores.</p>
+
+      <div class="card">
+        <div class="card-n">Caso especial · Menores reclutados</div>
+        <div class="card-t">Límite del nexo beligerante</div>
+        <div class="card-row"><span class="tag tag-a">Atención especial requerida</span></div>
+        <div class="card-txt">Los menores reclutados con quienes se realizan atentados terroristas y activación de artefactos explosivos improvisados pueden perder la protección ante un ataque directo. Sin embargo, la responsabilidad de su neutralización recae exclusivamente sobre el grupo que los obligó a participar. El ataque solo es posible cuando el menor <strong>no ignore totalmente la función que está desempeñando</strong> en la conducción de hostilidades — lo que en muchos casos es difícil de diferenciar.</div>
+      </div>
+
+      <div class="cita">
+        <p>Ante la duda respecto a los menores y otras situaciones similares, lo mejor es acudir a los principios de proporcionalidad, necesidad militar, ventaja militar y distinción antes de proferir cualquier tipo de agresión.</p>
+        <div class="fuente">Sarache Silva, C.A. — p. 57</div>
+      </div>
+      <div class="bib">Fuente: Sarache Silva, C.A. — p. 57 · Melzer, N. — op. cit., p. 46 · Art. 13.3 Protocolo II</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA C — APLICACIÓN PRÁCTICA                          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g2">
+
+    <!-- Panel izquierdo: diagrama de aplicación -->
+    <div class="panel pd">
+      <div class="pbg">III</div>
+      <div class="lbl">Esquema de aplicación · Requisitos acumulativos</div>
+      <h2>¿Cómo Determinar si una Persona es un Blanco Legítimo?</h2>
+      <div class="div"></div>
+
+      <p>Los tres requisitos son <strong>acumulativos</strong>: si no se alcanza a determinar alguno de ellos, <strong>no es dable considerar a esa persona como parte activa de las hostilidades</strong>. Los tres deben concurrir simultáneamente.</p>
+
+      <div class="acumulativo">
+        <div class="acum-item">
+          <div class="acum-n">Req. 1</div>
+          <div class="acum-t">Umbral de Daño</div>
+        </div>
+        <div class="acum-item">
+          <div class="acum-n">Req. 2</div>
+          <div class="acum-t">Causalidad Directa</div>
+        </div>
+        <div class="acum-item">
+          <div class="acum-n">Req. 3</div>
+          <div class="acum-t">Nexo Beligerante</div>
+        </div>
+      </div>
+      <div class="acum-eq">Si los tres concurren simultáneamente ↓</div>
+      <div class="acum-result">🎯 BLANCO LEGÍTIMO · Susceptible de ataque</div>
+
+      <h3>Rol del operador judicial</h3>
+      <p>El operador judicial debe analizar estos criterios desde que se aborda la escena, hasta la sentencia si se diere lugar a ello. Debe aplicar la normatividad penal vigente y el <strong>derecho operacional</strong> como fuente de interpretación de las actividades desarrolladas en el teatro de los acontecimientos.</p>
+
+      <h3>Cuando el resultado muerte involucra a combatientes visibles</h3>
+      <p>Frente a quienes visiblemente tienen las características de combatientes (uniformes, armas de largo alcance), la constatación de los aspectos formales del artículo 221 de la Constitución no reviste mayor dificultad. La investigación corresponde a la <strong>Justicia Penal Militar</strong>.</p>
+
+      <h3>Principios adicionales en caso de duda</h3>
+      <ul>
+        <li><strong>Proporcionalidad:</strong> El daño colateral a civiles no debe ser excesivo respecto a la ventaja militar concreta prevista.</li>
+        <li><strong>Necesidad militar:</strong> El ataque debe ser necesario para lograr el objetivo militar legítimo.</li>
+        <li><strong>Ventaja militar:</strong> Debe existir una ventaja militar concreta y directa que justifique la acción.</li>
+        <li><strong>Distinción:</strong> Obligación permanente de distinguir entre combatientes y civiles antes de atacar.</li>
+      </ul>
+      <div class="bib">Fuente: Sarache Silva, C.A. — pp. 55-57 · Melzer, N. — Guía CICR, 2010, p. 46</div>
+    </div>
+
+    <!-- Panel derecho: quién NO es blanco legítimo + conclusión -->
+    <div class="panel pc">
+      <div class="lbl">Límites del concepto</div>
+      <h2>¿Quién NO Puede ser Considerado Blanco Legítimo?</h2>
+      <div class="div"></div>
+
+      <p>La aplicación de los tres requisitos acumulativos despeja las dudas en situaciones donde la distinción no es evidente. El autor señala un caso paradigmático:</p>
+
+      <div class="req-card" style="margin-top:18px;">
+        <div class="req-num">Caso paradigmático</div>
+        <div class="req-titulo">Participantes en disturbios civiles</div>
+        <div class="req-desc">Las personas que participan en disturbios civiles —caracterizados por altos grados de violencia, cuya finalidad sea expresar la falta de satisfacción ante la carencia de algún servicio básico— <strong>no pueden ser consideradas blancos legítimos</strong>, así su actuación esté dirigida a generar daño a la fuerza militar o policial.</div>
+      </div>
+
+      <div class="cita">
+        <p>En los disturbios civiles, la represión debe hacerse observando la legislación existente en materia de Derechos Humanos y la valoración de los resultados allí presentados debe involucrar la ley penal ordinaria, por ejemplo, acudiendo a las causales de ausencia de responsabilidad (legítima defensa).</p>
+        <div class="fuente">Sarache Silva, C.A. — p. 57</div>
+      </div>
+
+      <h3>¿Por qué no son blancos legítimos en los disturbios?</h3>
+      <p>Porque los participantes en disturbios civiles generalmente no cumplen con el <strong>nexo beligerante</strong>: su acto no está orientado a apoyar a una organización beligerante en detrimento de una fuerza adversaria en un conflicto armado, sino a expresar una reivindicación social.</p>
+
+      <h3>La importancia de incluir estos criterios en los manuales operacionales</h3>
+      <p>El autor concluye que es oportuno y necesario incluir estos criterios en los <strong>manuales operacionales y de conducción de hostilidades</strong>, a fin de que hagan parte activa en el procedimiento militar para la toma de decisiones, cuya naturaleza operacional debe ser fuente de interpretación obligatoria para los operadores judiciales que conozcan de las actuaciones de los miembros de la Fuerza Pública.</p>
+
+      <div class="card">
+        <div class="card-n">Marco de protección adicional</div>
+        <div class="card-t">Personas internacionalmente protegidas</div>
+        <div class="card-row"><span class="tag tag-a">Art. 3o. común · Convenios de Ginebra</span></div>
+        <div class="card-txt">Toda persona que no participe activamente en las hostilidades —incluyendo aquellos que hayan depuesto las armas o estén fuera de combate— goza de protección bajo el Art. 3o. común. Esta protección no se pierde por la sola pertenencia a un grupo armado, sino únicamente durante el período de participación directa activa.</div>
+      </div>
+      <div class="bib">Fuente: Sarache Silva, C.A. — pp. 57 · Art. 3o. común Convenios de Ginebra · Art. 13.3 Protocolo II</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA D — CONCLUSIONES Y SÍNTESIS                      -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>Conclusiones</h2>
+      <div class="div"></div>
+      <p>Sarache Silva · Ministerio de Defensa Nacional</p>
+    </div>
+    <div class="cs-right">
+      <p>Los tres requisitos acumulativos —umbral de daño, causalidad directa y nexo beligerante— permiten determinar cuándo una persona ha perdido su protección como civil y puede ser considerada un blanco legítimo susceptible de ataque. Si alguno de los tres no concurre, la persona no puede ser considerada parte activa de las hostilidades y conserva su protección.</p>
+      <p>Estos criterios son esenciales para los miembros de la Fuerza Pública en el teatro de operaciones y para los operadores judiciales que investigan los resultados de las confrontaciones. Su inclusión en los manuales operacionales garantiza la coherencia entre el derecho operacional y el DIH.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: Los 3 requisitos -->
+    <div class="panel pv">
+      <div class="pbg">R</div>
+      <div class="lbl">Síntesis · Los 3 Requisitos Acumulativos</div>
+      <h2>Guía Práctica para la Toma de Decisiones</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 1 · Umbral de Daño</div>
+        <div class="req-titulo">Probabilidad de efectos adversos</div>
+        <div class="req-desc">El acto debe tener probabilidades de causar efectos adversos sobre las operaciones o capacidad militar de una parte, o causar muerte, heridas o destrucción a personas o bienes protegidos. Abarca desde el control territorial hasta el suministro de información de inteligencia.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 2 · Causalidad Directa</div>
+        <div class="req-titulo">Vínculo causal entre acto y daño</div>
+        <div class="req-desc">Debe existir vínculo causal directo entre el acto y el daño resultante, o la operación coordinada de la que el acto forma parte. El acto debe contribuir eficazmente al esfuerzo principal de la confrontación con proximidad temporal y geográfica.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Requisito 3 · Nexo Beligerante</div>
+        <div class="req-titulo">Propósito de apoyo a una parte en conflicto</div>
+        <div class="req-desc">El propósito específico del acto debe causar directamente el umbral exigido de daño en apoyo de una parte en conflicto y en menoscabo de otra. Sin este propósito beligerante, los dos primeros requisitos son insuficientes.</div>
+      </div>
+      <div class="bib">Fuente: Melzer, N. — Guía CICR, 2010, p. 46 · reproducido en Sarache Silva, C.A. — p. 56</div>
+    </div>
+
+    <!-- Columna 2: Marco normativo -->
+    <div class="panel pc">
+      <div class="lbl">Marco normativo de referencia</div>
+      <h2>Instrumentos Jurídicos Aplicables</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 1</div>
+        <div class="card-t">Artículo 3o. común a los 4 Convenios de Ginebra</div>
+        <div class="card-row"><span class="tag tag-a">CAI y CANI</span></div>
+        <div class="card-txt">Introduce en el DIH la protección para todas las personas que no participen activamente en las hostilidades. La participación directa es la excepción que suspende temporalmente dicha protección.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 2</div>
+        <div class="card-t">Artículo 13.3 · Protocolo Adicional II (1977)</div>
+        <div class="card-row"><span class="tag tag-b">Conflictos no internacionales</span></div>
+        <div class="card-txt">Establece que los civiles pierden su protección solo mientras dure su participación directa en las hostilidades. La pérdida de protección es temporal y condicionada al acto concreto.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 3</div>
+        <div class="card-t">Guía CICR · Nils Melzer (2010)</div>
+        <div class="card-row"><span class="tag tag-a">Doctrina CICR autorizada</span></div>
+        <div class="card-txt">Establece los tres requisitos acumulativos para la participación directa en las hostilidades. El CICR es la organización autorizada para generar doctrina en materia de DIH.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 4</div>
+        <div class="card-t">Corte Constitucional · Sentencia C-291/2007</div>
+        <div class="card-row"><span class="tag tag-b">Derecho interno colombiano</span></div>
+        <div class="card-txt">Define el término "combatientes" en sentido genérico, aplicable al conflicto interno colombiano, como referencia interpretativa para el operador judicial al analizar los resultados de confrontaciones.</div>
+      </div>
+      <div class="bib">Fuente: Sarache Silva, C.A. — pp. 54-57 · Art. 221 Constitución Política de contextos de conflicto armado</div>
+    </div>
+
+    <!-- Columna 3: Quién sí / quién no -->
+    <div class="panel pvm">
+      <div class="pbg">BL</div>
+      <div class="lbl">Síntesis comparativa</div>
+      <h2>Blanco Legítimo vs. Persona Protegida</h2>
+      <div class="div"></div>
+
+      <ul>
+        <li><strong>Combatiente visible</strong> (uniforme, arma de largo alcance): blanco legítimo directo. Investigación corresponde a la Justicia Penal Militar.</li>
+        <li><strong>Miliciano que hostiga de noche</strong> y se camufla de civil durante el día: blanco legítimo si se acreditan los tres requisitos acumulativos durante el período de participación.</li>
+        <li><strong>Transportista de municiones</strong> vestido de civil: causalidad directa y nexo beligerante deben acreditarse frente a una operación concreta y coordinada.</li>
+        <li><strong>Informante de inteligencia</strong>: puede alcanzar el umbral de daño si la información genera la probabilidad de un ataque concreto o este se materializa.</li>
+        <li><strong>Escudo humano voluntario</strong>: puede perder la protección si su presencia es voluntaria y busca impedir la defensa efectiva de una posición.</li>
+        <li><strong>Participante en disturbios civiles</strong>: NO es blanco legítimo aunque genere daño a la fuerza pública. Se aplica la legislación de DDHH y el derecho penal ordinario.</li>
+        <li><strong>Menor reclutado forzosamente</strong>: caso especial — aplicar siempre primero los principios de proporcionalidad, necesidad y ventaja militar antes de cualquier agresión.</li>
+      </ul>
+      <div class="bib">Fuente: Sarache Silva, C.A. — pp. 55-57 · Melzer, N. — Guía CICR, 2010</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Criterios para identificar un "Blanco Legítimo" · DIH</span>
+  <span class="ft">Teniente Sarache Silva · Juez 32 de Instrucción Penal Militar · Ministerio de Defensa Nacional</span>
+  <span class="ft">Melzer / CICR 2010 · Art. 3o. común CG · Protocolo II · C-291/2007</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

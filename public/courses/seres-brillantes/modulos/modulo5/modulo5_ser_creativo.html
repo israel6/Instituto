@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 MÓDULO 5: SER CREATIVO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#EC4899;--morado:#8B5CF6;--lila:#A78BFA;--azul:#2563EB;--verde:#10B981;--amarillo:#FBBF24;--naranja:#F97316;--bg:#FDF4FF;--texto:#1E293B;--gris:#64748B;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:.35}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 35%,#EC4899 65%,#F97316 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FCD34D,#EC4899);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#7C3AED,#EC4899)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.purple{background:#F5F3FF;border-left:5px solid #8B5CF6}
+.hbox.pink{background:#FDF2F8;border-left:5px solid #EC4899}
+.hbox.green{background:#ECFDF5;border-left:5px solid #10B981}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #2563EB}
+.hbox.yellow{background:#FFFBEB;border-left:5px solid #FBBF24}
+.hbox.orange{background:#FFF7ED;border-left:5px solid #F97316}
+/* CREATIVE TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.tool-card{border-radius:20px;padding:22px 18px;text-align:center;transition:all 0.3s;box-shadow:0 6px 20px rgba(0,0,0,0.1);cursor:pointer}
+.tool-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 15px 35px rgba(0,0,0,0.18)}
+.tool-emoji{font-size:3rem;display:block;margin-bottom:10px;animation:sb 3s ease-in-out infinite}
+.tool-name{font-family:'Fredoka One',cursive;font-size:1rem;color:white;margin-bottom:5px}
+.tool-desc{font-size:11px;color:rgba(255,255,255,0.9);line-height:1.4}
+/* BRAINSTORM */
+.brainstorm-area{border:3px dashed #A78BFA;border-radius:20px;padding:25px;margin:20px 0;background:#F5F3FF}
+.idea-input-wrap{display:flex;gap:10px;margin-bottom:15px}
+.idea-input{flex:1;padding:12px 16px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;outline:none}
+.idea-input:focus{border-color:#8B5CF6}
+.idea-btn{padding:12px 20px;border-radius:12px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.ideas-list{display:flex;flex-wrap:wrap;gap:8px}
+.idea-tag{background:white;border:2px solid #A78BFA;border-radius:50px;padding:6px 14px;font-size:12px;font-weight:700;color:#7C3AED;animation:rv 0.3s ease}
+/* DESIGN THINKING */
+.dt-steps{display:grid;gap:12px;margin:20px 0}
+.dt-step{border-radius:16px;padding:18px 20px;display:flex;gap:15px;align-items:flex-start;cursor:pointer;transition:all 0.3s}
+.dt-step:hover{transform:translateX(5px)}
+.dt-num{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:1.2rem;color:white;flex-shrink:0}
+.dt-content{flex:1}
+.dt-title{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:4px}
+.dt-desc{font-size:13px;line-height:1.6;color:var(--gris)}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#7C3AED,#EC4899);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC;border-color:#CBD5E1}
+.opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#065F46}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.3s}
+.q-next:hover{transform:scale(1.03)}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center;animation:rv 0.5s ease}
+.q-result.show{display:block}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#7C3AED}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F8FAFC;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #7C3AED}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#7C3AED;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+.img-card{border-radius:16px;overflow:hidden;margin:15px 0;box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.img-card img{width:100%;height:200px;object-fit:cover;display:block}
+.img-caption{background:#F5F3FF;padding:10px 15px;font-size:12px;color:var(--gris);font-weight:600;font-style:italic}
+/* CANVAS CREATIVO */
+.mini-canvas-wrap{text-align:center;margin:20px 0}
+#miniCanvas{border:3px solid #A78BFA;border-radius:16px;cursor:crosshair;touch-action:none;background:white}
+.canvas-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:15px}
+.c-color{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all 0.2s}
+.c-color.active{border-color:#1E293B;transform:scale(1.2)}
+.c-btn{padding:8px 16px;border-radius:20px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.2s}
+.c-btn:hover{background:#F5F3FF;border-color:#A78BFA}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">🎨</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">✨</span>
+    <span class="hfloat" style="bottom:20%;left:10%;animation-delay:2s">💡</span>
+    <span class="hfloat" style="top:40%;right:5%;animation-delay:0.5s">🌈</span>
+    <span class="hfloat" style="bottom:10%;right:15%;animation-delay:1.5s">🖌️</span>
+  </div>
+  <div class="mod-pill">📚 SERES BRILLANTES · MÓDULO 5 DE 12</div>
+  <span class="hero-emoji">🎨</span>
+  <h1>SER CREATIVO</h1>
+  <p class="hero-sub">Despierta tu imaginación, aprende a pensar diferente e innova para resolver los desafíos del mundo</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">📖 6 secciones</div>
+    <div class="stat-pill">🎮 Canvas interactivo</div>
+    <div class="stat-pill">🏆 Quiz final</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="heroProgress" style="width:0%"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FDF4FF"/></svg>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-sec="s51" onclick="showSec('s51',this)">🎨 ¿Qué es Creatividad?</button>
+    <button class="nav-tab" data-sec="s52" onclick="showSec('s52',this)">🧠 Design Thinking</button>
+    <button class="nav-tab" data-sec="s53" onclick="showSec('s53',this)">💡 Lluvia de Ideas</button>
+    <button class="nav-tab" data-sec="s54" onclick="showSec('s54',this)">🖌️ Mi Canvas</button>
+    <button class="nav-tab" data-sec="s55" onclick="showSec('s55',this)">🌍 Creativos del Mundo</button>
+    <button class="nav-tab" data-sec="s56" onclick="showSec('s56',this)">🚀 Mi Proyecto</button>
+    <button class="nav-tab" data-sec="quiz" onclick="showSec('quiz',this)">🏆 Quiz</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="section active" id="s51">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🎨</div><div><div class="sec-title">¿Qué es la Creatividad?</div></div></div>
+  <p class="sec-desc">La creatividad no es solo para artistas. Es la capacidad de ver conexiones que otros no ven y generar soluciones nuevas. ¡Todos somos creativos!</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#7C3AED;margin-bottom:15px">🌟 La Neurociencia de la Creatividad</h3>
+    <div class="img-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Gatto_europeo4.jpg/640px-Gatto_europeo4.jpg" alt="Pensamiento creativo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Pencil_sketch_of_a_bird_in_a_cage.jpg/640px-Pencil_sketch_of_a_bird_in_a_cage.jpg';this.onerror=null">
+      <div class="img-caption">📸 La creatividad surge cuando conectamos ideas aparentemente separadas</div>
+    </div>
+    <p style="font-size:14px;color:var(--gris);line-height:1.7;margin-bottom:15px">Según Mihaly Csikszentmihalyi (1996), la creatividad es el proceso mediante el cual una persona o grupo genera ideas que son originales <em>y</em> valiosas. No basta ser raro — la creatividad necesita utilidad.</p>
+    <div class="hbox purple"><div class="hbox-icon">🧠</div><div class="hbox-text"><strong>¡Dato científico!</strong> Tu cerebro tiene tres redes creativas: la Red de Modo Predeterminado (soñar despierto), la Red de Control Ejecutivo (evaluar ideas) y la Red de Relevancia (detectar oportunidades). ¡Las tres trabajan juntas cuando creas! (Beaty et al., 2016)</div></div>
+    <div class="tools-grid">
+      <div class="tool-card" style="background:linear-gradient(135deg,#4C1D95,#7C3AED)"><span class="tool-emoji">💡</span><div class="tool-name">Fluidez</div><div class="tool-desc">Generar muchas ideas en poco tiempo</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#BE185D,#EC4899)"><span class="tool-emoji">🌈</span><div class="tool-name">Flexibilidad</div><div class="tool-desc">Cambiar de perspectiva y categoría</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#EA580C,#F59E0B)"><span class="tool-emoji">⭐</span><div class="tool-name">Originalidad</div><div class="tool-desc">Ideas únicas y poco comunes</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#065F46,#10B981)"><span class="tool-emoji">🔍</span><div class="tool-name">Elaboración</div><div class="tool-desc">Desarrollar y perfeccionar las ideas</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#7C3AED;margin-bottom:12px">🚫 El Mayor Enemigo de la Creatividad</h3>
+    <div class="hbox pink"><div class="hbox-icon">😨</div><div class="hbox-text"><strong>El miedo al error</strong> es el principal bloqueo creativo. Sir Ken Robinson (2006) en su famosa charla TED afirmó que "los sistemas educativos matan la creatividad porque castigan el error". ¡Los errores son el camino al descubrimiento!</div></div>
+    <div class="hbox green"><div class="hbox-icon">💡</div><div class="hbox-text"><strong>Thomas Edison</strong> dijo: "No fracasé 1,000 veces. Encontré 1,000 maneras de cómo no hacer una bombilla." Cada intento es aprendizaje.</div></div>
+  </div>
+  <div class="btn-nav"><a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a><button class="btn-next" onclick="showSec('s52',document.querySelector('[data-sec=s52]'))">Design Thinking ➡️</button></div>
+  <div class="biblio"><h4>📚 Bibliografía</h4><p>• Csikszentmihalyi, M. (1996). <em>Creativity: Flow and the Psychology of Discovery and Invention</em>. Nueva York: Harper Collins.</p><p>• Beaty, R. et al. (2016). Creative Cognition and Brain Network Dynamics. <em>Trends in Cognitive Sciences</em>, 20(2), 87-95.</p><p>• Robinson, K. (2006). <em>Do Schools Kill Creativity?</em> TED Talk. www.ted.com</p></div>
+</div>
+
+<div class="section" id="s52">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🧠</div><div><div class="sec-title">Design Thinking</div></div></div>
+  <p class="sec-desc">El Design Thinking es el método creativo que usan empresas como Apple, Google y IDEO para innovar. ¡Aprende a usarlo!</p>
+  <div class="card">
+    <div class="dt-steps">
+      <div class="dt-step" style="background:#EFF6FF"><div class="dt-num" style="background:#2563EB">1</div><div class="dt-content"><div class="dt-title" style="color:#2563EB">🔍 EMPATIZAR</div><div class="dt-desc">Ponte en los zapatos de las personas afectadas. Observa, escucha y pregunta sin juzgar. ¿Cuál es el problema real que viven?</div></div></div>
+      <div class="dt-step" style="background:#F5F3FF"><div class="dt-num" style="background:#7C3AED">2</div><div class="dt-content"><div class="dt-title" style="color:#7C3AED">📝 DEFINIR</div><div class="dt-desc">Resume el problema real en una frase: "¿Cómo podríamos...?" Esta pregunta abre la imaginación. Ej: "¿Cómo podríamos hacer el patio de recreo más inclusivo?"</div></div></div>
+      <div class="dt-step" style="background:#FDF2F8"><div class="dt-num" style="background:#EC4899">3</div><div class="dt-content"><div class="dt-title" style="color:#EC4899">💡 IDEAR</div><div class="dt-desc">Genera la mayor cantidad de ideas posibles sin filtros. ¡No hay ideas malas en esta etapa! Usa brainstorming, mapas mentales y conexiones locas.</div></div></div>
+      <div class="dt-step" style="background:#FFF7ED"><div class="dt-num" style="background:#F97316">4</div><div class="dt-content"><div class="dt-title" style="color:#F97316">🛠️ PROTOTIPAR</div><div class="dt-desc">Crea una versión sencilla de tu solución. Puede ser un dibujo, una maqueta, un escenario actuado. ¡Lo imperfecto está bien, lo importante es probar!</div></div></div>
+      <div class="dt-step" style="background:#ECFDF5"><div class="dt-num" style="background:#10B981">5</div><div class="dt-content"><div class="dt-title" style="color:#10B981">🧪 EVALUAR</div><div class="dt-desc">Prueba tu prototipo con personas reales. Recibe retroalimentación con mente abierta. Cada crítica es un regalo para mejorar.</div></div></div>
+    </div>
+    <div class="hbox purple"><div class="hbox-icon">🏫</div><div class="hbox-text"><strong>El Design Thinking en las escuelas:</strong> Países como Finlandia, Singapur y Corea del Sur han integrado el Design Thinking en sus currículos nacionales como herramienta clave para el siglo XXI. (IDEO, 2012; OCDE, 2019)</div></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s51',document.querySelector('[data-sec=s51]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s53',document.querySelector('[data-sec=s53]'))">Lluvia de Ideas ➡️</button></div>
+</div>
+
+<div class="section" id="s53">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">💡</div><div><div class="sec-title">Lluvia de Ideas Creativa</div></div></div>
+  <p class="sec-desc">Practica el brainstorming: escribe todas las ideas que se te ocurran sobre un tema. ¡No hay límites!</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#7C3AED;margin-bottom:15px">🧩 Tu Espacio de Ideas</h3>
+    <p style="font-size:14px;color:var(--gris);margin-bottom:15px">Tema: <strong style="color:#7C3AED">¿Cómo hacer tu escuela más sostenible?</strong> (Cambia el tema que quieras)</p>
+    <div class="brainstorm-area">
+      <div class="idea-input-wrap">
+        <input class="idea-input" id="ideaIn" placeholder="Escribe una idea..." onkeypress="if(event.key==='Enter')addIdea()">
+        <button class="idea-btn" onclick="addIdea()">+ Agregar</button>
+      </div>
+      <div class="ideas-list" id="ideasList"></div>
+    </div>
+    <div id="brainstormStats" style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.1rem;color:#7C3AED;margin-top:15px"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#7C3AED;margin-bottom:12px">🎯 Reglas del Brainstorming Efectivo</h3>
+    <div class="hbox purple"><div class="hbox-icon">🚀</div><div class="hbox-text"><strong>Regla 1 — Cantidad antes que calidad:</strong> Alex Osborn (1953), creador del brainstorming, demostró que la evaluación prematura destruye la creatividad. ¡Primero generas, luego filtras!</div></div>
+    <div class="hbox pink"><div class="hbox-icon">🤝</div><div class="hbox-text"><strong>Regla 2 — Construye sobre las ideas de otros:</strong> Di "¡Sí, y...!" en lugar de "No, pero...". Así las ideas crecen como bola de nieve.</div></div>
+    <div class="hbox green"><div class="hbox-icon">🌈</div><div class="hbox-text"><strong>Regla 3 — Busca ideas locas:</strong> Las ideas más absurdas a veces llevan a las soluciones más brillantes. ¡No censures la imaginación!</div></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s52',document.querySelector('[data-sec=s52]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s54',document.querySelector('[data-sec=s54]'))">Mi Canvas ➡️</button></div>
+</div>
+
+<div class="section" id="s54">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🖌️</div><div><div class="sec-title">Mi Canvas Creativo</div></div></div>
+  <p class="sec-desc">¡Dibuja libremente! El arte es una forma de expresión y pensamiento. Usa el lienzo para explorar tu creatividad.</p>
+  <div class="card">
+    <div class="mini-canvas-wrap">
+      <div class="canvas-tools">
+        <div class="c-color active" style="background:#EC4899" onclick="setColor('#EC4899',this)"></div>
+        <div class="c-color" style="background:#7C3AED" onclick="setColor('#7C3AED',this)"></div>
+        <div class="c-color" style="background:#2563EB" onclick="setColor('#2563EB',this)"></div>
+        <div class="c-color" style="background:#10B981" onclick="setColor('#10B981',this)"></div>
+        <div class="c-color" style="background:#F59E0B" onclick="setColor('#F59E0B',this)"></div>
+        <div class="c-color" style="background:#EF4444" onclick="setColor('#EF4444',this)"></div>
+        <div class="c-color" style="background:#1E293B" onclick="setColor('#1E293B',this)"></div>
+        <button class="c-btn" onclick="clearCanvas()">🗑️ Limpiar</button>
+        <button class="c-btn" onclick="downloadCanvas()">💾 Guardar</button>
+      </div>
+      <canvas id="miniCanvas" width="700" height="320" style="max-width:100%;height:auto"></canvas>
+    </div>
+    <div class="hbox purple" style="margin-top:15px"><div class="hbox-icon">🎨</div><div class="hbox-text">El arte visual activa las mismas redes cerebrales que el pensamiento creativo. Dibujar sin reglas entrena la capacidad de explorar libremente. (Malchiodi, 2011, <em>Handbook of Art Therapy</em>)</div></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s53',document.querySelector('[data-sec=s53]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s55',document.querySelector('[data-sec=s55]'))">Creativos del Mundo ➡️</button></div>
+</div>
+
+<div class="section" id="s55">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🌍</div><div><div class="sec-title">Mentes Creativas que Cambiaron el Mundo</div></div></div>
+  <p class="sec-desc">Estos jóvenes usaron su creatividad para transformar la realidad.</p>
+  <div class="card">
+    <div class="tools-grid">
+      <div class="tool-card" style="background:linear-gradient(135deg,#1E40AF,#7C3AED)"><span class="tool-emoji">💻</span><div class="tool-name">Mark Zuckerberg</div><div class="tool-desc">Creó Facebook a los 19 años desde su dormitorio universitario</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#065F46,#10B981)"><span class="tool-emoji">🤖</span><div class="tool-name">Param Jaggi</div><div class="tool-desc">A los 14 años inventó un dispositivo para convertir emisiones de CO2 en biocombustible</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#7C3AED,#EC4899)"><span class="tool-emoji">🎵</span><div class="tool-name">Billie Eilish</div><div class="tool-desc">Grabó su primer álbum a los 17 años en su cuarto y ganó 5 Grammys</div></div>
+      <div class="tool-card" style="background:linear-gradient(135deg,#EA580C,#F59E0B)"><span class="tool-emoji">🔬</span><div class="tool-name">Ann Makosinski</div><div class="tool-desc">A los 15 años inventó una linterna que funciona con el calor de la mano</div></div>
+    </div>
+    <div class="hbox purple"><div class="hbox-icon">🌎</div><div class="hbox-text"><strong>Creatividad en América Latina:</strong> La región ha producido genios creativos como Gabriel García Márquez (Literatura), Frida Kahlo (Arte) y más recientemente emprendedores como los fundadores de Rappi (Colombia), que a los 20 años revolucionaron la logística latinoamericana.</div></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s54',document.querySelector('[data-sec=s54]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s56',document.querySelector('[data-sec=s56]'))">Mi Proyecto ➡️</button></div>
+</div>
+
+<div class="section" id="s56">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🚀</div><div><div class="sec-title">Mi Proyecto Creativo</div></div></div>
+  <p class="sec-desc">Aplica el Design Thinking para crear tu primer proyecto de innovación.</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#7C3AED;margin-bottom:15px">📝 Mi Desafío Creativo</h3>
+    <div style="display:grid;gap:12px">
+      <div><label style="font-size:13px;font-weight:800;color:#7C3AED;display:block;margin-bottom:6px">🔍 Problema que quiero resolver:</label><textarea id="creProb" placeholder="Ej: Muchos compañeros no saben manejar el estrés de los exámenes..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;resize:none;height:80px;outline:none"></textarea></div>
+      <div><label style="font-size:13px;font-weight:800;color:#7C3AED;display:block;margin-bottom:6px">💡 Mi idea creativa de solución:</label><textarea id="creSol" placeholder="Ej: Crear un club de meditación y técnicas de relajación antes de los exámenes..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;resize:none;height:80px;outline:none"></textarea></div>
+      <div><label style="font-size:13px;font-weight:800;color:#7C3AED;display:block;margin-bottom:6px">🛠️ ¿Cómo lo prototipo esta semana?</label><input id="creProto" placeholder="Ej: Hago una sesión de prueba con 5 amigos..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;outline:none"></div>
+      <button onclick="saveCreProject()" style="width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">🎨 Guardar mi Proyecto Creativo</button>
+    </div>
+    <div id="creResult" style="display:none;margin-top:15px;padding:15px;border-radius:14px;background:#ECFDF5;border:2px solid #10B981;font-weight:700;font-size:14px;text-align:center"></div>
+    <div class="biblio"><h4>📚 Bibliografía</h4><p>• Osborn, A.F. (1953). <em>Applied Imagination</em>. Nueva York: Scribner's.</p><p>• IDEO (2012). <em>Design Thinking for Educators</em>. IDEO LLC.</p><p>• OCDE (2019). <em>Creative Problem Solving: Students' Skills in Tackling Real-Life Problems</em>. PISA, OECD Publishing.</p><p>• Malchiodi, C. (2011). <em>Handbook of Art Therapy</em>, 2nd ed. Nueva York: Guilford Press.</p></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s55',document.querySelector('[data-sec=s55]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('quiz',document.querySelector('[data-sec=quiz]'))">🏆 ¡Al Quiz! ➡️</button></div>
+</div>
+
+<div class="section" id="quiz">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">🏆</div><div><div class="sec-title">Quiz: ¿Eres un Creativo Brillante?</div></div></div>
+  <p class="sec-desc">5 preguntas sobre creatividad e innovación. ¡Demuestra lo que aprendiste!</p>
+  <div class="q-wrap" id="qBody">
+    <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+    <div class="q-progress"><div class="q-fill" id="qFill" style="width:20%"></div></div>
+    <span class="q-emoji-big" id="qEmoji"></span>
+    <div class="q-text" id="qText"></div>
+    <div class="q-opts" id="qOpts"></div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()"></button>
+  </div>
+  <div class="q-result" id="qRes">
+    <span class="r-emoji" id="rEmoji"></span>
+    <div class="r-score" id="rScore"></div>
+    <span class="r-stars" id="rStars"></span>
+    <div class="r-msg" id="rMsg"></div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>
+    <br><br>
+    <a href="../dashboard/dashboard.html" style="display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(135deg,#1E40AF,#7C3AED);color:white;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+// PARTÍCULAS
+const emojis=['🎨','✨','💡','🌈','🖌️','⭐','🎭','🌟'];
+const pWrap=document.getElementById('particles');
+for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.textContent=emojis[Math.floor(Math.random()*emojis.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;pWrap.appendChild(p);}
+
+let visitedSections=new Set(['s51']);
+function showSec(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  visitedSections.add(id);updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProgress(){
+  const pct=Math.round(visitedSections.size/7*100);
+  document.getElementById('heroProgress').style.width=pct+'%';
+  localStorage.setItem('module5_progress',pct);
+}
+
+// IDEAS
+const ideas=[];
+function addIdea(){
+  const inp=document.getElementById('ideaIn');const val=inp.value.trim();if(!val)return;
+  ideas.push(val);inp.value='';
+  document.getElementById('ideasList').innerHTML=ideas.map(i=>`<div class="idea-tag">💡 ${i}</div>`).join('');
+  document.getElementById('brainstormStats').textContent=ideas.length>=10?`🌟 ¡${ideas.length} ideas! ¡Eres un genio del brainstorming!`:ideas.length>=5?`✨ ${ideas.length} ideas — ¡Sigue generando!`:`💡 ${ideas.length} idea(s) — ¡No pares!`;
+  launchConfetti();
+}
+
+// CANVAS
+const canvas=document.getElementById('miniCanvas');const ctx=canvas.getContext('2d');
+let painting=false,color='#EC4899',lineWidth=5;
+canvas.addEventListener('mousedown',e=>{painting=true;ctx.beginPath();ctx.moveTo(e.offsetX,e.offsetY)});
+canvas.addEventListener('mousemove',e=>{if(!painting)return;ctx.lineWidth=lineWidth;ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke()});
+canvas.addEventListener('mouseup',()=>painting=false);
+canvas.addEventListener('mouseleave',()=>painting=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();painting=true;const r=canvas.getBoundingClientRect();const t=e.touches[0];ctx.beginPath();ctx.moveTo(t.clientX-r.left,t.clientY-r.top)},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!painting)return;const r=canvas.getBoundingClientRect();const t=e.touches[0];ctx.lineWidth=lineWidth;ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineTo(t.clientX-r.left,t.clientY-r.top);ctx.stroke()},{passive:false});
+canvas.addEventListener('touchend',()=>painting=false);
+function setColor(c,el){color=c;document.querySelectorAll('.c-color').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function downloadCanvas(){const a=document.createElement('a');a.download='mi-arte-creativo.png';a.href=canvas.toDataURL();a.click();}
+
+// PROYECTO
+function saveCreProject(){
+  const p=document.getElementById('creProb').value.trim();const res=document.getElementById('creResult');
+  if(!p){res.style.display='block';res.style.background='#FEF2F2';res.style.borderColor='#EF4444';res.innerHTML='⚠️ ¡Describe el problema que quieres resolver!';return;}
+  res.style.display='block';res.style.background='#ECFDF5';res.style.borderColor='#10B981';res.innerHTML='🎨 ¡Proyecto Creativo guardado! Tu innovación puede cambiar el mundo. ¡La creatividad comienza con una idea y un primer paso!';launchConfetti();
+}
+
+// QUIZ
+const Qs=[
+  {e:'🎨',q:'¿Quién definió la creatividad como un proceso que genera ideas originales Y valiosas?',opts:['Albert Einstein','Mihaly Csikszentmihalyi','Alex Osborn','Sir Ken Robinson'],c:1,ok:'¡Correcto! Csikszentmihalyi (1996) en su libro "Creativity" definió que la idea debe ser original Y útil para ser verdaderamente creativa.',no:'Mihaly Csikszentmihalyi (1996) estableció que la creatividad necesita dos cualidades: originalidad Y utilidad.'},
+  {e:'💡',q:'¿Cuántas redes cerebrales intervienen en el pensamiento creativo según Beaty et al. (2016)?',opts:['1 red','2 redes','3 redes','5 redes'],c:2,ok:'¡Exacto! Las 3 redes son: Red de Modo Predeterminado, Red de Control Ejecutivo y Red de Relevancia. ¡Trabajan juntas!',no:'Son 3 redes: Modo Predeterminado (soñar), Control Ejecutivo (evaluar) y Relevancia (detectar oportunidades).'},
+  {e:'🧠',q:'¿Cuál es la primera etapa del Design Thinking?',opts:['Prototipar','Idear','Empatizar','Evaluar'],c:2,ok:'¡Muy bien! Empatizar es el primer paso — entender profundamente a las personas afectadas antes de proponer soluciones.',no:'La primera etapa es EMPATIZAR: entender las necesidades reales de las personas antes de proponer cualquier solución.'},
+  {e:'🚀',q:'¿Cuántos años tenía Ann Makosinski cuando inventó su linterna con calor corporal?',opts:['12 años','15 años','18 años','20 años'],c:1,ok:'¡Correcto! Ann Makosinski tenía 15 años cuando ganó el Google Science Fair con su linterna que funciona con el calor de la mano.',no:'Ann Makosinski tenía 15 años cuando inventó su revolucionaria linterna que funciona con el calor corporal.'},
+  {e:'🌈',q:'¿Qué afirmó Sir Ken Robinson sobre la educación y la creatividad?',opts:['La educación fomenta la creatividad','Los sistemas educativos matan la creatividad','La creatividad no se puede enseñar','Solo los artistas son creativos'],c:1,ok:'¡Perfecto! Robinson (2006) en su famosa charla TED argumentó que los sistemas educativos "matan la creatividad" al castigar el error.',no:'Robinson (2006) dijo que los sistemas educativos "matan la creatividad" porque castigan el error. ¡Su charla TED es la más vista de la historia!'},
+];
+let qIdx=0,qScore=0,qAnswered=false;
+function renderQ(){const q=Qs[qIdx];document.getElementById('qNum').textContent=`Pregunta ${qIdx+1} de 5`;document.getElementById('qFill').style.width=((qIdx+1)/5*100)+'%';document.getElementById('qEmoji').textContent=q.e;document.getElementById('qText').textContent=q.q;const lets=['A','B','C','D'];document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="pickOpt(${i})" id="opt${i}"><div class="opt-let">${lets[i]}</div>${o}</button>`).join('');document.getElementById('qFb').className='q-fb';document.getElementById('qFb').textContent='';document.getElementById('qNext').className='q-next';qAnswered=false;}
+function pickOpt(i){if(qAnswered)return;qAnswered=true;const q=Qs[qIdx];document.querySelectorAll('.opt').forEach(b=>b.disabled=true);const fb=document.getElementById('qFb');const next=document.getElementById('qNext');if(i===q.c){qScore++;document.getElementById('opt'+i).classList.add('correct');fb.textContent='✅ '+q.ok;fb.className='q-fb show c';launchConfetti();}else{document.getElementById('opt'+i).classList.add('wrong');document.getElementById('opt'+q.c).classList.add('correct');fb.textContent='❌ '+q.no;fb.className='q-fb show w';}next.textContent=qIdx<4?'Siguiente pregunta →':'¡Ver mi resultado! 🏆';next.className='q-next show';}
+function nextQ(){qIdx++;if(qIdx>=5)showResult();else renderQ();}
+function showResult(){document.getElementById('qBody').style.display='none';const res=document.getElementById('qRes');res.classList.add('show');const em=['😢','🤔','😊','🌟','🏆','🏆'];const msg=['¡No te rindas!','¡Repasa y vuelve!','¡Buen trabajo!','¡Excelente!','¡PERFECTO! ¡Eres un CREATIVO BRILLANTE! 🎨'];const stars=['☆','⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐','⭐⭐⭐⭐⭐'];document.getElementById('rEmoji').textContent=em[qScore];document.getElementById('rScore').textContent=`${qScore}/5`;document.getElementById('rStars').textContent=stars[qScore];document.getElementById('rMsg').textContent=msg[Math.min(qScore,4)];if(qScore>=4){launchConfetti();localStorage.setItem('module5_quiz_done','true');}localStorage.setItem('module5_progress','100');}
+function retryQ(){qIdx=0;qScore=0;document.getElementById('qBody').style.display='block';document.getElementById('qRes').className='q-result';renderQ();}
+function launchConfetti(){const colors=['#EC4899','#7C3AED','#2563EB','#10B981','#F59E0B','#F97316'];for(let i=0;i<25;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+renderQ();
+const prog=parseInt(localStorage.getItem('module5_progress')||0);
+document.getElementById('heroProgress').style.width=prog+'%';
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+.exam-modal {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+  max-height: 90vh;
+  margin: 2rem auto;
+}
+
+.exam-questions {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.exam-question-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.exam-question-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.options-list label {
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.options-list label:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: var(--color-primary);
+}
+

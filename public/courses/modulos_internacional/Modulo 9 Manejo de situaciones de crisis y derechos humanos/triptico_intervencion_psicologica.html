@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Intervención Psicológica en Emergencias · Becerra · CPB</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5); color:#c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 130px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.9); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: #c9a84c; }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: #c9a84c; white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .fase-badge {
+    display: inline-block; font-family: 'Oswald', sans-serif; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px;
+    background: var(--dorado); color: var(--negro); margin-bottom: 6px;
+  }
+  .p-crema .fase-badge { background: var(--verde-oscuro); color: var(--crema); }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🧠</div>
+  <div class="header-text">
+    <h1>Protocolo de Intervención Psicológica en Emergencias Humanitarias</h1>
+    <p>CIDDHH · Lectura 3 · Alejandro Becerra · Colegio de Psicólogos del Estado Barinas · 2019</p>
+  </div>
+  <div class="header-badge">Lectura 3</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Crisis y Emergencia</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Roles y Equipo</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Técnicas de Intervención</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Riesgo y Autocuidado</button>
+</div>
+
+<!-- ═══════════════════ 1 · PORTADA ═══════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 3 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Protocolo de Intervención Psicológica para Emergencias Humanitarias
+        <em>Alejandro Becerra · Colegio de Psicólogos del Estado Barinas · países en crisis humanitaria · 2019</em>
+      </div>
+      <p class="portada-desc">
+        Ante situaciones de desastre, catástrofe o emergencia humanitaria, la respuesta psicológica organizada
+        marca la diferencia entre una recuperación posible y el trauma prolongado. Este protocolo define con
+        precisión los roles del equipo interventor, las estrategias de contacto y estabilización emocional,
+        el manejo del estrés agudo, el coraje y las conductas de riesgo, así como el cuidado indispensable
+        del propio interventor. Basado en el modelo cognitivo-conductual y en la evidencia científica sobre
+        intervención en crisis, ofrece una guía estructurada y adaptable para actuar con eficacia y ética
+        en los momentos más críticos de una emergencia.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Intervención en Crisis</span>
+        <span class="chip">Primeros Auxilios Psicológicos</span>
+        <span class="chip">Emergencias Humanitarias</span>
+        <span class="chip">Salud Mental</span>
+        <span class="chip">Estrés Postraumático</span>
+        <span class="chip">Conducta Suicida</span>
+        <span class="chip">Autocuidado del Interventor</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 3</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Estructura del protocolo</div>
+      <h2>¿Qué aborda este Protocolo?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Marco conceptual:</strong> definición de emergencia, catástrofe y desastre desde la perspectiva de la salud mental y la psicología de emergencias.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body"><strong>Estructura de equipos:</strong> tres perfiles esenciales — coordinador, responsable técnico e interventor de apoyo psicológico — con funciones claramente delimitadas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛠️</span>
+        <p class="tl-body"><strong>Estrategias de intervención:</strong> contacto y acercamiento, estabilización emocional, técnica de enraizamiento, manejo del coraje y del estrés agudo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Situaciones de alto riesgo:</strong> valoración e intervención ante conductas autolesivas, parasuicidas y suicidas con factores de riesgo específicos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Cuidado del interventor:</strong> técnicas de desmovilización y debriefing grupal para prevenir el estrés vicario y las secuelas psicológicas en el equipo.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Portada · Intervención Psicológica en Emergencias</span>
+    <span><span class="pie-dot"></span>Primeros Auxilios Psicológicos · Intervención en Crisis · OMS · Becerra 2019</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 2 · CRISIS Y EMERGENCIA ═══════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Marco conceptual</div>
+      <h2>Emergencia, Catástrofe y Desastre</h2>
+      <div class="divider"></div>
+      <p>La psicología de emergencias distingue tres escenarios con implicaciones muy diferentes para la intervención. Una <strong>emergencia</strong> se resuelve con recursos locales y provoca perturbación psicosocial tratable. Una <strong>catástrofe</strong>, según Losada Fernández, es un hecho inesperado y urgente que genera duelos individuales y colectivos, afectando la integridad psicológica tanto de las víctimas como de los profesionales que intervienen.</p>
+      <p>El <strong>desastre</strong> va más allá: altera cuantitativamente todos los sistemas estructurales de la sociedad. Ocurre de manera inmediata, inesperada e incontrolada, implica pérdida o amenaza de vida, destruye el sentido de comunidad y genera secuelas psicológicas negativas a largo plazo en quienes sobreviven.</p>
+
+      <div class="card-item">
+        <h4>Psicología en emergencias y desastres</h4>
+        <p>Es una rama especializada orientada al estudio de las reacciones de individuos y grupos antes, durante y después de un desastre. Su objetivo es implementar estrategias de intervención psicosocial para prevenir, optimizar la alerta y reducir respuestas disfuncionales, favoreciendo la rehabilitación posterior.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Factores que modulan la reacción:</strong> naturaleza y gravedad del evento, historia de traumas previos, apoyo social disponible, salud física y mental, cultura, tradiciones y edad de la persona afectada.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">El estado de crisis</div>
+      <h2>Elementos y Fases de una Crisis Psicológica</h2>
+      <div class="divider"></div>
+      <p>El estado crítico no aparece de forma instantánea. Se construye a través de cuatro elementos que se encadenan: un <strong>evento peligroso</strong> que rompe la estabilidad habitual, un <strong>estado vulnerable</strong> en el que la persona responde según su percepción subjetiva del riesgo, un <strong>factor precipitante</strong> que convierte la vulnerabilidad en desequilibrio activo, y finalmente el <strong>estado de crisis activa</strong>, que puede durar entre cuatro y seis semanas.</p>
+
+      <h3>Las cinco fases de la crisis</h3>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><span class="fase-badge">Evento precipitante</span><br>El suceso es percibido como amenazante. Respuestas de shock, negación o parálisis emocional.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><span class="fase-badge">Respuesta desorganizada</span><br>Comportamientos caóticos que van de la aflicción a la angustia profunda, como intento de reconstruir significado.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><span class="fase-badge">Explosión</span><br>Pérdida de control sobre emociones, pensamientos y conductas. Pueden aparecer actos inapropiados o destructivos.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><span class="fase-badge">Estabilización</span><br>Inicio de aceptación, pero con vulnerabilidad a recaídas ante estímulos que rememoran el evento.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body"><span class="fase-badge">Adaptación</span><br>Conciliación entre el evento y la realidad actual. La persona recupera el control y se orienta hacia el futuro.</span>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Objetivos de la intervención</div>
+      <h2>¿Para Qué Interviene el Psicólogo en Crisis?</h2>
+      <div class="divider"></div>
+      <p>La intervención en crisis tiene dos modalidades. Los <strong>primeros auxilios emocionales</strong>, aplicados de forma inmediata por personal no especializado, buscan restaurar el equilibrio psicosocial básico. La <strong>intervención profesional especializada</strong> profundiza el proceso con estrategias terapéuticas estructuradas.</p>
+
+      <h3>Objetivos centrales</h3>
+      <ul>
+        <li>Detener la descompensación psicológica aguda y aliviar el sufrimiento inmediato</li>
+        <li>Restaurar un funcionamiento cognitivo, afectivo y conductual mínimo</li>
+        <li>Estabilizar al individuo y protegerlo de estrés adicional</li>
+        <li>Prevenir o mitigar el impacto del estrés postraumático a largo plazo</li>
+        <li>Readaptar a la persona a sus nuevas condiciones de vida lo antes posible</li>
+        <li>Facilitar la derivación a atención profesional a mediano o largo plazo cuando sea necesario</li>
+        <li>Iniciar nuevas formas de percibir, pensar y sentir frente al evento</li>
+      </ul>
+
+      <div class="quote-block">
+        <p>"La intervención en crisis facilita la elaboración del duelo ante la pérdida material o de un ser querido, orientándose hacia la expresión de los sentimientos y experiencias internas."</p>
+        <p class="quote-attr">— Gómez del Campo, 1994</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema I · Crisis, Emergencia y Desastre</span>
+    <span><span class="pie-dot"></span>Estrada 2014 · OMS 2012 · Gómez del Campo 1994 · Cinco Fases de la Crisis</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 3 · ROLES Y EQUIPO ═══════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Estructura del equipo</div>
+      <h2>Los Tres Perfiles del Equipo Interventor</h2>
+      <div class="divider"></div>
+      <p>Para que la intervención sea efectiva y sostenible, el equipo de psicólogos debe organizarse con <strong>roles claramente definidos pero flexibles</strong>, adaptables a la magnitud y características de cada emergencia. Se establecen tres perfiles fundamentales.</p>
+
+      <div class="card-item">
+        <h4>Coordinador</h4>
+        <p>Activa el equipo desde nivel provincial, puede o no estar en terreno. Coordina con protección civil, gobierno y otros servicios públicos. Gestiona la movilización de recursos, recoge datos generales, valora la intervención y da respuesta a necesidades especiales urgentes.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Responsable Técnico de Intervención</h4>
+        <p>Presencia obligatoria en el lugar del suceso. Organiza las actuaciones del equipo, reparte tareas, dispone los espacios, valora la comunicación de malas noticias y toma decisiones ante situaciones especiales. Es la referencia para los medios de comunicación si fuera necesario.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Interventor de Apoyo Psicológico</h4>
+        <p>Realiza la intervención directa con afectados, familiares y allegados. Evalúa necesidades individuales, aplica las técnicas psicológicas y maneja situaciones especiales como conductas de riesgo o reacciones de duelo intensas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Perfil y actitudes</div>
+      <h2>Requisitos y Actitudes del Interventor Eficaz</h2>
+      <div class="divider"></div>
+      <p>El psicólogo que interviene en crisis no solo debe poseer formación técnica. Sus <strong>competencias personales y actitudinales</strong> resultan tan determinantes como el conocimiento teórico, dado que el trabajo se realiza bajo presión extrema y con personas en estado de alta vulnerabilidad emocional.</p>
+
+      <h3>Competencias esenciales</h3>
+      <ul>
+        <li>Formación y preparación específica en intervención en crisis y desastres</li>
+        <li>Habilidades de comunicación empática y escucha activa</li>
+        <li>Estabilidad emocional y autocontrol ante situaciones límite</li>
+        <li>Capacidad resolutiva y toma de decisiones bajo presión</li>
+        <li>Capacidad para trabajar en equipo y delegar funciones</li>
+        <li>Respeto irrestricto al código ético del psicólogo</li>
+      </ul>
+
+      <h3>Actitudes clave durante la intervención</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Aceptación y respeto:</strong> acercarse sin juicios, validando la experiencia del afectado en todo momento.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>Foco en la resolución:</strong> la energía debe dirigirse hacia el problema actual, no hacia el análisis profundo de la historia del sujeto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Credibilidad y coherencia:</strong> solo ofrecer lo que se puede cumplir. La confianza del afectado depende de la predictibilidad del interventor.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Guía de conducta</div>
+      <h2>Qué Hacer y Qué Evitar en la Intervención</h2>
+      <div class="divider"></div>
+      <p>La diferencia entre una intervención protectora y una que agrava el daño suele estar en detalles comunicacionales. Alarcón (2005) sistematiza las pautas que todo interventor debe internalizar antes de entrar en contacto con una persona en crisis.</p>
+
+      <h3>Principios de acción</h3>
+      <ul>
+        <li>Escuchar con empatía y sintetizar brevemente los sentimientos del afectado</li>
+        <li>Ser cortés, honesto y transparente para ganar confianza genuina</li>
+        <li>Fortalecer la autonomía y la dignidad de la persona</li>
+        <li>Destacar las cualidades y fuerzas del afectado en cada oportunidad</li>
+        <li>Respetar las creencias religiosas y culturales sin emitir juicios</li>
+      </ul>
+
+      <h3>Errores críticos a evitar</h3>
+      <ul>
+        <li>Mostrar ansiedad o lástima excesiva: se transmiten con facilidad</li>
+        <li>Ofrecer respuestas o interpretaciones precipitadas</li>
+        <li>Confrontar agresivamente o moralizar conductas</li>
+        <li>Insistir cuando la persona no desea hablar</li>
+        <li>Subestimar amenazas de suicidio u homicidio</li>
+        <li>Avanzar demasiado rápido en el proceso sin consolidar cada etapa</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Regla de oro:</strong> no ofrecer lo que no se puede cumplir. La credibilidad del interventor es su herramienta más poderosa y más frágil.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema II · Roles, Equipo y Actitudes del Interventor</span>
+    <span><span class="pie-dot"></span>Alarcón 2005 · Coordinador · Responsable Técnico · Apoyo Psicológico</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 4 · TÉCNICAS DE INTERVENCIÓN ═══════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Primer contacto</div>
+      <h2>Contacto, Acercamiento y Estabilización</h2>
+      <div class="divider"></div>
+      <p>El primer encuentro entre el interventor y el afectado establece el tono de toda la intervención. Debe ser <strong>discreto, compasivo y orientado a la acción</strong>. El interventor se presenta por nombre y cargo, solicita permiso para hablar, explica su rol y crea un ambiente de privacidad y calma.</p>
+
+      <h3>Señales de desorientación que requieren estabilización</h3>
+      <ul>
+        <li>Mirada ausente o "cristalina", sin contacto con el entorno</li>
+        <li>Ausencia de respuesta a preguntas verbales simples</li>
+        <li>Llanto desconsolado, hiperventilación o movimiento repetitivo</li>
+        <li>Comportamiento de búsqueda desesperada sin objetivo claro</li>
+        <li>Participación en actividades de alto riesgo para sí mismo</li>
+      </ul>
+
+      <h3>Técnica de Enraizamiento (Grounding)</h3>
+      <p>Cuando las técnicas de orientación básica no logran estabilizar al individuo agitado, se aplica esta técnica estructurada:</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Sentarse cómodamente sin cruzar piernas ni brazos. Respirar lenta y profundamente por la nariz.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Mencionar en voz alta cinco objetos visibles que no generen angustia: suelo, silla, mesa, zapato, persona.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Respirar de nuevo. Luego nombrar cinco sonidos audibles que no causen malestar: una voz, el viento, pasos.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">Si no hay mejora, derivar inmediatamente a psiquiatría, ya que puede requerirse apoyo farmacológico.</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Manejo emocional</div>
+      <h2>Manejo del Coraje, el Estrés y la Ansiedad</h2>
+      <div class="divider"></div>
+      <p>Las emergencias generan respuestas emocionales intensas que, si no se abordan, escalan hacia la violencia o el colapso funcional. El interventor debe <strong>normalizar estas reacciones</strong> y ofrecer herramientas concretas y accesibles para regularlas.</p>
+
+      <h3>Manejo del coraje e irritabilidad</h3>
+      <div class="tl-item">
+        <span class="tl-icon">💬</span>
+        <p class="tl-body">Explicar que el coraje es una reacción normal ante la crisis. Identificar cómo está afectando las relaciones y la crianza de niños.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏃</span>
+        <p class="tl-body">Proponer descarga física: caminar, correr, flexiones. La energía del coraje necesita expresión corporal segura.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📓</span>
+        <p class="tl-body">Llevar un diario de emociones donde se registre lo que genera el coraje y posibles alternativas de respuesta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔁</span>
+        <p class="tl-body">Reencuadre cognitivo: ver la situación desde otra perspectiva y evaluar si el coraje es proporcionado al evento real.</p>
+      </div>
+
+      <h3>Técnica de respiración para el estrés agudo</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Inhalar lentamente en tres tiempos por la nariz, llenando el abdomen y los pulmones completamente.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">En silencio interior: "Mi cuerpo se está llenando de calma."</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Exhalar lentamente en tres tiempos por la boca, vaciando completamente los pulmones.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">En silencio interior: "Mi cuerpo se está liberando de tensión." Repetir cinco veces.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Indicación clínica:</strong> enseñar estas técnicas cuando la persona está calmada, no en el pico de agitación. La instrucción en estado de calma facilita su uso posterior en situaciones de crisis real.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Notas para niños</div>
+      <h2>Consideraciones para Poblaciones Vulnerables</h2>
+      <div class="divider"></div>
+      <p>Ciertos grupos requieren adaptaciones específicas en el protocolo de intervención. La OMS señala que los niños de diferentes edades reaccionan de manera diferente ante emergencias, y que los adultos mayores, personas con discapacidad o antecedentes de trastorno mental son especialmente vulnerables al descompensarse.</p>
+
+      <div class="card-item">
+        <h4>Intervención con niños y adolescentes</h4>
+        <p>Se debe hablar primero con el adulto acompañante para explicar el rol del interventor y obtener autorización. Si se encuentra un niño angustiado sin adulto presente, se prioriza localizar a sus cuidadores lo antes posible e informarles sobre la conversación realizada.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Personas con discapacidades sensoriales</h4>
+        <p>Las verbalizaciones de la técnica de enraizamiento deben modificarse para personas con discapacidad visual, auditiva o de expresión del lenguaje. El interventor adapta los estímulos sensoriales al canal funcional disponible de cada persona.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Personas con antecedentes psiquiátricos</h4>
+        <p>Los diagnósticos previos de trastorno del ánimo, esquizofrenia, trastornos de personalidad o dependencia a sustancias elevan el riesgo de descompensación grave. Estos casos deben escalarse al responsable técnico para valorar derivación psiquiátrica inmediata.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">4–6</span>
+          <span class="sl">Semanas de duración del estado de crisis activo</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">2</span>
+          <span class="sl">Modalidades de intervención: PAP y especializada</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema III · Técnicas de Intervención y Manejo Emocional</span>
+    <span><span class="pie-dot"></span>Grounding · Respiración · Coraje · Estabilización · Estrada 2014 · Alarcón 2005</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 5 · RIESGO Y AUTOCUIDADO ═══════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Conductas de riesgo</div>
+      <h2>Valoración de Conductas Autolesivas, Parasuicidas y Suicidas</h2>
+      <div class="divider"></div>
+      <p>En situaciones de emergencia, niveles elevados de angustia combinados con sentimientos de culpa e impotencia pueden desencadenar conductas de alto riesgo. El interventor debe detectar estas manifestaciones con rapidez y actuar con un protocolo claro y diferenciado.</p>
+
+      <h3>Principales factores de riesgo</h3>
+      <div class="card-item">
+        <h4>Conductas autolesivas</h4>
+        <p>Más frecuentes en varones. Asociadas a impulsividad, sentimientos de culpa por el evento, antecedentes psicopatológicos y percepción de responsabilidad por lo sucedido.</p>
+      </div>
+      <div class="card-item">
+        <h4>Conductas suicidas</h4>
+        <p>Antecedentes familiares de suicidio, diagnósticos de trastorno del ánimo, alcoholismo, esquizofrenia o enfermedades crónicas dolorosas. Intentos previos e impulsividad elevada.</p>
+      </div>
+      <div class="card-item">
+        <h4>Conductas parasuicidas</h4>
+        <p>Necesidad de llamar la atención, intentos previos de baja letalidad, bajo nivel de madurez emocional, rasgos histriónicos o egocéntricos de personalidad.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Regla crítica:</strong> en caso de duda sobre la peligrosidad de una conducta parasuicida, debe actuarse como si fuera autolítica y valorar derivación urgente a psiquiatría.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Protocolo de intervención</div>
+      <h2>Intervención Diferenciada según el Tipo de Conducta</h2>
+      <div class="divider"></div>
+
+      <h3>Ante conductas autolesivas</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🩺</span>
+        <p class="tl-body">Derivar a psiquiatría si el comportamiento es grave o muy resistente a la contención. Requiere tratamiento farmacológico.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💬</span>
+        <p class="tl-body">Centrar la atención en los motivos que llevaron al acto, no buscar explicaciones en ese momento. Dejar que la persona se desahogue.</p>
+      </div>
+
+      <h3>Ante ideación o conducta suicida</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body">Valorar: tipo de ideación, grado de planificación, métodos contemplados, intentos previos y conflictos psicosociales actuales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body">Obtener compromiso verbal de no suicidio en ese momento. Explorar alternativas y técnicas de resolución de problemas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏥</span>
+        <p class="tl-body">Ante intento serio: derivar a urgencias psiquiátricas o elaborar informe con nivel de riesgo y recomendación de vigilancia permanente familiar.</p>
+      </div>
+
+      <h3>Ante conductas parasuicidas</h3>
+      <div class="tl-item">
+        <span class="tl-icon">👁️</span>
+        <p class="tl-body">Apartar al sujeto de focos de atención que refuerzan la conducta. Psicoeducación a familiares sobre señales de alerta y pautas de respuesta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">✅</span>
+        <p class="tl-body">Asignar al individuo alguna responsabilidad personal que le genere protagonismo positivo, incompatible con la conducta parasuicida.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El psicólogo tendrá como objetivo detectar posibles factores de riesgo, valorar el comportamiento e intervenir cuando se considere oportuno."</p>
+        <p class="quote-attr">— Bobes, González y Sáiz, 1997</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.3 · Cierre</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Autocuidado del equipo</div>
+      <h2>El Cuidado del Interventor: Defusing y Debriefing</h2>
+      <div class="divider"></div>
+      <p>Los miembros del equipo interventor no son inmunes al impacto emocional de las situaciones a las que se exponen. Reacciones como conflictos familiares, cambios de humor, irritabilidad, pesadillas recurrentes o sensación de embotamiento son <strong>respuestas normales ante sucesos anormales</strong> y requieren atención sistemática.</p>
+
+      <div class="card-item">
+        <h4>Defusing o Desmovilización (primeras 24 horas)</h4>
+        <p>Reunión grupal breve (20 a 60 minutos) de 6 a 15 personas, dirigida por uno o dos psicólogos. Se narra lo vivido, se habla de los sentimientos experimentados y se informan las posibles reacciones posteriores. Principio básico: sin críticas cruzadas entre participantes.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Debriefing (24 a 72 horas después)</h4>
+        <p>Estrategia grupal altamente estructurada basada en principios de intervención en crisis y enfoque educacional. Requiere separar a los participantes según su nivel de exposición al evento. Facilita la expresión de sentimientos, el apoyo intragrupal, la normalización de reacciones y la detección de personas que requieren atención profesional continua.</p>
+      </div>
+
+      <h3>Recomendaciones de autocuidado personal</h3>
+      <ul>
+        <li>Retomar la rutina habitual lo antes posible tras la intervención</li>
+        <li>Ejercicio físico regular, alimentación equilibrada y sueño suficiente</li>
+        <li>No abusar del alcohol u otras sustancias como forma de alivio</li>
+        <li>Compartir sentimientos con compañeros, familia o red de apoyo</li>
+        <li>Buscar asesoramiento psicológico o psicoterapia si las reacciones persisten</li>
+      </ul>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Alarcón, E. (2005). Protocolo de intervención psicológica en crisis ante situaciones de emergencias y desastres. Gráficas Galán.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Estrada, L. (2014). Manual básico de Primeros Auxilios Psicológicos. CUCS, países con alta inseguridad.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        OMS (2012). Primera ayuda psicológica: Guía para trabajadores del campo.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Bobes, J., González, J.C. & Sáiz, P.A. (1997). Prevención de las conductas suicidas y parasuicidas. Masson.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 3 · Tema IV · Conductas de Riesgo y Cuidado del Interventor</span>
+    <span><span class="pie-dot"></span>Autolesión · Suicidio · Parasuicidio · Defusing · Debriefing · OPS 2002</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

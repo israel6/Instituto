@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsabilidad Internacional del Estado — Pacto de San José · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+
+  /* TABS */
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  /* PANELS */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* PANEL VARIANTS */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* TYPOGRAPHY */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* PORTADA HERO */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  /* CARD */
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  /* GOLD BOX */
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  /* TIMELINE */
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* STEPS */
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* STAT BOXES */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* QUOTE */
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* REF ITEMS */
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* PIE */
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Responsabilidad Internacional del Estado por Violación de Derechos Humanos</h1>
+    <p>CIDDHH · Convención Americana sobre DDHH · Pacto de San José · Sistema Interamericano</p>
+  </div>
+  <div class="header-badge">Lectura 6</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Fundamentos</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Obligaciones CADH</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Arts. 1.1 y 2</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Reparación Art. 63.1</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1 · PORTADA                            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 6 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Responsabilidad Internacional del Estado
+        <em>Apreciaciones sobre el Pacto de San José y la Convención Americana sobre Derechos Humanos</em>
+      </div>
+      <p class="portada-desc">
+        Cuando un Estado viola los derechos reconocidos en la Convención Americana, nace una obligación
+        internacional de reparar el daño causado. Esta lectura examina los fundamentos jurídicos de esa
+        responsabilidad, las obligaciones primarias y secundarias de los Estados Partes, los mecanismos
+        de la CIDH y la Corte IDH, y las formas de reparación previstas en el artículo 63.1 del Pacto de San José.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Hecho Ilícito Internacional</span>
+        <span class="chip">Obligaciones Erga Omnes</span>
+        <span class="chip">Debida Diligencia</span>
+        <span class="chip">Restitutio in Integrum</span>
+        <span class="chip">Corte IDH</span>
+        <span class="chip">Art. 63.1 CADH</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 6</span></div>
+      <div class="panel-bgnum">6</div>
+      <div class="panel-label">Estructura de la lectura</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Noción y fundamentos:</strong> origen del concepto de responsabilidad jurídica y sus bases filosóficas en el derecho internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Hechos ilícitos:</strong> doctrina y práctica internacionales sobre la responsabilidad por actos contrarios al derecho internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Obligaciones CADH:</strong> deberes derivados de la Carta de la OEA y de la Convención Americana sobre DDHH.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Arts. 1.1 y 2:</strong> cláusulas fundamentales que determinan la responsabilidad estatal: respetar, garantizar y adecuar el derecho interno.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Reparación:</strong> consecuencias jurídicas de la violación según el artículo 63.1 del Pacto de San José y la jurisprudencia de la Corte IDH.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 6 · Portada · Responsabilidad Internacional del Estado</span>
+    <span><span class="pie-dot"></span>Pacto de San José · CADH · Corte IDH · CIDH · Sistema Interamericano</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2 · FUNDAMENTOS                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Noción y fundamentos</div>
+      <h2>La Responsabilidad Jurídica: Noción y Fundamentos</h2>
+      <div class="divider"></div>
+      <p>La palabra <strong>"responsabilidad"</strong> deriva del latín <em>responsus</em>, participio del verbo <em>respondere</em>: <em>constituirse en garante</em>. Expresa un valor inherente e indisoluble del mundo jurídico presente en todo orden humano de conductas.</p>
+      <p>Para que exista responsabilidad deben concurrir al menos <strong>dos sujetos</strong> —activos y pasivos— vinculados por la idea de <strong>reciprocidad en los intercambios.</strong> Toda ruptura de ese equilibrio relacional exige su restablecimiento.</p>
+
+      <div class="card-item">
+        <h4>Tres dimensiones de la responsabilidad</h4>
+        <p><strong>Sociológica:</strong> presente en todo orden humano de conductas. <strong>Normativa:</strong> descripción técnica de las infracciones. <strong>Axio-dikelógica:</strong> vinculada a la justicia como valor supremo.</p>
+      </div>
+      <div class="card-item">
+        <h4>Responsabilidad como equilibrio</h4>
+        <p>Ángel Cristóbal Montes la califica como principio moral y expresión de justicia conmutativa: una "teoría del equilibrio que juega lo mismo en el orden natural que en el jurídico".</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio clave:</strong> en toda sociedad de iguales, la violación de las obligaciones sociales entraña <em>ipso facto</em> la responsabilidad del culpable (Delbez).</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Hechos internacionalmente ilícitos</div>
+      <h2>Responsabilidad por Hechos Internacionalmente Ilícitos</h2>
+      <div class="divider"></div>
+      <p>La jurisprudencia arbitral y de la Corte de La Haya ha establecido uniformemente que <strong>toda violación de un compromiso internacional implica la obligación de reparar</strong> y es susceptible de poner en juego la responsabilidad del autor del acto ilícito.</p>
+
+      <h3>Casos paradigmáticos</h3>
+      <ul>
+        <li>Asunto Alabama (1872) — primer arbitraje moderno sobre responsabilidad estatal</li>
+        <li>Caso Fábrica de Chorzow (CPJI, 1927/1928) — estándar clásico de restitución</li>
+        <li>Caso Barcelona Traction (CIJ, 1970) — obligaciones erga omnes</li>
+        <li>Personal diplomático en Teherán (CIJ, 1980) — deber de protección</li>
+        <li>Actividades militares en Nicaragua (CIJ, 1986) — responsabilidad por omisión</li>
+      </ul>
+
+      <h3>Tres corrientes teóricas</h3>
+      <div class="step-item">
+        <span class="step-num">A</span>
+        <span class="step-body"><strong>Teoría reparatoria:</strong> la violación genera una obligación secundaria de reparar el daño material (restitutio) o moral (satisfacción).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">B</span>
+        <span class="step-body"><strong>Teoría aflictiva:</strong> además de reparar, caben consecuencias similares a sanciones penales aplicadas orgánicamente.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">C</span>
+        <span class="step-body"><strong>Teoría restrictiva:</strong> solo las medidas coercitivas expresamente acordadas entre Estados constituyen reparación válida.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Nota histórica:</strong> los Tribunales de Núremberg y Tokio abrieron camino a la responsabilidad penal individual, admitida por excepción al principio de inmunidad soberana.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema II · CDI</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Codificación universal</div>
+      <h2>La Codificación Universal: Estado de la Cuestión</h2>
+      <div class="divider"></div>
+      <p>La Comisión de Derecho Internacional de la ONU trabaja en tres grandes frentes para codificar la responsabilidad internacional, articulando las distintas teorías históricas:</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Responsabilidad colectiva por hecho ilícito:</strong> Proyecto sobre Responsabilidad del Estado por Hechos Internacionalmente Ilícitos (relatores: Ago, Riphagen, Arangio-Ruiz).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body"><strong>Responsabilidad por riesgo:</strong> Proyecto sobre Consecuencias Perjudiciales de Actos No Prohibidos (actividades ultrapeligrosas), de naturaleza reparatoria (Quentin-Baxter, Barboza).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔒</span>
+        <p class="tl-body"><strong>Responsabilidad individual:</strong> Proyecto de Código de Crímenes contra la Paz y la Seguridad de la Humanidad (relatores: Spiropoulos, Thiam).</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">70+</span>
+          <span class="sl">Años de trabajos de codificación sin tratado definitivo</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">3</span>
+          <span class="sl">Frentes de codificación activos en la CDI</span>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <p>"Toda violación de un compromiso internacional implica la obligación de reparar de una forma adecuada."</p>
+        <p class="quote-attr">— Jurisprudencia de la Corte Permanente de Justicia Internacional</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 6 · Tema I–II · Fundamentos y Codificación</span>
+    <span><span class="pie-dot"></span>Hecho Ilícito · CDI · Restitución · Reparación · Responsabilidad Colectiva</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3 · OBLIGACIONES CADH                  -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema III · OEA</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Obligaciones en la Carta de la OEA</div>
+      <h2>Obligaciones sobre DDHH en la Carta de la OEA</h2>
+      <div class="divider"></div>
+      <p>El sistema interamericano reconoce la <strong>obligación general de respetar los derechos esenciales del hombre</strong> derivada del Preámbulo y los artículos 3.k, 16, 17, 32, 44, 45, 46 y 136 de la Carta de la OEA, en concordancia con la Declaración Americana de los Derechos y Deberes del Hombre.</p>
+
+      <h3>Características de las obligaciones de la Carta</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Erga omnes:</strong> cada Estado asume compromisos frente a toda la comunidad interamericana, no solo frente al Estado que protesta.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Vinculadas al derecho interno:</strong> los Estados deben respetar los DDHH en el libre desenvolvimiento de su vida cultural, política y económica.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Obligaciones-límite:</strong> no pueden menoscabar los derechos y obligaciones derivados de la Carta de la ONU (art. 136 de la Carta OEA).</span>
+      </div>
+
+      <div class="quote-block">
+        <p>"El sentido genuino de la solidaridad americana no puede ser otro que el de consolidar un régimen de libertad individual y de justicia social, fundado en el respeto de los derechos esenciales del hombre."</p>
+        <p class="quote-attr">— Preámbulo · Carta de la OEA</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema III · CADH</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Obligaciones de la Convención Americana</div>
+      <h2>La Convención Americana: Lex Specialis del Sistema</h2>
+      <div class="divider"></div>
+      <p>La Convención Americana sobre DDHH (Pacto de San José, 1969, en vigor desde 1978) opera como <strong><em>lex specialis</em></strong> que prima sobre el derecho común regional, ampliando y profundizando las obligaciones de los Estados Partes.</p>
+
+      <h3>Características propias de la CADH</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔐</span>
+        <p class="tl-body"><strong>Imperatividad relativa:</strong> los Estados no pueden denunciar el Pacto antes de cinco años de vigencia, y subsisten las obligaciones por hechos anteriores (art. 78).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔺</span>
+        <p class="tl-body"><strong>Efectos triangulares:</strong> compromisos frente a la comunidad interamericana, frente a los demás Estados Partes y frente a todos los individuos bajo su jurisdicción.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>Objetivas y de orden público:</strong> orientadas a conformar un orden público comunitario para proteger al individuo, no a crear derechos subjetivos entre Estados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📈</span>
+        <p class="tl-body"><strong>Estandarizadas y progresivas:</strong> protegen el libre y pleno ejercicio de los DDHH de "toda persona sujeta a la jurisdicción" del Estado Parte, sin discriminación.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Fundamento esencial:</strong> los derechos esenciales del hombre no nacen del hecho de ser nacional de determinado Estado, sino que tienen como fundamento los atributos de la persona humana.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema III · Mecanismos</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Mecanismos orgánicos del sistema</div>
+      <h2>Comisión y Corte Interamericanas de DDHH</h2>
+      <div class="divider"></div>
+      <p>La Convención prevé dos órganos principales para conocer el cumplimiento de los compromisos de los Estados Partes, con naturaleza jurídica y competencias distintas (art. 33 CADH):</p>
+
+      <div class="card-item">
+        <h4>Comisión IDH (CIDH)</h4>
+        <p>Órgano de la OEA y de la Convención. Recibe peticiones individuales (art. 44) y comunicaciones interestatales (art. 45). Aplica técnicas de buenos oficios, mediación y conciliación. Función primaria: promover la observancia y defensa de los DDHH.</p>
+      </div>
+      <div class="card-item">
+        <h4>Corte IDH</h4>
+        <p>Institución judicial autónoma de la Convención —no de la OEA—. Competente para interpretar y aplicar la CADH. Su jurisdicción se extiende solo a Estados que hayan reconocido su competencia obligatoria.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">Art. 44</span>
+          <span class="sl">Peticiones individuales sin restricción de legitimación</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">Art. 45</span>
+          <span class="sl">Comunicaciones interestatales previo consentimiento</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 6 · Tema III · Obligaciones Convencionales y Mecanismos</span>
+    <span><span class="pie-dot"></span>OEA · CADH · Erga Omnes · Lex Specialis · CIDH · Corte IDH</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4 · ARTÍCULOS 1.1 y 2                  -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Art. 1.1</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">La cláusula fundamental</div>
+      <h2>El Artículo 1.1: Respetar y Garantizar</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH ha declarado que el artículo 1.1 de la CADH es <strong>"fundamental para determinar si una violación de los derechos humanos reconocidos puede ser atribuida a un Estado Parte."</strong> Establece una doble obligación general:</p>
+
+      <div class="card-item">
+        <h4>Obligación de Respetar (no hacer)</h4>
+        <p>El Estado debe abstenerse de interferir en la esfera del individuo. El ejercicio de la función pública tiene límites derivados de la dignidad humana, que es superior al poder del Estado. Toda acción estatal que vulnere los DDHH genera responsabilidad directa.</p>
+      </div>
+      <div class="card-item">
+        <h4>Obligación de Garantizar (hacer)</h4>
+        <p>El Estado debe organizar todo el aparato del poder público para asegurar el libre y pleno ejercicio de los DDHH. Comprende el deber de prevenir, investigar, sancionar y reparar toda violación que ocurra en su jurisdicción.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Responsabilidad mediata:</strong> el Estado también responde cuando, ante violaciones cometidas por particulares, sus órganos o agentes faltan a "la debida diligencia para prevenir la violación o para tratarla en los términos requeridos por la Convención".</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Art. 2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Adecuación del derecho interno</div>
+      <h2>El Artículo 2: Deber de Adoptar Disposiciones Internas</h2>
+      <div class="divider"></div>
+      <p>Complementario al artículo 1.1, el artículo 2 de la CADH impone a los Estados Partes el deber de adoptar las <strong>medidas legislativas o de otro carácter</strong> necesarias para hacer efectivos los derechos reconocidos en la Convención.</p>
+
+      <h3>Contenido del deber de garantía (art. 1.1 + art. 2)</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Prevenir:</strong> adoptar medidas jurídicas, políticas, administrativas y culturales que promuevan la salvaguarda de los DDHH antes de que sean violados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Investigar:</strong> emprender con seriedad toda investigación por violaciones; no basta la mera formalidad. El Estado asume ese deber como propio, no como gestión de intereses privados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Sancionar:</strong> identificar a los responsables —sean agentes estatales o particulares— e imponerles las sanciones pertinentes para evitar la impunidad.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><strong>Reparar:</strong> asegurar a la víctima una adecuada reparación, procurando el restablecimiento del derecho conculcado cuando sea posible.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Subsidiariedad:</strong> la responsabilidad internacional opera de manera subsidiaria, una vez agotados los recursos del derecho interno, cuando el Estado no cumple debidamente con sus obligaciones convencionales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Deber Diligencia</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Debida diligencia y prevención</div>
+      <h2>El Estándar de Debida Diligencia en la Jurisprudencia IDH</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH ha construido el estándar de <strong>debida diligencia</strong> como el parámetro para medir si el Estado cumplió con su deber de garantía. No exige resultados perfectos, sino esfuerzos serios y sistemáticos.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Deber de prevención:</strong> abarca medidas jurídicas, políticas, administrativas y culturales que promuevan la salvaguarda y traten las violaciones como hechos ilícitos sancionables.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔎</span>
+        <p class="tl-body"><strong>Deber de investigación:</strong> obligación de medio, no de resultado. No basta la apertura formal; la investigación debe emprenderse con seriedad y autonomía institucional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚔️</span>
+        <p class="tl-body"><strong>Deber de sanción:</strong> identificar y sancionar a los responsables, sean funcionarios estatales o particulares, para evitar la impunidad estructural.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💰</span>
+        <p class="tl-body"><strong>Deber de reparación:</strong> asegurar a la víctima una adecuada reparación integral, que va más allá de la simple compensación económica.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El Estado está en el deber jurídico de prevenir, razonablemente, las violaciones de los derechos humanos, de investigar seriamente con los medios a su alcance..."</p>
+        <p class="quote-attr">— Corte IDH · Caso Velásquez Rodríguez vs. Honduras</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 6 · Tema IV · Artículos 1.1 y 2 de la CADH</span>
+    <span><span class="pie-dot"></span>Respetar · Garantizar · Prevenir · Investigar · Sancionar · Reparar</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 5 · REPARACIÓN ART. 63.1               -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema V · Art. 63.1</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Consecuencias de la responsabilidad</div>
+      <h2>El Artículo 63.1: Corazón del Sistema de Reparación</h2>
+      <div class="divider"></div>
+      <p>Cuando la Corte IDH constata la violación de un derecho o libertad protegidos, el artículo 63.1 del Pacto de San José dispone tres mandatos complementarios:</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Garantizar el goce:</strong> la Corte dispondrá que se garantice al lesionado el pleno disfrute del derecho o libertad conculcados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Reparar consecuencias:</strong> si procede, dispondrá que se reparen las consecuencias de la medida o situación que configuró la vulneración.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Justa indemnización:</strong> ordenará el pago de una indemnización equitativa a la parte lesionada por los daños materiales, morales y extrapatrimoniales.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Diferencia con el sistema europeo:</strong> el artículo 50 del Convenio Europeo reenvía la reparación al derecho interno del Estado y solo subsidiariamente otorga satisfacción equitativa. El art. 63.1 opera con independencia del derecho nacional.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Tipología de daños resarcibles</h4>
+        <p><strong>Jurídicos:</strong> vulneración objetiva del derecho. <strong>Personales:</strong> menoscabo físico u ontológico. <strong>Materiales:</strong> pérdida patrimonial. <strong>Morales:</strong> aflicción psicológica, daño a la reputación.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema V · Formas</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Formas de reparación</div>
+      <h2>Las Formas Plurales de Reparación en el Sistema IDH</h2>
+      <div class="divider"></div>
+      <p>La jurisprudencia de la Corte IDH, apoyada en los casos <em>Factory at Chorzow</em> y <em>Reparation for Injuries</em> (ONU), ha identificado un espectro progresivo de formas de reparación:</p>
+
+      <h3>Reparación directa o perfecta</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Restitutio in integrum:</strong> regresar a la víctima a la situación jurídica y material previa a la violación. Es la forma preferente; debe realizarse en el derecho interno del Estado responsable.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚙️</span>
+        <p class="tl-body"><strong>Cumplimiento específico:</strong> el Estado debe anular los obstáculos jurídicos y fácticos que dieron lugar a la ilicitud y subsanar los perjuicios ocasionados.</p>
+      </div>
+
+      <h3>Reparación indirecta o complementaria</h3>
+      <div class="tl-item">
+        <span class="tl-icon">💵</span>
+        <p class="tl-body"><strong>Indemnización compensatoria:</strong> comprende daño emergente, lucro cesante y daño extrapatrimonial. La Corte aplica el criterio de "justa indemnización", más amplio que la "satisfacción equitativa" europea.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🗣️</span>
+        <p class="tl-body"><strong>Satisfacciones no pecuniarias:</strong> petición pública de excusas, reconocimiento de responsabilidad, reivindicación de la memoria de la víctima y sentencia declarativa.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La sentencia constituye, en sí misma, una forma de reparación y satisfacción moral de significación e importancia no despreciables."</p>
+        <p class="quote-attr">— Corte IDH · Jurisprudencia sobre reparaciones</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema V · Síntesis</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Síntesis y perspectiva progresiva</div>
+      <h2>Progresividad Jurisprudencial y Agenda Futura</h2>
+      <div class="divider"></div>
+      <p>El artículo 63.1 posee una <strong>construcción normativa suficientemente amplia</strong> para dar cabida a todo intento de progresividad jurisprudencial. La Corte IDH deberá continuar desarrollando su doctrina en tres frentes:</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📐</span>
+        <p class="tl-body"><strong>Efectos concretos por tipo de violación:</strong> definir qué medidas corresponden a cada categoría de infracción imputable a los Estados Partes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Correspondencia medida–efecto:</strong> precisar las relaciones entre las medidas específicas del art. 63.1 y los efectos de cada acción u omisión ilícita estatal.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body"><strong>Titulares de derechos y límites materiales:</strong> identificar con certeza a los "lesionados" como titulares de los derechos subjetivos tutelados o de los intereses legítimos reintegrables.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">63.1</span>
+          <span class="sl">Artículo clave del Pacto de San José para la reparación</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">1978</span>
+          <span class="sl">Año en que entró en vigor la Convención Americana</span>
+        </div>
+      </div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Convención Americana sobre DDHH (CADH) — Arts. 1.1, 2, 44, 45, 63.1.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Corte IDH — Caso Velásquez Rodríguez vs. Honduras (1988): estándares de debida diligencia.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        CPJI — Caso Fábrica de Chorzow (1927/1928): restitutio in integrum como principio general.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        CDI-ONU — Proyecto de Artículos sobre Responsabilidad del Estado por Hechos Internacionalmente Ilícitos.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 6 · Tema V · Art. 63.1 · Reparación y Progresividad</span>
+    <span><span class="pie-dot"></span>Restitutio · Indemnización · Daño Moral · Satisfacción · Corte IDH · CIDDHH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

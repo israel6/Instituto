@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 1 · T3 · Competencia y Funciones del Juez de Paz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --verde-oscuro: #0d3b2e;
+  --verde-medio: #1a5c40;
+  --verde-claro: #2d8a5e;
+  --oro: #c8a84b;
+  --oro-claro: #e8c96a;
+  --crema: #f4efe6;
+  --crema-oscura: #e8dfc8;
+  --negro: #0a0a0a;
+  --gris: #3a3a3a;
+  --blanco: #ffffff;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--negro);
+  color: var(--crema);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+.site-header {
+  background: linear-gradient(135deg, #061c13 0%, #0d3b2e 50%, #0a2819 100%);
+  border-bottom: 3px solid var(--oro);
+  position: relative;
+  overflow: hidden;
+}
+.header-band {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--oro) 0px, var(--oro) 20px, transparent 20px, transparent 40px);
+  opacity: 0.4;
+}
+.header-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 48px;
+}
+.mod-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--oro);
+  color: var(--negro);
+  padding: 10px 16px;
+  min-width: 68px;
+}
+.mod-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.sub-num {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.curso-label {
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.7);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(244,239,230,0.7);
+  font-weight: 300;
+}
+.header-deco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.deco-line { width: 2px; height: 28px; background: var(--oro); opacity: 0.4; }
+.deco-icon {
+  font-size: 1.4rem;
+  color: var(--oro);
+  opacity: 0.6;
+}
+@media (max-width: 700px) {
+  .header-content { grid-template-columns: auto 1fr; }
+  .header-deco { display: none; }
+}
+
+
+.tri-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 600px;
+}
+@media (max-width: 900px) { .tri-wrapper { grid-template-columns: 1fr; } }
+
+/* Panel types */
+.panel { padding: 44px 36px; position: relative; overflow: hidden; }
+.panel-a {
+  background: var(--verde-oscuro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-b {
+  background: var(--crema);
+  color: var(--negro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-c {
+  background: #0a0a0a;
+}
+.panel-b .panel-accent { color: var(--verde-oscuro); }
+.panel-b .section-title { color: var(--verde-oscuro); }
+.panel-b p, .panel-b li { color: #1a1a1a; }
+.panel-b .info-box { background: rgba(13,59,46,0.07); border-left-color: var(--verde-oscuro); }
+.panel-b .tag { background: var(--verde-oscuro); }
+.panel-b .source-ref { color: rgba(10,10,10,0.45); border-top-color: rgba(10,10,10,0.1); }
+.panel-b .cite-block { background: rgba(13,59,46,0.06); border-left-color: var(--verde-medio); }
+.panel-b .cite-block .cite-text { color: var(--gris); }
+.panel-b .cite-block .cite-author { color: var(--verde-medio); }
+
+/* Panel header */
+.panel-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.3;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.section-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.55);
+  margin-bottom: 20px;
+}
+.divider { width: 40px; height: 3px; background: var(--oro); margin-bottom: 20px; opacity: 0.7; }
+
+/* Content elements */
+p { font-size: 0.86rem; line-height: 1.72; margin-bottom: 12px; }
+.panel-b p { color: #222; }
+ul { padding-left: 18px; margin-bottom: 12px; }
+li { font-size: 0.84rem; line-height: 1.65; margin-bottom: 6px; }
+
+.tag {
+  display: inline-block;
+  background: var(--oro);
+  color: var(--negro);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+
+.info-box {
+  border-left: 3px solid var(--oro);
+  background: rgba(200,168,75,0.07);
+  padding: 13px 16px;
+  margin: 16px 0;
+  font-size: 0.83rem;
+  line-height: 1.68;
+}
+.info-box strong { color: var(--oro-claro); font-size: 0.78rem; letter-spacing: 0.5px; }
+.panel-b .info-box strong { color: var(--verde-oscuro); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.stat-item {
+  background: rgba(200,168,75,0.08);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 11px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1;
+  display: block;
+}
+.stat-lbl {
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.5);
+  display: block;
+  margin-top: 3px;
+}
+.panel-b .stat-num { color: var(--verde-oscuro); }
+.panel-b .stat-lbl { color: rgba(10,10,10,0.4); }
+
+.item-list { list-style: none; padding: 0; }
+.item-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,168,75,0.1);
+}
+.panel-b .item-list li { border-bottom-color: rgba(10,10,10,0.07); }
+.item-list li:last-child { border-bottom: none; }
+.item-icon { font-size: 1rem; flex-shrink: 0; }
+.item-text { font-size: 0.82rem; line-height: 1.6; }
+
+.cite-block {
+  background: rgba(200,168,75,0.06);
+  border-left: 3px solid var(--oro);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.cite-text {
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(244,239,230,0.88);
+  margin-bottom: 6px;
+}
+.cite-author {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro);
+  opacity: 0.75;
+}
+
+.norm-box {
+  background: rgba(13,59,46,0.4);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.norm-title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 6px;
+}
+
+/* Source ref */
+.source-ref {
+  font-size: 0.65rem;
+  color: rgba(244,239,230,0.35);
+  border-top: 1px solid rgba(200,168,75,0.1);
+  padding-top: 8px;
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+/* Bibliography */
+.biblio-section {
+  background: #0a1a12;
+  border-top: 2px solid rgba(200,168,75,0.25);
+  padding: 32px 48px;
+}
+.biblio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--oro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.biblio-title::after { content: ''; flex:1; height:1px; background: rgba(200,168,75,0.25); }
+.biblio-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.biblio-list li {
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: rgba(244,239,230,0.6);
+  padding-left: 16px;
+  position: relative;
+}
+.biblio-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.5;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--negro);
+  border-top: 1px solid rgba(200,168,75,0.15);
+  padding: 12px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-text {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.25);
+}
+.footer-dot {
+  display: inline-block;
+  width: 4px; height: 4px;
+  background: var(--oro);
+  border-radius: 50%;
+  margin: 0 8px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-band"></div>
+  <div class="header-content">
+    <div class="mod-badge">
+      <span class="mod-num">M1</span>
+      <span class="sub-num">T3</span>
+    </div>
+    <div class="header-text">
+      <p class="curso-label">Certificación Internacional · Jueces de Paz · EDUCA / RUNIPAZ</p>
+      <h1 class="header-title">Competencia y Funciones del Juez de Paz</h1>
+      <p class="header-sub">Qué puede y qué no puede conocer el JP · Proceso desde la solicitud hasta el fallo</p>
+    </div>
+    <div class="header-deco">
+      <div class="deco-line"></div>
+      <span class="deco-icon">⚖</span>
+      <div class="deco-line"></div>
+    </div>
+  </div>
+</header>
+<main class="tri-wrapper">
+  <div class="panel panel-a">
+<div class="tag">Competencia material</div>
+<h2 class="section-title">¿Qué puede conocer el Juez de Paz?</h2>
+<p class="section-subtitle">Competencia material y límites legales (Art. 9, Ley 497/1999)</p>
+<div class="divider"></div>
+<p>La competencia del Juez de Paz está definida por cuatro criterios concurrentes establecidos en el artículo 9 de la Ley 497 de 1999:</p>
+<div class="norm-box">
+<div class="norm-title">Cuatro requisitos de competencia (Art. 9)</div>
+1. <strong>Voluntariedad:</strong> Ambas partes deben someter el conflicto de común acuerdo<br>
+2. <strong>Disponibilidad:</strong> El asunto debe ser susceptible de transacción, conciliación o desistimiento<br>
+3. <strong>Sin solemnidades:</strong> No debe requerir formalidades legales especiales<br>
+4. <strong>Cuantía:</strong> No superior a 100 SMMLV (~$116 millones en 2025)
+</div>
+<p>El JP tiene competencia para conflictos de convivencia vecinal y comunitaria, deudas entre particulares, problemas de propiedad menor, conflictos familiares menores y asuntos de convivencia comunitaria en general.</p>
+<div class="info-box"><strong>Competencia territorial (Art. 10):</strong> El lugar donde residan las partes, donde ocurrieron los hechos, o el que las partes acuerden de común acuerdo.</div>
+<div class="source-ref">Fuente: Ley 497 de 1999, Arts. 9–10; Barranquilla (2023).</div>
+</div>
+  <div class="panel panel-b">
+<div class="tag">Límites y exclusiones</div>
+<h2 class="section-title">Lo que el Juez de Paz NO puede conocer</h2>
+<p class="section-subtitle">Exclusiones legales y límites constitucionales</p>
+<div class="divider"></div>
+<p>El artículo 9 parágrafo y la jurisprudencia constitucional establecen con claridad qué conflictos están excluidos de la competencia del Juez de Paz:</p>
+<ul class="item-list">
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Acciones constitucionales:</strong> Tutelas, acciones populares, acciones de cumplimiento</span></li>
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Contencioso-administrativo:</strong> Demandas contra el Estado o sus entidades</span></li>
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Estado civil:</strong> Divorcio, nulidad de matrimonio, adopción, filiación (excep. reconocimiento voluntario de hijos extramatrimoniales)</span></li>
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Asuntos penales:</strong> No puede conocer delitos ni contravenciones</span></li>
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Derechos indisponibles:</strong> Los que no pueden ser objeto de transacción</span></li>
+<li><span class="item-icon">🚫</span><span class="item-text"><strong>Iniciativa propia:</strong> El JP no puede investigar ni citar a partes que no han solicitado su intervención</span></li>
+</ul>
+<div class="info-box"><strong>Clave práctica:</strong> Cuando el asunto supera la competencia del JP, este debe orientar a las partes hacia el mecanismo adecuado (fiscalía, juez civil, personería, defensoría). La derivación oportuna es una responsabilidad ética fundamental.</div>
+<div class="source-ref">Fuente: Ley 497/1999, Art. 9 parágrafo; Wikipedia JP Colombia (2025); CEJ (2021).</div>
+</div>
+  <div class="panel panel-c">
+<div class="tag">El proceso ante el JP</div>
+<h2 class="section-title">Las Etapas del Proceso de Paz</h2>
+<p class="section-subtitle">Desde la solicitud hasta el fallo en equidad</p>
+<div class="divider"></div>
+<p>El proceso ante el Juez de Paz tiene dos fases principales: la etapa de conciliación y, si no hay acuerdo, la etapa de fallo en equidad (arbitraje comunitario).</p>
+<ul class="item-list">
+<li><span class="item-icon">1️⃣</span><span class="item-text"><strong>Solicitud:</strong> Las partes, de común acuerdo, presentan la solicitud de intervención</span></li>
+<li><span class="item-icon">2️⃣</span><span class="item-text"><strong>Audiencia de equidad:</strong> El JP facilita el diálogo, identificando puntos de controversia</span></li>
+<li><span class="item-icon">3️⃣</span><span class="item-text"><strong>Fase conciliatoria:</strong> Las partes construyen su propio acuerdo con facilitación del JP</span></li>
+<li><span class="item-icon">4️⃣</span><span class="item-text"><strong>Acuerdo o fallo:</strong> Si hay acuerdo, se documenta; si no, el JP puede dictar fallo en equidad</span></li>
+<li><span class="item-icon">5️⃣</span><span class="item-text"><strong>Cosa juzgada:</strong> Las decisiones hacen tránsito a cosa juzgada y prestan mérito ejecutivo</span></li>
+</ul>
+<div class="cite-block">
+<p class="cite-text">"La justicia de paz se caracteriza por la consensualidad, en la medida en que en la mayoría de los casos, los mecanismos comunitarios de manejo de conflictos pasan por el consenso de las partes, siendo ellas mismas a quienes corresponde tomar las decisiones."</p>
+<span class="cite-author">Descripción oficial — Juez de paz (Colombia), Wikipedia (2025)</span>
+</div>
+<div class="source-ref">Fuente: Ley 497/1999, Arts. 20–31; Ley 2220/2022; Corte Constitucional C-015-24.</div>
+</div>
+</main>
+<section class="biblio-section">
+  <h2 class="biblio-title">Referencias Bibliográficas</h2>
+  <ul class="biblio-list"><li>Colombia. Asamblea Nacional Constituyente. (1991). <em>Constitución Política de Colombia</em>. Artículo 247. Imprenta Nacional.</li>
+<li>Colombia. Congreso de la República. (1999). <em>Ley 497 de 1999: por la cual se crean los jueces de paz y se reglamenta su organización y funcionamiento</em>. Diario Oficial 43.499.</li>
+<li>Colombia. Congreso de la República. (2022). <em>Ley 2220 de 2022: Estatuto de Conciliación</em>. Diario Oficial 52.091.</li>
+<li>Ardila, É. (2003). Jueces de paz: ¿un nuevo modelo de justicia? En Instituto Popular de Capacitación (Ed.), <em>Contrastes sobre lo justo: debates sobre justicia comunitaria</em>. IPC.</li>
+<li>Ardila, É. (2006). Justicia comunitaria y justicia en equidad: los conceptos y su sentido en Colombia. En É. Ardila (Ed.), <em>¿A dónde va la justicia con equidad?</em> Corporación Región.</li>
+<li>Lederach, J. P. (2008). <em>La imaginación moral: el arte y el alma de construir la paz</em>. Norma.</li>
+<li>Lederach, J. P. (2003). <em>The Little Book of Conflict Transformation</em>. Good Books.</li>
+<li>Uprimny Yepes, R. (1995). Jueces de paz y justicia informal: una aproximación conceptual a sus potencialidades y limitaciones. <em>Dejusticia</em>, (3).</li>
+<li>Corporación Excelencia en la Justicia. (2021). <em>Diagnóstico del estado de la justicia de paz en Colombia</em>. CEJ.</li>
+<li>Secretaría Distrital de Seguridad, Convivencia y Justicia de Bogotá. (2023). <em>Jueces de Paz y Reconsideración: guía para ciudadanos</em>. Alcaldía Mayor de Bogotá.</li>
+<li>Ministerio de Justicia y del Derecho. (2020). <em>Guía para la implementación de la mediación comunitaria</em>. Dirección de MASC.</li>
+<li>Pérez Sauceda, J. B. (2015). Cultura de paz y resolución de conflictos: la importancia de la mediación en la construcción de un estado de paz. <em>Ra Ximhai</em>, <em>11</em>(1), 109–131.</li>
+<li>Galtung, J. (2003). <em>Paz por medios pacíficos: paz y conflicto, desarrollo y civilización</em>. Bakeaz / Gernika Gogoratuz.</li>
+<li>Naciones Unidas. (1999). <em>Declaración y Programa de Acción sobre una Cultura de Paz</em>. Resolución A/53/243. ONU.</li></ul>
+</section>
+<footer class="site-footer">
+  <span class="footer-text">Módulo 1 · Subtema 3 · Competencia y Funciones del Juez de Paz</span>
+  <span class="footer-text"><span class="footer-dot"></span>EDUCA · RUNIPAZ · Neuroimpact System · 2025</span>
+</footer>
+</body></html>

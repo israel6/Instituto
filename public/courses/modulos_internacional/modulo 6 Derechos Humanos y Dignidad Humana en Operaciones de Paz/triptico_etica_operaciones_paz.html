@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética en las Operaciones de Paz — Tríptico Interactivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,20,5,0.38);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .header > * {
+    position: relative;
+    z-index: 2;
+  }
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700;
+    color: #c9a84c; text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.9);
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5);
+    color: #c9a84c;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── BARRA PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+    width: 16.6%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRID ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel {
+    padding: 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sidebar vertical */
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  /* Número decorativo */
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: 0.055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES DE PANEL ─── */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-oscuro); opacity: 0.6; }
+  .p-crema .sidebar-label { background: rgba(15,61,42,0.12); }
+  .p-crema .sidebar-label span { color: var(--verde-oscuro); }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .panel-bgnum { color: var(--verde-oscuro); opacity: 0.06; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--naranja); opacity: 0.8; }
+  .p-negro .sidebar-label { background: rgba(255,255,255,0.05); }
+  .p-negro .sidebar-label span { color: var(--naranja); }
+  .p-negro h2, .p-negro h3 { color: var(--naranja); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.8); }
+  .p-negro .divider { background: var(--naranja); }
+  .p-negro strong { color: var(--naranja); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.65); }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.15); }
+  .p-naranja .sidebar-label span { color: #fff; }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .panel-bgnum { color: #000; opacity: 0.08; }
+
+  /* ─── ELEMENTOS COMUNES ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 18px 0 8px;
+  }
+  h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  p { font-size: 0.84rem; line-height: 1.65; margin-bottom: 10px; }
+  ul { padding-left: 16px; }
+  li { font-size: 0.82rem; line-height: 1.6; margin-bottom: 5px; }
+
+  .divider {
+    height: 3px;
+    width: 44px;
+    margin: 10px 0 18px;
+    border-radius: 2px;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--dorado);
+    background: rgba(201,168,76,0.08);
+    border-radius: 0 4px 4px 0;
+  }
+  .p-crema .highlight-box {
+    border-left-color: var(--verde-oscuro);
+    background: rgba(15,61,42,0.07);
+  }
+  .p-negro .highlight-box {
+    border-left-color: var(--naranja);
+    background: rgba(232,96,42,0.09);
+  }
+  .p-naranja .highlight-box {
+    border-left-color: rgba(255,255,255,0.6);
+    background: rgba(0,0,0,0.1);
+  }
+
+  /* Card item */
+  .card-item {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.12);
+  }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); }
+  .p-negro .card-item { background: rgba(255,255,255,0.04); }
+
+  /* Timeline item */
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  .tl-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    line-height: 1;
+  }
+  .tl-body { font-size: 0.82rem; line-height: 1.6; margin: 0; }
+
+  /* Ref item */
+  .ref-item {
+    padding: 9px 0 9px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: rgba(245,240,228,0.8);
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-num {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--dorado);
+    background: rgba(201,168,76,0.12);
+    padding: 2px 7px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .p-crema .ref-item { border-bottom-color: rgba(15,61,42,0.18); color: #2a2a2a; }
+  .p-crema .ref-num { color: var(--verde-oscuro); background: rgba(15,61,42,0.1); }
+
+  /* Stat box */
+  .stat-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+  .stat-box {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    text-align: center;
+    border-radius: 3px;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,0.07); border-color: rgba(15,61,42,0.2); }
+  .p-negro .stat-box { background: rgba(232,96,42,0.09); border-color: rgba(232,96,42,0.25); }
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dorado);
+    line-height: 1;
+    display: block;
+  }
+  .p-crema .stat-num { color: var(--verde-oscuro); }
+  .p-negro .stat-num { color: var(--naranja); }
+  .stat-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+    opacity: 0.7;
+  }
+
+  /* Principio badge */
+  .principio-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(201,168,76,0.12);
+    border-left: 3px solid var(--dorado);
+    margin-bottom: 8px;
+    width: 100%;
+    border-radius: 0 3px 3px 0;
+  }
+  .p-crema .principio-badge { background: rgba(15,61,42,0.08); border-left-color: var(--verde-oscuro); }
+  .p-negro .principio-badge { background: rgba(232,96,42,0.1); border-left-color: var(--naranja); }
+  .principio-badge .pb-icon { font-size: 0.95rem; flex-shrink: 0; }
+  .principio-badge .pb-text { font-size: 0.79rem; line-height: 1.45; margin: 0; }
+  .principio-badge strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 2px solid rgba(201,168,76,0.2);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Ética en las Operaciones de Paz</h1>
+    <p>Instituto para Formación en Operaciones de Paz · King's College London</p>
+  </div>
+  <div class="header-badge">Serie DDHH · Módulos I–VI</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- ─── TABS ─── -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Código de Conducta</button>
+  <button class="nav-tab" onclick="ir(2,this)">II · Cultura y Género</button>
+  <button class="nav-tab" onclick="ir(3,this)">III · Explotación Sexual</button>
+  <button class="nav-tab" onclick="ir(4,this)">IV · Protección Infantil</button>
+  <button class="nav-tab" onclick="ir(5,this)">V · Derechos Humanos</button>
+  <button class="nav-tab" onclick="ir(6,this)">VI · Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 1 · CÓDIGO DE CONDUCTA                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Fundamentos éticos</div>
+      <h2>El Código de Conducta del Pacificador</h2>
+      <div class="divider"></div>
+      <p>Los cascos azules de la ONU representan simultáneamente a sus países de origen y a la organización internacional. Su comportamiento —bueno o malo— incide directamente en el éxito o fracaso de la misión.</p>
+      <p>La Carta de las Naciones Unidas exige que todo el personal de mantenimiento de la paz actúe conforme a los <strong>más altos estándares de integridad</strong> y se ciña estrictamente al derecho internacional humanitario y a la Declaración Universal de Derechos Humanos.</p>
+      <p>Frente a la mala conducta, la ONU aplica una estrategia de tres niveles:</p>
+      <ul>
+        <li><strong>Prevención:</strong> capacitación continua antes y durante el despliegue.</li>
+        <li><strong>Medidas coercitivas:</strong> aplicación efectiva de los estándares establecidos.</li>
+        <li><strong>Medidas coactivas:</strong> sanciones disciplinarias y penales cuando corresponda.</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Desequilibrio de poder:</strong> el pacificador posee dinero, movilidad, fuerza y acceso a recursos que la población local no tiene. Este desequilibrio genera responsabilidad adicional.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Principios</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Los cuatro pilares</div>
+      <h2>Principios Rectores del Casco Azul</h2>
+      <div class="divider"></div>
+      <p>Los materiales de capacitación previa al despliegue (CPTM) de la ONU definen cuatro principios que todo pacificador debe internalizar:</p>
+
+      <div class="principio-badge">
+        <span class="pb-icon">⚖️</span>
+        <p class="pb-text"><strong>Imparcialidad</strong>Ecuanimidad y neutralidad real. No favorecer a ninguna parte, incluso bajo presión política. Ser imparcial no significa ignorar las violaciones.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🛡️</span>
+        <p class="pb-text"><strong>Integridad</strong>Actuar con profesionalismo estés o no siendo observado. Rendir cuentas del dinero y bienes asignados; no abusar del cargo.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🤝</span>
+        <p class="pb-text"><strong>Respeto</strong>Tratar a todas las personas con dignidad, sin distinción de origen, género o religión. Evitar actitudes estereotipadas y conductas ofensivas.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🎖️</span>
+        <p class="pb-text"><strong>Lealtad</strong>Apoyo incondicional a los valores y el mandato de la ONU, incluso cuando difieran de intereses nacionales o personales.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">10</span><span class="stat-label">Reglas básicas</span></div>
+        <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Valores ONU</span></div>
+        <div class="stat-box"><span class="stat-num">0</span><span class="stat-label">Tolerancia a EAS</span></div>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Consecuencias</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Régimen sancionatorio</div>
+      <h2>Consecuencias de Violar el Código</h2>
+      <div class="divider"></div>
+      <p>Las faltas se clasifican en dos categorías según su gravedad. En todos los casos, las consecuencias son reales y documentadas:</p>
+
+      <h3>Categoría I — Grave mala conducta</h3>
+      <ul>
+        <li>Explotación y abuso sexual (EAS)</li>
+        <li>Fraude grave o malversación de fondos</li>
+        <li>Violación del deber de confidencialidad</li>
+        <li>Poner en riesgo vidas de funcionarios o testigos</li>
+      </ul>
+
+      <h3>Categoría II — Mala conducta menor</h3>
+      <ul>
+        <li>Acoso laboral o sexual leve</li>
+        <li>Mal uso de vehículos o equipos de la ONU</li>
+        <li>Infracciones de tránsito y hurtos menores</li>
+      </ul>
+
+      <h3>Sanciones aplicables</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Disciplina interna:</strong> amonestación verbal o escrita, recapacitación.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">✈️</span>
+        <p class="tl-body"><strong>Repatriación</strong> y cancelación del contrato.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Proceso penal</strong> en tribunales del país anfitrión o del Estado de origen.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💰</span>
+        <p class="tl-body"><strong>Responsabilidad financiera</strong> por daños causados a bienes de la ONU.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Código de Conducta y Ética</span>
+    <span><span class="pie-dot"></span>Principios · Régimen Disciplinario · Estándares ONU</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 2 · CULTURA Y GÉNERO                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Diversidad cultural</div>
+      <h2>Sensibilidad Cultural en el Terreno</h2>
+      <div class="divider"></div>
+      <p>La cultura abarca el conjunto de valores, creencias, normas, costumbres y prácticas que definen la identidad de un grupo. En contextos de misión, ignorar estas diferencias puede obstaculizar gravemente la confianza con la comunidad local.</p>
+
+      <div class="card-item">
+        <h4>¿Por qué importa?</h4>
+        <p>Un pacificador que desconoce las normas locales puede, sin intención, generar ofensas, conflictos o un clima de desconfianza que socave el mandato. La sensibilidad cultural no es opcional: es una competencia operativa.</p>
+      </div>
+      <div class="card-item">
+        <h4>Cómo desarrollarla</h4>
+        <p>Investigar la historia, religión y costumbres del país anfitrión antes del despliegue. Observar y preguntar con respeto. Evitar juicios de valor etnocéntricos. Aprender expresiones básicas del idioma local.</p>
+      </div>
+      <div class="card-item">
+        <h4>Bienes culturales</h4>
+        <p>El personal de la ONU tiene la obligación de proteger sitios históricos, religiosos y arqueológicos de la zona de misión. Los daños a estos bienes constituyen una violación del derecho internacional humanitario.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Riesgo:</strong> el etnocentrismo — asumir que los valores propios son superiores — es uno de los peligros más comunes y menos visibles en contextos multiculturales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Género</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Análisis de género en operaciones</div>
+      <h2>Género y Paz: Una Dimensión Transversal</h2>
+      <div class="divider"></div>
+      <p>Género no es sinónimo de sexo biológico. Hace referencia a los roles, expectativas y relaciones construidas socialmente que varían entre culturas y afectan la experiencia del conflicto de manera diferenciada.</p>
+
+      <h3>Impacto del conflicto en la mujer</h3>
+      <ul>
+        <li>Las mujeres son frecuentemente víctimas de violencia sexual como arma de guerra.</li>
+        <li>Asumen la responsabilidad del hogar ante la ausencia o muerte del cónyuge.</li>
+        <li>Son desplazadas en tasas desproporcionadas y sufren mayor vulnerabilidad en campos de refugiados.</li>
+        <li>A menudo son excluidas de los procesos de negociación y reconstrucción.</li>
+      </ul>
+
+      <h3>Resolución 1325 del Consejo de Seguridad</h3>
+      <p>Adoptada en el año 2000, esta resolución histórica reconoce el impacto diferenciado de los conflictos armados en las mujeres y establece la obligación de <strong>incluirlas</strong> en todos los procesos de paz, desde la negociación hasta la construcción posconflicto.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">♀️</span>
+        <p class="tl-body">La presencia de mujeres en contingentes reduce índices de abuso y mejora la relación con comunidades locales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body">El análisis de género permite anticipar riesgos específicos y adaptar la respuesta operativa de la misión.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Derechos</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Marco normativo de género</div>
+      <h2>Derechos Humanos con Perspectiva de Género</h2>
+      <div class="divider"></div>
+      <p>Los derechos humanos son universales e indivisibles. La perspectiva de género reconoce que su goce efectivo varía según el sexo, el género y otras condiciones de vulnerabilidad.</p>
+
+      <h3>Principales instrumentos</h3>
+      <div class="ref-item">
+        <span class="ref-num">CEDAW 1979</span>
+        Convención sobre la Eliminación de Todas las Formas de Discriminación contra la Mujer. Obliga a los Estados a adoptar medidas para eliminar la discriminación en todos los ámbitos.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RCS 1820 / 2008</span>
+        Reconoce la violencia sexual como táctica de guerra y exige medidas preventivas específicas en contextos de conflicto armado.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RCS 1889 / 2009</span>
+        Amplía la agenda de mujeres, paz y seguridad; insta a incluir indicadores de género en los informes de misiones de paz.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RCS 2242 / 2015</span>
+        Vincula la agenda de mujeres, paz y seguridad con la prevención del extremismo violento y el terrorismo.
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Dato clave:</strong> las mujeres representan menos del 5 % del personal uniformado en misiones de paz de la ONU. La organización tiene el mandato de aumentar esta cifra de forma sostenida.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Sensibilidad Cultural y Género</span>
+    <span><span class="pie-dot"></span>Diversidad Cultural · Perspectiva de Género · Marco Normativo</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 3 · EXPLOTACIÓN SEXUAL Y TRATA            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Tolerancia cero</div>
+      <h2>Explotación y Abuso Sexual (EAS)</h2>
+      <div class="divider"></div>
+      <p>La explotación sexual consiste en aprovechar una situación de vulnerabilidad, desigualdad de poder o confianza con fines sexuales. El abuso sexual implica cualquier intrusión física de carácter sexual ejercida por la fuerza, la coacción o la desigualdad.</p>
+      <p>Ambas conductas están absolutamente prohibidas para todo el personal de la ONU, sin excepción de cargo, rango o nacionalidad.</p>
+
+      <h3>Formas más frecuentes en zonas de misión</h3>
+      <ul>
+        <li>Transacciones sexuales a cambio de alimentos, dinero o protección.</li>
+        <li>Relaciones con menores de edad, incluso cuando aparentan ser consentidas.</li>
+        <li>Acoso sexual dentro del personal de la misión.</li>
+        <li>Participación —directa o indirecta— en redes de prostitución o trata.</li>
+      </ul>
+
+      <h3>Violencia sexual en conflictos</h3>
+      <p>Reconocida por el Consejo de Seguridad como táctica de guerra, la violencia sexual relacionada con conflictos (VSRC) se emplea para destruir comunidades, humillar grupos étnicos y desplazar poblaciones. Las misiones de paz deben proteger activamente a las víctimas y denunciar a los perpetradores.</p>
+
+      <div class="highlight-box">
+        <p><strong>ST/SGB/2003/13:</strong> el Boletín del Secretario General establece definiciones vinculantes y obliga a todos los organismos de la ONU a adoptar medidas especiales de protección contra la EAS.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Prevención</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Respuesta institucional</div>
+      <h2>Trata de Personas y Mecanismos de Respuesta</h2>
+      <div class="divider"></div>
+      <p>La trata de personas es la captación, transporte o acogida de seres humanos mediante engaño, coacción o abuso de poder con fines de explotación. En zonas de conflicto, los grupos criminales aprovechan la inestabilidad y la desesperación de la población.</p>
+
+      <h3>Obligaciones del personal de la ONU</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🚨</span>
+        <p class="tl-body"><strong>Denuncia obligatoria:</strong> todo funcionario que tenga conocimiento de un caso de EAS o trata debe reportarlo de inmediato a su superior y al equipo de conducta y disciplina (CDT).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔒</span>
+        <p class="tl-body"><strong>Confidencialidad:</strong> la identidad de la víctima y del denunciante deben protegerse en todo momento para evitar represalias.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏥</span>
+        <p class="tl-body"><strong>Asistencia a víctimas:</strong> acceso inmediato a atención médica, psicológica y legal. Las misiones coordinan con organismos especializados como UNICEF y ACNUR.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body"><strong>Supervisión del mando:</strong> los comandantes son responsables de prevenir y sancionar la conducta de sus subordinados. La omisión genera responsabilidad.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">+800</span><span class="stat-label">Denuncias ONU 2022</span></div>
+        <div class="stat-box"><span class="stat-num">40M</span><span class="stat-label">Víctimas trata global</span></div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Impacto institucional:</strong> cada caso de EAS destruye la legitimidad de la misión y socava la confianza de la comunidad en la capacidad de la ONU para proteger a los más vulnerables.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Explotación Sexual y Trata de Personas</span>
+    <span><span class="pie-dot"></span>Tolerancia Cero · Denuncia · Protección a Víctimas</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 4 · PROTECCIÓN INFANTIL                   -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Derechos del niño</div>
+      <h2>La Infancia en Contextos de Conflicto</h2>
+      <div class="divider"></div>
+      <p>La Convención sobre los Derechos del Niño (CDN) de 1989 es el tratado de derechos humanos más ratificado de la historia. Define como niño a toda persona menor de 18 años y establece cuatro principios rectores:</p>
+
+      <div class="principio-badge">
+        <span class="pb-icon">🌱</span>
+        <p class="pb-text"><strong>No discriminación</strong>Todos los derechos aplican sin distinción de raza, sexo, idioma, religión o condición social.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">⭐</span>
+        <p class="pb-text"><strong>Interés superior del niño</strong>En toda decisión que les afecte, el bienestar del niño debe ser consideración prioritaria.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🌍</span>
+        <p class="pb-text"><strong>Derecho a la vida y desarrollo</strong>Los Estados deben garantizar condiciones para el pleno desarrollo físico, mental y social.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🗣️</span>
+        <p class="pb-text"><strong>Participación</strong>Los niños tienen derecho a ser escuchados en asuntos que les conciernen, acorde a su madurez.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Prohibición absoluta:</strong> el reclutamiento de menores de 15 años en fuerzas armadas o grupos armados constituye crimen de guerra según el Estatuto de Roma de la CPI.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Impacto</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Los seis graves crímenes</div>
+      <h2>Cómo el Conflicto Afecta a los Niños</h2>
+      <div class="divider"></div>
+      <p>El Consejo de Seguridad ha identificado seis categorías de grave violación contra los niños en conflictos armados que activan mecanismos de supervisión y respuesta de la ONU:</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">👶</span>
+        <p class="tl-body"><strong>Reclutamiento y uso:</strong> integración de niños en fuerzas regulares o grupos armados, incluso como espías, porteadores o combatientes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔪</span>
+        <p class="tl-body"><strong>Asesinato y mutilación:</strong> actos deliberados que causen la muerte o daño físico permanente a niños durante el conflicto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Violencia sexual:</strong> violación, esclavitud sexual y cualquier otra forma de violencia sexual dirigida a menores.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚑</span>
+        <p class="tl-body"><strong>Ataques a escuelas y hospitales:</strong> destrucción deliberada de infraestructura educativa y de salud.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Denegación de acceso humanitario:</strong> impedir que lleguen alimentos, medicamentos o protección a zonas donde se encuentran niños.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏠</span>
+        <p class="tl-body"><strong>Secuestro:</strong> privación ilegítima de libertad de menores con fines de reclutamiento, tráfico o extorsión.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Acción ONU</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Mecanismos de protección</div>
+      <h2>La ONU y la Protección Infantil en Paz</h2>
+      <div class="divider"></div>
+      <p>La ONU desarrolló un sistema integrado de protección de la infancia que actúa antes, durante y después de los conflictos:</p>
+
+      <h3>Mecanismo de Vigilancia y Presentación de Informes (MRM)</h3>
+      <p>Creado por la Resolución 1612 (2005), el MRM monitorea y documenta las seis violaciones graves contra la infancia, generando informes anuales del Secretario General al Consejo de Seguridad.</p>
+
+      <h3>Asesores de Protección Infantil (CPA)</h3>
+      <p>Son especialistas civiles integrados en las misiones de paz que coordinan la respuesta a casos de abuso, diseñan estrategias de prevención y articulan la colaboración con autoridades locales, ONG y familias.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Planes de Acción:</strong> acuerdos negociados con grupos armados para poner fin al reclutamiento y liberar a niños ya vinculados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤲</span>
+        <p class="tl-body"><strong>Reintegración:</strong> programas de DDR (desarme, desmovilización y reintegración) con enfoque específico para niños soldados, que incluyen educación, atención psicosocial y apoyo familiar.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Res. 1539 (2004):</strong> el Consejo de Seguridad expresó su profunda preocupación porque, pese a los avances normativos, las partes en conflicto siguen violando con impunidad los derechos de la infancia.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Protección de la Infancia en Conflicto</span>
+    <span><span class="pie-dot"></span>CDN · Seis Violaciones Graves · Mecanismos ONU</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 5 · DERECHOS HUMANOS EN PAZ               -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Marco conceptual</div>
+      <h2>¿Qué son los Derechos Humanos?</h2>
+      <div class="divider"></div>
+      <p>Los derechos humanos son garantías jurídicas universales que protegen a los individuos y grupos frente a acciones u omisiones que afecten sus libertades fundamentales y su dignidad. Son:</p>
+
+      <div class="card-item">
+        <h4>Universales</h4>
+        <p>Aplican a todas las personas por el solo hecho de ser humanas, independientemente de su nacionalidad, cultura o condición.</p>
+      </div>
+      <div class="card-item">
+        <h4>Inalienables</h4>
+        <p>No pueden renunciarse ni transferirse. Ningún Estado puede privar a una persona de sus derechos fundamentales.</p>
+      </div>
+      <div class="card-item">
+        <h4>Indivisibles e interdependientes</h4>
+        <p>Los derechos civiles, políticos, económicos, sociales y culturales tienen igual importancia. La violación de uno afecta a los demás.</p>
+      </div>
+
+      <h3>Derecho Internacional Humanitario (DIH)</h3>
+      <p>El DIH —también llamado derecho de la guerra— limita los métodos y medios de combate y protege a quienes no participan en las hostilidades. Coexiste con el derecho de los derechos humanos en contextos de conflicto armado.</p>
+      <p>Sus fuentes principales son los <strong>Convenios de Ginebra (1949)</strong> y sus Protocolos Adicionales (1977).</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Aplicación</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Derechos humanos en la misión</div>
+      <h2>El Pacificador como Defensor de DDHH</h2>
+      <div class="divider"></div>
+      <p>Las misiones de paz de la ONU tienen un mandato explícito de promover y proteger los derechos humanos. Este mandato se ejerce tanto hacia la población civil como dentro de la propia misión.</p>
+
+      <h3>Obligaciones frente al país anfitrión</h3>
+      <ul>
+        <li>Documentar y reportar violaciones de derechos humanos observadas.</li>
+        <li>Proteger a la población civil de ataques o abusos por parte de actores armados.</li>
+        <li>Apoyar el fortalecimiento de instituciones nacionales de justicia.</li>
+        <li>No realizar ni tolerar detenciones arbitrarias, torturas o tratos degradantes.</li>
+      </ul>
+
+      <h3>Violaciones documentadas más frecuentes</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body">Desplazamiento forzado de poblaciones civiles por grupos armados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body">Uso de la violencia sexual como táctica sistemática de guerra.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body">Ejecuciones extrajudiciales y desapariciones forzadas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body">Destrucción deliberada de medios de subsistencia —cosechas, ganado, agua—.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Responsabilidad del mando:</strong> los superiores son penalmente responsables si conocían o debían conocer las violaciones de sus subordinados y no adoptaron las medidas necesarias para prevenirlas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>VIH/SIDA</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Salud y operaciones</div>
+      <h2>VIH/SIDA en el Contexto de las Misiones</h2>
+      <div class="divider"></div>
+      <p>Las zonas de conflicto presentan condiciones que elevan significativamente el riesgo de transmisión del VIH: desintegración social, violencia sexual, tráfico de personas y limitado acceso a servicios de salud.</p>
+
+      <h3>Factores de riesgo específicos</h3>
+      <ul>
+        <li>Mayor movilidad del personal y contacto con múltiples poblaciones.</li>
+        <li>Prácticas de riesgo favorecidas por el consumo excesivo de alcohol.</li>
+        <li>Acceso limitado a preservativos y servicios de salud sexual.</li>
+        <li>Violencia sexual como mecanismo de transmisión en conflictos.</li>
+      </ul>
+
+      <h3>Política ONU</h3>
+      <p>La ONU prohíbe cualquier tipo de discriminación basada en el estado serológico de VIH. El personal diagnosticado mantiene sus derechos laborales y tiene acceso a tratamiento antirretroviral (TARV).</p>
+      <p>La Resolución 1308 (2000) del Consejo de Seguridad reconoció el VIH/SIDA como <strong>amenaza a la paz y la seguridad internacional</strong>, subrayando la necesidad de incorporar la respuesta al VIH en todas las misiones.</p>
+
+      <div class="highlight-box">
+        <p><strong>Prevención:</strong> la ONU provee capacitación en salud sexual y distribución de insumos preventivos en todas sus misiones de paz. La protección de la salud del personal es también una obligación institucional.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Derechos Humanos, DIH y VIH/SIDA</span>
+    <span><span class="pie-dot"></span>Marco Jurídico · Defensa DDHH · Salud en Misiones</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 6 · CONCLUSIONES                          -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Reflexión integradora</div>
+      <h2>La Ética como Fundamento de la Paz</h2>
+      <div class="divider"></div>
+      <p>Las operaciones de paz de la ONU son una de las herramientas más complejas e importantes de la comunidad internacional. Su legitimidad depende, en última instancia, de la conducta ética de cada persona que las integra.</p>
+      <p>La historia documenta casos en que integrantes de estas misiones han violado los mismos derechos que tenían el mandato de proteger. Estos casos erosionan la confianza de las comunidades locales, deslegitiman la presencia internacional y prolongan el sufrimiento de las víctimas.</p>
+      <p>Prevenir el abuso exige tres condiciones simultáneas: <strong>capacitación sólida</strong> antes y durante el despliegue; <strong>liderazgo ético</strong> que marque el tono desde el mando; y <strong>mecanismos de rendición de cuentas</strong> que funcionen con independencia y celeridad.</p>
+      <p>La ética no es un ideal abstracto: es la condición práctica sin la cual ninguna misión puede alcanzar sus objetivos.</p>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">8</span><span class="stat-label">Módulos del curso</span></div>
+        <div class="stat-box"><span class="stat-num">75%</span><span class="stat-label">Nota mínima aprobación</span></div>
+        <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Compromiso ético</span></div>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Síntesis</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Lecciones transversales</div>
+      <h2>Ideas Fuerza del Curso</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body">La <strong>integridad personal</strong> es el activo más valioso de un pacificador. Sin ella, ninguna capacidad técnica o militar puede compensar el daño causado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body">La <strong>sensibilidad cultural</strong> y la perspectiva de género no son añadidos opcionales: son competencias operativas que determinan el éxito o fracaso de la misión.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body">La <strong>tolerancia cero frente a la EAS</strong> no es solo una política institucional; es una obligación moral ante las poblaciones más vulnerables del planeta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👶</span>
+        <p class="tl-body">La <strong>protección de la infancia</strong> es un imperativo ético y jurídico. Los niños que sobreviven a los conflictos son quienes construirán la paz duradera.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body">El <strong>deber de denunciar</strong> no es una opción: callar ante el abuso equivale a ser cómplice. El coraje ético también es una forma de valentía militar.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body">La <strong>rendición de cuentas</strong> fortalece, no debilita, a las misiones. La impunidad es el mayor riesgo para la credibilidad de la ONU.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Marco jurídico de referencia</div>
+      <h2>Instrumentos Normativos Clave</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Carta de las Naciones Unidas (1945). Capítulos VI, VII y VIII: marco general para el mantenimiento de la paz y la seguridad internacionales.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Declaración Universal de Derechos Humanos (1948). Base de todos los estándares de conducta aplicables al personal de la ONU.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Convenios de Ginebra I–IV (1949) y Protocolos Adicionales I–II (1977). Derecho Internacional Humanitario aplicable a conflictos armados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Convención sobre los Derechos del Niño (1989). Marco global de protección de la infancia en todo contexto, incluyendo conflictos.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Resolución CS 1325 (2000). Mujeres, paz y seguridad. Primer instrumento sobre la participación igualitaria de la mujer en operaciones de paz.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 06</span>
+        Boletín del Secretario General ST/SGB/2003/13. Normas de conducta del personal de la ONU frente a la explotación y el abuso sexuales.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 07</span>
+        Estatuto de Roma de la CPI (1998). Tipifica el reclutamiento de menores y la violencia sexual como crímenes de guerra y de lesa humanidad.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo VI · Conclusiones y Marco Normativo</span>
+    <span><span class="pie-dot"></span>Síntesis · Compromisos · Referencias Jurídicas</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {1:'16%',2:'33%',3:'50%',4:'66%',5:'83%',6:'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

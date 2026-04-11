@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Acción Humanitaria en Contextos de Conflicto · Estrada Ramírez · PIUPC</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5); color:#c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 130px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.9); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: #c9a84c; }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+  .p-negro .highlight-box { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.5); }
+  .p-negro .highlight-box strong { color: #ffaa80; }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .etapa-badge {
+    display: inline-block; font-family: 'Oswald', sans-serif; font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 2px 8px;
+    background: var(--dorado); color: var(--negro); margin-bottom: 5px;
+  }
+  .p-crema .etapa-badge { background: var(--verde-oscuro); color: var(--crema); }
+  .p-negro .etapa-badge { background: var(--naranja); color: #1a1a1a; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: #c9a84c; white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>La Acción Humanitaria en Contextos de Conflicto</h1>
+    <p>CIDDHH · Lectura 4 · Fernando Estrada Ramírez · PIUPC · Universidad Nacional de contextos de conflicto armado · 2008</p>
+  </div>
+  <div class="header-badge">Lectura 4</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Historia de la AH</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Principios Éticos</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Riesgos y Daño</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · contextos de postconflicto y Conclusión</button>
+</div>
+
+<!-- ═══════════════════ 1 · PORTADA ═══════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 4 · Material de Estudio</div>
+      <div class="portada-titulo">
+        La Acción Humanitaria en Contextos de Conflicto
+        <em>Fernando Estrada Ramírez · PIUPC · Universidad Nacional de contextos de conflicto armado · Módulo 2 · 2008</em>
+      </div>
+      <p class="portada-desc">
+        La acción humanitaria no es un acto neutro ni descontaminado de historia. Nació ligada a la caridad
+        cristiana, creció con el colonialismo, se institucionalizó con el CICR y los Convenios de Ginebra,
+        y hoy enfrenta su mayor tensión: la militarización de la ayuda, la dependencia de los Estados donantes
+        y el riesgo de que la asistencia cause más daño que beneficio. Este módulo examina la evolución
+        histórica de la AH, sus principios éticos fundamentales —humanidad, neutralidad, imparcialidad e
+        independencia—, los tipos de daño que puede generar, y los retos concretos que plantea el
+        contexto colombiano bajo el enfoque de acción sin daño y construcción de paz.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Acción Humanitaria</span>
+        <span class="chip">DIH</span>
+        <span class="chip">Neutralidad</span>
+        <span class="chip">Acción Sin Daño</span>
+        <span class="chip">contextos de postconflicto</span>
+        <span class="chip">CICR · MSF</span>
+        <span class="chip">Conflicto Armado</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 4</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Estructura del módulo</div>
+      <h2>¿Qué propone esta Lectura?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Historia:</strong> desde la caridad cristiana medieval hasta la intervención humanitaria militarizada post 11-S, pasando por el nacimiento del CICR y la guerra de Biafra.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Principios éticos:</strong> humanidad, neutralidad, imparcialidad e independencia. Sus tensiones internas y los dilemas de aplicación en conflictos complejos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Riesgos del daño:</strong> cómo la ayuda bien intencionada puede prolongar conflictos, crear dependencia, violar autonomías o legitimar actores violentos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🇨🇴</span>
+        <p class="tl-body"><strong>Contexto colombiano:</strong> neutralidad apropiada por comunidades, pérdida de independencia y homogenización de respuestas humanitarias.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌱</span>
+        <p class="tl-body"><strong>Contiguum humanitario:</strong> superar la lógica lineal emergencia → desarrollo hacia intervenciones simultáneas, integrales y con enfoque de derechos.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Portada · Acción Humanitaria en Contextos de Conflicto</span>
+    <span><span class="pie-dot"></span>Estrada Ramírez · PIUPC · UNAL · DIH · DDHH · Acción Sin Daño · 2008</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 2 · HISTORIA DE LA AH ═══════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Orígenes y evolución</div>
+      <h2>De la Caridad al Colonialismo Humanitario</h2>
+      <div class="divider"></div>
+      <p>La acción humanitaria no nació de un impulso universal e instintivo. Su origen está vinculado a <strong>concepciones occidentales del sufrimiento, la compasión y los derechos</strong>, moldeadas históricamente por la religión, el capitalismo y la geopolítica.</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><span class="etapa-badge">Edad Media</span><br>La caridad cristiana como pilar moral de las órdenes religiosas. La Iglesia asume la atención de pobres, enfermos y expósitos bajo el principio del "amor al prójimo".</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><span class="etapa-badge">Siglos XVII–XVIII</span><br>El capitalismo transforma la caridad en filantropía. El Estado asume cargas de bienestar social. Nace la tensión entre ideas <strong>humanitarias</strong> (paliar el sufrimiento) y <strong>humanistas</strong> (reclamar justicia y derechos).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><span class="etapa-badge">Siglo XIX</span><br>Campañas antiesclavistas dan lugar al "colonialismo humanitario": primer antecedente del derecho de injerencia. Las "misiones civilizadoras" unen evangelización, colonialismo y filantropía.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><span class="etapa-badge">1864</span><br>Nace el CICR bajo 16 Estados europeos. Henri Dunant fusiona caridad cristiana y filantropía con visión internacional humanitaria: asistencia neutral a víctimas de cualquier bando.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Paradoja fundacional del DIH:</strong> mientras los Estados firmaban los Convenios de Ginebra, refinaban sin límite su maquinaria bélica. Nunca hubo mejores leyes contrastadas con peores realidades — el mito de Sísifo aplicado al humanitarismo.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Crisis y rupturas</div>
+      <h2>Guerras Mundiales, Biafra y el Nacimiento de MSF</h2>
+      <div class="divider"></div>
+      <p>El humanitarismo ha atravesado al menos dos crisis institucionales profundas que redefinieron sus principios y actores. Ambas surgieron cuando los principios clásicos colisionaron con realidades que los desbordaban.</p>
+
+      <h3>Primera crisis: el holocausto nazi (1942)</h3>
+      <div class="card-item">
+        <h4>El silencio del CICR</h4>
+        <p>El CICR tenía conocimiento de las atrocidades nazis desde 1942. Para proteger su acceso a prisioneros de guerra, guardó silencio. La neutralidad y confidencialidad, aplicadas de forma irrestricta, se convirtieron en complicidad pasiva — una "obsesión por el mandato institucional" por encima de la ética.</p>
+      </div>
+
+      <h3>Segunda crisis: Biafra, Nigeria (1967–1970)</h3>
+      <div class="card-item">
+        <h4>El nacimiento de MSF</h4>
+        <p>Nigeria negó al CICR acceso a las poblaciones intervenidas militarmente. Un grupo de médicos franceses rompió el silencio y en 1971 fundó Médicos Sin Fronteras, combinando la asistencia humanitaria con la denuncia pública de las violaciones a los DDHH.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Ocultar el conocimiento de violaciones de los Derechos Humanos era moralmente inaceptable. Los DDHH son más importantes que la soberanía."</p>
+        <p class="quote-attr">— Fundadores de MSF, citados por Raich, 2002</p>
+      </div>
+
+      <div class="card-item">
+        <h4>El poder mediático en Biafra</h4>
+        <p>Biafra fue la primera crisis humanitaria televisada a escala mundial. Las ONG descubrieron que la visibilidad mediática era un mecanismo de financiación y posicionamiento tan poderoso como cualquier principio operacional.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">El momento actual</div>
+      <h2>Injerencia Militarizada y Humanitarismo de Estado</h2>
+      <div class="divider"></div>
+      <p>Con el fin de la Guerra Fría y los fracasos en Ruanda y los Balcanes, el sistema de Naciones Unidas comenzó a elaborar resoluciones con retórica humanitaria. Nació el concepto de <strong>injerencia humanitaria</strong>: la paradoja de proteger los DDHH por medio de las armas.</p>
+
+      <div class="card-item">
+        <h4>11 de Septiembre y "guerra preventiva"</h4>
+        <p>Afganistán e Irak fueron escenarios donde las operaciones militares se presentaron como AH. Muchas ONG aceptaron esta narrativa, terminando como componentes funcionales de estrategias bélicas disfrazadas de humanitarias. El "barniz humanitario" facilita que la violencia sea más aceptable ante la opinión pública.</p>
+      </div>
+
+      <h3>Dos tendencias actuales</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Humanitarismo de Estado:</strong> ONG que aceptan ser subcontratistas estatales y no cuestionan las agendas bélicas de sus gobiernos donantes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌿</span>
+        <p class="tl-body"><strong>Humanitarismo autónomo:</strong> grupo reducido de organizaciones que promueven modelos de cooperación independientes, aunque también están amenazadas por los grandes intereses globales.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Crisis de los OIG:</strong> el Sistema de Naciones Unidas atraviesa una grave crisis de legitimidad por su dependencia de los grandes intereses estatales y su rol pasivo ante conflictos desatados por las potencias.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema I · Historia y Evolución de la Acción Humanitaria</span>
+    <span><span class="pie-dot"></span>CICR 1864 · MSF 1971 · Biafra · Ruanda · 11-S · Injerencia Humanitaria · Raich 2002 · Rieff 2003</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 3 · PRINCIPIOS ÉTICOS ═══════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Definición y características</div>
+      <h2>¿Qué es la Acción Humanitaria?</h2>
+      <div class="divider"></div>
+      <p>La AH es un <strong>conjunto diverso de acciones dirigidas a víctimas de desastres naturales o conflictos armados</strong>, orientadas a aliviar el sufrimiento, garantizar la subsistencia, proteger los derechos fundamentales y defender la dignidad humana, mientras se fortalecen las capacidades de las comunidades afectadas para reconstruirse.</p>
+
+      <h3>Ocho características esenciales</h3>
+      <ul>
+        <li>Interviene siempre ante desastres naturales o de origen humano</li>
+        <li>Es prestada por agentes externos o internos, públicos o privados</li>
+        <li>Se dirige a personas en grave situación de vulnerabilidad</li>
+        <li>Mitiga necesidades fundamentales de las víctimas</li>
+        <li>Es compleja e integral: prevención, socorro, rehabilitación y desarrollo</li>
+        <li>Trasciende las fases hacia la "protección" de las víctimas (advocacy, denuncia, lobby)</li>
+        <li>Su duración depende del análisis de contexto y los objetivos definidos</li>
+        <li>Puede ejecutarse con o sin consentimiento del Estado receptor</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Confusión frecuente:</strong> se tiende a usar indistintamente acción humanitaria, ayuda humanitaria, ayuda de emergencia y socorro humanitario. Son conceptos relacionados pero con alcances y actores distintos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Principios reguladores</div>
+      <h2>Neutralidad, Imparcialidad e Independencia: Tensiones Reales</h2>
+      <div class="divider"></div>
+      <p>Los principios básicos de la AH — humanidad, neutralidad, imparcialidad, independencia y universalidad — son ampliamente reconocidos por organizaciones y autores. Sin embargo, su <strong>aplicación práctica genera dilemas éticos profundos</strong> que ningún manual resuelve de forma definitiva.</p>
+
+      <div class="card-item">
+        <h4>Neutralidad</h4>
+        <p>Implica mantener distancia de los combatientes y no tomar partido en el conflicto. Es un principio operacional para garantizar acceso y seguridad. Sin embargo, aplicarla de forma irrestricta puede convertirse en complicidad pasiva ante crímenes de Estado o genocidios.</p>
+      </div>
+      <div class="card-item">
+        <h4>Imparcialidad</h4>
+        <p>Actuar para preservar la vida y dignidad de las víctimas sin distinción de raza, sexo o ideología. Antepone el interés humanitario a los intereses políticos. Cuando neutralidad e imparcialidad colisionan, debe primar la segunda.</p>
+      </div>
+      <div class="card-item">
+        <h4>Independencia</h4>
+        <p>Desempeñar funciones de manera autónoma, sin condicionamientos políticos o económicos. Hoy amenazada por la dependencia financiera de muchas ONG respecto a fondos estatales que orientan sus prioridades de intervención.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Pregunta central (Castilla y Terry, 2001):</strong> cuando el conflicto deja de ser entre dos partes y se convierte en una guerra contra la población, ¿puede una organización humanitaria seguir siendo neutral? ¿O la neutralidad se convierte en un obstáculo moral?</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Víctima y desarrollo</div>
+      <h2>El Concepto de Víctima y el Contiguum Humanitario</h2>
+      <div class="divider"></div>
+      <p>Una <strong>concepción reducida de víctima</strong> — limitada a ser receptor pasivo de asistencia alimentaria o médica — vacía de contenido ético la AH y construye relaciones de dependencia que perpetúan la vulnerabilidad. La víctima debe ser reconocida como <strong>sujeto de derechos y actor político</strong> capaz de participar en su propia reconstrucción.</p>
+
+      <h3>Del continuum al contiguum</h3>
+      <p>El modelo clásico plantea una secuencia lineal: emergencia → rehabilitación → desarrollo. Esta lógica no funciona en conflictos armados complejos, donde todas las necesidades coexisten al mismo tiempo.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Contiguum humanitario:</strong> las modalidades de intervención se superponen y combinan bajo una visión de largo plazo e integral, priorizando análisis de capacidades y vulnerabilidades.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Participación comunitaria:</strong> el empoderamiento ciudadano es fundamental en el diseño, ejecución, monitoreo y evaluación. Sin participación real, la ayuda puede agravar tensiones internas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Riesgo de dependencia:</strong> la ayuda gratuita sistemática puede resultar contraproducente. Se sugieren programas productivos que vinculen a la comunidad y fomenten la autogestión.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">☮️</span>
+        <p class="tl-body"><strong>Construcción de paz:</strong> toda intervención debe enmarcarse hacia la justicia social, la reparación, la lucha contra la impunidad y finalmente la reconciliación.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema II · Principios Éticos y Reguladores de la AH</span>
+    <span><span class="pie-dot"></span>Humanidad · Neutralidad · Imparcialidad · Independencia · Contiguum · Etxeberría 2004</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 4 · RIESGOS Y DAÑO ═══════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El daño humanitario</div>
+      <h2>¿Cuándo la Ayuda se Convierte en Daño?</h2>
+      <div class="divider"></div>
+      <p>En la AH <strong>no existe daño causado por intención de hacer daño</strong>. El daño se produce exactamente como efecto contrario: como consecuencia de querer ayudar sin analizar suficientemente el contexto, las dinámicas del conflicto y los actores involucrados. Dos niveles de análisis permiten abordarlo.</p>
+
+      <div class="card-item">
+        <h4>Análisis complejo o geoestructural</h4>
+        <p>Examina los intereses geopolíticos que acompañan la ayuda. En contextos de postconflicto, por ejemplo, implica preguntarse si el componente humanitario del Plan contextos de postconflicto redujo o incrementó la violencia y la vulnerabilidad de las poblaciones afectadas.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Análisis de terreno o técnico</h4>
+        <p>Se centra en aspectos prácticos: apropiación de recursos por actores armados, impacto de la ayuda sobre economías locales, problemas de distribución que refuerzan focos de poder violentos, y legitimación indirecta de agendas que prolongan el conflicto.</p>
+      </div>
+
+      <h3>Tipos de daño identificados</h3>
+      <ul>
+        <li>AH dependiente de política exterior estatal: pérdida de credibilidad y autonomía</li>
+        <li>Enlazamiento irrestricto con el Estado: complicidad ante violaciones del DIH</li>
+        <li>Deficiencias en el análisis de contexto: respuestas sin diagnóstico real</li>
+        <li>Personal humanitario sin formación ética adecuada para zonas de conflicto</li>
+        <li>Falta de articulación entre ONG: duplicidad de esfuerzos y disipación de fondos</li>
+        <li>Protagonismo jurídico: confianza ciega en mecanismos legales sin base política real</li>
+      </ul>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Daño en terreno</div>
+      <h2>La Ayuda que Puede Agravar el Conflicto</h2>
+      <div class="divider"></div>
+      <p>El daño humanitario más difícil de detectar es el que se produce en el terreno, donde las mejores intenciones chocan con realidades políticas que los protocolos de intervención no anticiparon. Cuatro escenarios concretos ilustran este riesgo.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">💰</span>
+        <p class="tl-body"><strong>Fatiga del donante:</strong> la competencia entre ONG por fondos escasos llevó a priorizar comunidades "atractivas" para los financiadores, no necesariamente las más vulnerables o amenazadas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔗</span>
+        <p class="tl-body"><strong>Dependencia financiera estatal:</strong> cuando el donante dirige los fondos, la organización pierde autonomía y termina interviniendo donde le indica el financiador, no donde el análisis de contexto lo requiere.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body"><strong>Sustitución del Estado:</strong> las ONG reemplazan funciones estatales sin dejar capacidad instalada. Encubren la falta de voluntad política del Estado y evitan que la comunidad exija sus derechos a las autoridades.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>Diagnósticos deficientes:</strong> análisis superficiales sin estudio de factores de riesgo, que generan expectativas sobredimensionadas, participación nominal y ausencia de monitoreo real de impacto.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Pregunta incómoda:</strong> cuando las Fuerzas Armadas reciben formación en DDHH y DIH de organizaciones humanitarias, ¿se mejora el respeto por las normas o simplemente se mejora la defensa jurídica de quienes las violan?</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Fundamentos filosóficos</div>
+      <h2>Teorías Éticas que Sustentan la AH y sus Limitaciones</h2>
+      <div class="divider"></div>
+      <p>El módulo analiza tres grandes tradiciones filosóficas que han fundamentado la AH, cada una con ventajas y contradicciones que se expresan en la práctica contemporánea.</p>
+
+      <div class="card-item">
+        <h4>Teoría del autointerés inteligente</h4>
+        <p>Parte de aceptar que los humanos somos egoístas racionales: atender las crisis evita que se generen dinámicas que perjudiquen a toda la sociedad. Su límite: solo se solidariza con quien puede reportar beneficios o convertirse en fuente de problemas.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Compasión</h4>
+        <p>La presencia de la víctima impone un mandato de ayuda. Es intransferible e expresa la dignidad propia tanto como la del otro. Su límite: se basa en la arbitrariedad emocional, genera paternalismo y relaciones de superioridad que contravienen la igualdad.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Solidaridad como encuentro</h4>
+        <p>La más exigente: implica analizar la realidad de injusticia, potenciar los procesos de las comunidades, fomentar la autogestión y la democracia de base. Su riesgo: puede derivar en solidaridades cerradas o en una visión paternalista de carácter político.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio ético superador:</strong> la víctima debe ser reconocida como sujeto de derechos y ciudadano político, no solo como receptor de asistencia. La AH que no apunta a este horizonte reduce la dignidad humana a "seguir con vida" — Raich, 2002.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema III · Riesgos del Daño en la Acción Humanitaria</span>
+    <span><span class="pie-dot"></span>Acción Sin Daño · Daño no intencional · ONG · Estado · Fatiga del donante · Raich 2002</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 5 · COLOMBIA Y CONCLUSIÓN ═══════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Contexto colombiano</div>
+      <h2>Tres Daños Específicos de la AH en contextos de postconflicto</h2>
+      <div class="divider"></div>
+      <p>El contexto colombiano ofrece casos concretos donde la AH bien intencionada generó consecuencias negativas para las propias comunidades que pretendía proteger. Tres patrones se repiten con mayor frecuencia.</p>
+
+      <div class="card-item">
+        <h4>1. Apropiación social del principio de neutralidad</h4>
+        <p>En los años 90, diversas comunidades amenazadas se declararon "neutrales" frente a los actores armados, posiblemente influidas por ONG humanitarias. El resultado fue el opuesto al esperado: los grupos armados interpretaron esta declaración como un rechazo a su autoridad territorial, lo que incrementó señalamientos, masacres y desplazamientos forzados. La neutralidad es un principio para organizaciones humanitarias, no para comunidades civiles.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>2. Pérdida de independencia frente a las partes</h4>
+        <p>Cuando las organizaciones humanitarias se adscriben políticamente, ceden ante presiones de actores armados, o acompañan procesos sin analizar la imagen que proyectan en el contexto local, terminan poniendo en riesgo tanto a su propio personal como a las comunidades que visitan.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>3. Homogenización de la respuesta</h4>
+        <p>Imponer modelos productivos o de rehabilitación ajenos a la cultura de las comunidades receptoras, sin participación real en el diseño y ejecución, puede agudizar conflictos internos, generar desequilibrios en el reparto de recursos y desestructurar el tejido social comunitario.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 5</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Retos actuales</div>
+      <h2>Dificultades y Desafíos de la AH en contextos de postconflicto</h2>
+      <div class="divider"></div>
+      <p>El panorama humanitario colombiano es complejo y multifactorial. Varios problemas estructurales dificultan que la AH alcance el impacto político y social que persigue.</p>
+
+      <h3>Problemas de coordinación</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔀</span>
+        <p class="tl-body">La cooperación internacional no se expresa de forma coordinada en el ámbito nacional. Las ONG operan en ámbitos reducidos con pequeños proyectos de bajo impacto, sin planificación estratégica conjunta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📉</span>
+        <p class="tl-body">La evaluación se limita al cumplimiento formal de metas y al control presupuestal, sin medir el impacto político y social real de las intervenciones sobre las comunidades.</p>
+      </div>
+
+      <h3>Participación comunitaria</h3>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body">En muchos proyectos, el papel de la comunidad se reduce a receptor pasivo o a una validación formal. Falta participación real en diseño, ejecución y evaluación de los programas.</p>
+      </div>
+
+      <h3>AH estatal</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body">La respuesta humanitaria estatal colombiana está supeditada al modelo neoliberal de focalización. Le falta una estrategia transversal, integral, jurídicamente vinculante y con respaldo presupuestal sostenido.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body">Algunas multinacionales — especialmente del sector de hidrocarburos — han sido señaladas por connivencia con grupos armados para "limpiar" territorios a bajo costo, para luego llamar al mundo humanitario como parte de su estrategia de imagen corporativa.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 5 · Cierre</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Síntesis y conclusión</div>
+      <h2>Acción Sin Daño: El Horizonte Ético de la AH</h2>
+      <div class="divider"></div>
+      <p>La <strong>acción sin daño</strong> no es un protocolo, es una filosofía de intervención que exige reconocer honestamente que cualquier presencia en un conflicto provoca consecuencias —positivas y negativas— sobre las dinámicas sociales y armadas del territorio.</p>
+
+      <h3>Síntesis del módulo</h3>
+      <ul>
+        <li>La AH tiene raíces históricas coloniales que persisten en formas veladas de paternalismo e injerencia</li>
+        <li>Neutralidad, imparcialidad e independencia son principios guía, no objetivos absolutos ni excusas para el silencio</li>
+        <li>El daño en la AH no es intencional, pero sí prevenible con análisis de contexto riguroso</li>
+        <li>La víctima debe ser reconocida como sujeto de derechos y actor político, no solo como receptor de asistencia</li>
+        <li>El contiguum humanitario supera la lógica lineal: emergencia, desarrollo y construcción de paz deben ser simultáneos</li>
+        <li>En contextos de postconflicto, la neutralidad mal aplicada, la pérdida de autonomía y la homogenización son los daños más frecuentes</li>
+      </ul>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Raich, J. (2002). Evolución ética de la idea humanitaria. Cuadernos para el debate No. 18. MSF-E / IECAH.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Rieff, D. (2003). Una cama por una noche. El humanitarismo en crisis. Editorial Taurus.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Castilla, J. y Terry, F. (2001). Neutralidad y Acción Humanitaria. Cuadernos para el debate. MSF-E.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Etxeberría, X. (2004). Ética de la ayuda humanitaria. Centros Universitarios de la Compañía de Jesús.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Corporación Avre (2005). Acompañamiento Psicosocial y Atención Humanitaria en el Contexto Colombiano. Bogotá.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema IV–V · contextos de postconflicto, Retos y Conclusión</span>
+    <span><span class="pie-dot"></span>Acción Sin Daño · Neutralidad · Homogenización · Colombia · Contiguum · PIUPC 2008</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

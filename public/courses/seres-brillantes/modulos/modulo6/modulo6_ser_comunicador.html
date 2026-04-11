@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💬 MÓDULO 6: SER COMUNICADOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#0F766E;--c2:#06B6D4;--c3:#2563EB;--bg:#F0FDFA;--texto:#1E293B;--gris:#64748B;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#064E3B 0%,#0F766E 30%,#06B6D4 65%,#2563EB 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FCD34D,#06B6D4);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#0F766E,#06B6D4)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.teal{background:#F0FDFA;border-left:5px solid #0F766E}
+.hbox.cyan{background:#ECFEFF;border-left:5px solid #06B6D4}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #2563EB}
+.hbox.green{background:#ECFDF5;border-left:5px solid #10B981}
+.hbox.yellow{background:#FFFBEB;border-left:5px solid #FBBF24}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+/* COMUNICACIÓN VISUAL */
+.comm-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.comm-type{border-radius:18px;padding:20px 15px;text-align:center;cursor:pointer;transition:all 0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+.comm-type:hover{transform:scale(1.05);box-shadow:0 12px 30px rgba(0,0,0,0.18)}
+.ct-emoji{font-size:2.5rem;display:block;margin-bottom:8px;animation:sb 3s ease-in-out infinite}
+.ct-name{font-family:'Fredoka One',cursive;font-size:0.95rem;color:white;margin-bottom:4px}
+.ct-pct{font-size:11px;color:rgba(255,255,255,0.9)}
+/* ESCUCHA ACTIVA */
+.listen-game{background:#F0FDFA;border-radius:20px;padding:25px;margin:20px 0}
+.listen-scenario{font-family:'Fredoka One',cursive;font-size:1.1rem;color:#0F766E;margin-bottom:15px}
+.listen-opts{display:grid;gap:10px}
+.listen-btn{padding:13px 16px;border-radius:12px;border:2px solid #B2F5EA;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.3s;text-align:left}
+.listen-btn:hover{transform:translateX(5px);background:#F0FDFA;border-color:#0F766E}
+.listen-btn.good{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.listen-btn.bad{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.listen-fb{display:none;margin-top:12px;padding:12px;border-radius:12px;font-size:13px;font-weight:700}
+.listen-fb.show{display:block;animation:rv 0.3s ease}
+/* DISCURSO */
+.speech-builder{background:linear-gradient(135deg,#ECFEFF,#EFF6FF);border-radius:20px;padding:25px;margin:20px 0}
+.sb-steps{display:grid;gap:10px;margin-bottom:20px}
+.sb-step{background:white;border-radius:14px;padding:15px;border-left:4px solid #06B6D4}
+.sb-step label{font-size:12px;font-weight:800;color:#0F766E;display:block;margin-bottom:6px}
+.sb-step textarea,.sb-step input{width:100%;padding:10px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:13px;resize:none}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#0F766E,#06B6D4);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC}
+.opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#065F46}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F766E,#06B6D4);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.3s}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center;animation:rv 0.5s ease}
+.q-result.show{display:block}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#0F766E}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F766E,#06B6D4);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F766E,#06B6D4);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,118,110,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F8FAFC;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #0F766E}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#0F766E;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">💬</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">🎤</span>
+    <span class="hfloat" style="bottom:20%;left:10%;animation-delay:2s">👂</span>
+    <span class="hfloat" style="top:40%;right:5%;animation-delay:0.5s">🗣️</span>
+    <span class="hfloat" style="bottom:10%;right:15%;animation-delay:1.5s">📢</span>
+  </div>
+  <div class="mod-pill">📚 SERES BRILLANTES · MÓDULO 6 DE 12</div>
+  <span class="hero-emoji">💬</span>
+  <h1>SER COMUNICADOR</h1>
+  <p class="hero-sub">Aprende a expresarte con claridad, escuchar profundamente y conectar con los demás a través del poder de las palabras</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">📖 6 secciones</div>
+    <div class="stat-pill">🎮 Construcción de discurso</div>
+    <div class="stat-pill">🏆 Quiz final</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="heroProgress" style="width:0%"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F0FDFA"/></svg>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-sec="s61" onclick="showSec('s61',this)">💬 La Comunicación</button>
+    <button class="nav-tab" data-sec="s62" onclick="showSec('s62',this)">👂 Escucha Activa</button>
+    <button class="nav-tab" data-sec="s63" onclick="showSec('s63',this)">🗣️ Comunicación Asertiva</button>
+    <button class="nav-tab" data-sec="s64" onclick="showSec('s64',this)">📱 Digital y Presencial</button>
+    <button class="nav-tab" data-sec="s65" onclick="showSec('s65',this)">🎤 Oratoria</button>
+    <button class="nav-tab" data-sec="s66" onclick="showSec('s66',this)">🚀 Mi Discurso</button>
+    <button class="nav-tab" data-sec="quiz" onclick="showSec('quiz',this)">🏆 Quiz</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="section active" id="s61">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">💬</div><div><div class="sec-title">El Poder de la Comunicación</div></div></div>
+  <p class="sec-desc">La comunicación es la habilidad #1 del siglo XXI. Quien se comunica bien, conecta, influye y transforma.</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#0F766E;margin-bottom:15px">📊 ¿Cómo nos comunicamos los humanos?</h3>
+    <p style="font-size:14px;color:var(--gris);line-height:1.7;margin-bottom:15px">El investigador Albert Mehrabian (1967) descubrió que en la comunicación emocional, el impacto se distribuye así:</p>
+    <div class="comm-types">
+      <div class="comm-type" style="background:linear-gradient(135deg,#064E3B,#0F766E)"><span class="ct-emoji">🗣️</span><div class="ct-name">Palabras</div><div class="ct-pct">Solo el 7%</div></div>
+      <div class="comm-type" style="background:linear-gradient(135deg,#0F766E,#06B6D4)"><span class="ct-emoji">🎵</span><div class="ct-name">Tono de Voz</div><div class="ct-pct">38% del impacto</div></div>
+      <div class="comm-type" style="background:linear-gradient(135deg,#1E40AF,#7C3AED)"><span class="ct-emoji">🤸</span><div class="ct-name">Lenguaje Corporal</div><div class="ct-pct">¡El 55% del mensaje!</div></div>
+    </div>
+    <div class="hbox cyan"><div class="hbox-icon">💡</div><div class="hbox-text"><strong>Implicación práctica:</strong> Cuando hables, tu postura, tus gestos y tu expresión facial dicen mucho más que tus palabras. ¡Practica el lenguaje corporal positivo!</div></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:12px">🔄 El Proceso de Comunicación</h3>
+    <p style="font-size:14px;color:var(--gris);line-height:1.7">Shannon & Weaver (1949) modelaron la comunicación como: <strong>Emisor → Codifica → Mensaje → Canal → Decodifica → Receptor → Retroalimentación</strong>. Los problemas de comunicación ocurren en cualquier punto de esta cadena.</p>
+    <div class="hbox teal"><div class="hbox-icon">🚧</div><div class="hbox-text"><strong>Barreras de comunicación más comunes en jóvenes:</strong> Distracciones digitales, presuposiciones ("ya sé lo que vas a decir"), lenguaje no compartido, y el miedo a expresarse. ¡Identificarlas es el primer paso para superarlas!</div></div>
+  </div>
+  <div class="btn-nav"><a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a><button class="btn-next" onclick="showSec('s62',document.querySelector('[data-sec=s62]'))">Escucha Activa ➡️</button></div>
+  <div class="biblio"><h4>📚 Bibliografía</h4><p>• Mehrabian, A. (1967). Decoding of inconsistent communications. <em>Journal of Personality and Social Psychology</em>, 6(1), 109-114.</p><p>• Shannon, C. & Weaver, W. (1949). <em>The Mathematical Theory of Communication</em>. University of Illinois Press.</p></div>
+</div>
+
+<div class="section" id="s62">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">👂</div><div><div class="sec-title">Escucha Activa: El Arte de Escuchar de Verdad</div></div></div>
+  <p class="sec-desc">Escuchar es mucho más que oír. La escucha activa es la habilidad más poderosa para construir relaciones.</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:15px">🎯 Practica la Escucha Activa</h3>
+    <p style="font-size:14px;color:var(--gris);margin-bottom:15px">En cada situación, ¿qué harías para escuchar activamente?</p>
+
+    <div class="listen-game">
+      <div class="listen-scenario">👫 Situación: Tu amigo te dice "últimamente me siento solo en la escuela". ¿Cómo respondes?</div>
+      <div class="listen-opts">
+        <button class="listen-btn" onclick="chooseListenA(this,'a')" id="la1">A) "¡No te preocupes, todos pasamos por eso! ¿Vamos a jugar?"</button>
+        <button class="listen-btn" onclick="chooseListenA(this,'b')" id="la2">B) "Eso suena difícil. ¿Qué está pasando? Cuéntame más."</button>
+        <button class="listen-btn" onclick="chooseListenA(this,'c')" id="la3">C) Sigues con tu celular mientras asientes con la cabeza</button>
+      </div>
+      <div class="listen-fb" id="lfb1"></div>
+    </div>
+
+    <div class="hbox green"><div class="hbox-icon">👂</div><div class="hbox-text"><strong>Las 5 claves de la Escucha Activa</strong> (Gordon, 1970): 1) Contacto visual, 2) No interrumpir, 3) Hacer preguntas abiertas, 4) Parafrasear ("Entiendo que sientes..."), 5) Suspender el juicio.</div></div>
+    <div class="hbox blue"><div class="hbox-icon">🔬</div><div class="hbox-text"><strong>Investigación:</strong> Stephen Covey en "Los 7 Hábitos de la Gente Altamente Efectiva" (1989) puso como Hábito 5: "Primero entender, luego ser entendido." Los mejores líderes y comunicadores del mundo son oyentes excepcionales.</div></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s61',document.querySelector('[data-sec=s61]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s63',document.querySelector('[data-sec=s63]'))">Comunicación Asertiva ➡️</button></div>
+</div>
+
+<div class="section" id="s63">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">🗣️</div><div><div class="sec-title">Comunicación Asertiva</div></div></div>
+  <p class="sec-desc">Asertividad es expresar lo que piensas y sientes con respeto, sin agresividad ni sumisión. ¡El equilibrio perfecto!</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:15px">🎭 Los 3 Estilos de Comunicación</h3>
+    <div style="display:grid;gap:12px">
+      <div class="hbox red"><div class="hbox-icon">😠</div><div class="hbox-text"><strong>Agresivo:</strong> "¡Siempre haces las cosas mal!" — Viola los derechos de los demás, genera conflictos y destruye relaciones.</div></div>
+      <div class="hbox yellow"><div class="hbox-icon">😰</div><div class="hbox-text"><strong>Pasivo:</strong> "No importa, como tú quieras..." — Sacrifica los propios derechos, genera resentimiento y baja autoestima.</div></div>
+      <div class="hbox green"><div class="hbox-icon">😊</div><div class="hbox-text"><strong>Asertivo:</strong> "Me siento molesto cuando... y me gustaría que..." — Respeta a ambos, construye confianza y resuelve conflictos.</div></div>
+    </div>
+    <div class="hbox cyan" style="margin-top:15px"><div class="hbox-icon">💡</div><div class="hbox-text"><strong>La Fórmula Asertiva:</strong> Usa mensajes en primera persona: <em>"Yo siento [emoción] cuando [situación] porque [impacto]. Me gustaría [petición]."</em> Esta estructura, basada en la Comunicación No Violenta de Rosenberg (2003), transforma conflictos en diálogos.</div></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:12px">✍️ Practica la Comunicación Asertiva</h3>
+    <p style="font-size:14px;color:var(--gris);margin-bottom:12px">Convierte esta frase agresiva en asertiva:</p>
+    <div style="background:#FEF2F2;border-radius:12px;padding:15px;margin-bottom:12px;border-left:4px solid #EF4444">
+      <p style="font-size:14px;font-weight:700;color:#991B1B">"¡Eres un irresponsable! ¡Nunca entregas el trabajo a tiempo!"</p>
+    </div>
+    <textarea id="asertInput" rows="3" placeholder='Convierte esto a comunicación asertiva: "Yo siento [emoción] cuando [situación] porque..."' style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:Nunito,sans-serif;font-size:14px;resize:none"></textarea>
+    <button onclick="checkAsertivo()" style="margin-top:10px;padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F766E,#06B6D4);color:white;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer">✅ Ver ejemplo de respuesta</button>
+    <div id="asertResult" style="display:none;margin-top:12px;padding:15px;border-radius:12px;background:#ECFDF5;border:2px solid #10B981;font-size:14px;font-weight:600"></div>
+    <div class="biblio" style="margin-top:15px"><h4>📚 Bibliografía</h4><p>• Rosenberg, M.B. (2003). <em>Nonviolent Communication: A Language of Life</em>. PuddleDancer Press.</p><p>• Covey, S. (1989). <em>The 7 Habits of Highly Effective People</em>. Free Press.</p><p>• Gordon, T. (1970). <em>Parent Effectiveness Training</em>. Nueva York: Wyden.</p></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s62',document.querySelector('[data-sec=s62]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s64',document.querySelector('[data-sec=s64]'))">Digital vs Presencial ➡️</button></div>
+</div>
+
+<div class="section" id="s64">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">📱</div><div><div class="sec-title">Comunicación Digital y Presencial</div></div></div>
+  <p class="sec-desc">Hoy nos comunicamos tanto en pantallas como en persona. ¡Aprende a hacerlo bien en ambos mundos!</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:15px">📊 Comunicación Digital: Riesgos y Oportunidades</h3>
+    <div class="hbox teal"><div class="hbox-icon">✅</div><div class="hbox-text"><strong>Ventajas del mundo digital:</strong> Acceso global inmediato, posibilidad de reflexionar antes de responder, comunicación asincrónica y capacidad de llegar a millones con un mensaje.</div></div>
+    <div class="hbox red"><div class="hbox-icon">⚠️</div><div class="hbox-text"><strong>Riesgos del mundo digital:</strong> Malentendidos por falta de tono, cyberbullying, desinformación y la impulsividad de publicar sin pensar. La regla: <em>"¿Lo dirías en persona? ¿Lo firmarías con tu nombre?"</em></div></div>
+    <div class="hbox cyan"><div class="hbox-icon">🌐</div><div class="hbox-text"><strong>Huella digital permanente:</strong> Todo lo que publicas en internet deja una marca. Según el Foro Económico Mundial (2020), el 70% de los empleadores revisa redes sociales antes de contratar. ¡Tu comunicación digital es tu reputación!</div></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:12px">💡 Netiqueta: Reglas de la Comunicación Digital Ética</h3>
+    <div style="display:grid;gap:8px">
+      <div class="hbox green"><div class="hbox-icon">1️⃣</div><div class="hbox-text">Antes de publicar o enviar, pregúntate: ¿Es verdad? ¿Es útil? ¿Es amable?</div></div>
+      <div class="hbox blue"><div class="hbox-icon">2️⃣</div><div class="hbox-text">No compartas información personal ni de otros sin permiso</div></div>
+      <div class="hbox teal"><div class="hbox-icon">3️⃣</div><div class="hbox-text">Las mayúsculas en texto = GRITAR. Úsalas con cuidado</div></div>
+      <div class="hbox cyan"><div class="hbox-icon">4️⃣</div><div class="hbox-text">Verifica antes de compartir. El 86% de las noticias falsas se difunde sin verificar. (Vosoughi et al., 2018, Science)</div></div>
+    </div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s63',document.querySelector('[data-sec=s63]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s65',document.querySelector('[data-sec=s65]'))">Oratoria ➡️</button></div>
+</div>
+
+<div class="section" id="s65">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">🎤</div><div><div class="sec-title">El Arte de la Oratoria</div></div></div>
+  <p class="sec-desc">Hablar en público es la habilidad que más puertas abre. ¡No es un talento — es una habilidad que se aprende!</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:15px">😰 El Miedo a Hablar en Público</h3>
+    <div class="hbox yellow"><div class="hbox-icon">📊</div><div class="hbox-text">El 75% de las personas tiene miedo a hablar en público (glosofobia). Es el miedo #1 en el mundo — ¡por encima del miedo a la muerte! (Chapman, 2015). Pero con práctica, se supera completamente.</div></div>
+    <div class="hbox green"><div class="hbox-icon">🌟</div><div class="hbox-text"><strong>Técnica del 3-3-3:</strong> Los 3 primeros segundos definen la primera impresión. Los 3 primeros minutos marcan la atención. Los 3 primeros datos clave son los que la audiencia recuerda.</div></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:12px">🏆 Las 5 Técnicas de los Mejores Oradores</h3>
+    <div style="display:grid;gap:10px">
+      <div class="hbox teal"><div class="hbox-icon">🎯</div><div class="hbox-text"><strong>1. La Historia Personal:</strong> Los oradores más efectivos siempre comienzan con una historia real y emotiva. Las historias activan 7 veces más áreas cerebrales que los datos solos. (Zak, 2014)</div></div>
+      <div class="hbox cyan"><div class="hbox-icon">⏸️</div><div class="hbox-text"><strong>2. El Silencio Estratégico:</strong> Una pausa de 2-3 segundos antes de un punto clave aumenta 40% la retención del mensaje. ¡El silencio habla!</div></div>
+      <div class="hbox blue"><div class="hbox-icon">🤸</div><div class="hbox-text"><strong>3. Movimiento y Espacio:</strong> Moverse por el escenario genera confianza y mantiene la atención. Postura "Power Pose" por 2 minutos antes reduce cortisol y aumenta seguridad. (Cuddy, 2012)</div></div>
+      <div class="hbox green"><div class="hbox-icon">👁️</div><div class="hbox-text"><strong>4. Contacto Visual:</strong> Mira a cada sección del público por 2-3 segundos. Hace sentir a cada persona que le hablas directamente.</div></div>
+      <div class="hbox yellow"><div class="hbox-icon">❓</div><div class="hbox-text"><strong>5. Preguntas Retóricas:</strong> "¿Alguna vez te has preguntado...?" activa el cerebro del oyente y crea conversación aunque no necesite respuesta.</div></div>
+    </div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s64',document.querySelector('[data-sec=s64]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('s66',document.querySelector('[data-sec=s66]'))">Mi Discurso ➡️</button></div>
+</div>
+
+<div class="section" id="s66">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">🚀</div><div><div class="sec-title">¡Construye tu Discurso!</div></div></div>
+  <p class="sec-desc">Usa la estructura TED para crear un discurso poderoso de 2 minutos sobre algo que te importa.</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#0F766E;margin-bottom:15px">🎤 Estructura de Discurso (Formato TED)</h3>
+    <div class="speech-builder">
+      <div class="sb-steps">
+        <div class="sb-step"><label>🪝 GANCHO (primeros 5 segundos): Frase, pregunta o historia impactante</label><input id="sp1" placeholder="Ej: '¿Sabías que el 80% de los niños ha sufrido algún tipo de bullying?'"></div>
+        <div class="sb-step"><label>💡 IDEA PRINCIPAL: Tu mensaje en una oración</label><input id="sp2" placeholder="Ej: 'La empatía es la herramienta más poderosa contra el bullying'"></div>
+        <div class="sb-step"><label>📊 ARGUMENTO 1 + EVIDENCIA</label><input id="sp3" placeholder="Ej: 'Cuando nos ponemos en el lugar del otro...'"></div>
+        <div class="sb-step"><label>❤️ HISTORIA PERSONAL (30 segundos)</label><textarea id="sp4" rows="2" placeholder="Una experiencia tuya relacionada con el tema..."></textarea></div>
+        <div class="sb-step"><label>🎯 LLAMADO A LA ACCIÓN: ¿Qué quieres que haga tu audiencia?</label><input id="sp5" placeholder="Ej: 'Hoy, al terminar esto, háblale a alguien que se sienta solo'"></div>
+      </div>
+      <button onclick="buildSpeech()" style="width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F766E,#06B6D4);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">🎤 ¡Generar mi Discurso Completo!</button>
+    </div>
+    <div id="speechResult" style="display:none;margin-top:20px;padding:20px;border-radius:16px;background:#F0FDFA;border:2px solid #0F766E"></div>
+    <div class="biblio"><h4>📚 Bibliografía</h4><p>• Vosoughi, S., Roy, D. & Aral, S. (2018). The spread of true and false news online. <em>Science</em>, 359(6380), 1146-1151.</p><p>• Zak, P.J. (2014). Why Your Brain Loves Good Storytelling. <em>Harvard Business Review</em>. hbr.org</p><p>• Cuddy, A. (2012). Your Body Language Shapes Who You Are. TED Talk. ted.com</p><p>• Chapman, G. & Thomas, J. (2015). <em>The 5 Languages of Apology</em>. Northfield Publishing.</p></div>
+  </div>
+  <div class="btn-nav"><button class="btn-back" onclick="showSec('s65',document.querySelector('[data-sec=s65]'))">⬅️ Anterior</button><button class="btn-next" onclick="showSec('quiz',document.querySelector('[data-sec=quiz]'))">🏆 ¡Al Quiz! ➡️</button></div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <div class="sec-head"><div class="sec-icon" style="background:linear-gradient(135deg,#0F766E,#06B6D4)">🏆</div><div><div class="sec-title">Quiz: ¿Eres un Comunicador Brillante?</div></div></div>
+  <p class="sec-desc">5 preguntas sobre comunicación efectiva. ¡Demuestra tu poder comunicativo!</p>
+  <div class="q-wrap" id="qBody">
+    <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+    <div class="q-progress"><div class="q-fill" id="qFill" style="width:20%"></div></div>
+    <span class="q-emoji-big" id="qEmoji"></span>
+    <div class="q-text" id="qText"></div>
+    <div class="q-opts" id="qOpts"></div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()"></button>
+  </div>
+  <div class="q-result" id="qRes">
+    <span class="r-emoji" id="rEmoji"></span>
+    <div class="r-score" id="rScore"></div>
+    <span class="r-stars" id="rStars"></span>
+    <div class="r-msg" id="rMsg"></div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>
+    <br><br>
+    <a href="../dashboard/dashboard.html" style="display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(135deg,#1E40AF,#7C3AED);color:white;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+const emojis=['💬','🎤','👂','🗣️','📢','✨','⭐'];
+const pWrap=document.getElementById('particles');
+for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.textContent=emojis[Math.floor(Math.random()*emojis.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;pWrap.appendChild(p);}
+let visitedSections=new Set(['s61']);
+function showSec(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');visitedSections.add(id);updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function updateProgress(){const pct=Math.round(visitedSections.size/7*100);document.getElementById('heroProgress').style.width=pct+'%';localStorage.setItem('module6_progress',pct);}
+
+function chooseListenA(btn,opt){
+  document.querySelectorAll('#s62 .listen-btn').forEach(b=>b.classList.remove('good','bad'));
+  const fb=document.getElementById('lfb1');
+  if(opt==='b'){btn.classList.add('good');fb.textContent='✅ ¡Perfecto! Hacer preguntas abiertas y mostrar interés genuino ES escucha activa. Esto crea confianza y conexión profunda.';fb.style.background='#ECFDF5';fb.style.borderLeft='4px solid #10B981';}
+  else if(opt==='a'){btn.classList.add('bad');fb.textContent='⚠️ Minimizar el sentimiento y cambiar el tema evita la conexión real. Tu amigo necesita ser escuchado, no consolado apresuradamente.';fb.style.background='#FFFBEB';fb.style.borderLeft='4px solid #FBBF24';}
+  else{btn.classList.add('bad');fb.textContent='❌ La distracción digital es el mayor enemigo de la escucha activa. Tu amigo merece tu atención completa.';fb.style.background='#FEF2F2';fb.style.borderLeft='4px solid #EF4444';}
+  fb.className='listen-fb show';
+  if(opt==='b')launchConfetti();
+}
+
+function checkAsertivo(){
+  const res=document.getElementById('asertResult');
+  res.style.display='block';
+  res.innerHTML='✅ <strong>Ejemplo de respuesta asertiva:</strong><br>"Yo me siento frustrado cuando el trabajo no se entrega a tiempo porque afecta al equipo. Me gustaría que acordáramos juntos una estrategia para cumplir los plazos." — Usa "yo siento", describe la situación y hace una petición concreta sin atacar a la persona.';
+  launchConfetti();
+}
+
+function buildSpeech(){
+  const p1=document.getElementById('sp1').value.trim()||'[Tu gancho aquí]';
+  const p2=document.getElementById('sp2').value.trim()||'[Tu idea principal]';
+  const p3=document.getElementById('sp3').value.trim()||'[Tu argumento]';
+  const p4=document.getElementById('sp4').value.trim()||'[Tu historia personal]';
+  const p5=document.getElementById('sp5').value.trim()||'[Tu llamado a la acción]';
+  const res=document.getElementById('speechResult');
+  res.style.display='block';
+  res.innerHTML=`<h3 style="font-family:'Fredoka One',cursive;color:#0F766E;margin-bottom:15px">🎤 Tu Discurso:</h3>
+<p style="font-size:14px;line-height:1.9;color:#1E293B">
+<strong style="color:#0F766E">GANCHO:</strong> ${p1}<br><br>
+<strong style="color:#06B6D4">IDEA PRINCIPAL:</strong> ${p2}<br><br>
+<strong style="color:#2563EB">ARGUMENTO + EVIDENCIA:</strong> ${p3}<br><br>
+<strong style="color:#10B981">HISTORIA PERSONAL:</strong> ${p4}<br><br>
+<strong style="color:#F97316">LLAMADO A LA ACCIÓN:</strong> ${p5}
+</p>
+<div style="margin-top:15px;padding:12px;background:white;border-radius:12px;text-align:center;font-family:'Fredoka One',cursive;color:#0F766E">🌟 ¡Practicalo en voz alta 3 veces! La oratoria se aprende con práctica.</div>`;
+  launchConfetti();
+}
+
+const Qs=[
+  {e:'💬',q:'Según Mehrabian (1967), ¿qué porcentaje del impacto de la comunicación emocional corresponde al lenguaje corporal?',opts:['7%','38%','55%','100%'],c:2,ok:'¡Correcto! El 55% del mensaje emocional viene del lenguaje corporal. ¡Tu postura habla antes que tus palabras!',no:'El lenguaje corporal representa el 55% del impacto emocional. Las palabras solo el 7% y el tono el 38%. (Mehrabian, 1967)'},
+  {e:'👂',q:'¿Cuál es el Hábito 5 de los "7 Hábitos de la Gente Altamente Efectiva" de Stephen Covey?',opts:['Ser proactivo','Primero lo primero','Primero entender, luego ser entendido','Afilar la sierra'],c:2,ok:'¡Exacto! "Primero entender, luego ser entendido" — la escucha activa es la base de toda comunicación efectiva.',no:'El Hábito 5 de Covey (1989) es "Primero entender, luego ser entendido." La escucha profunda va antes de hablar.'},
+  {e:'🗣️',q:'La Comunicación No Violenta fue desarrollada por:',opts:['Stephen Covey','Marshall Rosenberg','Albert Mehrabian','Daniel Goleman'],c:1,ok:'¡Muy bien! Marshall Rosenberg desarrolló la CNV en su libro "Nonviolent Communication" (2003), basada en empatía y necesidades.',no:'Marshall Rosenberg (2003) creó la Comunicación No Violenta: expresar sentimientos y necesidades sin atacar a los demás.'},
+  {e:'📱',q:'Según Vosoughi et al. (2018) en Science, ¿cuánto más rápido se difunden las noticias falsas vs las verdaderas?',opts:['2 veces más rápido','6 veces más rápido','10 veces más rápido','El mismo ritmo'],c:1,ok:'¡Correcto! Las noticias falsas se difunden 6 veces más rápido. Por eso verificar antes de compartir es un acto de responsabilidad.',no:'Las noticias falsas se difunden 6 veces más rápido que las verdaderas (Vosoughi et al., 2018, Science). ¡Verifica siempre!'},
+  {e:'🎤',q:'¿Qué porcentaje de personas tiene miedo a hablar en público (glosofobia)?',opts:['25%','50%','75%','90%'],c:2,ok:'¡Exacto! El 75% de las personas teme hablar en público — ¡pero con práctica se puede superar completamente!',no:'El 75% de las personas tiene glosofobia. Es el miedo #1 en el mundo, pero se supera con práctica constante.'},
+];
+let qIdx=0,qScore=0,qAnswered=false;
+function renderQ(){const q=Qs[qIdx];document.getElementById('qNum').textContent=`Pregunta ${qIdx+1} de 5`;document.getElementById('qFill').style.width=((qIdx+1)/5*100)+'%';document.getElementById('qEmoji').textContent=q.e;document.getElementById('qText').textContent=q.q;const lets=['A','B','C','D'];document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="pickOpt(${i})" id="opt${i}"><div class="opt-let">${lets[i]}</div>${o}</button>`).join('');document.getElementById('qFb').className='q-fb';document.getElementById('qFb').textContent='';document.getElementById('qNext').className='q-next';qAnswered=false;}
+function pickOpt(i){if(qAnswered)return;qAnswered=true;const q=Qs[qIdx];document.querySelectorAll('.opt').forEach(b=>b.disabled=true);const fb=document.getElementById('qFb');const next=document.getElementById('qNext');if(i===q.c){qScore++;document.getElementById('opt'+i).classList.add('correct');fb.textContent='✅ '+q.ok;fb.className='q-fb show c';launchConfetti();}else{document.getElementById('opt'+i).classList.add('wrong');document.getElementById('opt'+q.c).classList.add('correct');fb.textContent='❌ '+q.no;fb.className='q-fb show w';}next.textContent=qIdx<4?'Siguiente pregunta →':'¡Ver mi resultado! 🏆';next.className='q-next show';}
+function nextQ(){qIdx++;if(qIdx>=5)showResult();else renderQ();}
+function showResult(){document.getElementById('qBody').style.display='none';const res=document.getElementById('qRes');res.classList.add('show');const em=['😢','🤔','😊','🌟','🏆','🏆'];const msg=['¡No te rindas!','¡Repasa y vuelve!','¡Buen trabajo!','¡Excelente!','¡PERFECTO! ¡Eres un COMUNICADOR BRILLANTE! 💬'];const stars=['☆','⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐','⭐⭐⭐⭐⭐'];document.getElementById('rEmoji').textContent=em[qScore];document.getElementById('rScore').textContent=`${qScore}/5`;document.getElementById('rStars').textContent=stars[qScore];document.getElementById('rMsg').textContent=msg[Math.min(qScore,4)];if(qScore>=4){launchConfetti();localStorage.setItem('module6_quiz_done','true');}localStorage.setItem('module6_progress','100');}
+function retryQ(){qIdx=0;qScore=0;document.getElementById('qBody').style.display='block';document.getElementById('qRes').className='q-result';renderQ();}
+function launchConfetti(){const colors=['#0F766E','#06B6D4','#2563EB','#10B981','#FBBF24','#EC4899'];for(let i=0;i<25;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+renderQ();
+const prog=parseInt(localStorage.getItem('module6_progress')||0);
+document.getElementById('heroProgress').style.width=prog+'%';
+</script>
+</body>
+</html>

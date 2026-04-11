@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 MÓDULO 10: SER SOSTENIBLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#052E16;--c2:#16A34A;--c3:#22C55E;--bg:#F0FDF4;--texto:#1A2E1A;--gris:#4B7B5A;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#052E16 0%,#14532D 35%,#15803D 65%,#22C55E 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#22C55E,#86EFAC);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#052E16,#22C55E)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.dark{background:#F1F5F9;border-left:5px solid #052E16}
+.hbox.green{background:#ECFDF5;border-left:5px solid #22C55E}
+.hbox.lime{background:#F7FEE7;border-left:5px solid #84CC16}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #3B82F6}
+.hbox.yellow{background:#FFFBEB;border-left:5px solid #FBBF24}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+/* ODS GRID */
+.ods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.ods-card{border-radius:16px;padding:15px;text-align:center;cursor:pointer;transition:all 0.3s;border:3px solid transparent}
+.ods-card:hover{transform:scale(1.05);border-color:rgba(255,255,255,0.5)}
+.ods-num{font-family:'Fredoka One',cursive;font-size:1.6rem;color:white}
+.ods-label{font-size:10px;color:rgba(255,255,255,0.9);font-weight:800;margin-top:4px;line-height:1.3}
+.ods-icon{font-size:2rem;display:block;margin:5px 0}
+.ods-detail{display:none;background:#F0FDF4;border-radius:14px;padding:15px;margin-top:10px;font-size:13px;font-weight:600;color:#052E16;border-left:4px solid #22C55E;animation:rv 0.3s ease}
+.ods-detail.show{display:block}
+/* CO2 CALCULATOR */
+.calc-wrap{background:linear-gradient(135deg,#ECFDF5,#F0FDF4);border-radius:20px;padding:25px;margin:20px 0}
+.calc-title{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#052E16;margin-bottom:15px;text-align:center}
+.calc-item{display:flex;align-items:center;justify-content:space-between;background:white;border-radius:14px;padding:14px;margin-bottom:10px;border:2px solid #D1FAE5}
+.calc-label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.calc-controls{display:flex;align-items:center;gap:10px}
+.calc-btn{width:32px;height:32px;border-radius:50%;border:2px solid #22C55E;background:white;font-size:1.2rem;cursor:pointer;font-weight:800;color:#052E16;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.calc-btn:hover{background:#22C55E;color:white}
+.calc-val{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#052E16;min-width:30px;text-align:center}
+.calc-result{background:linear-gradient(135deg,#052E16,#16A34A);border-radius:16px;padding:20px;margin-top:15px;text-align:center;color:white}
+.calc-kg{font-family:'Fredoka One',cursive;font-size:3rem;color:#86EFAC}
+.calc-tip{font-size:12px;color:rgba(255,255,255,0.8);margin-top:8px;font-weight:600}
+/* CLIMATE QUIZ GAME */
+.climate-game{background:white;border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 5px 20px rgba(0,0,0,0.07)}
+.climate-scenario{background:#F0FDF4;border-radius:16px;padding:20px;margin-bottom:15px;border-left:5px solid #22C55E}
+.climate-choice{padding:12px 18px;border-radius:12px;border:2px solid #D1FAE5;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin:6px 0;width:100%;text-align:left;transition:all 0.3s;display:flex;align-items:center;gap:10px}
+.climate-choice:hover{background:#ECFDF5;border-color:#22C55E}
+.climate-choice.good{background:#ECFDF5;border-color:#22C55E;color:#052E16}
+.climate-choice.bad{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.impact-bar{height:12px;border-radius:50px;margin:5px 0;transition:width 1s ease}
+/* ECO PLEDGE */
+.pledge-wrap{background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border-radius:20px;padding:25px;margin:20px 0}
+.pledge-item{display:flex;align-items:center;gap:12px;background:white;border-radius:14px;padding:14px;margin-bottom:10px;border:2px solid #D1FAE5;cursor:pointer;transition:all 0.3s}
+.pledge-item:hover{border-color:#22C55E;transform:translateX(5px)}
+.pledge-item.selected{background:#ECFDF5;border-color:#22C55E}
+.pledge-check{width:24px;height:24px;border-radius:50%;border:2px solid #D1FAE5;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;font-size:14px}
+.pledge-item.selected .pledge-check{background:#22C55E;border-color:#22C55E;color:white}
+.pledge-label{font-weight:700;font-size:14px;color:#052E16}
+.pledge-impact{font-size:11px;color:#4B7B5A;font-weight:600}
+.pledge-result{display:none;background:linear-gradient(135deg,#052E16,#16A34A);border-radius:16px;padding:20px;margin-top:15px;color:white;text-align:center}
+.pledge-result.show{display:block;animation:rv 0.5s ease}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#052E16,#22C55E);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC}
+.opt.correct{background:#ECFDF5;border-color:#22C55E;color:#052E16}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#052E16}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#052E16,#22C55E);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center}
+.q-result.show{display:block;animation:rv 0.5s ease}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#052E16}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#052E16,#22C55E);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#052E16,#22C55E);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(5,46,22,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F0FDF4;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #22C55E}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#052E16;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">🌿</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">♻️</span>
+    <span class="hfloat" style="top:60%;left:3%;animation-delay:2s">🌍</span>
+    <span class="hfloat" style="top:70%;right:5%;animation-delay:0.5s">☀️</span>
+  </div>
+  <div class="mod-pill">🎓 SERES BRILLANTES · MÓDULO 10 DE 12</div>
+  <span class="hero-emoji">🌿</span>
+  <h1>SER SOSTENIBLE</h1>
+  <p class="hero-sub">Cuida el planeta, actúa con responsabilidad y construye un futuro verde para todos</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">🧠 6 temas</div>
+    <div class="stat-pill">🎯 Quiz final</div>
+    <div class="stat-pill">🌟 Interactivo</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--bg)"/>
+</svg>
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="goSec(0)">🌍 Desarrollo Sostenible</button>
+    <button class="nav-tab" onclick="goSec(1)">🎯 ODS</button>
+    <button class="nav-tab" onclick="goSec(2)">🌡️ Cambio Climático</button>
+    <button class="nav-tab" onclick="goSec(3)">♻️ Economía Circular</button>
+    <button class="nav-tab" onclick="goSec(4)">🌟 Referentes Verdes</button>
+    <button class="nav-tab" onclick="goSec(5)">🌱 Mi Huella Verde</button>
+    <button class="nav-tab" onclick="goSec(6)">📝 Quiz</button>
+  </div>
+</nav>
+<div class="container">
+
+<!-- SEC 1: DESARROLLO SOSTENIBLE -->
+<div class="section active" id="sec0">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">🌍</div>
+    <div><div class="sec-title">Desarrollo Sostenible</div></div>
+  </div>
+  <p class="sec-desc">El desarrollo que satisface las necesidades del presente sin comprometer la capacidad de las generaciones futuras de satisfacer sus propias necesidades</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#052E16">📜 Brundtland y el nacimiento de la sostenibilidad</h3>
+    <p style="font-size:14px;color:#4B7B5A;margin-bottom:15px;font-weight:600">En 1987, la Comisión Brundtland de la ONU publicó <em>Nuestro Futuro Común</em>, acuñando el concepto moderno de desarrollo sostenible.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:15px 0">
+      <div style="background:#ECFDF5;border-radius:16px;padding:18px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:8px">🌿</div>
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:1rem">Ambiental</div>
+        <div style="font-size:11px;color:#4B7B5A;margin-top:5px;font-weight:600">Ecosistemas, biodiversidad y recursos naturales</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:16px;padding:18px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:8px">🤝</div>
+        <div style="font-family:'Fredoka One',cursive;color:#1D4ED8;font-size:1rem">Social</div>
+        <div style="font-size:11px;color:#4B7B5A;margin-top:5px;font-weight:600">Equidad, derechos y bienestar humano</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:16px;padding:18px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:8px">💰</div>
+        <div style="font-family:'Fredoka One',cursive;color:#92400E;font-size:1rem">Económico</div>
+        <div style="font-size:11px;color:#4B7B5A;margin-top:5px;font-weight:600">Crecimiento justo y oportunidades</div>
+      </div>
+    </div>
+    <div class="hbox green">
+      <div class="hbox-icon">🌐</div>
+      <div class="hbox-text"><strong>Las tres dimensiones se interconectan:</strong> No puede haber prosperidad económica duradera sin justicia social ni integridad ecológica. Un planeta sano es la base de todo lo demás. La sostenibilidad no es una opción, es una necesidad urgente.</div>
+    </div>
+    <div class="hbox yellow">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Dato clave:</strong> Si todos vivieran como el promedio mundial actual, necesitaríamos 1.75 Tierras para regenerar los recursos que consumimos (Global Footprint Network, 2023). En países de alto ingreso, esta cifra sube a 4-5 Tierras.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px;color:#052E16">🏭 ¿Qué amenaza la sostenibilidad?</h3>
+    <div style="display:grid;gap:10px">
+      <div style="background:#FEF2F2;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+        <span style="font-size:1.8rem">🏭</span>
+        <div><strong style="color:#991B1B">Emisiones de CO₂:</strong> <span style="font-size:13px;color:#4B7B5A">La quema de combustibles fósiles libera 37 gigatoneladas de CO₂ al año, causando el efecto invernadero.</span></div>
+      </div>
+      <div style="background:#FFF7ED;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+        <span style="font-size:1.8rem">🌳</span>
+        <div><strong style="color:#92400E">Deforestación:</strong> <span style="font-size:13px;color:#4B7B5A">Se pierden 10 millones de hectáreas de bosque cada año, equivalente a 27 campos de fútbol por minuto.</span></div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+        <span style="font-size:1.8rem">🐟</span>
+        <div><strong style="color:#1D4ED8">Contaminación oceánica:</strong> <span style="font-size:13px;color:#4B7B5A">Llegan 8 millones de toneladas de plástico al océano cada año, amenazando la vida marina.</span></div>
+      </div>
+      <div style="background:#F5F3FF;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center">
+        <span style="font-size:1.8rem">🐘</span>
+        <div><strong style="color:#5B21B6">Pérdida de biodiversidad:</strong> <span style="font-size:13px;color:#4B7B5A">La Tierra está en su 6ª extinción masiva: las poblaciones de vida silvestre cayeron 69% desde 1970 (WWF, 2022).</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Brundtland, G. H. (1987). <em>Nuestro futuro común.</em> Comisión Mundial sobre el Medio Ambiente y el Desarrollo, ONU.</p>
+    <p>Global Footprint Network (2023). <em>Earth Overshoot Day 2023.</em> footprintnetwork.org</p>
+    <p>WWF (2022). <em>Living Planet Report 2022.</em> World Wildlife Fund.</p>
+  </div>
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="goSec(1)">Objetivos ODS 🎯</button>
+  </div>
+</div>
+
+<!-- SEC 2: ODS -->
+<div class="section" id="sec1">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">🎯</div>
+    <div><div class="sec-title">Objetivos de Desarrollo Sostenible</div></div>
+  </div>
+  <p class="sec-desc">En 2015, 193 países de la ONU adoptaron la Agenda 2030 con 17 ODS: una hoja de ruta para un mundo más justo, equitativo y sostenible</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🌐 Los 17 ODS — Toca cada uno para aprender más</h3>
+    <div class="ods-grid" id="odsGrid"></div>
+    <div id="odsDetail" class="ods-detail"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px;color:#052E16">📊 ¿Cómo vamos en 2024?</h3>
+    <div class="hbox red">
+      <div class="hbox-icon">⚠️</div>
+      <div class="hbox-text"><strong>Alerta global:</strong> Según el informe ODS 2023 de la ONU, solo el 15% de los ODS está en trayectoria para cumplirse en 2030. Las crisis del COVID-19, los conflictos y el cambio climático han revertido décadas de progreso. Se necesita acción urgente y multiplicada por 6.</div>
+    </div>
+    <div class="hbox green">
+      <div class="hbox-icon">✅</div>
+      <div class="hbox-text"><strong>Avances positivos:</strong> La pobreza extrema cayó del 36% (1990) al 9% (2019) antes de la pandemia. El acceso a electricidad llegó al 91% mundial. Las energías renovables generan más del 30% de la electricidad global en 2024.</div>
+    </div>
+    <div class="hbox blue">
+      <div class="hbox-icon">🔗</div>
+      <div class="hbox-text"><strong>Los ODS son interdependientes:</strong> El ODS 4 (Educación de calidad) acelera el ODS 1 (Fin de la pobreza) y el ODS 5 (Igualdad de género). El ODS 13 (Acción climática) es necesario para todos los demás. No se puede lograr uno sin los otros.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Naciones Unidas (2023). <em>Informe de los Objetivos de Desarrollo Sostenible 2023.</em> ONU.</p>
+    <p>Sachs, J. D. (2015). <em>The age of sustainable development.</em> Columbia University Press.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(0)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(2)">Cambio Climático 🌡️</button>
+  </div>
+</div>
+
+<!-- SEC 3: CAMBIO CLIMÁTICO -->
+<div class="section" id="sec2">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">🌡️</div>
+    <div><div class="sec-title">Cambio Climático</div></div>
+  </div>
+  <p class="sec-desc">El mayor desafío ambiental de nuestra era: comprender las causas, consecuencias y lo que podemos hacer para actuar</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🌡️ El efecto invernadero y el calentamiento global</h3>
+    <div style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);border-radius:16px;padding:20px;margin-bottom:15px">
+      <div style="display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:15px">
+        <div><div style="font-size:2.5rem">☀️</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Sol emite radiación</div></div>
+        <div style="font-size:2rem;display:flex;align-items:center">→</div>
+        <div><div style="font-size:2.5rem">🌍</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Tierra absorbe calor</div></div>
+        <div style="font-size:2rem;display:flex;align-items:center">→</div>
+        <div><div style="font-size:2.5rem">☁️</div><div style="font-family:'Fredoka One',cursive;color:#EF4444;font-size:0.9rem">CO₂ atrapa calor</div></div>
+        <div style="font-size:2rem;display:flex;align-items:center">→</div>
+        <div><div style="font-size:2.5rem">🔥</div><div style="font-family:'Fredoka One',cursive;color:#DC2626;font-size:0.9rem">Temperatura sube</div></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+      <div style="background:#FEF2F2;border-radius:14px;padding:15px;text-align:center">
+        <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:#EF4444">+1.2°C</div>
+        <div style="font-size:12px;color:#4B7B5A;font-weight:700">Calentamiento desde la era preindustrial (IPCC 2023)</div>
+      </div>
+      <div style="background:#FFF7ED;border-radius:14px;padding:15px;text-align:center">
+        <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:#F97316">420 ppm</div>
+        <div style="font-size:12px;color:#4B7B5A;font-weight:700">CO₂ en la atmósfera — mayor nivel en 800,000 años</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:15px;text-align:center">
+        <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:#2563EB">21 cm</div>
+        <div style="font-size:12px;color:#4B7B5A;font-weight:700">Aumento del nivel del mar desde 1900</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🏛️ Acuerdos globales por el clima</h3>
+    <div style="display:grid;gap:12px">
+      <div style="background:#F0FDF4;border-radius:14px;padding:15px;border-left:4px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:5px">🌿 Protocolo de Kioto (1997)</div>
+        <div style="font-size:13px;color:#4B7B5A;font-weight:600">Primer tratado internacional que impuso metas de reducción de emisiones a países industrializados. Fue el primer paso formal.</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:15px;border-left:4px solid #16A34A">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:5px">🌍 Acuerdo de París (2015)</div>
+        <div style="font-size:13px;color:#4B7B5A;font-weight:600">193 países se comprometieron a limitar el calentamiento a 1.5°C. Cada país entrega NDCs (contribuciones determinadas a nivel nacional) con sus metas climáticas.</div>
+      </div>
+      <div style="background:#D1FAE5;border-radius:14px;padding:15px;border-left:4px solid #10B981">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:5px">⚡ Transición energética</div>
+        <div style="font-size:13px;color:#4B7B5A;font-weight:600">La IEA reporta que en 2023 se instaló más capacidad solar que cualquier otra fuente energética en la historia. Las renovables son ya la fuente más barata de energía en muchas regiones.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🎮 Elige la acción climática correcta</h3>
+    <div class="climate-game" id="climateGame">
+      <div id="climateQ"></div>
+      <div id="climateChoices"></div>
+      <div id="climateFeedback" style="display:none;padding:15px;border-radius:12px;margin-top:10px;font-size:13px;font-weight:700"></div>
+      <button id="climateNext" style="display:none;margin-top:12px;padding:10px 20px;border-radius:50px;border:none;background:linear-gradient(135deg,#052E16,#22C55E);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer" onclick="nextClimate()">Siguiente →</button>
+      <div id="climateResult" style="display:none;text-align:center;padding:20px"></div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>IPCC (2023). <em>Synthesis Report of the Sixth Assessment Report.</em> Intergovernmental Panel on Climate Change.</p>
+    <p>IEA (2023). <em>Renewables 2023: Analysis and forecast to 2028.</em> International Energy Agency.</p>
+    <p>UNFCCC (2015). <em>Paris Agreement.</em> United Nations Framework Convention on Climate Change.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(1)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(3)">Economía Circular ♻️</button>
+  </div>
+</div>
+
+<!-- SEC 4: ECONOMÍA CIRCULAR -->
+<div class="section" id="sec3">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">♻️</div>
+    <div><div class="sec-title">Economía Circular</div></div>
+  </div>
+  <p class="sec-desc">Un modelo económico que elimina residuos y mantiene los materiales en uso, inspirado en los ciclos naturales donde nada se desperdicia</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🔄 Lineal vs. Circular</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+      <div style="background:#FEF2F2;border-radius:16px;padding:20px;text-align:center">
+        <div style="font-size:2rem;margin-bottom:10px">📉</div>
+        <div style="font-family:'Fredoka One',cursive;color:#991B1B;margin-bottom:10px">Economía LINEAL</div>
+        <div style="font-size:1.5rem;margin:8px 0">⛏️ → 🏭 → 🛒 → 🗑️</div>
+        <div style="font-size:12px;color:#4B7B5A;font-weight:600">Extraer → Producir → Usar → Tirar<br>Modelo insostenible que genera montañas de residuos</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:20px;text-align:center">
+        <div style="font-size:2rem;margin-bottom:10px">♻️</div>
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:10px">Economía CIRCULAR</div>
+        <div style="font-size:1.5rem;margin:8px 0">🔄 ↩️ 🌱 ⟳</div>
+        <div style="font-size:12px;color:#4B7B5A;font-weight:600">Diseñar → Usar → Reparar → Reutilizar → Reciclar<br>Los materiales nunca se convierten en residuos</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🌿 Las 7 R de la sostenibilidad</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">
+      <div style="background:#ECFDF5;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">🚫</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Rechazar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">No consumir lo innecesario</div></div>
+      <div style="background:#F0FDF4;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">📉</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Reducir</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Consumir menos</div></div>
+      <div style="background:#D1FAE5;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">🔁</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Reutilizar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Usar de nuevo</div></div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">🔧</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Reparar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Arreglar antes de tirar</div></div>
+      <div style="background:#F0FDF4;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">🎨</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Rediseñar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Dar nueva vida</div></div>
+      <div style="background:#D1FAE5;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">🔄</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Reciclar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Transformar residuos</div></div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:14px;text-align:center"><div style="font-size:1.8rem">💰</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Recuperar</div><div style="font-size:10px;color:#4B7B5A;font-weight:600">Energía de residuos</div></div>
+    </div>
+    <div class="hbox lime">
+      <div class="hbox-icon">💡</div>
+      <div class="hbox-text"><strong>La jerarquía importa:</strong> Rechazar es siempre mejor que Reciclar. El reciclaje requiere energía y no siempre es posible. La mejor opción es no generar residuos desde el principio.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px;color:#052E16">🌍 Casos de éxito circular</h3>
+    <div style="display:grid;gap:10px">
+      <div style="background:#F0FDF4;border-radius:14px;padding:14px;display:flex;gap:12px">
+        <span style="font-size:2rem">🇳🇱</span>
+        <div><strong style="color:#052E16">Países Bajos:</strong> <span style="font-size:13px;color:#4B7B5A">Primer país en adoptar una estrategia nacional de economía circular. Meta: reducir 50% el uso de materiales vírgenes para 2030.</span></div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:14px;display:flex;gap:12px">
+        <span style="font-size:2rem">🇩🇰</span>
+        <div><strong style="color:#052E16">Kalundborg, Dinamarca:</strong> <span style="font-size:13px;color:#4B7B5A">Simbiosis industrial donde los residuos de una empresa son la materia prima de otra. Ahorra 635,000 toneladas de CO₂ al año.</span></div>
+      </div>
+      <div style="background:#D1FAE5;border-radius:14px;padding:14px;display:flex;gap:12px">
+        <span style="font-size:2rem">📱</span>
+        <div><strong style="color:#052E16">Fairphone (Holanda):</strong> <span style="font-size:13px;color:#4B7B5A">Teléfono modular diseñado para durar 10+ años, con piezas cambiables y materiales reciclados. El primer smartphone verdaderamente circular.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Ellen MacArthur Foundation (2023). <em>The circular economy: A transformative systems innovation.</em> emf.org</p>
+    <p>Kirchherr, J., Reike, D., & Hekkert, M. (2017). Conceptualizing the circular economy. <em>Resources, Conservation and Recycling, 127</em>, 221-232.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(2)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(4)">Referentes Verdes 🌟</button>
+  </div>
+</div>
+
+<!-- SEC 5: REFERENTES -->
+<div class="section" id="sec4">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">🌟</div>
+    <div><div class="sec-title">Referentes del Ambientalismo</div></div>
+  </div>
+  <p class="sec-desc">Personas que han transformado su amor por el planeta en acciones concretas y movimientos globales</p>
+  <div class="card">
+    <div style="display:grid;gap:15px">
+      <div style="background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border-radius:18px;padding:22px;border-left:5px solid #22C55E">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🌍</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#052E16">Greta Thunberg</div>
+            <div style="font-size:12px;color:#4B7B5A;font-weight:700">Suecia · 2003</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#4B7B5A;font-weight:600;line-height:1.7">A los 15 años inició una huelga escolar solitaria frente al Parlamento sueco. En 2019 lideró el movimiento <em>Fridays for Future</em> con más de 7 millones de jóvenes en 185 países. Su mensaje: "Quiero que entren en pánico. Quiero que actúen como si la casa estuviera en llamas. Porque lo está."</p>
+        <div style="background:rgba(34,197,94,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#052E16;font-weight:700">💬 "No eres demasiado pequeño para hacer una diferencia. En realidad solo los pequeños pueden hacerla."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border-radius:18px;padding:22px;border-left:5px solid #F97316">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🌳</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#052E16">Wangari Maathai</div>
+            <div style="font-size:12px;color:#4B7B5A;font-weight:700">Kenia · 1940–2011 · Premio Nobel de la Paz 2004</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#4B7B5A;font-weight:600;line-height:1.7">Fundó el <em>Movimiento Cinturón Verde</em> en 1977, plantando más de 51 millones de árboles en toda África. Conectó la lucha ambiental con los derechos de las mujeres y la democracia. Primera mujer africana en ganar el Nobel de la Paz por "su contribución al desarrollo sostenible, la democracia y la paz".</p>
+        <div style="background:rgba(249,115,22,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#052E16;font-weight:700">💬 "Es la gente que cuida el ambiente. Nosotros somos las raíces."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#EFF6FF,#F0F9FF);border-radius:18px;padding:22px;border-left:5px solid #3B82F6">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🐟</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#052E16">Sylvia Earle</div>
+            <div style="font-size:12px;color:#4B7B5A;font-weight:700">EE.UU. · 1935 · "Su Profundidad"</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#4B7B5A;font-weight:600;line-height:1.7">Oceanógrafa pionera que lleva más de 7,000 horas bajo el agua. Fundó Mission Blue para crear "Áreas de Esperanza" — zonas marinas protegidas. Ha liderado más de 100 expediciones y es la voz más importante por la protección de los océanos del planeta.</p>
+        <div style="background:rgba(59,130,246,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#052E16;font-weight:700">💬 "Sin agua, sin vida. Sin azul, sin verde."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#F5F3FF,#FAF5FF);border-radius:18px;padding:22px;border-left:5px solid #8B5CF6">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🦁</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#052E16">Jane Goodall</div>
+            <div style="font-size:12px;color:#4B7B5A;font-weight:700">Reino Unido · 1934 · Primatóloga</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#4B7B5A;font-weight:600;line-height:1.7">Sus 60 años estudiando chimpancés en Tanzania revolucionaron la comprensión de los primates y revelaron que los animales tienen emociones e inteligencia compleja. Fundó el <em>Instituto Jane Goodall</em> y el programa <em>Roots & Shoots</em> con más de 150,000 jóvenes en 60 países defendiendo el ambiente.</p>
+        <div style="background:rgba(139,92,246,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#052E16;font-weight:700">💬 "Cada día que vivimos tiene un impacto en el planeta. Tú decides cuál será."</div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Maathai, W. (2004). <em>Unbowed: A memoir.</em> Knopf.</p>
+    <p>Goodall, J. (1990). <em>Through a window: My thirty years with the chimpanzees of Gombe.</em> Houghton Mifflin.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(3)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(5)">Mi Huella Verde 🌱</button>
+  </div>
+</div>
+
+<!-- SEC 6: HUELLA VERDE -->
+<div class="section" id="sec5">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">🌱</div>
+    <div><div class="sec-title">Mi Huella Verde</div></div>
+  </div>
+  <p class="sec-desc">Calcula tu huella de carbono y comprométete con acciones concretas para un estilo de vida más sostenible</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🧮 Calculadora de Huella de Carbono Semanal</h3>
+    <div class="calc-wrap">
+      <div class="calc-title">¿Cuántas veces a la semana haces estas actividades?</div>
+      <div class="calc-item">
+        <div class="calc-label"><span style="font-size:1.5rem">🚗</span> Viaje en auto (por hora)</div>
+        <div class="calc-controls">
+          <button class="calc-btn" onclick="adjustCalc('car',-1)">−</button>
+          <div class="calc-val" id="car-val">0</div>
+          <button class="calc-btn" onclick="adjustCalc('car',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-item">
+        <div class="calc-label"><span style="font-size:1.5rem">✈️</span> Vuelo (por vuelo corto)</div>
+        <div class="calc-controls">
+          <button class="calc-btn" onclick="adjustCalc('fly',-1)">−</button>
+          <div class="calc-val" id="fly-val">0</div>
+          <button class="calc-btn" onclick="adjustCalc('fly',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-item">
+        <div class="calc-label"><span style="font-size:1.5rem">🥩</span> Comida con carne roja</div>
+        <div class="calc-controls">
+          <button class="calc-btn" onclick="adjustCalc('meat',-1)">−</button>
+          <div class="calc-val" id="meat-val">0</div>
+          <button class="calc-btn" onclick="adjustCalc('meat',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-item">
+        <div class="calc-label"><span style="font-size:1.5rem">🛍️</span> Compra de ropa nueva</div>
+        <div class="calc-controls">
+          <button class="calc-btn" onclick="adjustCalc('cloth',-1)">−</button>
+          <div class="calc-val" id="cloth-val">0</div>
+          <button class="calc-btn" onclick="adjustCalc('cloth',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="calc-kg" id="calcKg">0 kg</div>
+        <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.9)">CO₂ por semana</div>
+        <div class="calc-tip" id="calcTip">Ajusta las actividades para ver tu impacto</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#052E16">🌱 Mi Compromiso Verde — Elige tus acciones</h3>
+    <div class="pledge-wrap">
+      <div style="font-size:13px;color:#4B7B5A;font-weight:600;margin-bottom:15px">Selecciona los compromisos que adoptarás en los próximos 30 días:</div>
+      <div id="pledgeItems"></div>
+      <button onclick="showPledge()" style="margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#052E16,#22C55E);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">🌿 Generar mi compromiso verde</button>
+      <div class="pledge-result" id="pledgeResult"></div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Carbon Trust (2023). <em>Carbon footprint measurement methodology.</em> carbontrust.com</p>
+    <p>Wynes, S., & Nicholas, K. A. (2017). The climate mitigation gap: Education and government recommendations miss the most effective individual actions. <em>Environmental Research Letters, 12</em>(7).</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(4)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(6)">📝 Quiz Final</button>
+  </div>
+</div>
+
+<!-- SEC 7: QUIZ -->
+<div class="section" id="sec6">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#052E16,#22C55E)">📝</div>
+    <div><div class="sec-title">Quiz: ¿Cuánto sabes sobre Sostenibilidad?</div></div>
+  </div>
+  <p class="sec-desc">Demuestra todo lo que aprendiste sobre desarrollo sostenible, ODS, cambio climático y economía circular</p>
+  <div class="q-wrap">
+    <div class="q-progress"><div class="q-fill" id="qFill"></div></div>
+    <div id="qMain"></div>
+    <div class="q-result" id="qResult"></div>
+  </div>
+  <div class="btn-nav" style="margin-top:20px">
+    <button class="btn-back" onclick="goSec(5)">← Anterior</button>
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// PARTICLES
+const emojis=['🌿','♻️','🌍','🌱','☀️','🌊','🐝','🌲'];
+const pc=document.getElementById('particles');
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=emojis[i%emojis.length];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+
+// PROGRESS
+const VISITED=new Set();
+const MOD=10;
+function saveProgress(){
+  const pct=VISITED.size>=6?100:Math.round((VISITED.size/6)*85);
+  localStorage.setItem('module'+MOD+'_progress',pct);
+  document.getElementById('progFill').style.width=pct+'%';
+}
+function loadProgress(){
+  const p=parseInt(localStorage.getItem('module'+MOD+'_progress')||0);
+  document.getElementById('progFill').style.width=p+'%';
+}
+loadProgress();
+
+// NAV
+const tabs=document.querySelectorAll('.nav-tab');
+function goSec(n){
+  document.querySelectorAll('.section').forEach((s,i)=>{s.classList.toggle('active',i===n)});
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===n));
+  VISITED.add(n);saveProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ODS DATA
+const odsData=[
+  {n:1,color:'#E5243B',icon:'🍞',label:'Fin de la pobreza',detail:'Erradicar la pobreza extrema para todos los seres humanos. Actualmente 700M personas viven con menos de $2.15/día.'},
+  {n:2,color:'#DDA63A',icon:'🌾',label:'Hambre cero',detail:'Lograr la seguridad alimentaria. 733 millones de personas padecen hambre en 2023. El desperdicio alimentario es un 30% del total.'},
+  {n:3,color:'#4C9F38',icon:'❤️',label:'Salud y bienestar',detail:'Garantizar salud y bienestar para todos. La cobertura sanitaria universal es clave para reducir las desigualdades.'},
+  {n:4,color:'#C5192D',icon:'📚',label:'Educación de calidad',detail:'Acceso universal a educación inclusiva. 244 millones de niños fuera de la escuela a nivel global.'},
+  {n:5,color:'#FF3A21',icon:'♀️',label:'Igualdad de género',detail:'Empoderar a mujeres y niñas. Eliminar violencia, discriminación y asegurar igualdad de oportunidades.'},
+  {n:6,color:'#26BDE2',icon:'💧',label:'Agua limpia',detail:'Acceso universal a agua y saneamiento. 2,200 millones de personas carecen de agua potable segura.'},
+  {n:7,color:'#FCC30B',icon:'⚡',label:'Energía asequible',detail:'Energía limpia para todos. Las renovables son clave: solar y eólica crecen exponencialmente.'},
+  {n:8,color:'#A21942',icon:'💼',label:'Trabajo decente',detail:'Promover el crecimiento inclusivo y el empleo pleno. El trabajo precario afecta a 2,000M personas.'},
+  {n:9,color:'#FD6925',icon:'🏗️',label:'Industria e innovación',detail:'Infraestructura resiliente e innovación sostenible. La inversión en I+D verde es fundamental.'},
+  {n:10,color:'#DD1367',icon:'⚖️',label:'Reducir desigualdades',detail:'El 1% más rico posee el 45% de la riqueza mundial. Políticas fiscales justas son urgentes.'},
+  {n:11,color:'#FD9D24',icon:'🏙️',label:'Ciudades sostenibles',detail:'El 55% de la humanidad vive en ciudades. Diseñar ciudades verdes, inclusivas y resilientes.'},
+  {n:12,color:'#BF8B2E',icon:'🔄',label:'Producción responsable',detail:'Economía circular y consumo sostenible. Reducir a la mitad el desperdicio alimentario para 2030.'},
+  {n:13,color:'#3F7E44',icon:'🌡️',label:'Acción climática',detail:'El ODS más urgente. Limitar el calentamiento a 1.5°C requiere reducciones drásticas de emisiones.'},
+  {n:14,color:'#0A97D9',icon:'🌊',label:'Vida submarina',detail:'Proteger océanos y mares. Los océanos absorben el 30% del CO₂ y producen el 50% del oxígeno.'},
+  {n:15,color:'#56C02B',icon:'🌳',label:'Vida de ecosistemas',detail:'Proteger bosques, desiertos y biodiversidad. El 1M de especies está en riesgo de extinción.'},
+  {n:16,color:'#00689D',icon:'🕊️',label:'Paz y justicia',detail:'Instituciones fuertes, paz y acceso a la justicia. 84M de personas desplazadas en el mundo.'},
+  {n:17,color:'#19486A',icon:'🤝',label:'Alianzas para los ODS',detail:'La cooperación internacional es esencial. Financiamiento, transferencia de tecnología y comercio justo.'}
+];
+const odsGrid=document.getElementById('odsGrid');
+const odsDetail=document.getElementById('odsDetail');
+let activeOds=-1;
+odsData.forEach((o,i)=>{
+  const d=document.createElement('div');
+  d.className='ods-card';
+  d.style.background=o.color;
+  d.innerHTML=`<div class="ods-num">ODS ${o.n}</div><div class="ods-icon">${o.icon}</div><div class="ods-label">${o.label}</div>`;
+  d.onclick=()=>{
+    if(activeOds===i){odsDetail.classList.remove('show');activeOds=-1;return;}
+    activeOds=i;
+    odsDetail.innerHTML=`<strong>ODS ${o.n}: ${o.label}</strong><br><br>${o.detail}`;
+    odsDetail.classList.add('show');
+  };
+  odsGrid.appendChild(d);
+});
+
+// CLIMATE GAME
+const climateQs=[
+  {q:'🚗 Necesitas ir a un lugar a 3 km. ¿Qué haces?',choices:[{t:'🚗 Voy en auto',bad:true,fb:'El auto genera ~2.3 kg CO₂/litro. Para 3 km hay opciones mucho más verdes.'},
+    {t:'🚲 Voy en bicicleta o a pie',bad:false,fb:'¡Perfecto! Cero emisiones, ejercicio y llegas igual de rápido en distancias cortas.'},
+    {t:'🚌 Tomo el transporte público',bad:false,fb:'Excelente opción. El bus comparte la huella de carbono entre muchos pasajeros, reduciendo el impacto individual.'}]},
+  {q:'🍽️ Es martes normal. ¿Qué comes?',choices:[{t:'🥩 Bistec grande con papas',bad:true,fb:'La carne de res genera ~27 kg CO₂ por kg. Es uno de los alimentos con mayor huella de carbono.'},
+    {t:'🐔 Pollo con arroz y verduras',bad:false,fb:'El pollo tiene 1/5 de la huella del res. Una opción de menor impacto ambiental.'},
+    {t:'🥗 Ensalada de legumbres y granos',bad:false,fb:'¡Campeón sostenible! Las legumbres incluso enriquecen el suelo con nitrógeno. La dieta más verde posible.'}]},
+  {q:'📦 Compraste algo en línea y viene en exceso de plástico. ¿Qué haces?',choices:[{t:'🗑️ Tiro todo a la basura general',bad:true,fb:'El plástico en relleno sanitario tarda 500 años en degradarse y contamina suelos y aguas subterráneas.'},
+    {t:'♻️ Separo y llevo al punto de reciclaje',bad:false,fb:'¡Muy bien! Aunque el reciclaje no es perfecto, es mucho mejor que el relleno sanitario.'},
+    {t:'📩 Reclamo a la empresa por el exceso de embalaje',bad:false,fb:'¡La mejor acción! Presionar a las empresas cambia el sistema. La acción colectiva transforma las políticas.'}]}
+];
+let cq=0,cscore=0;
+function renderClimate(){
+  if(cq>=climateQs.length){
+    document.getElementById('climateResult').style.display='block';
+    document.getElementById('climateResult').innerHTML=`<div style="font-size:3rem">${cscore===climateQs.length?'🌍':'🌱'}</div><div style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:#052E16">${cscore}/${climateQs.length} elecciones verdes</div><div style="font-size:14px;color:#4B7B5A;font-weight:600;margin-top:8px">${cscore===climateQs.length?'¡Eres un héroe climático!':'¡Cada elección cuenta. Sigue aprendiendo!'}`;
+    document.getElementById('climateQ').style.display='none';
+    document.getElementById('climateChoices').style.display='none';
+    return;
+  }
+  const q=climateQs[cq];
+  document.getElementById('climateQ').innerHTML=`<div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#052E16;margin-bottom:12px">${q.q}</div>`;
+  document.getElementById('climateChoices').innerHTML=q.choices.map((c,i)=>
+    `<button class="climate-choice" onclick="pickClimate(${i})">${c.t}</button>`
+  ).join('');
+  document.getElementById('climateFeedback').style.display='none';
+  document.getElementById('climateNext').style.display='none';
+}
+function pickClimate(i){
+  const q=climateQs[cq];const c=q.choices[i];
+  if(!c.bad)cscore++;
+  const fb=document.getElementById('climateFeedback');
+  fb.style.display='block';
+  fb.style.background=c.bad?'#FEF2F2':'#ECFDF5';
+  fb.style.color=c.bad?'#991B1B':'#052E16';
+  fb.innerHTML=(c.bad?'⚠️ ':'✅ ')+c.fb;
+  document.querySelectorAll('.climate-choice').forEach((btn,j)=>{
+    btn.disabled=true;
+    btn.classList.add(q.choices[j].bad?'bad':'good');
+  });
+  document.getElementById('climateNext').style.display='block';
+}
+function nextClimate(){cq++;renderClimate();}
+renderClimate();
+
+// CO2 CALCULATOR
+const calcData={car:{val:0,co2:2.3},fly:{val:0,co2:180},meat:{val:0,co2:6.5},cloth:{val:0,co2:15}};
+function adjustCalc(k,d){
+  calcData[k].val=Math.max(0,calcData[k].val+d);
+  document.getElementById(k+'-val').textContent=calcData[k].val;
+  updateCalc();
+}
+function updateCalc(){
+  let total=0;
+  Object.values(calcData).forEach(v=>total+=v.val*v.co2);
+  document.getElementById('calcKg').textContent=total.toFixed(1)+' kg';
+  let tip='';
+  if(total===0)tip='¡Agrega actividades para ver tu impacto!';
+  else if(total<10)tip='¡Huella baja! Estás muy por debajo del promedio.';
+  else if(total<30)tip='Huella moderada. Pequeños cambios hacen gran diferencia.';
+  else if(total<80)tip='Huella alta. Considera transporte activo y dieta basada en plantas.';
+  else tip='Huella muy alta. ¡Hora de un cambio importante en tu estilo de vida!';
+  document.getElementById('calcTip').textContent=tip;
+}
+
+// ECO PLEDGE
+const pledges=[
+  {icon:'🚲',label:'Usar transporte activo o público',impact:'Ahorra ~2.3 kg CO₂ por cada viaje en auto evitado'},
+  {icon:'🌱',label:'Comer vegetariano 3 días a la semana',impact:'Reduce hasta 50% la huella alimentaria'},
+  {icon:'💡',label:'Apagar luces y desenchufar aparatos',impact:'Ahorra ~10% de la factura eléctrica mensual'},
+  {icon:'🚿',label:'Reducir ducha a 5 minutos',impact:'Ahorra 30-50 litros de agua al día'},
+  {icon:'🛍️',label:'Llevar bolsa reutilizable al mercado',impact:'Evita 365+ bolsas plásticas al año'},
+  {icon:'♻️',label:'Separar residuos para reciclar',impact:'Desvía hasta 70% de residuos del relleno sanitario'},
+  {icon:'🌳',label:'Plantar o adoptar un árbol',impact:'Un árbol absorbe ~22 kg de CO₂ al año'},
+  {icon:'📱',label:'Comprar de segunda mano primero',impact:'Reduce la huella de producción en un 70%'}
+];
+const pledgeItems=document.getElementById('pledgeItems');
+const selectedPledges=new Set();
+pledges.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='pledge-item';
+  d.innerHTML=`<div class="pledge-check" id="pc${i}"></div><div style="font-size:1.5rem">${p.icon}</div><div><div class="pledge-label">${p.label}</div><div class="pledge-impact">${p.impact}</div></div>`;
+  d.onclick=()=>{
+    if(selectedPledges.has(i)){selectedPledges.delete(i);d.classList.remove('selected');document.getElementById('pc'+i).textContent='';}
+    else{selectedPledges.add(i);d.classList.add('selected');document.getElementById('pc'+i).textContent='✓';}
+  };
+  pledgeItems.appendChild(d);
+});
+function showPledge(){
+  const r=document.getElementById('pledgeResult');
+  if(selectedPledges.size===0){r.classList.add('show');r.innerHTML='<div style="font-size:1.5rem">🌿</div><div style="font-weight:700">Selecciona al menos una acción para comprometerte</div>';return;}
+  const sel=[...selectedPledges].map(i=>pledges[i].icon+' '+pledges[i].label);
+  r.classList.add('show');
+  r.innerHTML=`<div style="font-size:2.5rem">🌍</div><div style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin:10px 0">¡Mi Compromiso Verde!</div><div style="font-size:13px;margin-bottom:10px;opacity:0.9">Me comprometo a practicar ${selectedPledges.size} acción${selectedPledges.size>1?'es':''} sostenible${selectedPledges.size>1?'s':''} durante 30 días:</div>${sel.map(s=>`<div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:8px 12px;margin:5px 0;font-size:13px;font-weight:700">${s}</div>`).join('')}<div style="margin-top:12px;font-size:12px;opacity:0.8">🌱 Juntos construimos un planeta mejor</div>`;
+  launchConfetti();
+}
+
+// QUIZ
+const QS=[
+  {e:'🌍',q:'¿Cuántas "Tierras" necesitaríamos si todos vivieran como el promedio mundial actual?',opts:['A. 1 Tierra exacta','B. 1.75 Tierras','C. 3 Tierras','D. 5 Tierras'],ans:1,fb:'Correcto. La Global Footprint Network calcula que el mundo consume 1.75 veces lo que la Tierra puede regenerar al año.'},
+  {e:'🎯',q:'¿Cuántos Objetivos de Desarrollo Sostenible tiene la Agenda 2030 de la ONU?',opts:['A. 10 objetivos','B. 12 objetivos','C. 17 objetivos','D. 20 objetivos'],ans:2,fb:'Exacto. Los 17 ODS fueron adoptados por 193 países en 2015 como hoja de ruta para 2030.'},
+  {e:'🌡️',q:'Según el IPCC 2023, ¿cuánto ha aumentado la temperatura global desde la era preindustrial?',opts:['A. 0.5°C','B. 1.2°C','C. 2.0°C','D. 3.5°C'],ans:1,fb:'Correcto. El calentamiento de 1.2°C ya está causando eventos extremos frecuentes. El objetivo del Acuerdo de París es no superar 1.5°C.'},
+  {e:'♻️',q:'En la economía circular, ¿cuál es la primera R de las 7 R de la sostenibilidad?',opts:['A. Reciclar','B. Reutilizar','C. Reducir','D. Rechazar'],ans:3,fb:'¡Así es! Rechazar viene primero porque es la opción más poderosa: no consumir lo innecesario elimina el problema desde la raíz.'},
+  {e:'🌿',q:'¿Quién fundó el Movimiento Cinturón Verde y plantó más de 51 millones de árboles en África?',opts:['A. Greta Thunberg','B. Jane Goodall','C. Sylvia Earle','D. Wangari Maathai'],ans:3,fb:'Wangari Maathai de Kenia fundó el Cinturón Verde en 1977 y ganó el Nobel de la Paz 2004. ¡Una inspiración enorme!'}
+];
+let qi=0,score=0,answered=false;
+function renderQ(){
+  const q=QS[qi];
+  document.getElementById('qFill').style.width=((qi/QS.length)*100)+'%';
+  document.getElementById('qMain').innerHTML=`
+    <div class="q-num">Pregunta ${qi+1} de ${QS.length}</div>
+    <span class="q-emoji-big">${q.e}</span>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="pickOpt(${i})"><div class="opt-let">${'ABCD'[i]}</div>${o}</button>`).join('')}</div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()">${qi<QS.length-1?'Siguiente →':'Ver resultado 🌿'}</button>`;
+  answered=false;
+}
+function pickOpt(i){
+  if(answered)return;answered=true;
+  const q=QS[qi];const correct=i===q.ans;
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q.ans)o.classList.add('correct');else if(j===i)o.classList.add('wrong');});
+  const fb=document.getElementById('qFb');fb.textContent=(correct?'✅ ':'❌ ')+q.fb;fb.className='q-fb show '+(correct?'c':'w');
+  document.getElementById('qNext').classList.add('show');
+  if(correct)launchConfetti();
+}
+function nextQ(){
+  qi++;
+  if(qi>=QS.length)showResult();else renderQ();
+}
+function showResult(){
+  document.getElementById('qFill').style.width='100%';
+  const stars=score>=5?'⭐⭐⭐':score>=3?'⭐⭐':'⭐';
+  const msgs=['🌱 Sigue explorando el mundo sostenible','🌿 ¡Buen trabajo! La sostenibilidad te llama','🌍 ¡Eres un guardián del planeta!'];
+  const msg=score>=5?msgs[2]:score>=3?msgs[1]:msgs[0];
+  document.getElementById('qMain').style.display='none';
+  const r=document.getElementById('qResult');r.classList.add('show');
+  r.innerHTML=`<span class="r-emoji">🌿</span><div class="r-score">${score}/${QS.length}</div><span class="r-stars">${stars}</span><div class="r-msg">${msg}</div><button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>`;
+  localStorage.setItem('module10_quiz_done','true');
+  localStorage.setItem('module10_progress','100');
+  document.getElementById('progFill').style.width='100%';
+  launchConfetti();
+}
+function retryQ(){qi=0;score=0;document.getElementById('qResult').classList.remove('show');document.getElementById('qMain').style.display='block';renderQ();}
+function launchConfetti(){
+  const colors=['#22C55E','#16A34A','#86EFAC','#FBBF24','#34D399','#6EE7B7'];
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-delay:${Math.random()*1}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3000);
+  }
+}
+renderQ();
+</script>
+</body>
+</html>

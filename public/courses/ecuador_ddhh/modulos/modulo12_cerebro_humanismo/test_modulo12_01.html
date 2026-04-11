@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 1 — Cerebro Reptil, Humanismo del Ser y el Individuo Militar</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+  :root {--azul:#0a0e2e;--azul-m:#141836;--azul-c:#1e2548;--dorado:#c9a84c;--dorado-c:#f0d080;--crema:#f5f0e4;--blanco:#ffffff;--texto:#e8e4d4;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--azul);font-family:'Lora',serif;min-height:100vh;}
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+  .header{background:linear-gradient(135deg,#0a0e2e 0%,#1a1f45 50%,#0d1133 100%);border-bottom:3px solid var(--dorado);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kuerZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb897+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ67YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC') repeat;opacity:0.04;background-size:300px;}
+  .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--dorado),transparent);}
+  .header>*{position:relative;z-index:2;}
+  .header-icon{width:54px;height:54px;background:linear-gradient(135deg,var(--dorado),#f0d080);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 20px rgba(201,168,76,0.5);}
+  .header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(0.9rem,2.5vw,1.4rem);font-weight:700;color:var(--dorado);text-shadow:0 1px 8px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+  .header-text p{color:rgba(245,240,228,0.9);font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+  .header-badge{margin-left:auto;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.6);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;}
+  .progress-bar{height:4px;background:rgba(255,255,255,0.05);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#1e2548,var(--dorado));transition:width 0.4s ease;}
+  .nav-tabs{background:rgba(5,7,20,0.8);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,0.15);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{flex:1;min-width:130px;padding:13px 16px;background:transparent;border:none;color:rgba(255,255,255,0.35);font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+  .nav-tab:hover{color:var(--dorado);background:rgba(201,168,76,0.04);}
+  .nav-tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,0.06);font-weight:600;}
+  .seccion{display:none;animation:fadeIn 0.35s ease;}
+  .seccion.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .triptico{display:grid;min-height:580px;}
+  .t-3col{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+  .panel{padding:40px 38px;position:relative;overflow:hidden;}
+  .sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;}
+  .sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:600;}
+  .panel.has-sidebar{padding-left:60px;}
+  .panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8rem;font-weight:700;right:8px;top:-8px;opacity:0.05;color:#fff;line-height:1;pointer-events:none;}
+  .p-azul{background:var(--azul-m);color:var(--texto);}
+  .p-azul h2,.p-azul h3{color:var(--dorado);}
+  .p-azul .divider{background:var(--dorado);}
+  .p-azul strong{color:var(--dorado-c);}
+  .p-azul-c{background:var(--azul-c);color:var(--texto);}
+  .p-azul-c h2,.p-azul-c h3{color:var(--dorado);}
+  .p-azul-c .divider{background:var(--dorado);}
+  .p-azul-c strong{color:#fff;}
+  .p-dorado{background:linear-gradient(135deg,#1a1506 0%,#2a2010 100%);border-left:4px solid var(--dorado);color:var(--crema);}
+  .p-dorado h2,.p-dorado h3{color:var(--dorado);}
+  .p-dorado .divider{background:var(--dorado);}
+  .p-dorado strong{color:var(--dorado-c);}
+  .p-crema{background:var(--crema);color:#1a1a2e;}
+  .p-crema .sidebar-label span{color:#0a0e2e;}
+  .p-crema h2,.p-crema h3{color:#0a0e2e;}
+  .p-crema p,.p-crema li{color:#2a2a3e;}
+  .p-crema .divider{background:#0a0e2e;}
+  .p-crema strong{color:#0a0e2e;}
+  .p-crema .panel-bgnum{color:#0a0e2e;opacity:0.05;}
+  .panel-label{font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:400;color:rgba(201,168,76,0.7);}
+  .p-crema .panel-label{color:rgba(10,14,46,0.6);}
+  .divider{height:2px;margin:12px 0 16px;opacity:0.5;}
+  h2{font-family:'Oswald',sans-serif;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+  h3{font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;}
+  h4{font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  p{font-size:0.84rem;line-height:1.68;margin-bottom:10px;}
+  ul{padding-left:16px;}
+  li{font-size:0.83rem;line-height:1.65;margin-bottom:5px;}
+  .tl-item{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+  .tl-icon{font-size:1.1rem;flex-shrink:0;line-height:1.4;}
+  .tl-body{font-size:0.83rem;line-height:1.65;}
+  .card-item{background:rgba(201,168,76,0.08);border-left:3px solid var(--dorado);padding:10px 14px;margin-bottom:10px;}
+  .p-crema .card-item{background:rgba(10,14,46,0.07);border-left-color:#0a0e2e;}
+  .card-item h4{margin-bottom:4px;font-size:0.75rem;}
+  .card-item p{font-size:0.8rem;margin:0;line-height:1.55;}
+  .paso-item{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+  .paso-num{width:26px;height:26px;background:var(--dorado);color:#0a0e2e;font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .paso-txt{font-size:0.83rem;line-height:1.6;}
+  .cita-box{background:rgba(201,168,76,0.08);border-left:4px solid var(--dorado);padding:14px 16px;margin:10px 0;}
+  .cita-txt{font-style:italic;font-size:0.87rem;line-height:1.7;margin-bottom:6px!important;}
+  .cita-autor{font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);opacity:0.8;}
+  .highlight-box{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);padding:12px 16px;margin:12px 0;font-size:0.84rem;line-height:1.65;}
+  .stats-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;}
+  .stat-b{flex:1;min-width:80px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);padding:10px 8px;text-align:center;}
+  .stat-n{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+  .stat-l{font-family:'Oswald',sans-serif;font-size:0.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-top:3px;display:block;}
+  .ref-item{border-left:3px solid rgba(201,168,76,0.3);padding:6px 12px;margin-bottom:8px;}
+  .ref-num{font-family:'Oswald',sans-serif;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-bottom:3px;}
+  .footer-panel{padding:10px 40px;background:rgba(0,0,0,0.25);border-top:1px solid rgba(201,168,76,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .footer-panel span{font-family:'Oswald',sans-serif;font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,0.4);}
+
+  :root {--verde:var(--azul-m);--verde-m:var(--azul-c);--verde-c:#2a3060;}
+  .header h1 { font-size:clamp(.85rem,2.2vw,1.35rem); }
+  .screen{display:none;} .screen.active{display:block;animation:fadeUp .3s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .inicio{max-width:740px;margin:0 auto;padding:44px 26px;text-align:center;}
+  .inicio h2{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+  .inicio .sub{color:rgba(245,240,228,.55);font-size:.88rem;line-height:1.82;margin-bottom:24px;}
+  .info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;}
+  .ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+  .ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+  .ibox .il{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+  .btn-start{background:var(--azul-c);color:#fff;border:2px solid var(--dorado);font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:15px 48px;cursor:pointer;transition:all .2s;}
+  .btn-start:hover{background:var(--dorado);color:#0a0e2e;}
+  .quiz-wrap{max-width:900px;margin:0 auto;padding:30px 24px;}
+  .prog-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.12);}
+  .prog-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--azul-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+  .prog-num{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;color:var(--dorado);white-space:nowrap;}
+  .nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+  .ndot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+  .ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+  .ndot.ok{background:rgba(30,80,170,.4);border-color:var(--dorado);color:#fff;}
+  .ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+  .qcard{background:var(--azul-m);border-left:5px solid var(--dorado);padding:28px 32px;margin-bottom:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .qnum{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);}
+  .qtxt{font-family:'Lora',serif;font-size:.98rem;line-height:1.85;color:#fff;font-weight:600;}
+  .ops-grid{display:grid;gap:10px;margin-top:20px;}
+  .op{background:rgba(245,240,228,.04);border:1px solid rgba(201,168,76,.18);padding:13px 18px 13px 52px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.88rem;line-height:1.6;color:rgba(245,240,228,.8);}
+  .op::before{content:attr(data-l);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--dorado);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+  .op:hover:not(.disabled){background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.38);transform:translateX(3px);}
+  .op.correcto{background:rgba(30,80,170,.35);border-color:var(--dorado);color:#fff;}
+  .op.incorrecto{background:rgba(192,57,43,.25);border-color:#c0392b;color:#fff;}
+  .op.disabled{cursor:default;}
+  .fb-box{padding:15px 19px;margin-top:14px;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .25s ease;}
+  .fb-box.ok{background:rgba(30,80,170,.22);border-color:var(--dorado);}
+  .fb-box.mal{background:rgba(192,57,43,.18);border-color:#c0392b;}
+  .fb-ico{font-size:1.2rem;flex-shrink:0;}
+  .fb-txt{font-size:.84rem;line-height:1.72;color:rgba(245,240,228,.84);}
+  .btn-next{display:none;background:var(--azul-c);color:#fff;border:2px solid var(--dorado);font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 36px;cursor:pointer;transition:all .2s;margin-top:10px;}
+  .btn-next:hover{background:var(--dorado);color:#0a0e2e;}
+  .btn-next.visible{display:inline-block;}
+  .result-wrap{max-width:780px;margin:0 auto;padding:38px 24px;}
+  .score-box{background:var(--azul-m);border:2px solid var(--dorado);padding:40px 32px;text-align:center;margin-bottom:28px;}
+  .score-num{font-family:'Oswald',sans-serif;font-size:5rem;font-weight:700;color:var(--dorado);line-height:1;display:block;}
+  .score-denom{font-family:'Oswald',sans-serif;font-size:1.4rem;color:rgba(245,240,228,.35);}
+  .score-pct{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;color:rgba(245,240,228,.55);margin-top:8px;letter-spacing:2px;}
+  .score-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-bottom:10px;}
+  .score-estado{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:3px;margin-top:16px;padding:8px 20px;display:inline-block;}
+  .aprobado{background:rgba(30,80,170,.3);border:1px solid var(--dorado);color:var(--dorado-c);}
+  .reprobado{background:rgba(192,57,43,.25);border:1px solid #c0392b;color:#e74c3c;}
+  .score-bar-wrap{height:6px;background:rgba(255,255,255,.07);margin-top:16px;border-radius:3px;overflow:hidden;}
+  .score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+  .stat{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:18px 10px;text-align:center;}
+  .sn{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--dorado);display:block;}
+  .sl{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+  .rev-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.35);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(201,168,76,.15);}
+  .rev-item{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);padding:18px 20px;margin-bottom:14px;}
+  .ok-r{border-left:4px solid var(--dorado);}
+  .mal-r{border-left:4px solid #c0392b;}
+  .rev-q{font-size:.88rem;line-height:1.7;margin-bottom:8px;color:rgba(245,240,228,.9);}
+  .rev-tag{font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;padding:2px 10px;letter-spacing:1px;}
+  .ok-t{background:rgba(30,80,170,.3);color:var(--dorado-c);border:1px solid var(--dorado);}
+  .mal-t{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid #c0392b;}
+  .rev-r{font-size:.8rem;color:rgba(245,240,228,.5);margin-top:8px;}
+  .rev-c{font-size:.8rem;color:var(--dorado-c);margin-top:4px;}
+  .rev-fb{font-size:.82rem;line-height:1.7;color:rgba(245,240,228,.65);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);}
+  .btns-res{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+  .btn-reintentar{background:var(--azul-c);color:#fff;border:2px solid var(--dorado);font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 32px;cursor:pointer;transition:all .2s;}
+  .btn-reintentar:hover{background:var(--dorado);color:#0a0e2e;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">📋</div>
+  <div class="header-text">
+    <h1>Test 1 — Cerebro Reptil, Humanismo del Ser y el Individuo Militar</h1>
+    <p>Evaluación 1 · Módulo 12</p>
+  </div>
+  <div class="header-badge">MOD 12 · CCFFAA ECUADOR</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="hdr-prog" style="width:0%"></div></div>
+
+<div id="s-inicio" class="screen active">
+  <div class="inicio">
+    <h2>Evaluación · Test 1</h2>
+    <p class="sub">Cerebro Reptil, Humanismo del Ser y el Individuo Militar</p>
+    <div class="info-g">
+      <div class="ibox"><span class="in">5</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">4</span><span class="il">Opciones c/u</span></div>
+      <div class="ibox"><span class="in">70%</span><span class="il">Aprobación</span></div>
+      <div class="ibox"><span class="in">∞</span><span class="il">Intentos</span></div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">INICIAR TEST</button>
+  </div>
+</div>
+
+<div id="s-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-num" id="prog-num">1 / 5</span>
+      <div class="prog-bar"><div class="prog-fill" id="quiz-prog"></div></div>
+    </div>
+    <div class="nav-dots" id="dots"></div>
+    <div id="qzone"></div>
+  </div>
+</div>
+
+<div id="s-result" class="screen">
+  <div class="result-wrap">
+    <div class="score-box">
+      <div class="score-titulo">Resultado Final</div>
+      <span class="score-num" id="r-num">0</span>
+      <span class="score-denom">/ 5</span>
+      <div class="score-pct" id="r-pct">0%</div>
+      <div id="r-estado" class="score-estado">—</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="r-bar"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="sn" id="r-ok">0</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn" id="r-mal">0</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn" id="r-pct2">0%</span><span class="sl">Porcentaje</span></div>
+    </div>
+    <div class="rev-titulo">Revisión detallada</div>
+    <div id="revision"></div>
+    <div class="btns-res"><button class="btn-reintentar" onclick="reiniciar()">REINTENTAR</button></div>
+  </div>
+</div>
+
+<script>
+const preguntas = [{"txt":"¿Qué es el 'secuestro amigdalar' y cómo afecta al soldado en combate?","ops":["Un procedimiento quirúrgico de alto riesgo en zonas de conflicto","Cuando la amígdala ante una amenaza intensa suspende el razonamiento complejo y activa respuestas automáticas de lucha/huida/parálisis","La amígdala secuestra información clasificada del enemigo","Solo afecta a soldados con enfermedades neurológicas previas"],"cor":1,"fb":"El secuestro amigdalar ocurre cuando la amígdala detecta una amenaza intensa y activa la respuesta de supervivencia, suspendiendo temporalmente el razonamiento complejo del neocórtex. En combate, esto puede generar reacciones violentas no controladas. El entrenamiento en regulación emocional permite al neocórtex recuperar el control más rápido."},
+{"txt":"¿Cuál fue la contribución de Viktor Frankl para entender la resiliencia?","ops":["Demostró que la resiliencia depende principalmente de la fortaleza física","Demostró en el Holocausto que el ser humano puede sobrevivir casi cualquier condición si encuentra un sentido suficientemente profundo","Desarrolló un medicamento para tratar el TEPT en veteranos","Demostró que la resiliencia es solo una característica genética"],"cor":1,"fb":"Viktor Frankl, psiquiatra y sobreviviente del Holocausto, publicó 'El Hombre en Busca de Sentido' (1946) demostrando que el sentido de propósito es el factor más poderoso para sobrevivir condiciones extremas. Esta teoría se aplica directamente a los soldados: aquellos con un sentido de misión profundo resisten mejor el trauma del combate."},
+{"txt":"¿Cuáles son los 5 componentes de la Inteligencia Emocional según Daniel Goleman?","ops":["Cociente intelectual, lógica, memoria, atención y velocidad de procesamiento","Autoconciencia, autorregulación, motivación intrínseca, empatía y habilidades sociales","Valor, disciplina, lealtad, honor y servicio","Percepción, emoción, facilitación, comprensión y gestión emocional"],"cor":1,"fb":"Los 5 componentes de la IE según Goleman son: autoconciencia (reconocer las propias emociones), autorregulación (gestionarlas), motivación intrínseca (actuar por valores), empatía (entender las emociones de los demás) y habilidades sociales (comunicación y trabajo en equipo). Todos son relevantes para el liderazgo militar con DDHH."},
+{"txt":"¿Por qué la deshumanización del adversario es el 'primer paso al crimen'?","ops":["Porque hace al adversario menos peligroso tácticamente","Porque ver al otro como 'no humano' desactiva la empatía del neocórtex y activa el cerebro reptiliano, eliminando las inhibiciones éticas contra la violencia","Porque genera superioridad táctica al eliminar dudas morales","Solo aplica en conflictos ideológicos, no en operaciones anti-crimen"],"cor":1,"fb":"La deshumanización convierte al otro en 'cucaracha' (Rwanda), 'rata' (Holocausto) o 'enemigo' abstracto. Esto desactiva la empatía del neocórtex y activa el cerebro reptiliano, eliminando las inhibiciones éticas contra la violencia. Todos los genocidios del siglo XX comenzaron con campañas de deshumanización."},
+{"txt":"¿Cuál es la técnica de 'respiración táctica' del Neuroimpact y qué hace neurológicamente?","ops":["Respirar rápido y superficialmente para oxigenar el cerebro durante el combate","4 segundos inspirar, 4 retener, 4 expirar: activa el sistema parasimpático, reduce el cortisol y permite al neocórtex recuperar el control en 30 segundos","Es solo una técnica de relajación sin base científica","Solo funciona antes del combate, no durante el estrés activo"],"cor":1,"fb":"La respiración táctica (4-4-4) activa el sistema nervioso parasimpático (opuesto al simpático que genera el estrés), reduce los niveles de cortisol y permite al neocórtex recuperar el control sobre la amígdala en aproximadamente 30 segundos. Es una técnica con base en la neurociencia aplicada al combate."}];
+const letras = ['A','B','C','D'];
+let idx=0, respuestas=[];
+
+function mostrar(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');}
+function iniciar(){idx=0;respuestas=[];mostrar('quiz');renderDots();renderQ();}
+function reiniciar(){iniciar();}
+
+function renderDots(){
+  const d=document.getElementById('dots');d.innerHTML='';
+  preguntas.forEach((_,i)=>{
+    const s=document.createElement('div');s.className='ndot'+(i===idx?' act':'');
+    s.textContent=i+1;d.appendChild(s);
+  });
+}
+
+function renderQ(){
+  const q=preguntas[idx];
+  const pct=Math.round((idx+1)/preguntas.length*100);
+  document.getElementById('prog-num').textContent=(idx+1)+' / '+preguntas.length;
+  document.getElementById('quiz-prog').style.width=pct+'%';
+  document.getElementById('hdr-prog').style.width=pct+'%';
+  let ops='';
+  q.ops.forEach((o,i)=>{ops+=`<div class="op" data-l="${letras[i]}" onclick="responder(${i})">${o}</div>`;  });
+  document.getElementById('qzone').innerHTML=`
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">PREGUNTA ${idx+1} / ${preguntas.length}</span></div>
+      <div class="qtxt">${q.txt}</div>
+      <div class="ops-grid">${ops}</div>
+      <div id="fb"></div>
+    </div>
+    <button class="btn-next" id="btn-sig" onclick="siguiente()">SIGUIENTE →</button>`;
+  renderDots();
+}
+
+function responder(i){
+  const q=preguntas[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const ok=(i===q.cor);
+  respuestas.push({idx:idx,resp:i,ok:ok});
+  ops[i].classList.add(ok?'correcto':'incorrecto');
+  if(!ok)ops[q.cor].classList.add('correcto');
+  const d=document.querySelectorAll('.ndot')[idx];
+  d.classList.remove('act');d.classList.add(ok?'ok':'mal');
+  document.getElementById('fb').innerHTML=`<div class="fb-box ${ok?'ok':'mal'}"><span class="fb-ico">${ok?'✅':'❌'}</span><p class="fb-txt">${q.fb}</p></div>`;
+  document.getElementById('btn-sig').classList.add('visible');
+}
+
+function siguiente(){
+  idx++;
+  if(idx<preguntas.length){renderQ();}
+  else{mostrarResultado();}
+}
+
+function mostrarResultado(){
+  const ok=respuestas.filter(r=>r.ok).length;
+  const pct=Math.round(ok/preguntas.length*100);
+  document.getElementById('r-num').textContent=ok;
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-pct2').textContent=pct+'%';
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-mal').textContent=preguntas.length-ok;
+  const aprobado=pct>=70;
+  const est=document.getElementById('r-estado');
+  est.textContent=aprobado?'✅ APROBADO':'❌ REQUIERE REFUERZO';
+  est.className='score-estado '+(aprobado?'aprobado':'reprobado');
+  const bar=document.getElementById('r-bar');
+  bar.style.background=aprobado?'var(--dorado)':'#c0392b';
+  setTimeout(()=>bar.style.width=pct+'%',100);
+  document.getElementById('hdr-prog').style.width='100%';
+  let rev='';
+  respuestas.forEach(r=>{
+    const q=preguntas[r.idx];
+    rev+=`<div class="rev-item ${r.ok?'ok-r':'mal-r'}">
+      <div class="rev-q">${q.txt}</div>
+      <span class="rev-tag ${r.ok?'ok-t':'mal-t'}">${r.ok?'CORRECTA':'INCORRECTA'}</span>
+      ${!r.ok?`<div class="rev-r">Tu respuesta: ${q.ops[r.resp]}</div><div class="rev-c">Correcta: ${q.ops[q.cor]}</div>`:''}<div class="rev-fb">${q.fb}</div>
+    </div>`;
+  });
+  document.getElementById('revision').innerHTML=rev;
+  mostrar('result');
+}
+</script>
+</body>
+</html>

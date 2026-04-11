@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 1 · T6 · Bases de la Mediación Comunitaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --verde-oscuro: #0d3b2e;
+  --verde-medio: #1a5c40;
+  --verde-claro: #2d8a5e;
+  --oro: #c8a84b;
+  --oro-claro: #e8c96a;
+  --crema: #f4efe6;
+  --crema-oscura: #e8dfc8;
+  --negro: #0a0a0a;
+  --gris: #3a3a3a;
+  --blanco: #ffffff;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--negro);
+  color: var(--crema);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+.site-header {
+  background: linear-gradient(135deg, #061c13 0%, #0d3b2e 50%, #0a2819 100%);
+  border-bottom: 3px solid var(--oro);
+  position: relative;
+  overflow: hidden;
+}
+.header-band {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--oro) 0px, var(--oro) 20px, transparent 20px, transparent 40px);
+  opacity: 0.4;
+}
+.header-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 48px;
+}
+.mod-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--oro);
+  color: var(--negro);
+  padding: 10px 16px;
+  min-width: 68px;
+}
+.mod-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.sub-num {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.curso-label {
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.7);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(244,239,230,0.7);
+  font-weight: 300;
+}
+.header-deco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.deco-line { width: 2px; height: 28px; background: var(--oro); opacity: 0.4; }
+.deco-icon {
+  font-size: 1.4rem;
+  color: var(--oro);
+  opacity: 0.6;
+}
+@media (max-width: 700px) {
+  .header-content { grid-template-columns: auto 1fr; }
+  .header-deco { display: none; }
+}
+
+
+.tri-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 600px;
+}
+@media (max-width: 900px) { .tri-wrapper { grid-template-columns: 1fr; } }
+
+/* Panel types */
+.panel { padding: 44px 36px; position: relative; overflow: hidden; }
+.panel-a {
+  background: var(--verde-oscuro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-b {
+  background: var(--crema);
+  color: var(--negro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-c {
+  background: #0a0a0a;
+}
+.panel-b .panel-accent { color: var(--verde-oscuro); }
+.panel-b .section-title { color: var(--verde-oscuro); }
+.panel-b p, .panel-b li { color: #1a1a1a; }
+.panel-b .info-box { background: rgba(13,59,46,0.07); border-left-color: var(--verde-oscuro); }
+.panel-b .tag { background: var(--verde-oscuro); }
+.panel-b .source-ref { color: rgba(10,10,10,0.45); border-top-color: rgba(10,10,10,0.1); }
+.panel-b .cite-block { background: rgba(13,59,46,0.06); border-left-color: var(--verde-medio); }
+.panel-b .cite-block .cite-text { color: var(--gris); }
+.panel-b .cite-block .cite-author { color: var(--verde-medio); }
+
+/* Panel header */
+.panel-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.3;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.section-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.55);
+  margin-bottom: 20px;
+}
+.divider { width: 40px; height: 3px; background: var(--oro); margin-bottom: 20px; opacity: 0.7; }
+
+/* Content elements */
+p { font-size: 0.86rem; line-height: 1.72; margin-bottom: 12px; }
+.panel-b p { color: #222; }
+ul { padding-left: 18px; margin-bottom: 12px; }
+li { font-size: 0.84rem; line-height: 1.65; margin-bottom: 6px; }
+
+.tag {
+  display: inline-block;
+  background: var(--oro);
+  color: var(--negro);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+
+.info-box {
+  border-left: 3px solid var(--oro);
+  background: rgba(200,168,75,0.07);
+  padding: 13px 16px;
+  margin: 16px 0;
+  font-size: 0.83rem;
+  line-height: 1.68;
+}
+.info-box strong { color: var(--oro-claro); font-size: 0.78rem; letter-spacing: 0.5px; }
+.panel-b .info-box strong { color: var(--verde-oscuro); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.stat-item {
+  background: rgba(200,168,75,0.08);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 11px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1;
+  display: block;
+}
+.stat-lbl {
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.5);
+  display: block;
+  margin-top: 3px;
+}
+.panel-b .stat-num { color: var(--verde-oscuro); }
+.panel-b .stat-lbl { color: rgba(10,10,10,0.4); }
+
+.item-list { list-style: none; padding: 0; }
+.item-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,168,75,0.1);
+}
+.panel-b .item-list li { border-bottom-color: rgba(10,10,10,0.07); }
+.item-list li:last-child { border-bottom: none; }
+.item-icon { font-size: 1rem; flex-shrink: 0; }
+.item-text { font-size: 0.82rem; line-height: 1.6; }
+
+.cite-block {
+  background: rgba(200,168,75,0.06);
+  border-left: 3px solid var(--oro);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.cite-text {
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(244,239,230,0.88);
+  margin-bottom: 6px;
+}
+.cite-author {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro);
+  opacity: 0.75;
+}
+
+.norm-box {
+  background: rgba(13,59,46,0.4);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.norm-title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 6px;
+}
+
+/* Source ref */
+.source-ref {
+  font-size: 0.65rem;
+  color: rgba(244,239,230,0.35);
+  border-top: 1px solid rgba(200,168,75,0.1);
+  padding-top: 8px;
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+/* Bibliography */
+.biblio-section {
+  background: #0a1a12;
+  border-top: 2px solid rgba(200,168,75,0.25);
+  padding: 32px 48px;
+}
+.biblio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--oro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.biblio-title::after { content: ''; flex:1; height:1px; background: rgba(200,168,75,0.25); }
+.biblio-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.biblio-list li {
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: rgba(244,239,230,0.6);
+  padding-left: 16px;
+  position: relative;
+}
+.biblio-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.5;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--negro);
+  border-top: 1px solid rgba(200,168,75,0.15);
+  padding: 12px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-text {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.25);
+}
+.footer-dot {
+  display: inline-block;
+  width: 4px; height: 4px;
+  background: var(--oro);
+  border-radius: 50%;
+  margin: 0 8px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-band"></div>
+  <div class="header-content">
+    <div class="mod-badge">
+      <span class="mod-num">M1</span>
+      <span class="sub-num">T6</span>
+    </div>
+    <div class="header-text">
+      <p class="curso-label">Certificación Internacional · Jueces de Paz · EDUCA / RUNIPAZ</p>
+      <h1 class="header-title">Bases de la Mediación Comunitaria</h1>
+      <p class="header-sub">Principios, fases y técnicas del proceso mediador para el Juez de Paz</p>
+    </div>
+    <div class="header-deco">
+      <div class="deco-line"></div>
+      <span class="deco-icon">⚖</span>
+      <div class="deco-line"></div>
+    </div>
+  </div>
+</header>
+<main class="tri-wrapper">
+  <div class="panel panel-a">
+<div class="tag">Técnicas de mediación</div>
+<h2 class="section-title">Bases de la Mediación Comunitaria</h2>
+<p class="section-subtitle">Principios y técnicas para el Juez de Paz</p>
+<div class="divider"></div>
+<p>La <strong>mediación comunitaria</strong> es el proceso mediante el cual el JP facilita el diálogo entre las partes para que sean ellas mismas quienes construyan la solución a su conflicto. Es distinta a la conciliación (donde el tercero propone fórmulas) y al fallo en equidad (donde el JP decide).</p>
+<p>Según la American Bar Association, USAID y la doctrina, los principios que deben estar presentes en la mediación son:</p>
+<ul class="item-list">
+<li><span class="item-icon">🔄</span><span class="item-text"><strong>Flexibilidad:</strong> No se sujeta a formalismos rígidos que dificulten la comunicación</span></li>
+<li><span class="item-icon">⚖️</span><span class="item-text"><strong>Neutralidad:</strong> El mediador no induce conclusiones; las partes llegan a sus propios acuerdos</span></li>
+<li><span class="item-icon">🎯</span><span class="item-text"><strong>Imparcialidad:</strong> Objetividad sin favoritismos ni prejuicios</span></li>
+<li><span class="item-icon">⚡</span><span class="item-text"><strong>Equidad:</strong> Si hay desequilibrio de poderes, el mediador procura igualar a las partes</span></li>
+<li><span class="item-icon">🔐</span><span class="item-text"><strong>Confidencialidad:</strong> Lo expresado en la mediación no puede usarse fuera del proceso</span></li>
+</ul>
+<div class="source-ref">Fuente: BUAP-Repositorio (2024); Ministerio de Justicia (2020); ABA/USAID.</div>
+</div>
+  <div class="panel panel-b">
+<div class="tag">Etapas del proceso</div>
+<h2 class="section-title">Las Fases de la Mediación según Lederach</h2>
+<p class="section-subtitle">Estructura del proceso mediador comunitario</p>
+<div class="divider"></div>
+<p>John Paul Lederach, uno de los grandes teóricos de la transformación de conflictos, identifica las etapas del proceso de mediación que el JP puede aplicar a su práctica comunitaria:</p>
+<ul class="item-list">
+<li><span class="item-icon">1️⃣</span><span class="item-text"><strong>Apertura:</strong> Presentación del mediador, establecimiento de las reglas del proceso, creación del espacio seguro</span></li>
+<li><span class="item-icon">2️⃣</span><span class="item-text"><strong>Narración:</strong> Cada parte cuenta su versión; el mediador escucha activamente sin interrupciones</span></li>
+<li><span class="item-icon">3️⃣</span><span class="item-text"><strong>Exploración:</strong> Identificación de intereses reales detrás de las posiciones; reformulación del conflicto</span></li>
+<li><span class="item-icon">4️⃣</span><span class="item-text"><strong>Negociación:</strong> Las partes construyen opciones de solución con facilitación del mediador</span></li>
+<li><span class="item-icon">5️⃣</span><span class="item-text"><strong>Acuerdo:</strong> Construcción del acuerdo, verificación de comprensión y documento final</span></li>
+</ul>
+<div class="cite-block">
+<p class="cite-text">"La necesidad de reconstruir el tejido social de relaciones desgarradas por décadas y generaciones de odio continúa siendo un reto importante. ¿Cómo trascendemos los ciclos de violencia?"</p>
+<span class="cite-author">John Paul Lederach (2008). <em>La imaginación moral</em></span>
+</div>
+<div class="source-ref">Fuente: Lederach (2008, 2003); Pérez Sauceda (2015); BUAP (2024).</div>
+</div>
+  <div class="panel panel-c">
+<div class="tag">Herramientas prácticas</div>
+<h2 class="section-title">Técnicas del JP en la Sesión de Mediación</h2>
+<p class="section-subtitle">Del libro a la sala de audiencias comunitaria</p>
+<div class="divider"></div>
+<p>El JP dispone de un conjunto de herramientas concretas para conducir el proceso mediador. Estas técnicas son el puente entre los principios teóricos y la práctica cotidiana.</p>
+<ul class="item-list">
+<li><span class="item-icon">👂</span><span class="item-text"><strong>Escucha activa:</strong> Parafrasear, validar, preguntar sin juzgar</span></li>
+<li><span class="item-icon">🔄</span><span class="item-text"><strong>Reencuadre:</strong> Reformular afirmaciones acusatorias como necesidades o intereses</span></li>
+<li><span class="item-icon">🏠</span><span class="item-text"><strong>Caucus:</strong> Sesiones privadas con cada parte para explorar sin presión del otro</span></li>
+<li><span class="item-icon">🌉</span><span class="item-text"><strong>Lluvia de ideas:</strong> Generar opciones de solución sin evaluarlas primero</span></li>
+<li><span class="item-icon">📝</span><span class="item-text"><strong>Resumen e hitos:</strong> Fijar los puntos de acuerdo progresivos</span></li>
+<li><span class="item-icon">❓</span><span class="item-text"><strong>Preguntas circulares:</strong> "¿Qué crees que le preocupa más a tu vecino en esto?"</span></li>
+</ul>
+<div class="info-box"><strong>Mediación vs. Conciliación (Corte C-015-24):</strong> En la conciliación el tercero ofrece aproximaciones a la solución; en la mediación el mediador acerca a las partes para que ellas mismas planteen la resolución del conflicto.</div>
+<div class="source-ref">Fuente: Ministerio de Justicia (2020); Corte Constitucional C-015-24; Lederach (2003).</div>
+</div>
+</main>
+<section class="biblio-section">
+  <h2 class="biblio-title">Referencias Bibliográficas</h2>
+  <ul class="biblio-list"><li>Colombia. Asamblea Nacional Constituyente. (1991). <em>Constitución Política de Colombia</em>. Artículo 247. Imprenta Nacional.</li>
+<li>Colombia. Congreso de la República. (1999). <em>Ley 497 de 1999: por la cual se crean los jueces de paz y se reglamenta su organización y funcionamiento</em>. Diario Oficial 43.499.</li>
+<li>Colombia. Congreso de la República. (2022). <em>Ley 2220 de 2022: Estatuto de Conciliación</em>. Diario Oficial 52.091.</li>
+<li>Ardila, É. (2003). Jueces de paz: ¿un nuevo modelo de justicia? En Instituto Popular de Capacitación (Ed.), <em>Contrastes sobre lo justo: debates sobre justicia comunitaria</em>. IPC.</li>
+<li>Ardila, É. (2006). Justicia comunitaria y justicia en equidad: los conceptos y su sentido en Colombia. En É. Ardila (Ed.), <em>¿A dónde va la justicia con equidad?</em> Corporación Región.</li>
+<li>Lederach, J. P. (2008). <em>La imaginación moral: el arte y el alma de construir la paz</em>. Norma.</li>
+<li>Lederach, J. P. (2003). <em>The Little Book of Conflict Transformation</em>. Good Books.</li>
+<li>Uprimny Yepes, R. (1995). Jueces de paz y justicia informal: una aproximación conceptual a sus potencialidades y limitaciones. <em>Dejusticia</em>, (3).</li>
+<li>Corporación Excelencia en la Justicia. (2021). <em>Diagnóstico del estado de la justicia de paz en Colombia</em>. CEJ.</li>
+<li>Secretaría Distrital de Seguridad, Convivencia y Justicia de Bogotá. (2023). <em>Jueces de Paz y Reconsideración: guía para ciudadanos</em>. Alcaldía Mayor de Bogotá.</li>
+<li>Ministerio de Justicia y del Derecho. (2020). <em>Guía para la implementación de la mediación comunitaria</em>. Dirección de MASC.</li>
+<li>Pérez Sauceda, J. B. (2015). Cultura de paz y resolución de conflictos: la importancia de la mediación en la construcción de un estado de paz. <em>Ra Ximhai</em>, <em>11</em>(1), 109–131.</li>
+<li>Galtung, J. (2003). <em>Paz por medios pacíficos: paz y conflicto, desarrollo y civilización</em>. Bakeaz / Gernika Gogoratuz.</li>
+<li>Naciones Unidas. (1999). <em>Declaración y Programa de Acción sobre una Cultura de Paz</em>. Resolución A/53/243. ONU.</li></ul>
+</section>
+<footer class="site-footer">
+  <span class="footer-text">Módulo 1 · Subtema 6 · Bases de la Mediación Comunitaria</span>
+  <span class="footer-text"><span class="footer-dot"></span>EDUCA · RUNIPAZ · Neuroimpact System · 2025</span>
+</footer>
+</body></html>

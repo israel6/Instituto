@@ -1,0 +1,205 @@
+.register-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: url('/cuenta_gratis.jpg') center center / cover no-repeat;
+  position: relative;
+}
+.register-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface); /* Make the card dark to match the payment method card */
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--color-text);
+  position: relative;
+  z-index: 1;
+}
+
+.register-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.register-logo-img {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-text-sihr {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--color-primary); /* Use primary (gold) instead of dark green */
+}
+
+.register-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.register-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.r-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.r-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.r-form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.r-form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.r-form-input::placeholder { color: var(--color-text-subtle); }
+.r-form-input:focus { border-color: var(--color-primary); }
+.r-form-input.error { border-color: var(--color-error); }
+
+.r-form-select {
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+  color: var(--color-text);
+}
+
+.r-form-select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.register-terms {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.r-btn-submit {
+  width: 100%;
+  background: var(--color-primary); /* Gold/Primary color of the application */
+  color: #000; /* Black text for high contrast on gold */
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.r-btn-submit:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.r-btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.register-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--color-text-subtle);
+  font-size: 0.8rem;
+}
+
+.register-divider::before,
+.register-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.register-divider span {
+  padding: 0 10px;
+}
+
+.r-btn-google {
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background 0.2s;
+}
+.r-btn-google:hover { background: var(--color-surface-3); }
+
+.register-login-link {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.register-login-link a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.register-login-link a:hover { text-decoration: underline; color: var(--color-primary); }
+
+.register-error-box {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-error);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  text-align: center;
+}

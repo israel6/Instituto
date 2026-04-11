@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transversalización de la Perspectiva de Género — OMP Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+    font-weight: 700;
+    color: var(--dorado);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(255,255,255,.5);
+    font-size: .72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: var(--naranja);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width .4s ease;
+    width: 14.28%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: .69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all .25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn .35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRIDS ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: .69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: .055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES ─── */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: .75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: .8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: .75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,.9); }
+  .p-naranja .divider { background: rgba(255,255,255,.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,.18); }
+  .p-naranja li::before { color: rgba(255,255,255,.8); }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: .7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* ─── TIPOGRAFÍA ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: .63rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after { content:''; flex:1; height:1px; background:currentColor; opacity:.3; }
+
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+  }
+  p { font-size: .86rem; line-height: 1.72; margin-bottom: 11px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 13px; }
+  li {
+    font-size: .83rem;
+    line-height: 1.65;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .p-crema li { border-bottom-color: rgba(0,0,0,.07); }
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-size: .75rem;
+    top: 7px;
+  }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* ─── PORTADA HERO ─── */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+  }
+  .portada-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: .65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .portada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.5rem, 3.8vw, 2.5rem);
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .portada-titulo em {
+    display: block;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: .56em;
+    color: rgba(255,255,255,.6);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+  .portada-desc {
+    font-size: .84rem;
+    line-height: 1.72;
+    color: rgba(255,255,255,.62);
+    max-width: 520px;
+    position: relative; z-index: 1;
+    margin-bottom: 24px;
+  }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip {
+    background: rgba(201,168,76,.14);
+    border: 1px solid rgba(201,168,76,.35);
+    color: var(--dorado);
+    font-family: 'Oswald', sans-serif;
+    font-size: .65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  /* ─── CARD ITEM ─── */
+  .card-item {
+    background: rgba(0,0,0,.2);
+    padding: 13px 16px;
+    margin-bottom: 11px;
+    border-left: 3px solid var(--dorado);
+  }
+  .card-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 5px;
+  }
+  .card-item p { font-size: .8rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+  .p-naranja .card-item { background: rgba(0,0,0,.15); border-left-color: rgba(255,255,255,.6); }
+  .p-naranja .card-item h4 { color: #fff; }
+
+  /* ─── HIGHLIGHT ─── */
+  .highlight-box {
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.3);
+    padding: 13px 17px;
+    margin: 14px 0;
+  }
+  .highlight-box p { font-size: .82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--dorado); }
+  .p-crema .highlight-box { background: rgba(15,61,42,.08); border-color: rgba(15,61,42,.25); }
+  .p-crema .highlight-box strong { color: var(--verde-oscuro); }
+
+  /* ─── TIMELINE ─── */
+  .tl-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,.08); }
+  .tl-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--dorado);
+    min-width: 50px;
+    padding-top: 2px;
+    line-height: 1.2;
+  }
+  .p-crema .tl-year { color: var(--verde-oscuro); }
+  .tl-body { font-size: .82rem; line-height: 1.65; margin: 0; }
+
+  /* ─── TABLA STATS ─── */
+  .mini-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .mini-table th {
+    font-family: 'Oswald', sans-serif;
+    font-size: .6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--dorado);
+    color: var(--dorado);
+  }
+  .mini-table td {
+    font-size: .79rem;
+    line-height: 1.6;
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    vertical-align: top;
+  }
+  .p-crema .mini-table th { color: var(--verde-oscuro); border-bottom-color: var(--verde-oscuro); }
+  .p-crema .mini-table td { border-bottom-color: rgba(0,0,0,.08); }
+  .mini-table .tag-res {
+    font-family: 'Oswald', sans-serif;
+    font-size: .62rem;
+    color: var(--dorado);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .p-crema .mini-table .tag-res { color: var(--verde-oscuro); }
+
+  /* ─── STAT ROW ─── */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .stat-box {
+    background: rgba(0,0,0,.2);
+    padding: 14px 10px;
+    text-align: center;
+    border-top: 2px solid var(--dorado);
+  }
+  .stat-box .sn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dorado);
+    display: block;
+    line-height: 1;
+  }
+  .stat-box .sl {
+    font-family: 'Oswald', sans-serif;
+    font-size: .53rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .65;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.4;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* ─── ENCUESTA ITEM ─── */
+  .encuesta-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .p-crema .encuesta-item { border-bottom-color: rgba(0,0,0,.08); }
+  .enc-pregunta {
+    font-size: .8rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .enc-barra-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .enc-barra {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .p-crema .enc-barra { background: rgba(0,0,0,.1); }
+  .enc-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+  }
+  .enc-pct {
+    font-family: 'Oswald', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--dorado);
+    min-width: 38px;
+    text-align: right;
+  }
+  .p-crema .enc-pct { color: var(--verde-oscuro); }
+
+  /* ─── REF ITEMS ─── */
+  .ref-item {
+    font-size: .79rem;
+    line-height: 1.6;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    gap: 11px;
+  }
+  .p-crema .ref-item { border-bottom-color: rgba(0,0,0,.08); }
+  .ref-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: .6rem;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    white-space: nowrap;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── MODELO ESPIRAL ─── */
+  .espiral-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .esp-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    color: var(--dorado);
+    background: rgba(201,168,76,.12);
+    border: 1px solid rgba(201,168,76,.3);
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .esp-body { font-size: .82rem; line-height: 1.65; margin: 0; }
+  .esp-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 3px;
+  }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 1px solid rgba(201,168,76,.2);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: .63rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.38);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">♀</div>
+  <div class="header-text">
+    <h1>Transversalización de la Perspectiva de Género</h1>
+    <p>Rivas Paz · OMP Internacional 2015–2021 · Res. 1325 ONU</p>
+  </div>
+  <div class="header-badge">Género · OMP · las operaciones de paz de la ONU</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(0,this)">Introducción</button>
+  <button class="nav-tab" onclick="ir(1,this)">Res. 1325 y Marco</button>
+  <button class="nav-tab" onclick="ir(2,this)">Conceptos Clave</button>
+  <button class="nav-tab" onclick="ir(3,this)">Modelo Espiral</button>
+  <button class="nav-tab" onclick="ir(4,this)">las operaciones de paz de la ONU en OMP</button>
+  <button class="nav-tab" onclick="ir(5,this)">Estudio de Caso</button>
+  <button class="nav-tab" onclick="ir(6,this)">Conclusiones</button>
+</div>
+
+<!-- ══════════════ 0 · PORTADA ══════════════ -->
+<div class="seccion active" id="s0">
+  <div class="triptico t-2col">
+
+    <div class="portada-hero">
+      <div class="portada-eyebrow">Certificación Internacional · Derechos Humanos</div>
+      <div class="portada-titulo">
+        Transversalización de la<br>Perspectiva de Género
+        <em>Adopción normativa en contingentes de OMP a nivel internacional · 2015-2021</em>
+      </div>
+      <p class="portada-desc">
+        ¿Cómo adopta las operaciones de paz de la ONU la normativa internacional sobre género en la formación de sus contingentes para Operaciones de Mantenimiento de la Paz? Este estudio analiza el proceso entre 2015 y 2021, identificando avances, brechas y recomendaciones para alcanzar la Equidad de Género real.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Res. 1325</span>
+        <span class="chip">UEMPE</span>
+        <span class="chip">Gender Mainstreaming</span>
+        <span class="chip">Cascos Azules</span>
+        <span class="chip">FFAA las operaciones de paz de la ONU</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-bgnum">00</div>
+      <div class="panel-label">Autor y contexto</div>
+      <h2>Problema Central de la Investigación</h2>
+      <div class="divider"></div>
+      <p>Mayo de A. Rodrigo Rivas Paz (Academia de Guerra de la Fuerza Terrestre) analiza la forma en que la normativa internacional sobre género es adoptada en la formación de contingentes para OMP a nivel internacional entre 2015 y 2021.</p>
+
+      <div class="highlight-box">
+        <p><strong>Pregunta de investigación:</strong> ¿De qué forma se ha adoptado la normativa internacional sobre perspectiva de género en la Formación de Contingentes para OMP a nivel internacional entre 2015 y 2021?</p>
+      </div>
+
+      <h3>Hallazgo principal</h3>
+      <p>Si bien existe un <strong>alto nivel de adopción normativa</strong> a nivel de política pública, es necesario profundizar en los procesos de formación sobre transversalización. Más aún: el personal femenino en contingentes de OMP no alcanza el equilibrio numérico ni protagónico respecto de sus pares varones.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">0.3%</span>
+          <span class="sl">Mujeres en<br>despliegues OMP</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">2.9%</span>
+          <span class="sl">Mujeres en<br>FFAA las operaciones de paz de la ONU</span>
+        </div>
+      </div>
+
+      <p style="font-size:.78rem; opacity:.7;">Fuente: Rivas, 2022; Ministerio de Defensa Nacional, 2014; Cuaspud, 2016.</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Transversalización de la Perspectiva de Género · Rivas Paz, 2022</span>
+    <span><span class="pie-dot"></span>Revista de Ciencias de Seguridad y Defensa · Vol. VII, No.2</span>
+  </div>
+</div>
+
+<!-- ══════════════ 1 · RES. 1325 Y MARCO ══════════════ -->
+<div class="seccion" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Resolución 1325 · año 2000</div>
+      <h2>El Pivote Normativo Internacional</h2>
+      <div class="divider"></div>
+      <p>La Resolución N° 1325 del Consejo de Seguridad (31 de octubre de 2000) promovió un <strong>cambio paradigmático</strong> en materia de Igualdad de Género. A partir del año 2000, la discusión sobre los derechos de las mujeres ocupa un lugar predominante en la agenda de la ONU.</p>
+      <p>Posterior a esta Resolución se han aprobado <strong>otras ocho complementarias</strong> en su contenido y conceptos, formando un régimen normativo progresivo sobre perspectiva de género en OMP.</p>
+      <h3>Contenido central de la Res. 1325</h3>
+      <ul>
+        <li>Reconoce la necesidad prioritaria de incorporar perspectiva de género en OMP</li>
+        <li>Insta al SG de la ONU a incorporar el componente de género sobre el terreno</li>
+        <li>Pone a disposición directrices y material de adiestramiento sobre protección, derechos y necesidades de las mujeres</li>
+        <li>Solicita informes de progreso periódicos al Secretario General sobre la materia</li>
+      </ul>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Resoluciones complementarias</div>
+      <h2>La Cascada Normativa del CdS</h2>
+      <div class="divider"></div>
+
+      <table class="mini-table">
+        <tr>
+          <th>Resolución</th>
+          <th>Aporte principal</th>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 1820<br>2008</span></td>
+          <td>Política de tolerancia cero sobre violencia sexual. Insta a incrementar el número de mujeres en OMP y programas de capacitación.</td>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 1888<br>2009</span></td>
+          <td>Capacidades propias de la mujer para establecer vínculos con víctimas en conflictos armados. Directrices del DOP para personal militar.</td>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 1889<br>2009</span></td>
+          <td>Amplía participación de la mujer a la toma de decisiones en todos los niveles, incluido el político y económico.</td>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 2106<br>2013</span></td>
+          <td>Capacitación sobre violencia sexual basada en género. Insiste en aumentar mujeres reclutadas y desplegadas en OMP.</td>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 2242<br>2015</span></td>
+          <td>Meta: duplicar el número de mujeres en OMP en un período de cinco años. Consultas a grupos locales e internacionales de mujeres.</td>
+        </tr>
+        <tr>
+          <td><span class="tag-res">N° 2467<br>2019</span></td>
+          <td>Enfatiza perspectiva de género (no solo «mujeres»). Incluye a los varones como víctimas de violencia sexual en conflictos.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Estructura ONU para la paz</div>
+      <h2>Órganos que Implementan la Normativa</h2>
+      <div class="divider"></div>
+
+      <div class="card-item">
+        <h4>Consejo de Seguridad (CdS)</h4>
+        <p>Órgano máximo y rector en materia de seguridad a nivel global. Emana las resoluciones con mandato de aplicación universal para los Estados Miembros.</p>
+      </div>
+      <div class="card-item">
+        <h4>Departamento de Operaciones de Paz (DOP)</h4>
+        <p>Creado en 1992. Brinda asistencia a los Estados Miembros y al Secretario General en la ejecución de acciones de promoción de la paz y seguridad.</p>
+      </div>
+      <div class="card-item">
+        <h4>Fuerzas de Paz — Cascos Azules</h4>
+        <p>Actúan en terreno con el objetivo instrumental de promover la pacificación de territorios en disputa, ejecutando tareas de control, negociación y prevención de enfrentamientos.</p>
+      </div>
+
+      <div class="highlight-box" style="margin-top:14px;">
+        <p><strong>Vínculo normativo con las operaciones de paz de la ONU:</strong> La ratificación del PIDCP, el PIDESC (1969) y la CEDAW (1981) hace efectivamente vinculantes para los Estados parte de los tratados las disposiciones de la Res. 1325 y sus complementarias.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Resolución 1325 y Marco Normativo</span>
+    <span><span class="pie-dot"></span>CdS · OMP · Cascada normativa sobre género</span>
+  </div>
+</div>
+
+<!-- ══════════════ 2 · CONCEPTOS CLAVE ══════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Marco conceptual</div>
+      <h2>Sexo, Género y Transversalización</h2>
+      <div class="divider"></div>
+      <p><strong>Sexo:</strong> condición de diferenciación biológica. Es un dato fijo, determinado biológicamente.</p>
+      <p><strong>Género:</strong> producto de una construcción social a través de la cual se hacen manifiestos comportamientos aprendidos. Puede cambiar en el tiempo y se expresa de diferente manera de acuerdo a factores culturales, costumbres y relaciones sociales (Langholtz, 2013).</p>
+      <p>El género ha configurado de manera asimétrica la forma en que se asignan recursos, generando un desbalance en las relaciones de jerarquía y subordinación entre hombres y mujeres.</p>
+
+      <div class="highlight-box">
+        <p><strong>Androcentrismo:</strong> ubica al ser humano masculino en un lugar de privilegio, caracterizándolo como el ser insuperable en facultades naturales para diseñar legislación, determinar justicia y gobernar las sociedades (Moreno-Acevedo, citado por Rivas, 2022).</p>
+      </div>
+
+      <p style="font-size:.8rem; opacity:.8;"><strong>Transversalizar el género</strong> (OIT, 2002): proceso de valorar las implicaciones para hombres y mujeres de cualquier acción planificada, en todas las áreas y niveles. Su objetivo final es conseguir la igualdad de los géneros.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Andamiaje conceptual</div>
+      <h2>De la Igualdad a la Equidad</h2>
+      <div class="divider"></div>
+
+      <div class="card-item">
+        <h4>Igualdad de Género</h4>
+        <p>Principio fundamental: hacer paritarios los derechos y oportunidades a los cuales deben tener acceso mujeres y hombres. El sexo queda excluido como elemento condicionante para el pleno goce de derechos.</p>
+      </div>
+      <div class="card-item">
+        <h4>Equidad de Género</h4>
+        <p>Elemento diferencial de orden ético destinado a brindar una garantía efectiva para alcanzar la igualdad. Atiende al equilibrio relacional devenido de la desigualdad histórica que llevan en hombros las mujeres (Von Borries, 2010).</p>
+      </div>
+      <div class="card-item">
+        <h4>Equilibrio de Género</h4>
+        <p>Aspiración de lograr un balance cuantificado 50/50 entre hombres y mujeres en todas las instancias de una organización. Es un paso previo a la Integración de Género (Langholtz, 2013).</p>
+      </div>
+      <div class="card-item">
+        <h4>Integración de Género</h4>
+        <p>Toma en cuenta conocimientos y experiencias de hombres y mujeres en el diseño e implementación de políticas. Su intención ulterior es evitar que la desigualdad se perpetúe (ONU, 2011).</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Modelos de integración</div>
+      <h2>Agenda Débil vs. Agenda Fuerte</h2>
+      <div class="divider"></div>
+      <p>Von Borries (2010) propone cuatro modelos de apropiación de políticas públicas sobre Transversalización. las operaciones de paz de la ONU responde al <strong>Modelo de Fijación de Agenda Fuerte</strong>.</p>
+
+      <div class="card-item">
+        <h4>Modelo Integracionista Débil</h4>
+        <p>Agentes: burócratas. Comprensión de género: limitada. Alta aproximación al sexo biológico. Organismo: burocracia pública sin apoyo externo.</p>
+      </div>
+      <div class="card-item">
+        <h4>Modelo Fijación de Agenda Débil</h4>
+        <p>Agentes: consulta a grupos feministas. Comprensión: mediana. Organismo: burocracia con apoyo de grupos de mujeres.</p>
+      </div>
+      <div class="card-item">
+        <h4>Modelo Fijación de Agenda Fuerte ★</h4>
+        <p>Agentes: autoridad política. Alta comprensión de género. Aproximación al sexo biológico: baja. Organismos: ciudadanía, grupos de interés, organismos internacionales, academia y Estado.</p>
+      </div>
+      <p style="font-size:.78rem; opacity:.75; margin-top:8px;">En este modelo convergen el sistema de género y los sistemas que producen desigualdades sobre definiciones de sexualidad, familia, trabajo y política, haciéndolos problemas de género en la agenda política.</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Marco Conceptual</span>
+    <span><span class="pie-dot"></span>Género · Igualdad · Equidad · Modelos de integración</span>
+  </div>
+</div>
+
+<!-- ══════════════ 3 · MODELO ESPIRAL ══════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Teoría constructivista</div>
+      <h2>Modelo Espiral de Internalización Normativa</h2>
+      <div class="divider"></div>
+      <p>La adopción normativa internacional en el ámbito doméstico es estudiada por <strong>Risse y Sikkink (2011)</strong>, quienes proponen un modelo de socialización de normas internacionales en las prácticas domésticas. Rivas lo adapta al proceso de internalización de la Res. 1325 a nivel internacional.</p>
+      <p>El proceso ocurre en el relacionamiento <strong>Agente–Estructura</strong> entre la ONU y los Estados parte de los tratados, de forma lineal y progresiva.</p>
+
+      <div class="espiral-item">
+        <div class="esp-num">1</div>
+        <div>
+          <div class="esp-title">Principios y normas internacionales</div>
+          <p class="esp-body">Anteceden al cambio de identidad. Las normas internacionales de DDHH son de aplicación universal y su finalidad es proveer mandatos a ser acatados por los Estados Miembros.</p>
+        </div>
+      </div>
+      <div class="espiral-item">
+        <div class="esp-num">2</div>
+        <div>
+          <div class="esp-title">Adopción de una nueva identidad</div>
+          <p class="esp-body">Se produce en un período de tiempo determinado. El intercambio de subjetividades genera nuevo conocimiento. La Res. 1325 promueve cambios estructurales que devienen en una nueva identidad dlos Estados parte de los tratados como garante de Igualdad y Equidad de Género.</p>
+        </div>
+      </div>
+      <div class="espiral-item">
+        <div class="esp-num">3</div>
+        <div>
+          <div class="esp-title">Institucionalización y habituación</div>
+          <p class="esp-body">Adaptación al cambio. El Estado ejecuta acciones para dar cumplimiento a las reglas en tanto las mismas son entendidas como apropiadas por ser legítimas en su origen y naturaleza.</p>
+        </div>
+      </div>
+      <div class="espiral-item">
+        <div class="esp-num">4</div>
+        <div>
+          <div class="esp-title">Interiorización de normas</div>
+          <p class="esp-body">Valores compartidos que se vuelven una costumbre. En su etapa final, el proceso alcanza al agente ciudadano que hace suya la norma a través de su cumplimiento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">las operaciones de paz de la ONU como agente</div>
+      <h2>las operaciones de paz de la ONU y su Identidad como Territorio de Paz</h2>
+      <div class="divider"></div>
+      <p>las operaciones de paz de la ONU se autoidentifica como <strong>«territorio de paz»</strong> (Art. 5 de la Constitución) y, en consecuencia, adopta e internaliza como producto del relacionamiento con la ONU una identidad y actitud política en pro de la Igualdad y Equidad de Género.</p>
+
+      <h3>Instrumentos domésticos que materializan la nueva identidad</h3>
+      <ul>
+        <li><strong>Constitución 2008, Art. 11:</strong> todas las personas son iguales. Nadie puede ser discriminado por sexo, identidad de género</li>
+        <li><strong>Constitución, Art. 160:</strong> miembros de las FFAA estarán sujetos a leyes que regulen sus derechos y ascensos con criterios de equidad de género</li>
+        <li><strong>Ley Reformatoria FFAA (2009):</strong> aplica paridad y equidad de género conforme a los Arts. 61 y 160 de la Constitución</li>
+        <li><strong>Agenda Política Defensa 2014-2017:</strong> incorpora participación en OMP con énfasis en cooperación Sur-Sur y ayuda humanitaria</li>
+        <li><strong>Memorando de Entendimiento ONU (2017):</strong> incorpora estándares internacionales de DDHH y enfoque de género</li>
+        <li><strong>Plan de Acción de Gobierno Abierto 2019-2020:</strong> considera de manera transversal la igualdad de género</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Conclusión del modelo:</strong> El Estado  cumple con los preceptos de Derechos Humanos regulados desde el CdS, aunque lo hace de forma parcial. La adopción normativa es alta; la internalización efectiva en contingentes, incompleta.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Modelo Espiral</span>
+    <span><span class="pie-dot"></span>Risse & Sikkink · Internalización normativa · las operaciones de paz de la ONU</span>
+  </div>
+</div>
+
+<!-- ══════════════ 4 · ECUADOR EN OMP ══════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Datos de participación</div>
+      <h2>La Brecha Entre Norma y Realidad</h2>
+      <div class="divider"></div>
+      <p>A pesar de que el CdS encamina esfuerzos para propiciar la participación de mujeres en OMP, sus efectos prácticos no se encuentran debidamente adoptados a nivel internacional.</p>
+
+      <div class="stat-row stat-row-3" style="margin:14px 0;">
+        <div class="stat-box">
+          <span class="sn">7</span>
+          <span class="sl">Mujeres en OMP<br>en 7 años de 2.122</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">0.3%</span>
+          <span class="sl">Participación<br>femenina real</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">8%</span>
+          <span class="sl">Umbral mínimo<br>ONU requerido</span>
+        </div>
+      </div>
+
+      <div class="card-item">
+        <h4>Misiones 2015–2018 con cero mujeres</h4>
+        <p>UNAMID, UNISFA, UNMIL, UNOCI (2015), las Misiones de la ONU (2015-2016): todos los contingentes enviados fueron exclusivamente masculinos, con excepción de MINURSO 2017-2018 donde sí se desplegaron 3 mujeres.</p>
+      </div>
+      <div class="card-item">
+        <h4>Dicotomía conceptual que limita el avance</h4>
+        <p>La inserción de la mujer en OMP ha sido estructurada desde una visión cuantitativa. Se encuentra implícita la conceptualización «mujer pacífica / hombre violento», que infravalora el aporte neto de la mujer como sujeto protagonista.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Formación vs. despliegue</div>
+      <h2>Una Paradoja: Paridad en Formación, Brecha en Campo</h2>
+      <div class="divider"></div>
+      <p>Los datos revelan una importante <strong>discordancia</strong> entre la participación femenina en los procesos de instrucción y su efectivo despliegue en contingentes operativos.</p>
+
+      <div class="tl-item">
+        <span class="tl-year" style="min-width:70px;">Formación<br>UEMPE</span>
+        <p class="tl-body"><strong>59% mujeres / 41% hombres</strong> en el Curso UNPOL-UEMPE 2021. En los procesos de instrucción y adoctrinamiento, la participación femenina supera en 18% a la masculina.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year" style="min-width:70px;">Despliegue<br>real OMP</span>
+        <p class="tl-body"><strong>Solo el 0,3% de mujeres</strong> en despliegues efectivos de los últimos siete años. La proporción en las tres ramas de las FFAA alcanza apenas el 2,9%.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Implicación clave:</strong> La Transversalización de Género no consiste únicamente en observar los preceptos de Igualdad o ejecutar acciones para lograr paridad numérica. Implica el Análisis de Género que recoge la experiencia, conocimiento y —especialmente— las necesidades de hombres y mujeres, incluyendo particularidades como la maternidad y su incidencia en la composición de los contingentes.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Restricciones identificadas</div>
+      <h2>Por Qué No se Despliegan Más Mujeres</h2>
+      <div class="divider"></div>
+      <p>La investigación identifica que el mandato sobre participación de la mujer ha sido interpretado <strong>predominantemente como la mera incorporación numérica</strong> de mujeres en contingentes, sin abordar las causas estructurales de su subrepresentación.</p>
+
+      <h3>Factores que limitan la participación efectiva</h3>
+      <ul>
+        <li>Baja proporción base de mujeres en las tres ramas de las FFAA (2,9% del total)</li>
+        <li>Falta de Análisis de Género exhaustivo sobre las particularidades que afectan el despliegue femenino</li>
+        <li>Ausencia de políticas específicas de promoción de la carrera militar para elevar la convocatoria femenina</li>
+        <li>Insuficiente consolidación de la perspectiva de género en los procesos de entrenamiento y adoctrinamiento para OMP</li>
+        <li>Necesidades específicas de género (ej. maternidad) no integradas en los planes de composición de contingentes</li>
+        <li>las operaciones de paz de la ONU se encuentra por debajo del umbral del 8% requerido por la ONU tanto para militares como civiles</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Américas en OMP · 2015-2021</span>
+    <span><span class="pie-dot"></span>Brecha normativa · Formación vs. despliegue · Restricciones</span>
+  </div>
+</div>
+
+<!-- ══════════════ 5 · ESTUDIO DE CASO ══════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">UEMPE · Curso UNPOL 2021</div>
+      <h2>Estudio de Caso: Encuesta en la UEMPE</h2>
+      <div class="divider"></div>
+      <p>Se recogió data mediante una encuesta aplicada a <strong>29 participantes</strong> del Curso de Formación UNPOL-UEMPE, llevada a cabo en el año 2021 en la Unidad Escuela de Misiones de Paz las operaciones de paz de la ONU (UEMPE).</p>
+
+      <h3>Distribución por género · Curso UNPOL-UEMPE 2021</h3>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">17</span>
+          <span class="sl">Mujeres<br>59%</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">12</span>
+          <span class="sl">Hombres<br>41%</span>
+        </div>
+      </div>
+
+      <p>Es de particular interés que la participación de la mujer en los procesos de instrucción y adoctrinamiento en lo numérico se encuentra en concordancia con los resultados de la encuesta formulada, revelando que los procesos de formación han logrado la paridad.</p>
+
+      <div class="highlight-box">
+        <p><strong>Observación clave:</strong> La paridad en la formación contrasta dramáticamente con el 0,3% de mujeres en despliegues efectivos. Esto confirma que el obstáculo no está en la preparación, sino en los mecanismos de selección y despliegue operativo.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Resultados de la encuesta</div>
+      <h2>Percepciones del Personal UNPOL-UEMPE</h2>
+      <div class="divider"></div>
+
+      <div class="encuesta-item">
+        <div class="enc-pregunta">¿El Estado  ha impulsado la implementación de la Res. N° 1325?</div>
+        <div class="enc-barra-wrap">
+          <div class="enc-barra"><div class="enc-fill" style="width:83%"></div></div>
+          <span class="enc-pct">83% SÍ</span>
+        </div>
+      </div>
+
+      <div class="encuesta-item">
+        <div class="enc-pregunta">¿Se han logrado avances en igualdad de oportunidades entre géneros en las FFAA?</div>
+        <div class="enc-barra-wrap">
+          <div class="enc-barra"><div class="enc-fill" style="width:97%"></div></div>
+          <span class="enc-pct">97% SÍ</span>
+        </div>
+      </div>
+
+      <div class="encuesta-item">
+        <div class="enc-pregunta">¿El personal militar/policial femenino tiene entrenamiento y potencial para OMP?</div>
+        <div class="enc-barra-wrap">
+          <div class="enc-barra"><div class="enc-fill" style="width:100%"></div></div>
+          <span class="enc-pct">100% SÍ</span>
+        </div>
+      </div>
+
+      <div class="encuesta-item">
+        <div class="enc-pregunta">Desempeño del personal femenino militar  en OMP</div>
+        <div style="margin-top:8px; font-size:.79rem; line-height:1.7;">
+          <strong>48% Excelente · 38% Muy Bueno · 14% Bueno · 0% Regular</strong>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:14px;">
+        <p><strong>Síntesis:</strong> El 100% reconoce que el personal femenino tiene capacidades para OMP. El 86% evalúa su desempeño entre Muy Bueno y Excelente. La ausencia no es de capacidad, sino de oportunidad.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Estudio de Caso UEMPE 2021</span>
+    <span><span class="pie-dot"></span>Encuesta UNPOL · 29 participantes · Paridad en formación</span>
+  </div>
+</div>
+
+<!-- ══════════════ 6 · CONCLUSIONES ══════════════ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusiones</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Hallazgos principales</div>
+      <h2>Lo Que Revela la Investigación</h2>
+      <div class="divider"></div>
+      <p>El Estado , a través del Ministerio de Defensa, el Comando Conjunto de las FFAA y la UEMPE, <strong>implementa y materializa la normativa internacional</strong> sobre Transversalización de Género. Se imprime especial énfasis en los procesos de formación para OMP.</p>
+
+      <div class="card-item">
+        <h4>A nivel de política pública: ALTO</h4>
+        <p>Existe un alto nivel de adopción normativa. La Constitución, la Ley Reformatoria de FFAA, la Agenda Política de la Defensa y los planes de gobierno incorporan explícitamente los preceptos de la Res. 1325.</p>
+      </div>
+      <div class="card-item">
+        <h4>A nivel de formación: EN EQUILIBRIO</h4>
+        <p>Los procesos de instrucción y adoctrinamiento en OMP registran paridad de género — el Curso UNPOL-UEMPE 2021 contó con 59% mujeres. Se ha internalizado el Equilibrio de Género.</p>
+      </div>
+      <div class="card-item">
+        <h4>A nivel de despliegue efectivo: PARCIAL</h4>
+        <p>La proporción de mujeres en contingentes OMP no supera el umbral mínimo requerido del 8%. Solo 7 integrantes femeninas en 2.122 efectivos desplegados en siete años (0,3%).</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Recomendaciones</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Líneas de acción propuestas</div>
+      <h2>Hacia la Materialización de la Equidad</h2>
+      <div class="divider"></div>
+      <p>El objetivo final de la integración de la mujer en OMP debe ser la <strong>materialización de la Equidad de Género</strong>: que el personal femenino alcance un equilibrio respecto de sus pares varones, tanto en lo numérico como protagónico.</p>
+
+      <h3>Recomendaciones del estudio</h3>
+      <ul>
+        <li>Incorporar el <strong>Análisis de Género</strong> en la promoción de la carrera militar para elevar el nivel de convocatoria de mujeres en las FFAA</li>
+        <li>Profundizar el Análisis de Género sobre las razones particulares que afectan la participación de la mujer en las FFAA, incluyendo particularidades como la maternidad</li>
+        <li>Promover, más allá de la formación del personal femenino, su <strong>efectiva participación</strong> dentro del despliegue de contingentes de OMP</li>
+        <li>Consolidar la perspectiva de género en los procesos de entrenamiento y adoctrinamiento para OMP</li>
+        <li>Desarrollar estudios específicos sobre las particularidades que limitan la Transversalización de la Perspectiva de Género profunda</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Principio rector:</strong> La Transversalización de Género implica el Análisis de Género tanto desde lo histórico avanzando a lo prospectivo, recogiendo la experiencia, conocimiento y necesidades de hombres y mujeres por igual.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Fuentes normativas y bibliografía</div>
+      <h2>Marco de Referencia</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">RES 01</span>
+        Res. N° 1325/2000 del CdS — Base para la introducción de la perspectiva de género en OMP. 31 oct. 2000.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 02</span>
+        Res. N° 1820/2008, 1888/2009, 1889/2009, 1960/2010, 2106/2013, 2122/2013, 2242/2015 y 2467/2019 del CdS — Resoluciones complementarias.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">DOM 01</span>
+        Constitución de los sistemas jurídicos internacionales (2008) — Arts. 5, 11, 61, 70, 83 y 160 sobre igualdad y equidad de género.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 01</span>
+        Rivas Paz, R. (2022). <em>Transversalización de la Perspectiva de Género: El Proceso de Adopción de Normativa Internacional en la Formación de Contingentes para OMP a nivel internacional 2015-2021</em>. Rev. de Ciencias de Seguridad y Defensa, Vol. VII, No.2, pp. 39-59.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 02</span>
+        Risse, T. y Sikkink, K. (2011). La socialización de las normas internacionales de los DDHH en las prácticas domésticas. <em>Relaciones Internacionales</em>, 17, 185-223.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 03</span>
+        Von Borries, V. (2010). <em>Transversalización de género disecada: análisis de dos instrumentos de transversalización de género aplicados en Chile</em>. U. de Chile.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 04</span>
+        OIT (2002). <em>Principios básicos de la transversalización de la perspectiva de género</em>.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 05</span>
+        Langholtz, H. (ed.) (2013). <em>Implementación de las Resoluciones del CdS sobre la Agenda de la Mujer, la Paz y la Seguridad en América Latina y el Caribe</em>. ONU Mujeres.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Transversalización de la Perspectiva de Género · Rivas Paz, 2022</span>
+    <span><span class="pie-dot"></span>Conclusiones · Recomendaciones · Referencias</span>
+  </div>
+</div>
+
+<script>
+  const progresos = ['14%','28%','43%','57%','71%','85%','100%'];
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

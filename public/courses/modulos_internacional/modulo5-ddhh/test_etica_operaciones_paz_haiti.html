@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test · Ética en las Operaciones de Paz y América Latina</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);min-height:100vh;}
+
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-45px;top:-45px;width:190px;height:190px;border-radius:50%;border:32px solid rgba(201,168,76,.06);pointer-events:none;}
+.htag{display:inline-block;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+.header h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.42rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header p{color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.inicio{max-width:740px;margin:0 auto;padding:44px 26px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:rgba(245,240,228,.55);font-size:.88rem;line-height:1.82;margin-bottom:24px;max-width:560px;margin-left:auto;margin-right:auto;}
+
+.temas-banner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 22px;}
+.tema-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);padding:16px 14px;text-align:left;}
+.tb-tag{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--naranja);margin-bottom:6px;}
+.tb-titulo{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:5px;}
+.tb-desc{font-size:.78rem;line-height:1.68;color:rgba(245,240,228,.55);}
+
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;}
+.ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+
+.tipo-nota{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:14px 18px;margin:12px 0 26px;text-align:left;display:flex;gap:12px;align-items:flex-start;}
+.tipo-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.tipo-txt{font-size:.84rem;line-height:1.75;color:rgba(245,240,228,.72);}
+.tipo-txt strong{color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;}
+
+.btn-start{background:var(--naranja);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:15px 48px;cursor:pointer;transition:all .2s;display:inline-block;}
+.btn-start:hover{background:#d4521f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,96,42,.28);}
+
+.quiz-wrap{max-width:900px;margin:0 auto;padding:30px 24px;}
+
+.prog-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.12);}
+.prog-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--verde-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;color:var(--dorado);white-space:nowrap;}
+.prog-lbl{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.36);white-space:nowrap;}
+
+.nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.ndot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+.ndot.ok{background:rgba(30,107,80,.4);border-color:var(--verde-c);color:#fff;}
+.ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+
+.qcard{background:var(--verde);border-left:5px solid var(--dorado);padding:28px 32px;margin-bottom:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+.qcard::before{content:'';position:absolute;right:-15px;top:-15px;width:90px;height:90px;border-radius:50%;background:rgba(201,168,76,.04);}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--naranja);}
+.qpill{font-family:'Oswald',sans-serif;font-size:.61rem;font-weight:700;letter-spacing:1px;padding:3px 10px;background:rgba(232,96,42,.2);color:#f4956a;border:1px solid rgba(232,96,42,.28);}
+.qfuente{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.3);margin-top:4px;}
+.qtxt{font-family:'Lora',serif;font-size:.98rem;line-height:1.85;color:#fff;font-weight:600;}
+
+.ops-grid{display:grid;gap:10px;margin-top:20px;}
+.op{background:rgba(245,240,228,.04);border:1px solid rgba(201,168,76,.18);padding:13px 18px 13px 52px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.88rem;line-height:1.6;color:rgba(245,240,228,.8);}
+.op::before{content:attr(data-l);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--dorado);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.38);transform:translateX(3px);}
+.op.correcto{background:rgba(30,107,80,.35);border-color:var(--verde-c);color:#fff;}
+.op.incorrecto{background:rgba(192,57,43,.25);border-color:#c0392b;color:#fff;}
+.op.disabled{cursor:default;}
+
+.fb-box{padding:15px 19px;margin-top:14px;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .25s ease;}
+.fb-box.ok{background:rgba(30,107,80,.22);border-color:var(--verde-c);}
+.fb-box.mal{background:rgba(192,57,43,.18);border-color:#c0392b;}
+.fb-ico{font-size:1.2rem;flex-shrink:0;}
+.fb-txt{font-size:.84rem;line-height:1.72;color:rgba(245,240,228,.84);}
+
+.btn-next{display:none;background:var(--verde-m);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 36px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--dorado);}
+.btn-next:hover{background:var(--verde-c);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+
+.result-wrap{max-width:780px;margin:0 auto;padding:38px 24px;}
+.score-box{background:var(--verde);border:2px solid var(--dorado);padding:40px 32px;text-align:center;margin-bottom:28px;position:relative;overflow:hidden;}
+.score-box::before{content:'';position:absolute;inset:10px;border:1px solid rgba(201,168,76,.14);pointer-events:none;}
+.score-box::after{content:'';position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;border:32px solid rgba(201,168,76,.04);}
+.score-badge{display:inline-block;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;padding:3px 14px;margin-bottom:16px;text-transform:uppercase;}
+.score-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-bottom:10px;}
+.score-num{font-family:'Oswald',sans-serif;font-size:5rem;font-weight:700;color:var(--dorado);line-height:1;display:block;}
+.score-denom{font-family:'Oswald',sans-serif;font-size:1.4rem;color:rgba(245,240,228,.35);letter-spacing:1px;}
+.score-pct{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;color:rgba(245,240,228,.55);margin-top:8px;letter-spacing:2px;}
+.score-estado{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;margin-top:18px;letter-spacing:2px;text-transform:uppercase;}
+.score-estado.aprobado{color:var(--verde-c);}
+.score-estado.reprobado{color:#e74c3c;}
+.score-bar-wrap{margin:18px auto 0;max-width:380px;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:5px;transition:width 1.2s ease;}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.stat{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:18px 10px;text-align:center;}
+.stat .sn{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.stat .sl{font-family:'Oswald',sans-serif;font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:5px;display:block;}
+
+.rev-titulo{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.rev-titulo::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.2);}
+.rev-list{display:grid;gap:12px;margin-bottom:28px;}
+.rev-item{background:rgba(15,61,42,.55);border:1px solid rgba(201,168,76,.12);padding:16px 18px;border-left:4px solid transparent;}
+.rev-item.ok-r{border-left-color:var(--verde-c);}
+.rev-item.mal-r{border-left-color:#c0392b;}
+.rev-q{font-size:.84rem;line-height:1.62;color:rgba(245,240,228,.72);margin-bottom:7px;}
+.rev-fuente{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.28);margin-bottom:7px;}
+.rev-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:5px;}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;}
+.rev-tag.ok-t{background:rgba(30,107,80,.3);color:var(--verde-c);border:1px solid rgba(42,138,102,.3);}
+.rev-tag.mal-t{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid rgba(192,57,43,.3);}
+.rev-r{font-size:.82rem;color:rgba(245,240,228,.58);}
+.rev-c{font-size:.82rem;color:rgba(127,207,181,.8);}
+.rev-fb{font-size:.78rem;line-height:1.62;color:rgba(245,240,228,.48);border-top:1px solid rgba(201,168,76,.09);padding-top:8px;margin-top:8px;}
+
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-reintentar{background:var(--naranja);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 32px;cursor:pointer;transition:all .2s;}
+.btn-reintentar:hover{background:#d4521f;transform:translateY(-2px);}
+
+.cert-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.cert-overlay.show{display:flex;}
+.cert-box{background:linear-gradient(145deg,#0f3d2a,#0a2018);border:2px solid var(--dorado);padding:42px 36px;max-width:570px;width:100%;text-align:center;position:relative;}
+.cert-box::before{content:'';position:absolute;inset:8px;border:1px solid rgba(201,168,76,.18);pointer-events:none;}
+.cert-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(245,240,228,.4);font-size:1.1rem;cursor:pointer;}
+.cert-close:hover{color:var(--crema);}
+.cert-seal{font-size:2.6rem;margin-bottom:12px;}
+.cert-title{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--naranja);margin-bottom:8px;}
+.cert-inst{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dorado);letter-spacing:2px;margin-bottom:4px;}
+.cert-sub{font-size:.84rem;color:rgba(245,240,228,.5);margin-bottom:12px;}
+.cert-mod{font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:700;color:var(--crema);text-transform:uppercase;letter-spacing:1px;line-height:1.2;margin-bottom:3px;}
+.cert-desc{font-size:.82rem;color:rgba(245,240,228,.5);margin-bottom:16px;}
+.cert-line{width:60px;height:3px;background:var(--dorado);margin:0 auto 16px;}
+.cert-score{font-family:'Oswald',sans-serif;font-size:2.8rem;font-weight:700;color:var(--dorado);display:block;}
+.cert-det{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.38);margin-top:5px;}
+.cert-footer{margin-top:18px;border-top:1px solid rgba(201,168,76,.18);padding-top:14px;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media(max-width:540px){
+  .header{padding:12px 16px;}
+  .quiz-wrap,.result-wrap,.inicio{padding:20px 14px;}
+  .qcard{padding:18px 16px;}
+  .info-g{grid-template-columns:repeat(2,1fr);}
+  .temas-banner{grid-template-columns:1fr;}
+  .score-num{font-size:4rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="htag">Test · Operaciones de Paz y Seguridad Internacional</div>
+  <h1>Ética en las Operaciones de Paz · América Latina y zonas de operaciones de paz de la ONU</h1>
+  <p>Código de Conducta ONU · Derechos Humanos · las Misiones de la ONU · Seguridad Hemisférica</p>
+</div>
+
+<div class="cert-overlay" id="cert-overlay">
+  <div class="cert-box" id="cert-box">
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+  </div>
+</div>
+
+<!-- PANTALLA INICIO -->
+<div class="screen active" id="sc-inicio">
+  <div class="inicio">
+    <h2>Test · Ética y Seguridad en Operaciones de Paz</h2>
+    <p class="sub">Este test evalúa los contenidos de los trípticos sobre la Ética en las Operaciones de Paz (Instituto para Formación en Operaciones de Paz / King's College Londres) y América Latina y la Seguridad Internacional: el caso de zonas de operaciones de paz de la ONU (Benítez Manaut, UNAM). La puntuación se revela al finalizar las 10 preguntas.</p>
+
+    <div class="temas-banner">
+      <div class="tema-box">
+        <div class="tb-tag">Tríptico I · Ética ONU</div>
+        <div class="tb-titulo">Código de Conducta, Derechos Humanos y EAS</div>
+        <div class="tb-desc">Principios rectores del pacificador, consecuencias de mala conducta, sensibilidad cultural, género, protección infantil y explotación sexual.</div>
+      </div>
+      <div class="tema-box">
+        <div class="tb-tag">Tríptico II · América Latina</div>
+        <div class="tb-titulo">Seguridad Hemisférica, zonas de operaciones de paz de la ONU y las Misiones de la ONU</div>
+        <div class="tb-desc">Reorientación doctrinaria de las FF.AA. latinoamericanas, la crisis haitiana, la misión las Misiones de la ONU y los desafíos del nation-building.</div>
+      </div>
+    </div>
+
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">10</span><span class="il">Puntos totales</span></div>
+      <div class="ibox"><span class="in">7</span><span class="il">Mín. aprobar</span></div>
+      <div class="ibox"><span class="in">★</span><span class="il">Score al final</span></div>
+    </div>
+
+    <div class="tipo-nota">
+      <div class="tipo-icon">📋</div>
+      <div class="tipo-txt">
+        <strong>Instrucciones</strong><br>
+        10 preguntas de opción múltiple, 1 punto cada una. Responde todas sin ver el puntaje — la puntuación completa y la revisión detallada se revelan al finalizar la última pregunta. Al aprobar podrás ver tu certificado de evaluación.
+      </div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">▶ &nbsp;Comenzar Test</button>
+  </div>
+</div>
+
+<!-- PANTALLA QUIZ -->
+<div class="screen" id="sc-quiz">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-lbl">Progreso</span>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="prog-num" id="prog-num">0 / 10</span>
+    </div>
+    <div class="nav-dots" id="navdots"></div>
+    <div id="qcontenedor"></div>
+    <button class="btn-next" id="btn-next" onclick="siguiente()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- PANTALLA RESULTADO -->
+<div class="screen" id="sc-resultado">
+  <div class="result-wrap" id="rcontenido"></div>
+</div>
+
+<script>
+const PREGUNTAS = [
+  {
+    n:1,
+    tema:'⚖️ Código de Conducta ONU',
+    fuente:'Tríptico I · Código de Conducta y Ética · Módulo I',
+    txt:'¿Cuáles son los cuatro principios rectores del Código de Conducta que todo pacificador de la ONU debe internalizar según los materiales de capacitación previa al despliegue (CPTM)?',
+    ops:[
+      'Neutralidad, honestidad, disciplina y solidaridad.',
+      'Imparcialidad, integridad, respeto y lealtad.',
+      'Integridad, profesionalidad, respeto por la diversidad y lealtad.',
+      'Imparcialidad, compromiso, diversidad y valentía.'
+    ],
+    ok:1,
+    fb:'Los cuatro principios rectores son: imparcialidad (ecuanimidad, no favorecer a ninguna parte), integridad (actuar con profesionalismo incluso sin ser observado), respeto (tratar a todas las personas con dignidad) y lealtad (apoyo incondicional a los valores y el mandato de la ONU). No deben confundirse con los tres valores esenciales de la ONU: integridad, profesionalidad y respeto por la diversidad.'
+  },
+  {
+    n:2,
+    tema:'🚨 Explotación y Abuso Sexual · EAS',
+    fuente:'Tríptico I · Módulo III · ST/SGB/2003/13',
+    txt:'La política de la ONU frente a la explotación y el abuso sexual (EAS) en las operaciones de paz establece una postura de tolerancia cero. ¿Qué obligación específica tiene todo funcionario de la ONU que tenga conocimiento de un caso de EAS?',
+    ops:[
+      'Puede decidir si reporta o no el caso según su criterio personal y la gravedad del incidente.',
+      'Debe reportarlo únicamente si el presunto autor pertenece a un contingente militar; los casos civiles se manejan internamente.',
+      'Tiene la obligación de denunciarlo de inmediato a su superior jerárquico y al equipo de conducta y disciplina (CDT), protegiendo la identidad de la víctima.',
+      'Debe esperar a recopilar evidencia suficiente antes de hacer cualquier reporte, para evitar acusaciones infundadas.'
+    ],
+    ok:2,
+    fb:'La denuncia es obligatoria e inmediata: todo funcionario que tenga conocimiento de un caso de EAS debe reportarlo sin demora a su superior y al equipo de conducta y disciplina (CDT). La confidencialidad de la víctima y del denunciante debe protegerse en todo momento para evitar represalias. La omisión también genera responsabilidad disciplinaria.'
+  },
+  {
+    n:3,
+    tema:'👶 Protección Infantil · CDN',
+    fuente:'Tríptico I · Módulo IV · Convención sobre los Derechos del Niño (1989)',
+    txt:'El Consejo de Seguridad de la ONU ha identificado seis categorías de graves violaciones contra los niños en conflictos armados que activan mecanismos especiales de supervisión. ¿Cuál de las siguientes NO está incluida en esas seis categorías?',
+    ops:[
+      'Reclutamiento y uso de niños en fuerzas armadas o grupos armados.',
+      'Ataques deliberados contra escuelas y hospitales.',
+      'Deserción escolar causada por el desplazamiento de familias en zonas de conflicto.',
+      'Violencia sexual contra niños en contextos de conflicto armado.'
+    ],
+    ok:2,
+    fb:'Las seis graves violaciones reconocidas por el Consejo de Seguridad son: reclutamiento y uso, asesinato y mutilación, violencia sexual, ataques a escuelas y hospitales, denegación de acceso humanitario, y secuestro. La deserción escolar derivada del desplazamiento, aunque es una grave consecuencia del conflicto, no está tipificada como una de las seis violaciones que activan el Mecanismo de Vigilancia y Presentación de Informes (MRM).'
+  },
+  {
+    n:4,
+    tema:'🌍 Derechos Humanos · DIH',
+    fuente:'Tríptico I · Módulo V · Convenios de Ginebra (1949)',
+    txt:'¿Cuál es la diferencia fundamental entre el Derecho Internacional de los Derechos Humanos (DIDH) y el Derecho Internacional Humanitario (DIH)?',
+    ops:[
+      'El DIDH aplica únicamente a los Estados, mientras que el DIH también obliga a los grupos armados no estatales en conflictos internos.',
+      'El DIDH protege a las personas en todo tiempo y circunstancia; el DIH regula específicamente los métodos y medios de combate y la protección de las personas que no participan en las hostilidades durante conflictos armados.',
+      'El DIDH es voluntario para los Estados, mientras que el DIH es de aplicación obligatoria desde la firma de los Convenios de Ginebra de 1949.',
+      'Ambos sistemas son idénticos en contenido; la diferencia es solo terminológica según el organismo internacional que los aplique.'
+    ],
+    ok:1,
+    fb:'El DIDH protege a las personas en todo contexto —en tiempo de paz y de guerra— frente a acciones u omisiones del Estado. El DIH (también llamado derecho de la guerra) regula específicamente el desarrollo de los conflictos armados: limita los métodos y medios de combate y protege a quienes no participan en las hostilidades (civiles, heridos, prisioneros). Ambos sistemas coexisten y se complementan en contextos de conflicto armado.'
+  },
+  {
+    n:5,
+    tema:'🎖️ Mala conducta · Categorías',
+    fuente:'Tríptico I · Módulo I · Procedimientos ONU CPTM 2017',
+    txt:'Según el régimen disciplinario de la ONU para las operaciones de paz, ¿cuál de las siguientes conductas constituye mala conducta de Categoría I (grave)?',
+    ops:[
+      'Infracciones de tránsito menores dentro de la zona de misión.',
+      'Controversias menores sobre la gestión de una oficina.',
+      'Explotación y abuso sexual (EAS) cometido por personal de la misión.',
+      'Uso no autorizado de un vehículo de la ONU para un desplazamiento personal.'
+    ],
+    ok:2,
+    fb:'La explotación y el abuso sexual (EAS) es clasificada explícitamente como grave mala conducta de Categoría I, que incluye los delitos más complejos y de mayor riesgo: fraude grave, malversación de fondos, violación del deber de confidencialidad, EAS y otros actos delictivos graves. Las infracciones de tránsito, las controversias de gestión y el uso no autorizado de vehículos corresponden a la Categoría II (menor).'
+  },
+  {
+    n:6,
+    tema:'🌎 Fuerzas Armadas Latinoamericanas',
+    fuente:'Tríptico II · Módulo I · Benítez Manaut, UNAM 2008',
+    txt:'Con la transición democrática en América Latina, las fuerzas armadas reorientaron sus doctrinas. ¿Cuál fue la principal razón por la que México NO participó en las misiones de paz de la ONU durante los años noventa y dos mil?',
+    ops:[
+      'México no era miembro de la ONU en ese período y por ello no podía contribuir a sus operaciones de paz.',
+      'Su doctrina histórica de no intervención en asuntos externos y el sobreuso de sus fuerzas armadas en misiones internas, principalmente el combate al narcotráfico.',
+      'Las fuerzas armadas mexicanas participaron activamente en Centroamérica pero se negaron a enviar tropas al Caribe o África.',
+      'El gobierno mexicano consideraba que las misiones de paz de la ONU violaban el principio de soberanía de los países receptores.'
+    ],
+    ok:1,
+    fb:'Según el análisis de Benítez Manaut, México no participó en misiones de paz de la ONU por dos razones principales: una doctrina aislacionista muy arraigada (el principio de no intervención) y el sobreuso de sus fuerzas armadas en misiones domésticas, especialmente en el combate al narcotráfico. Esta posición contrasta con la activa participación de Argentina, Chile, Uruguay y Brasil desde principios de los noventa.'
+  },
+  {
+    n:7,
+    tema:'🇭🇹 Crisis de Haití · MINUSTAH',
+    fuente:'Tríptico II · Módulo III y IV · Resolución CS 1542 (2004)',
+    txt:'La misión MINUSTAH, establecida por la Resolución 1542 del 30 de abril de 2004, tuvo una característica inédita en la historia de las operaciones de paz de la ONU. ¿Cuál fue?',
+    ops:[
+      'Fue la primera misión de paz financiada íntegramente por países latinoamericanos, sin contribución del presupuesto regular de la ONU.',
+      'Por primera vez, una misión de paz de la ONU fue encabezada por diplomáticos y militares latinoamericanos: conducción civil chilena (luego guatemalteca) y mando militar brasileño.',
+      'Fue la primera misión de paz con mandato explícito de realizar elecciones, supervisar el gobierno y redactar una nueva constitución para el país anfitrión.',
+      'MINUSTAH fue la primera misión de paz de la ONU autorizada por el Consejo de Seguridad para operar sin el consentimiento formal del gobierno del país anfitrión.'
+    ],
+    ok:1,
+    fb:'Lo inédito de MINUSTAH fue que, por primera vez en la historia, una misión de paz de la ONU estuvo encabezada por latinoamericanos: el primer jefe civil fue un diplomático chileno (luego guatemalteco) y el mando militar fue ejercido por generales brasileños. Esto representó un salto cualitativo en la proyección geopolítica del Cono Sur en el sistema internacional de seguridad.'
+  },
+  {
+    n:8,
+    tema:'🤝 Sensibilidad Cultural · Género',
+    fuente:'Tríptico I · Módulo II · Resolución CS 1325 (2000)',
+    txt:'La Resolución 1325 del Consejo de Seguridad, adoptada en el año 2000, representó un avance histórico en la agenda de mujeres, paz y seguridad. ¿Cuál es su aporte fundamental?',
+    ops:[
+      'Establece la obligación de que al menos el 50% del personal uniformado en misiones de paz sea femenino.',
+      'Reconoce el impacto diferenciado de los conflictos en las mujeres y establece la obligación de incluirlas en todos los procesos de paz, desde la negociación hasta la reconstrucción posconflicto.',
+      'Crea el cargo de Asesora de Género en cada misión de paz, con poder de veto sobre decisiones que afecten a mujeres y niñas.',
+      'Prohíbe expresamente el despliegue de personal masculino en zonas donde se hayan documentado casos de violencia sexual relacionada con el conflicto.'
+    ],
+    ok:1,
+    fb:'La Resolución 1325 fue el primer instrumento del Consejo de Seguridad en reconocer el impacto diferenciado de los conflictos en las mujeres y en establecer la obligación de incluirlas en todos los procesos de paz. Consagra que las mujeres no son solo víctimas sino también agentes clave de la paz. Fue reforzada por las resoluciones 1820, 1889 y 2242, que ampliaron la agenda y vincularon el género con la prevención del extremismo.'
+  },
+  {
+    n:9,
+    tema:'🏗️ Nation-Building · Estados fracasados',
+    fuente:'Tríptico II · Módulo V · Benítez Manaut, UNAM 2008',
+    txt:'Benítez Manaut identifica un límite estructural que afecta la eficacia de MINUSTAH y misiones similares en Estados frágiles. ¿Cuál es ese límite central?',
+    ops:[
+      'La falta de entrenamiento militar de los contingentes latinoamericanos, que no están preparados para operar en contextos urbanos complejos como los de Puerto Príncipe.',
+      'Los países del Tercer Mundo que lideran la misión tienen voluntad geopolítica y recursos militares, pero carecen de la capacidad financiera para impulsar la reconstrucción institucional que daría sentido duradero a su presencia.',
+      'La ausencia de un mandato del Consejo de Seguridad para realizar elecciones impide que las misiones puedan legitimar al gobierno haitiano.',
+      'La corrupción interna dentro de MINUSTAH es tan extendida que neutraliza cualquier avance en materia de seguridad y reconstrucción.'
+    ],
+    ok:1,
+    fb:'Benítez Manaut señala que la paradoja central de MINUSTAH es que los países participantes —en su mayoría del Sur Global— son gobiernos con sus propias regiones empobrecidas que necesitan inversión. Tienen voluntad geopolítica y efectivos militares, pero no los recursos financieros excedentes para activar la reconstrucción institucional (nation-building). Responsabilizarse de reconstruir otro país es un problema grave para economías que tienen problemas similares en casa.'
+  },
+  {
+    n:10,
+    tema:'🌐 Geopolítica hemisférica · MINUSTAH',
+    fuente:'Tríptico II · Módulo IV · Composición MINUSTAH enero 2007',
+    txt:'En la composición de MINUSTAH en enero de 2007, ¿qué característica geopolítica llamativa se observa respecto a la distribución regional de los contribuyentes latinoamericanos?',
+    ops:[
+      'Los países de la Cuenca del Caribe y Centroamérica —geográficamente más cercanos a Haití— lideran la misión con los mayores contingentes.',
+      'Los países del Cono Sur (Uruguay, Brasil, Argentina, Chile), geográficamente los más alejados de Haití, son los principales contribuyentes, mientras que los vecinos caribeños y México tienen una presencia marginal o nula.',
+      'México y Colombia encabezan la misión por acuerdo de la OEA, reconociendo su rol de potencias regionales en la Cuenca del Caribe.',
+      'La distribución es equitativa entre todas las subregiones latinoamericanas, reflejando un consenso hemisférico sólido alrededor de la estabilización de Haití.'
+    ],
+    ok:1,
+    fb:'La paradoja geopolítica más llamativa de MINUSTAH es que los países del Cono Sur —los más alejados de Haití— son quienes lideran la misión: Uruguay (1.143 tropas), Brasil (1.213), Argentina (556), Chile (501). En cambio, México no participa, los países centroamericanos tienen presencia simbólica y el CARICOM está ausente. Esto revela una nueva división en América Latina entre países con diplomacia militar activa y concertada (Cono Sur) y el resto.'
+  }
+];
+
+const LETRAS=['A','B','C','D'];
+let idx=0, respuestas=[], respondida=false;
+
+function iniciar(){
+  document.getElementById('sc-inicio').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  renderDots();
+  renderPregunta();
+}
+
+function renderDots(){
+  const c=document.getElementById('navdots');
+  c.innerHTML='';
+  PREGUNTAS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='ndot'+(i===idx?' act':'');
+    d.textContent=i+1;
+    d.id='dot-'+i;
+    c.appendChild(d);
+  });
+}
+
+function renderPregunta(){
+  respondida=false;
+  const p=PREGUNTAS[idx];
+  document.getElementById('btn-next').classList.remove('visible');
+  const pct=Math.round(idx/PREGUNTAS.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-num').textContent=idx+' / '+PREGUNTAS.length;
+
+  document.getElementById('qcontenedor').innerHTML=`
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qnum">Pregunta ${p.n} de ${PREGUNTAS.length}</span>
+        <span class="qpill">${p.tema}</span>
+      </div>
+      <div class="qfuente">${p.fuente}</div>
+      <div class="qtxt">${p.txt}</div>
+      <div class="ops-grid" id="ops">
+        ${p.ops.map((o,i)=>`<div class="op" data-l="${LETRAS[i]}" onclick="elegir(${i})">${o}</div>`).join('')}
+      </div>
+      <div id="feedback"></div>
+    </div>`;
+}
+
+function elegir(i){
+  if(respondida) return;
+  respondida=true;
+  const p=PREGUNTAS[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const correcto=(i===p.ok);
+  ops[i].classList.add(correcto?'correcto':'incorrecto');
+  if(!correcto) ops[p.ok].classList.add('correcto');
+  respuestas.push({idx,elegida:i,correcta:p.ok,bien:correcto});
+  const dot=document.getElementById('dot-'+idx);
+  dot.classList.remove('act');
+  dot.classList.add(correcto?'ok':'mal');
+  document.getElementById('feedback').innerHTML=`
+    <div class="fb-box ${correcto?'ok':'mal'}">
+      <span class="fb-ico">${correcto?'✅':'❌'}</span>
+      <span class="fb-txt">${correcto?'<strong>¡Correcto!</strong> ':'<strong>Incorrecto.</strong> '}${p.fb}</span>
+    </div>`;
+  document.getElementById('btn-next').textContent=idx<PREGUNTAS.length-1?'Siguiente →':'Ver puntuación →';
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+function siguiente(){
+  idx++;
+  if(idx>=PREGUNTAS.length){ mostrarResultado(); return; }
+  document.getElementById('dot-'+idx).classList.add('act');
+  document.getElementById('prog-fill').style.width=Math.round(idx/PREGUNTAS.length*100)+'%';
+  document.getElementById('prog-num').textContent=idx+' / '+PREGUNTAS.length;
+  renderPregunta();
+}
+
+function mostrarResultado(){
+  document.getElementById('sc-quiz').classList.remove('active');
+  document.getElementById('sc-resultado').classList.add('active');
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('prog-num').textContent=PREGUNTAS.length+' / '+PREGUNTAS.length;
+
+  const correctas=respuestas.filter(r=>r.bien).length;
+  const incorrectas=PREGUNTAS.length-correctas;
+  const pct=Math.round(correctas/PREGUNTAS.length*100);
+  const aprobado=correctas>=7;
+
+  const barColor=aprobado
+    ?'linear-gradient(90deg,var(--verde-c),var(--dorado))'
+    :'linear-gradient(90deg,#c0392b,#e74c3c)';
+
+  const revHTML=respuestas.map((r,i)=>{
+    const p=PREGUNTAS[r.idx];
+    return `<div class="rev-item ${r.bien?'ok-r':'mal-r'}">
+      <div class="rev-q"><strong>${i+1}.</strong> ${p.txt}</div>
+      <div class="rev-fuente">${p.fuente}</div>
+      <div class="rev-row">
+        <span class="rev-tag ${r.bien?'ok-t':'mal-t'}">${r.bien?'✓ Correcto':'✗ Incorrecto'}</span>
+      </div>
+      ${!r.bien?`<div class="rev-r">Tu respuesta: <em>"${p.ops[r.elegida]}"</em></div>
+      <div class="rev-c">Correcta: <em>"${p.ops[r.correcta]}"</em></div>`:''}
+      <div class="rev-fb">${p.fb}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('rcontenido').innerHTML=`
+    <div class="score-box">
+      <div class="score-badge">Resultado Final</div>
+      <div class="score-titulo">Tu puntuación</div>
+      <span class="score-num">${correctas}</span>
+      <span class="score-denom">de ${PREGUNTAS.length} puntos</span>
+      <div class="score-pct">${pct}% de efectividad</div>
+      <div class="score-estado ${aprobado?'aprobado':'reprobado'}">
+        ${aprobado?'✔ APROBADO':'✖ REPROBADO'}
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" style="width:${pct}%;background:${barColor};"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><span class="sn">${correctas}</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn">${incorrectas}</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn">${pct}%</span><span class="sl">Efectividad</span></div>
+    </div>
+
+    <div class="rev-titulo">Revisión detallada · pregunta por pregunta</div>
+    <div class="rev-list">${revHTML}</div>
+
+    <div class="btns-res">
+      <button class="btn-reintentar" onclick="reintentar()">↺ &nbsp;Reintentar</button>
+      ${aprobado?`<button class="btn-reintentar" style="background:var(--verde-m);border-right:4px solid var(--dorado);" onclick="verCert(${correctas},${pct})">🏅 Ver Certificado</button>`:''}
+    </div>`;
+}
+
+function reintentar(){
+  idx=0; respuestas=[];
+  document.getElementById('sc-resultado').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('prog-fill').style.width='0%';
+  renderDots();
+  renderPregunta();
+}
+
+function verCert(correctas,pct){
+  const fecha=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('cert-box').innerHTML=`
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+    <div class="cert-seal">📜</div>
+    <div class="cert-title">Certificado de Evaluación</div>
+    <div class="cert-line"></div>
+    <div class="cert-inst">Certificación Internacional en Derechos Humanos</div>
+    <div class="cert-sub">Certifica haber completado satisfactoriamente</div>
+    <div class="cert-mod">Test · Ética en Operaciones de Paz y Seguridad Internacional</div>
+    <div class="cert-desc">Código de Conducta ONU · MINUSTAH · Derechos Humanos · América Latina</div>
+    <div class="cert-line"></div>
+    <span class="cert-score">${correctas} / 10</span>
+    <div class="cert-det">${correctas} respuestas correctas · ${pct}% de efectividad</div>
+    <div class="cert-footer">
+      <p>Fecha de emisión: ${fecha}</p>
+      <p style="margin-top:3px">King's College London · POTI · Benítez Manaut / UNAM</p>
+    </div>`;
+  document.getElementById('cert-overlay').classList.add('show');
+}
+
+function cerrarCert(){
+  document.getElementById('cert-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

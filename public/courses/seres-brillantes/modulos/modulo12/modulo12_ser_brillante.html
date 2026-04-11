@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⭐ MÓDULO 12: SER BRILLANTE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAFA;--texto:#1A1A2E;--gris:#4A4A6A;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.4}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#1A1A2E 0%,#4C1D95 35%,#BE185D 65%,#EA580C 100%);padding:60px 20px 90px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(255,215,0,0.5))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.shine-text{background:linear-gradient(90deg,#FFD700,#FFF,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shine 3s linear infinite;background-size:200%;display:inline}
+@keyframes shine{0%{background-position:200%}100%{background-position:-200%}}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:700px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FFD700,#FF69B4,#9B59B6,#3498DB,#2ECC71,#FFD700);background-size:200%;animation:rgbBar 3s linear infinite;width:0%;transition:width 1s ease}
+@keyframes rgbBar{0%{background-position:0%}100%{background-position:200%}}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#4C1D95,#BE185D)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.purple{background:#F5F3FF;border-left:5px solid #7C3AED}
+.hbox.pink{background:#FDF2F8;border-left:5px solid #DB2777}
+.hbox.gold{background:#FFFBEB;border-left:5px solid #F59E0B}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #3B82F6}
+.hbox.green{background:#ECFDF5;border-left:5px solid #22C55E}
+.hbox.rainbow{background:linear-gradient(135deg,#FDF2F8,#EFF6FF,#ECFDF5);border-left:5px solid #BE185D}
+.recap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:15px 0}
+.recap-card{border-radius:18px;padding:18px;text-align:center;color:white;cursor:pointer;transition:all 0.3s}
+.recap-card:hover{transform:scale(1.05);box-shadow:0 12px 30px rgba(0,0,0,0.2)}
+.recap-emoji{font-size:2.5rem;display:block;margin-bottom:8px}
+.recap-title{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:5px}
+.recap-key{font-size:11px;color:rgba(255,255,255,0.85);font-weight:600;line-height:1.4}
+.wheel-trait{display:flex;align-items:center;gap:12px;background:white;border-radius:14px;padding:12px;margin-bottom:8px;border:2px solid #E2E8F0;cursor:pointer;transition:all 0.3s}
+.wheel-trait:hover{transform:translateX(5px)}
+.wheel-trait.selected{border-color:#7C3AED;background:#F5F3FF}
+.wheel-check{width:24px;height:24px;border-radius:50%;border:2px solid #DDD;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;font-size:14px}
+.wheel-trait.selected .wheel-check{background:#7C3AED;border-color:#7C3AED;color:white}
+.letter-input{width:100%;border:2px solid #FDE68A;border-radius:14px;padding:15px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;resize:none;background:white;color:var(--texto);line-height:1.7}
+.letter-input:focus{outline:none;border-color:#F59E0B}
+.project-input{width:100%;border:2px solid #E2E8F0;border-radius:10px;padding:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;resize:none;background:#FAFAFA;color:var(--texto)}
+.project-input:focus{outline:none;border-color:#7C3AED}
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#4C1D95,#BE185D,#EA580C,#FBBF24);background-size:200%;animation:rgbBar 2s linear infinite;transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F5F3FF}
+.opt.correct{background:#ECFDF5;border-color:#22C55E;color:#052E16}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F5F3FF}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#052E16}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center}
+.q-result.show{display:block;animation:rv 0.5s ease}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;background:linear-gradient(135deg,#4C1D95,#BE185D,#EA580C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F5F3FF;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F5F3FF;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #7C3AED}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#4C1D95;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+.diploma{background:linear-gradient(135deg,#1A1A2E,#4C1D95,#BE185D);border-radius:24px;padding:40px;text-align:center;color:white;margin:20px 0;position:relative;overflow:hidden}
+.diploma::before{content:'⭐';position:absolute;font-size:15rem;opacity:0.05;top:-30px;right:-30px}
+.diploma-name-input{background:transparent;border:none;border-bottom:2px solid rgba(255,215,0,0.5);font-family:'Fredoka One',cursive;font-size:2.2rem;color:#FFD700;text-align:center;width:100%;outline:none;padding:5px 0;text-shadow:0 0 20px rgba(255,215,0,0.4)}
+.diploma-mod{background:rgba(255,255,255,0.15);border-radius:50px;padding:6px 14px;font-size:11px;font-weight:800;display:inline-block;margin:3px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">⭐</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">✨</span>
+    <span class="hfloat" style="top:60%;left:3%;animation-delay:2s">🌟</span>
+    <span class="hfloat" style="top:70%;right:5%;animation-delay:0.5s">💫</span>
+    <span class="hfloat" style="top:40%;left:8%;animation-delay:3s">🎓</span>
+    <span class="hfloat" style="top:30%;right:3%;animation-delay:1.5s">🏆</span>
+  </div>
+  <div class="mod-pill">🎓 SERES BRILLANTES · MÓDULO FINAL 12 DE 12</div>
+  <span class="hero-emoji">⭐</span>
+  <h1>SER <span class="shine-text">BRILLANTE</span></h1>
+  <p class="hero-sub">Has llegado al final de un viaje extraordinario. Integras todo lo aprendido y trazas el camino hacia tu mejor versión</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">🏆 12 módulos</div>
+    <div class="stat-pill">🎓 Proyecto final</div>
+    <div class="stat-pill">🌟 Certificado</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--bg)"/>
+</svg>
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="goSec(0)">⭐ Tu Viaje</button>
+    <button class="nav-tab" onclick="goSec(1)">🎭 Tu Identidad</button>
+    <button class="nav-tab" onclick="goSec(2)">🌍 Tu Propósito</button>
+    <button class="nav-tab" onclick="goSec(3)">🚀 Proyecto Final</button>
+    <button class="nav-tab" onclick="goSec(4)">💌 Carta al Futuro</button>
+    <button class="nav-tab" onclick="goSec(5)">🏆 Celebración</button>
+    <button class="nav-tab" onclick="goSec(6)">📝 Quiz Final</button>
+  </div>
+</nav>
+<div class="container">
+
+<!-- SEC 1: TU VIAJE -->
+<div class="section active" id="sec0">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">⭐</div>
+    <div><div class="sec-title">Tu Viaje — 12 formas de Ser</div></div>
+  </div>
+  <p class="sec-desc">Recorriste 12 módulos, 24 horas de aprendizaje y transformaste tu manera de verte a ti mismo y al mundo. Celebremos todo lo que has aprendido.</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:20px;color:#1A1A2E">🎓 Los 12 Seres que llevas contigo — toca cada uno</h3>
+    <div class="recap-grid">
+      <div class="recap-card" style="background:linear-gradient(135deg,#1D4ED8,#7C3AED)" onclick="showRecap(0)"><span class="recap-emoji">📖</span><div class="recap-title">Ser Estudiante</div><div class="recap-key">Aprendizaje activo, metacognición, hábitos de estudio</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#059669,#10B981)" onclick="showRecap(1)"><span class="recap-emoji">🤝</span><div class="recap-title">Ser Compañero</div><div class="recap-key">Empatía, trabajo en equipo, comunicación asertiva</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#D97706,#F59E0B)" onclick="showRecap(2)"><span class="recap-emoji">🌍</span><div class="recap-title">Ser Humano</div><div class="recap-key">Derechos humanos, dignidad, justicia</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#78350F,#D97706)" onclick="showRecap(3)"><span class="recap-emoji">👑</span><div class="recap-title">Ser Líder</div><div class="recap-key">Liderazgo ético, influencia positiva, decisiones</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#7C3AED,#EC4899)" onclick="showRecap(4)"><span class="recap-emoji">🎨</span><div class="recap-title">Ser Creativo</div><div class="recap-key">Design Thinking, innovación, pensamiento divergente</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#065F46,#1D4ED8)" onclick="showRecap(5)"><span class="recap-emoji">💬</span><div class="recap-title">Ser Comunicador</div><div class="recap-key">Oratoria, escucha activa, CNV</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#7F1D1D,#EA580C)" onclick="showRecap(6)"><span class="recap-emoji">🔥</span><div class="recap-title">Ser Resiliente</div><div class="recap-key">Adversidad, crecimiento postraumático, emociones</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#0F172A,#1D4ED8)" onclick="showRecap(7)"><span class="recap-emoji">🗳️</span><div class="recap-title">Ser Ciudadano</div><div class="recap-key">Democracia, derechos, participación activa</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#020617,#0EA5E9)" onclick="showRecap(8)"><span class="recap-emoji">💻</span><div class="recap-title">Ser Digital</div><div class="recap-key">Ciudadanía digital, fake news, privacidad</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#052E16,#16A34A)" onclick="showRecap(9)"><span class="recap-emoji">🌿</span><div class="recap-title">Ser Sostenible</div><div class="recap-key">ODS, clima, economía circular</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#431407,#EA580C)" onclick="showRecap(10)"><span class="recap-emoji">🚀</span><div class="recap-title">Ser Emprendedor</div><div class="recap-key">Innovación, impacto social, Lean Startup</div></div>
+      <div class="recap-card" style="background:linear-gradient(135deg,#4C1D95,#BE185D)" onclick="showRecap(11)"><span class="recap-emoji">⭐</span><div class="recap-title">Ser Brillante</div><div class="recap-key">Síntesis, propósito, proyecto de vida</div></div>
+    </div>
+    <div id="recapDetail" style="display:none;background:linear-gradient(135deg,#F5F3FF,#FDF2F8);border-radius:16px;padding:20px;margin-top:10px;border-left:5px solid #7C3AED;animation:rv 0.3s ease"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">🧬 La ciencia de ser brillante</h3>
+    <div class="hbox purple">
+      <div class="hbox-icon">🧠</div>
+      <div class="hbox-text"><strong>Neuroplasticidad (Doidge, 2007):</strong> Cada vez que aprendiste algo nuevo en este curso, tu cerebro formó nuevas conexiones neuronales. El aprendizaje cambia físicamente la estructura del cerebro. Ser brillante no es un talento innato — es el resultado de elegir aprender cada día.</div>
+    </div>
+    <div class="hbox pink">
+      <div class="hbox-icon">🌟</div>
+      <div class="hbox-text"><strong>Inteligencias múltiples (Gardner, 1983):</strong> No existe "una" inteligencia. Hay al menos 9 tipos: lingüística, lógico-matemática, espacial, musical, corporal, naturalista, intrapersonal, interpersonal y existencial. Ser brillante significa conocer y cultivar TUS inteligencias únicas.</div>
+    </div>
+    <div class="hbox gold">
+      <div class="hbox-icon">⚡</div>
+      <div class="hbox-text"><strong>Práctica deliberada (Ericsson & Pool, 2016):</strong> La maestría en cualquier área requiere práctica deliberada — enfocada, con retroalimentación, fuera de la zona de confort. Lo que decides practicar hoy determina quién serás mañana. Tu brillo está en construcción constante.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Doidge, N. (2007). <em>The brain that changes itself.</em> Viking.</p>
+    <p>Gardner, H. (1983). <em>Frames of mind: The theory of multiple intelligences.</em> Basic Books.</p>
+    <p>Ericsson, A., & Pool, R. (2016). <em>Peak: Secrets from the new science of expertise.</em> Houghton Mifflin Harcourt.</p>
+  </div>
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="goSec(1)">Tu Identidad 🎭</button>
+  </div>
+</div>
+
+<!-- SEC 2: TU IDENTIDAD -->
+<div class="section" id="sec1">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">🎭</div>
+    <div><div class="sec-title">Tu Identidad Brillante</div></div>
+  </div>
+  <p class="sec-desc">Conocerte a ti mismo es el fundamento de todo lo demás. ¿Cuáles son tus fortalezas, valores y la manera única en que brillas?</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">💪 Fortalezas de Carácter VIA (Seligman & Peterson)</h3>
+    <p style="font-size:13px;color:#4A4A6A;font-weight:600;margin-bottom:15px">Selecciona las fortalezas que más te representan:</p>
+    <div id="strengthsWrap"></div>
+    <button onclick="showStrengths()" style="margin-top:15px;width:100%;padding:12px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer">✨ Ver mis fortalezas principales</button>
+    <div id="strengthsResult" style="display:none;background:linear-gradient(135deg,#4C1D95,#BE185D);border-radius:16px;padding:20px;margin-top:15px;color:white;text-align:center"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">🌟 El modelo PERMA de Bienestar (Seligman, 2011)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      <div style="background:#FDF2F8;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">😊</div><div style="font-family:'Fredoka One',cursive;color:#BE185D;font-size:0.95rem">P — Emociones positivas</div><div style="font-size:11px;color:#4A4A6A;font-weight:600;margin-top:5px">Alegría, gratitud, esperanza, amor</div></div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🎯</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.95rem">E — Compromiso</div><div style="font-size:11px;color:#4A4A6A;font-weight:600;margin-top:5px">Estado de flujo — absorto en lo que haces</div></div>
+      <div style="background:#EFF6FF;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🤝</div><div style="font-family:'Fredoka One',cursive;color:#1D4ED8;font-size:0.95rem">R — Relaciones</div><div style="font-size:11px;color:#4A4A6A;font-weight:600;margin-top:5px">Conexión humana significativa</div></div>
+      <div style="background:#FFFBEB;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">💡</div><div style="font-family:'Fredoka One',cursive;color:#78350F;font-size:0.95rem">M — Significado</div><div style="font-size:11px;color:#4A4A6A;font-weight:600;margin-top:5px">Sentir que tu vida vale y tiene propósito</div></div>
+      <div style="background:#F5F3FF;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🏆</div><div style="font-family:'Fredoka One',cursive;color:#4C1D95;font-size:0.95rem">A — Logros</div><div style="font-size:11px;color:#4A4A6A;font-weight:600;margin-top:5px">El orgullo de alcanzar metas valiosas</div></div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Seligman, M. E. P. (2011). <em>Flourish: A visionary new understanding of happiness and well-being.</em> Free Press.</p>
+    <p>Peterson, C., & Seligman, M. E. P. (2004). <em>Character strengths and virtues.</em> Oxford University Press.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(0)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(2)">Tu Propósito 🌍</button>
+  </div>
+</div>
+
+<!-- SEC 3: TU PROPÓSITO -->
+<div class="section" id="sec2">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">🌍</div>
+    <div><div class="sec-title">Tu Propósito — El Ikigai</div></div>
+  </div>
+  <p class="sec-desc">La filosofía japonesa del Ikigai — "razón de ser" — te ayuda a encontrar el punto donde tu pasión, talento, vocación y misión se encuentran</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">⭕ Las 4 preguntas del Ikigai</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px">
+      <div style="background:#FDF2F8;border-radius:16px;padding:18px;border-left:4px solid #BE185D">
+        <div style="font-family:'Fredoka One',cursive;color:#BE185D;margin-bottom:8px">❤️ Lo que AMAS</div>
+        <div style="font-size:13px;color:#4A4A6A;font-weight:600">¿Qué actividades te hacen perder la noción del tiempo? ¿De qué podrías hablar horas sin cansarte?</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:18px;border-left:4px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:8px">💪 En qué ERES BUENO</div>
+        <div style="font-size:13px;color:#4A4A6A;font-weight:600">¿Qué habilidades naturales tienes? ¿Qué te piden que hagas porque lo haces bien?</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:16px;padding:18px;border-left:4px solid #FBBF24">
+        <div style="font-family:'Fredoka One',cursive;color:#78350F;margin-bottom:8px">💰 Por qué te pueden PAGAR</div>
+        <div style="font-size:13px;color:#4A4A6A;font-weight:600">¿Qué valor puedes ofrecer a otros? ¿Qué problemas puedes resolver mejor que nadie?</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:16px;padding:18px;border-left:4px solid #3B82F6">
+        <div style="font-family:'Fredoka One',cursive;color:#1D4ED8;margin-bottom:8px">🌍 Lo que el MUNDO NECESITA</div>
+        <div style="font-size:13px;color:#4A4A6A;font-weight:600">¿Qué problema del mundo te duele? ¿Qué cambio quieres ver?</div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#F5F3FF,#FDF2F8);border-radius:16px;padding:20px;text-align:center">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#4C1D95;margin-bottom:10px">⭐ Tu IKIGAI</div>
+      <div style="font-size:13px;color:#4A4A6A;font-weight:600;line-height:1.7">El Ikigai aparece en el cruce de las 4 áreas. No es un destino — es una práctica diaria de vivir con propósito y autenticidad.</div>
+    </div>
+    <div class="hbox rainbow">
+      <div class="hbox-icon">🇯🇵</div>
+      <div class="hbox-text"><strong>Okinawa, la isla de los centenarios:</strong> Sus habitantes tienen una de las mayores esperanzas de vida del mundo. García y Miralles (2016) descubrieron que su secreto es el Ikigai: una razón clara para levantarse cada mañana. Viktor Frankl (1946) llegó a la misma conclusión desde los campos de concentración: el propósito es el motor de la vida humana.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>García, H., & Miralles, F. (2016). <em>Ikigai: The Japanese secret to a long and happy life.</em> Penguin.</p>
+    <p>Frankl, V. E. (1946). <em>Man's search for meaning.</em> Beacon Press.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(1)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(3)">Proyecto Final 🚀</button>
+  </div>
+</div>
+
+<!-- SEC 4: PROYECTO FINAL -->
+<div class="section" id="sec3">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">🚀</div>
+    <div><div class="sec-title">Mi Proyecto Brillante</div></div>
+  </div>
+  <p class="sec-desc">Diseña un proyecto integrador que combine lo aprendido en los 12 módulos y genere un impacto real en tu comunidad</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">🗺️ Canvas del Proyecto Integrador</h3>
+    <p style="font-size:13px;color:#4A4A6A;font-weight:600;margin-bottom:20px">Diseña tu proyecto conectando habilidades de los 12 módulos del programa:</p>
+    <div style="display:grid;gap:12px">
+      <div style="background:#FDF2F8;border-radius:14px;padding:16px;border-left:4px solid #BE185D">
+        <div style="font-family:'Fredoka One',cursive;color:#BE185D;margin-bottom:8px">❤️ El problema que quiero resolver en mi comunidad</div>
+        <textarea class="project-input" id="proj1" rows="2" placeholder="¿Qué problema real ves en tu escuela, barrio o ciudad?"></textarea>
+      </div>
+      <div style="background:#F5F3FF;border-radius:14px;padding:16px;border-left:4px solid #7C3AED">
+        <div style="font-family:'Fredoka One',cursive;color:#7C3AED;margin-bottom:8px">💡 Mi solución creativa (Design Thinking)</div>
+        <textarea class="project-input" id="proj2" rows="2" placeholder="¿Cómo lo resolverías? ¿Qué innovación propones?"></textarea>
+      </div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:16px;border-left:4px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#22C55E;margin-bottom:8px">🌍 Impacto social y ambiental (ODS que aborda)</div>
+        <textarea class="project-input" id="proj3" rows="2" placeholder="¿A quién beneficia? ¿Qué ODS apoya tu proyecto?"></textarea>
+      </div>
+      <div style="background:#FFF7ED;border-radius:14px;padding:16px;border-left:4px solid #EA580C">
+        <div style="font-family:'Fredoka One',cursive;color:#EA580C;margin-bottom:8px">🤝 Mi equipo y liderazgo</div>
+        <textarea class="project-input" id="proj4" rows="2" placeholder="¿Con quién colaborarías? ¿Qué rol liderarías?"></textarea>
+      </div>
+      <div style="background:#FFFBEB;border-radius:14px;padding:16px;border-left:4px solid #FBBF24">
+        <div style="font-family:'Fredoka One',cursive;color:#78350F;margin-bottom:8px">📣 Cómo lo comunicaría</div>
+        <textarea class="project-input" id="proj5" rows="2" placeholder="¿Cómo presentarías el proyecto? ¿En qué plataformas?"></textarea>
+      </div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:16px;border-left:4px solid #3B82F6">
+        <div style="font-family:'Fredoka One',cursive;color:#1D4ED8;margin-bottom:8px">📅 Mi primer paso concreto esta semana</div>
+        <textarea class="project-input" id="proj6" rows="2" placeholder="¿Qué acción específica harás en los próximos 7 días?"></textarea>
+      </div>
+    </div>
+    <button onclick="buildProject()" style="margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D,#EA580C);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">⭐ ¡Guardar mi Proyecto Brillante!</button>
+    <div id="projectResult" style="display:none;background:linear-gradient(135deg,#1A1A2E,#4C1D95);border-radius:18px;padding:25px;margin-top:15px;color:white">
+      <div style="text-align:center;font-size:2.5rem;margin-bottom:10px">🚀</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:center;margin-bottom:12px">¡Proyecto registrado!</div>
+      <div id="projectSummary" style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.9);line-height:1.8"></div>
+    </div>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(2)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(4)">Carta al Futuro 💌</button>
+  </div>
+</div>
+
+<!-- SEC 5: CARTA AL FUTURO -->
+<div class="section" id="sec4">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">💌</div>
+    <div><div class="sec-title">Carta a tu Yo Futuro</div></div>
+  </div>
+  <p class="sec-desc">Escríbete una carta desde hoy hacia dentro de un año. ¿Quién quieres ser? ¿Qué habrás logrado? ¿Qué recordarás de este viaje?</p>
+  <div class="card">
+    <div style="background:linear-gradient(135deg,#FFFBEB,#FFF7ED);border-radius:20px;padding:25px;border:2px solid #FDE68A">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#78350F;margin-bottom:15px;text-align:center">✉️ Carta a mi yo del futuro</div>
+      <div style="font-size:13px;color:#78350F;font-weight:600;margin-bottom:10px">Querido/a yo de dentro de un año...</div>
+      <textarea class="letter-input" id="futuroLetter" rows="12" placeholder="Cuando leas esta carta, ya habrás...
+
+Espero que recuerdes lo que aprendiste sobre...
+
+Lo que más quiero que no olvides es...
+
+El proyecto que estarás desarrollando es...
+
+La persona que serás es alguien que...
+
+Con cariño y esperanza,
+Tu yo de hoy 🌟"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div style="font-size:12px;color:#78350F;font-weight:600" id="letterCount">0 palabras</div>
+        <button onclick="saveLetter()" style="padding:10px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#4C1D95,#BE185D);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer">💌 Guardar carta</button>
+      </div>
+      <div id="letterSaved" style="display:none;background:#ECFDF5;border-radius:12px;padding:12px;margin-top:10px;text-align:center;font-weight:700;color:#052E16;font-size:13px">✅ ¡Carta guardada! Tu yo del futuro ya la espera.</div>
+    </div>
+    <div class="hbox purple">
+      <div class="hbox-icon">📬</div>
+      <div class="hbox-text"><strong>La ciencia de las cartas al futuro (Markus & Nurius, 1986):</strong> Visualizar tu "yo posible futuro" aumenta la motivación y la resiliencia. Escribir sobre quien quieres ser activa los mismos circuitos cerebrales que el logro real. Esta carta es un compromiso contigo mismo.</div>
+    </div>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(3)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(5)">Celebración 🏆</button>
+  </div>
+</div>
+
+<!-- SEC 6: CELEBRACIÓN -->
+<div class="section" id="sec5">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">🏆</div>
+    <div><div class="sec-title">¡Celebración — Eres Brillante!</div></div>
+  </div>
+  <p class="sec-desc">Has completado el viaje más importante: el de conocerte a ti mismo y comprometerte con el mundo. Mereces celebrarlo.</p>
+  <div class="card">
+    <div class="diploma">
+      <div style="font-size:3rem;margin-bottom:15px">⭐ 🎓 ⭐</div>
+      <div style="font-size:12px;font-weight:800;letter-spacing:3px;opacity:0.7;margin-bottom:8px">COMISIÓN LATINOAMERICANA DE DERECHOS HUMANOS</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:10px;opacity:0.9">certifica que</div>
+      <input id="diplomaName" type="text" class="diploma-name-input" placeholder="Escribe tu nombre aquí">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;margin:15px 0 5px;opacity:0.9">ha completado exitosamente el programa</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:#FFD700;margin-bottom:20px;text-shadow:0 0 20px rgba(255,215,0,0.4)">SERES BRILLANTES</div>
+      <div style="margin-bottom:20px">
+        <span class="diploma-mod">📖 Estudiante</span><span class="diploma-mod">🤝 Compañero</span><span class="diploma-mod">🌍 Humano</span><span class="diploma-mod">👑 Líder</span><span class="diploma-mod">🎨 Creativo</span><span class="diploma-mod">💬 Comunicador</span><span class="diploma-mod">🔥 Resiliente</span><span class="diploma-mod">🗳️ Ciudadano</span><span class="diploma-mod">💻 Digital</span><span class="diploma-mod">🌿 Sostenible</span><span class="diploma-mod">🚀 Emprendedor</span><span class="diploma-mod">⭐ Brillante</span>
+      </div>
+      <div style="font-size:12px;opacity:0.6;margin-bottom:15px">12 módulos · 24 horas · 1 transformación</div>
+      <button onclick="celebration()" style="padding:14px 35px;border-radius:50px;border:2px solid rgba(255,215,0,0.5);background:transparent;color:#FFD700;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">🎉 ¡Celebrar!</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#1A1A2E">🌟 Las 12 verdades que llevas contigo</h3>
+    <div style="display:grid;gap:10px">
+      <div style="background:#F5F3FF;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#4C1D95;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">📖</span> Aprendes mejor cuando eres activo/a, curioso/a y conectas el conocimiento con tu vida.</div>
+      <div style="background:#ECFDF5;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#052E16;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🤝</span> Las mejores cosas de la vida se construyen con otros, no solo.</div>
+      <div style="background:#FFF7ED;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#7C2D12;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🌍</span> Tienes derechos fundamentales que nadie puede quitarte. Y la responsabilidad de defenderlos.</div>
+      <div style="background:#FFFBEB;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#78350F;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">👑</span> Liderar no es tener poder — es usar tu influencia para elevar a los demás.</div>
+      <div style="background:#F5F3FF;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#4C1D95;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🎨</span> La creatividad es una habilidad que se practica, no un don que se tiene o no.</div>
+      <div style="background:#ECFDF5;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#052E16;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">💬</span> Cómo hablas importa. Cómo escuchas importa más.</div>
+      <div style="background:#FEF2F2;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#991B1B;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🔥</span> Caer no es fracasar. No levantarse es la única derrota real.</div>
+      <div style="background:#EFF6FF;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#1D4ED8;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🗳️</span> Tu voz y tu participación son las herramientas más poderosas de la democracia.</div>
+      <div style="background:#F0F9FF;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#0369A1;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">💻</span> En el mundo digital también dejas huella. Cuídala.</div>
+      <div style="background:#F0FDF4;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#052E16;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🌿</span> El planeta es prestado de las generaciones futuras. Cuídalo como si fuera tuyo — porque lo es.</div>
+      <div style="background:#FFF7ED;border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:#7C2D12;display:flex;gap:10px;align-items:center"><span style="font-size:1.5rem">🚀</span> Tienes una idea que puede cambiar algo. El mundo necesita que actúes sobre ella.</div>
+      <div style="background:linear-gradient(135deg,#F5F3FF,#FDF2F8);border-radius:12px;padding:15px;font-size:14px;font-weight:800;color:#4C1D95;display:flex;gap:10px;align-items:center;border:2px solid #C084FC"><span style="font-size:1.8rem">⭐</span> Ser brillante no es ser perfecto. Es ser auténtico, comprometido y seguir creciendo siempre.</div>
+    </div>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(4)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(6)">📝 Quiz Final</button>
+  </div>
+</div>
+
+<!-- SEC 7: QUIZ FINAL -->
+<div class="section" id="sec6">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#4C1D95,#BE185D)">📝</div>
+    <div><div class="sec-title">Quiz Final — El Gran Repaso</div></div>
+  </div>
+  <p class="sec-desc">El quiz final integra conceptos clave de todos los módulos del programa Seres Brillantes</p>
+  <div class="q-wrap">
+    <div class="q-progress"><div class="q-fill" id="qFill"></div></div>
+    <div id="qMain"></div>
+    <div class="q-result" id="qResult"></div>
+  </div>
+  <div class="btn-nav" style="margin-top:20px">
+    <button class="btn-back" onclick="goSec(5)">← Anterior</button>
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// PARTICLES
+const emojis=['⭐','✨','🌟','💫','🎓','🏆','💎','🌈'];
+const pc=document.getElementById('particles');
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=emojis[i%emojis.length];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+
+// PROGRESS
+const VISITED=new Set();
+const MOD=12;
+function saveProgress(){
+  const pct=VISITED.size>=6?100:Math.round((VISITED.size/6)*85);
+  localStorage.setItem('module'+MOD+'_progress',pct);
+  document.getElementById('progFill').style.width=pct+'%';
+}
+function loadProgress(){
+  const p=parseInt(localStorage.getItem('module'+MOD+'_progress')||0);
+  document.getElementById('progFill').style.width=p+'%';
+}
+loadProgress();
+
+// NAV
+const tabs=document.querySelectorAll('.nav-tab');
+function goSec(n){
+  document.querySelectorAll('.section').forEach((s,i)=>{s.classList.toggle('active',i===n)});
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===n));
+  VISITED.add(n);saveProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// RECAP DATA
+const recapData=[
+  {title:'Ser Estudiante',desc:'Aprendizaje activo (Bloom, 1956). La metacognición — pensar sobre tu propio pensamiento — es la habilidad más poderosa. Técnica Pomodoro, mapas mentales, espaciado de repetición y teoría del crecimiento (Dweck).'},
+  {title:'Ser Compañero',desc:'Empatía (Goleman), escucha activa y comunicación no violenta (Rosenberg). Los grupos con alta confianza logran 5x más. Las 5 disfunciones del equipo (Lencioni): confianza, conflicto, compromiso, responsabilidad y resultados.'},
+  {title:'Ser Humano',desc:'La DUDH (1948) establece 30 derechos inalienables. La dignidad humana es la base de todo. Generaciones de derechos: civiles y políticos, económicos y sociales, colectivos y medioambientales.'},
+  {title:'Ser Líder',desc:'Liderazgo situacional (Hersey & Blanchard). 5 niveles de liderazgo (Maxwell). Estilos: autocrático, democrático, laissez-faire, transformacional. El dilema moral requiere valor y sabiduría.'},
+  {title:'Ser Creativo',desc:'Design Thinking (IDEO/Stanford): Empatizar → Definir → Idear → Prototipar → Evaluar. SCAMPER. Brainstorming. La creatividad es un proceso sistemático, no solo inspiración. La divergencia produce ideas, la convergencia las refina.'},
+  {title:'Ser Comunicador',desc:'Regla Mehrabian: 7% palabras, 38% tono, 55% lenguaje corporal. CNV de Rosenberg: observar, sentir, necesitar, pedir. Escucha activa. Técnica TED para presentaciones. La comunicación digital vs. presencial.'},
+  {title:'Ser Resiliente',desc:'Resiliencia (Masten): capacidad innata de adaptarse. BDNF y ejercicio. Modelo ABC de Ellis. PTG (Tedeschi & Calhoun): crecimiento postraumático. Regla de los 90 segundos (Taylor). Referentes: Mandela, Menchú, Malala, Keller.'},
+  {title:'Ser Ciudadano',desc:'Ciudadanía (Marshall): civil, política y social. DUDH 30 derechos. Democracia: tipos, Montesquieu, separación de poderes. Escalera de participación de Hart. Justicia social (Rawls). Referentes: Parks, Cáceres, Gandhi.'},
+  {title:'Ser Digital',desc:'9 elementos (Ribble, 2011). Método SIFT para fake news. Privacidad (NIST). IA y sesgos (UNESCO). Ciberacoso (UNICEF). Huella digital. La ciudadanía digital requiere las mismas virtudes que la ciudadanía física.'},
+  {title:'Ser Sostenible',desc:'Brundtland (1987): desarrollo que no compromete el futuro. 17 ODS al 2030. Cambio climático: 1.2°C de calentamiento (IPCC). Las 7 R. Economía circular (Ellen MacArthur). Referentes: Thunberg, Maathai, Earle, Goodall.'},
+  {title:'Ser Emprendedor',desc:'Mindset de crecimiento (Dweck). Design Thinking. Lean Startup (Ries): construir → medir → aprender. Lean Canvas (Maurya). Emprendimiento social y Triple Bottom Line (Elkington). El elevator pitch de 60 segundos.'},
+  {title:'Ser Brillante',desc:'La síntesis de todo: neuroplasticidad (Doidge), inteligencias múltiples (Gardner), PERMA (Seligman), Ikigai (García & Miralles), práctica deliberada (Ericsson). Ser brillante es integrar todos los Seres y vivir con propósito y autenticidad.'}
+];
+function showRecap(i){
+  const d=document.getElementById('recapDetail');
+  d.style.display='block';
+  d.innerHTML=`<strong style="font-family:'Fredoka One',cursive;color:#4C1D95;font-size:1.1rem">${recapData[i].title}</strong><br><br><span style="font-size:13px;color:#4A4A6A;font-weight:600;line-height:1.7">${recapData[i].desc}</span>`;
+}
+
+// STRENGTHS
+const strengthGroups=[
+  {s:'🔮 Sabiduría y conocimiento',items:['Creatividad','Curiosidad','Pensamiento crítico','Amor por aprender','Perspectiva']},
+  {s:'⚡ Valor y coraje',items:['Valentía','Perseverancia','Honestidad','Entusiasmo']},
+  {s:'❤️ Humanidad',items:['Amor','Amabilidad','Inteligencia social']},
+  {s:'⚖️ Justicia',items:['Trabajo en equipo','Equidad','Liderazgo']},
+  {s:'🌿 Templanza',items:['Perdón','Humildad','Prudencia','Autocontrol']},
+  {s:'✨ Trascendencia',items:['Gratitud','Esperanza','Humor','Espiritualidad']}
+];
+const selectedStr=new Set();
+const sw=document.getElementById('strengthsWrap');
+strengthGroups.forEach(g=>{
+  const label=document.createElement('div');
+  label.style.cssText='font-family:Fredoka One,cursive;font-size:0.9rem;color:#7C3AED;margin:12px 0 6px;';
+  label.textContent=g.s;sw.appendChild(label);
+  g.items.forEach(item=>{
+    const d=document.createElement('div');d.className='wheel-trait';
+    d.innerHTML=`<div class="wheel-check" id="sc_${item.replace(/\s/g,'_')}"></div><div style="font-weight:700;font-size:13px;color:#1A1A2E">${item}</div>`;
+    d.onclick=()=>{
+      const sid='sc_'+item.replace(/\s/g,'_');
+      if(selectedStr.has(item)){selectedStr.delete(item);d.classList.remove('selected');document.getElementById(sid).textContent='';}
+      else{selectedStr.add(item);d.classList.add('selected');document.getElementById(sid).textContent='✓';}
+    };
+    sw.appendChild(d);
+  });
+});
+function showStrengths(){
+  const r=document.getElementById('strengthsResult');r.style.display='block';
+  if(selectedStr.size===0){r.innerHTML='<div style="font-weight:700">Selecciona al menos una fortaleza que te represente</div>';return;}
+  const top=[...selectedStr];
+  r.innerHTML=`<div style="font-size:2rem;margin-bottom:10px">✨</div><div style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px">Tus ${top.length} Fortalezas Brillantes</div>${top.map(s=>`<div style="background:rgba(255,255,255,0.2);border-radius:10px;padding:8px 15px;margin:5px 0;font-weight:800;font-size:13px">⭐ ${s}</div>`).join('')}<div style="margin-top:12px;font-size:12px;opacity:0.8">Estas son el fundamento de tu ser brillante 🌟</div>`;
+  launchConfetti();
+}
+
+// PROJECT
+function buildProject(){
+  const labels=['El problema','Mi solución','Impacto social','Mi equipo','Cómo comunicarlo','Primer paso'];
+  const vals=labels.map((_,i)=>document.getElementById('proj'+(i+1)).value.trim());
+  let summary='';
+  vals.forEach((v,i)=>{if(v)summary+=`<div style="margin-bottom:8px"><strong>→ ${labels[i]}:</strong> ${v}</div>`;});
+  if(!summary){alert('Completa al menos un campo del proyecto.');return;}
+  document.getElementById('projectSummary').innerHTML=summary;
+  document.getElementById('projectResult').style.display='block';
+  launchConfetti();
+}
+
+// LETTER
+document.getElementById('futuroLetter').addEventListener('input',function(){
+  const words=this.value.trim().split(/\s+/).filter(w=>w.length>0);
+  document.getElementById('letterCount').textContent=words.length+' palabras';
+});
+function saveLetter(){
+  const txt=document.getElementById('futuroLetter').value;
+  if(!txt.trim()){alert('Escribe algo en tu carta primero.');return;}
+  localStorage.setItem('module12_future_letter',txt);
+  document.getElementById('letterSaved').style.display='block';
+  launchConfetti();
+}
+
+// CELEBRATION
+function celebration(){
+  for(let i=0;i<6;i++)setTimeout(()=>launchConfetti(),i*300);
+}
+
+// QUIZ
+const QS=[
+  {e:'🧠',q:'Según Howard Gardner, ¿cuántos tipos de inteligencia múltiple existen?',opts:['A. 3 tipos','B. 7 tipos','C. Al menos 9 tipos','D. 15 tipos'],ans:2,fb:'Gardner identificó al menos 9 inteligencias: lingüística, lógico-matemática, espacial, musical, corporal, naturalista, intrapersonal, interpersonal y existencial. Todos somos inteligentes de formas diferentes y únicas.'},
+  {e:'🌸',q:'El modelo PERMA de Seligman incluye 5 elementos. ¿Cuál de estos SÍ pertenece al modelo?',opts:['A. Poder (Power)','B. Propósito (Purpose)','C. Compromiso (Engagement)','D. Paciencia (Patience)'],ans:2,fb:'PERMA = Positive Emotions, Engagement, Relationships, Meaning, Achievement. El Engagement (estado de flujo, estar absorto en lo que haces) es uno de los 5 pilares del bienestar.'},
+  {e:'⭕',q:'¿Qué filosofía japonesa describe el cruce entre lo que amas, en qué eres bueno, por qué te pueden pagar y lo que el mundo necesita?',opts:['A. Kaizen','B. Wabi-sabi','C. Ikigai','D. Mono no aware'],ans:2,fb:'¡Correcto! El Ikigai ("razón de ser") explica en parte la longevidad y felicidad de los habitantes de Okinawa. Es el propósito que te hace levantarte cada mañana con energía.'},
+  {e:'⭐',q:'¿Cuántos módulos componen el programa completo Seres Brillantes?',opts:['A. 8 módulos','B. 10 módulos','C. 11 módulos','D. 12 módulos'],ans:3,fb:'¡12 módulos! Los has completado todos: Estudiante, Compañero, Humano, Líder, Creativo, Comunicador, Resiliente, Ciudadano, Digital, Sostenible, Emprendedor y Brillante. ¡Felicitaciones!'},
+  {e:'🧬',q:'La neuroplasticidad (Doidge, 2007) afirma que:',opts:['A. El cerebro deja de cambiar después de los 25 años','B. Solo los genios tienen cerebros adaptables','C. El aprendizaje cambia físicamente la estructura del cerebro','D. La inteligencia es completamente heredada'],ans:2,fb:'¡Exacto! La neuroplasticidad demuestra que cada vez que aprendemos algo nuevo, el cerebro forma nuevas conexiones neuronales. El cerebro puede cambiar a cualquier edad. Tu cerebro cambió durante este programa.'}
+];
+let qi=0,score=0,answered=false;
+function renderQ(){
+  const q=QS[qi];
+  document.getElementById('qFill').style.width=((qi/QS.length)*100)+'%';
+  document.getElementById('qMain').innerHTML=`
+    <div class="q-num">Pregunta ${qi+1} de ${QS.length}</div>
+    <span class="q-emoji-big">${q.e}</span>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="pickOpt(${i})"><div class="opt-let">${'ABCD'[i]}</div>${o}</button>`).join('')}</div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()">${qi<QS.length-1?'Siguiente →':'¡Ver mi resultado final! ⭐'}</button>`;
+  answered=false;
+}
+function pickOpt(i){
+  if(answered)return;answered=true;
+  const q=QS[qi];const correct=i===q.ans;
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q.ans)o.classList.add('correct');else if(j===i)o.classList.add('wrong');});
+  const fb=document.getElementById('qFb');fb.textContent=(correct?'✅ ':'❌ ')+q.fb;fb.className='q-fb show '+(correct?'c':'w');
+  document.getElementById('qNext').classList.add('show');
+  if(correct)launchConfetti();
+}
+function nextQ(){qi++;if(qi>=QS.length)showResult();else renderQ();}
+function showResult(){
+  document.getElementById('qFill').style.width='100%';
+  const stars=score>=5?'⭐⭐⭐':score>=3?'⭐⭐':'⭐';
+  const msg=score>=5?'🌟 ¡Eres un Ser Brillante! Has integrado todos los aprendizajes.':score>=3?'🚀 ¡Muy bien! Sigue brillando y repasando.':'🌱 Continúa aprendiendo — la perseverancia es la clave.';
+  document.getElementById('qMain').style.display='none';
+  const r=document.getElementById('qResult');r.classList.add('show');
+  r.innerHTML=`
+    <div style="font-size:5rem;display:block;margin-bottom:15px">⭐</div>
+    <div class="r-score">${score}/${QS.length}</div>
+    <span class="r-stars">${stars}</span>
+    <div class="r-msg">${msg}</div>
+    <div style="background:linear-gradient(135deg,#4C1D95,#BE185D);border-radius:18px;padding:25px;color:white;margin:20px 0;text-align:left">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:center;margin-bottom:15px">🎓 ¡Felicitaciones, Ser Brillante!</div>
+      <div style="font-size:14px;font-weight:600;line-height:1.8;color:rgba(255,255,255,0.95)">Has completado los 12 módulos de Seres Brillantes. Llevas contigo 12 identidades, 12 conjuntos de herramientas y 12 compromisos con el mundo. Eres estudiante, compañero/a, humano/a, líder, creativo/a, comunicador/a, resiliente, ciudadano/a, digital, sostenible, emprendedor/a y — sobre todo — brillante.<br><br>El mundo necesita que uses todo lo que aprendiste. Tu momento es ahora. 🌟</div>
+    </div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Repasar el quiz</button>`;
+  localStorage.setItem('module12_quiz_done','true');
+  localStorage.setItem('module12_progress','100');
+  document.getElementById('progFill').style.width='100%';
+  for(let i=0;i<5;i++)setTimeout(()=>launchConfetti(),i*400);
+}
+function retryQ(){qi=0;score=0;document.getElementById('qResult').classList.remove('show');document.getElementById('qMain').style.display='block';renderQ();}
+function launchConfetti(){
+  const colors=['#FFD700','#BE185D','#7C3AED','#22C55E','#3B82F6','#EA580C','#EC4899','#F59E0B'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-delay:${Math.random()*1.2}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3500);
+  }
+}
+renderQ();
+</script>
+</body>
+</html>

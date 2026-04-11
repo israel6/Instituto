@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test 2 · Módulo 1 · Introducción a los Jueces de Paz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --verde-oscuro: #0d3b2e;
+  --verde-medio: #1a5c40;
+  --verde-claro: #2d8a5e;
+  --oro: #c8a84b;
+  --oro-claro: #e8c96a;
+  --crema: #f4efe6;
+  --crema-oscura: #e8dfc8;
+  --negro: #0a0a0a;
+  --gris: #3a3a3a;
+  --blanco: #ffffff;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--negro);
+  color: var(--crema);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+.site-header {
+  background: linear-gradient(135deg, #061c13 0%, #0d3b2e 50%, #0a2819 100%);
+  border-bottom: 3px solid var(--oro);
+  position: relative;
+  overflow: hidden;
+}
+.header-band {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--oro) 0px, var(--oro) 20px, transparent 20px, transparent 40px);
+  opacity: 0.4;
+}
+.header-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 48px;
+}
+.mod-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--oro);
+  color: var(--negro);
+  padding: 10px 16px;
+  min-width: 68px;
+}
+.mod-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.sub-num {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.curso-label {
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.7);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(244,239,230,0.7);
+  font-weight: 300;
+}
+.header-deco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.deco-line { width: 2px; height: 28px; background: var(--oro); opacity: 0.4; }
+.deco-icon {
+  font-size: 1.4rem;
+  color: var(--oro);
+  opacity: 0.6;
+}
+@media (max-width: 700px) {
+  .header-content { grid-template-columns: auto 1fr; }
+  .header-deco { display: none; }
+}
+
+
+.test-wrapper { max-width: 860px; margin: 0 auto; padding: 36px 24px; }
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inicio */
+.inicio-card {
+  background: var(--verde-oscuro);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 44px;
+  text-align: center;
+}
+.inicio-badge {
+  display: inline-block;
+  background: var(--oro);
+  color: var(--negro);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  margin-bottom: 20px;
+}
+.inicio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--oro);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.inicio-desc {
+  font-size: 0.88rem;
+  color: rgba(244,239,230,0.65);
+  max-width: 520px;
+  margin: 0 auto 28px;
+  line-height: 1.75;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.meta-item {
+  background: rgba(200,168,75,0.08);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 14px 8px;
+  text-align: center;
+}
+.meta-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--oro);
+  display: block;
+  line-height: 1;
+}
+.meta-lbl {
+  font-size: 0.54rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.4);
+  display: block;
+  margin-top: 4px;
+}
+.btn-primary {
+  background: var(--oro);
+  color: var(--negro);
+  border: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 14px 52px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--oro-claro); transform: translateY(-2px); }
+
+/* Progress */
+.prog-bar { height: 3px; background: rgba(200,168,75,0.15); margin-bottom: 28px; }
+.prog-fill { height: 100%; background: var(--oro); transition: width 0.4s ease; }
+
+.dots-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+.qdot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200,168,75,0.2);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(244,239,230,0.35);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.qdot.current { border-color: var(--oro); color: var(--oro); background: rgba(200,168,75,0.1); }
+.qdot.correct { background: rgba(45,138,94,0.4); border-color: var(--verde-claro); color: #fff; }
+.qdot.wrong { background: rgba(180,50,50,0.3); border-color: #c0392b; color: #fff; }
+
+/* Question */
+.q-card {
+  background: var(--verde-oscuro);
+  border-left: 4px solid var(--oro);
+  padding: 30px 30px 24px;
+  margin-bottom: 16px;
+}
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.q-num { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--oro); }
+.q-topic {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 10px;
+  background: rgba(200,168,75,0.15);
+  color: var(--oro);
+  border: 1px solid rgba(200,168,75,0.25);
+}
+.q-source {
+  font-size: 0.6rem;
+  color: rgba(244,239,230,0.3);
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.7;
+}
+
+.options { display: grid; gap: 10px; margin-top: 20px; }
+.opt {
+  background: rgba(244,239,230,0.04);
+  border: 1px solid rgba(200,168,75,0.18);
+  padding: 13px 18px 13px 52px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: rgba(244,239,230,0.8);
+  text-align: left;
+}
+.opt::before {
+  content: attr(data-l);
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+  color: var(--oro);
+  background: rgba(200,168,75,0.1);
+  border: 1px solid rgba(200,168,75,0.25);
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt:hover:not(.locked) { background: rgba(200,168,75,0.09); border-color: rgba(200,168,75,0.4); transform: translateX(4px); }
+.opt.correct-ans { background: rgba(45,138,94,0.3); border-color: var(--verde-claro); color: #fff; }
+.opt.wrong-ans { background: rgba(180,50,50,0.22); border-color: #c0392b; color: #fff; }
+.opt.locked { cursor: default; }
+
+.feedback {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 15px 18px; margin-top: 12px;
+  border-left: 4px solid;
+  animation: fadeUp 0.25s ease;
+}
+.feedback.ok { background: rgba(45,138,94,0.18); border-color: var(--verde-claro); }
+.feedback.wrong { background: rgba(180,50,50,0.16); border-color: #c0392b; }
+.fb-icon { font-size: 1.2rem; flex-shrink: 0; }
+.fb-text { font-size: 0.84rem; line-height: 1.7; color: rgba(244,239,230,0.84); }
+
+.btn-next {
+  display: none;
+  background: var(--verde-medio);
+  color: #fff;
+  border: none;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.88rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 36px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 12px;
+  border-right: 4px solid var(--oro);
+}
+.btn-next.show { display: inline-block; }
+.btn-next:hover { background: var(--verde-claro); }
+
+/* Results */
+.result-header {
+  background: var(--verde-oscuro);
+  border: 2px solid var(--oro);
+  padding: 44px 36px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.result-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 5.5rem; font-weight: 900;
+  color: var(--oro); line-height: 1;
+  display: block;
+}
+.result-denom { font-size: 1.2rem; color: rgba(244,239,230,0.35); }
+.result-pct { font-size: 1.2rem; font-weight: 600; color: rgba(244,239,230,0.5); margin-top: 8px; letter-spacing: 2px; }
+.result-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  margin-top: 16px;
+}
+.result-label.pass { color: var(--verde-claro); }
+.result-label.fail { color: #e74c3c; }
+.result-bar { max-width: 320px; margin: 16px auto 0; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+.result-fill { height: 100%; border-radius: 4px; transition: width 1.2s ease; }
+
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 28px; }
+.stat-box {
+  background: rgba(200,168,75,0.07);
+  border: 1px solid rgba(200,168,75,0.18);
+  padding: 18px 8px; text-align: center;
+}
+.stat-box .n { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--oro); display: block; line-height: 1; }
+.stat-box .l { font-size: 0.54rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(244,239,230,0.38); display: block; margin-top: 4px; }
+
+.review-title {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--oro); display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.review-title::after { content: ''; flex:1; height:1px; background: rgba(200,168,75,0.2); }
+.review-items { display: grid; gap: 12px; margin-bottom: 28px; }
+.review-item {
+  background: rgba(13,59,46,0.45);
+  border: 1px solid rgba(200,168,75,0.1);
+  padding: 16px 18px;
+  border-left: 4px solid transparent;
+}
+.review-item.ok { border-left-color: var(--verde-claro); }
+.review-item.wrong { border-left-color: #c0392b; }
+.rq-text { font-size: 0.84rem; color: rgba(244,239,230,0.72); margin-bottom: 6px; line-height: 1.6; }
+.r-tag {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 2px 8px; margin-bottom: 6px; display: inline-block;
+}
+.r-tag.ok { background: rgba(45,138,94,0.3); color: var(--verde-claro); border: 1px solid rgba(45,138,94,0.3); }
+.r-tag.wrong { background: rgba(180,50,50,0.25); color: #e74c3c; border: 1px solid rgba(180,50,50,0.3); }
+.r-correct { font-size: 0.81rem; color: rgba(127,207,150,0.8); }
+.r-wrong-ans { font-size: 0.81rem; color: rgba(244,239,230,0.5); }
+.r-explain { font-size: 0.77rem; color: rgba(244,239,230,0.45); line-height: 1.6; border-top: 1px solid rgba(200,168,75,0.08); padding-top: 8px; margin-top: 8px; }
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-retry {
+  background: var(--oro); color: var(--negro);
+  border: none; font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 32px; cursor: pointer; transition: all 0.2s;
+}
+.btn-retry:hover { opacity: 0.85; transform: translateY(-2px); }
+
+/* Certificate modal */
+.cert-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); z-index: 999;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.cert-overlay.open { display: flex; }
+.cert-box {
+  background: linear-gradient(145deg, var(--verde-oscuro), #050f09);
+  border: 2px solid var(--oro);
+  padding: 44px 36px; max-width: 540px; width: 100%; text-align: center;
+  position: relative;
+}
+.cert-close {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none;
+  color: rgba(244,239,230,0.35); font-size: 1.1rem; cursor: pointer;
+}
+.cert-close:hover { color: var(--crema); }
+@media (max-width: 540px) { .meta-grid { grid-template-columns: repeat(2,1fr); } }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-band"></div>
+  <div class="header-content">
+    <div class="mod-badge">
+      <span class="mod-num">M1</span>
+      <span class="sub-num">TTest 2</span>
+    </div>
+    <div class="header-text">
+      <p class="curso-label">Certificación Internacional · Jueces de Paz · EDUCA / RUNIPAZ</p>
+      <h1 class="header-title">Introducción a los Jueces de Paz</h1>
+      <p class="header-sub">Evaluación parcial: Subtemas 4, 5, 6 y 7 — MASC, elección, mediación y retos</p>
+    </div>
+    <div class="header-deco">
+      <div class="deco-line"></div>
+      <span class="deco-icon">⚖</span>
+      <div class="deco-line"></div>
+    </div>
+  </div>
+</header>
+<div class="cert-overlay" id="certModal"><div class="cert-box" id="certBox"><button class="cert-close" onclick="closeCert()">&#x2715;</button></div></div>
+<div class="test-wrapper">
+  <div class="screen active" id="sc-inicio">
+    <div class="inicio-card">
+      <div class="inicio-badge">Evaluación parcial · Test 2</div>
+      <h2 class="inicio-title">Introducción a los Jueces de Paz</h2>
+      <p class="inicio-desc">Evaluación parcial: Subtemas 4, 5, 6 y 7 — MASC, elección, mediación y retos<br>Este test cubre los subtemas <strong>4, 5, 6 y 7</strong>.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="meta-num">10</span><span class="meta-lbl">Preguntas</span></div>
+        <div class="meta-item"><span class="meta-num">7</span><span class="meta-lbl">Para aprobar</span></div>
+        <div class="meta-item"><span class="meta-num">10</span><span class="meta-lbl">Puntos</span></div>
+        <div class="meta-item"><span class="meta-num">&#9733;</span><span class="meta-lbl">Certificado</span></div>
+      </div>
+      <button class="btn-primary" onclick="startTest()">Comenzar evaluación</button>
+    </div>
+  </div>
+  <div class="screen" id="sc-quiz">
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="dots-row" id="dotsRow"></div>
+    <div id="qContainer"></div>
+    <button class="btn-next" id="btnNext" onclick="nextQ()">Siguiente &rarr;</button>
+  </div>
+  <div class="screen" id="sc-result"><div id="resultContainer"></div></div>
+</div>
+<script>
+const QQ=[{"n": 1, "tema": "🌿 MASC", "fuente": "T4 · Ley 2220/2022; Corte C-015-24", "txt": "¿Cuál es la diferencia fundamental entre la mediación (que realiza el JP) y la conciliación, según la Corte Constitucional en la sentencia C-015-24?", "ops": ["No hay diferencia práctica: ambas son formas de resolución alternativa de conflictos con el mismo procedimiento y efectos jurídicos.", "En la conciliación el tercero ofrece aproximaciones a la solución; en la mediación el mediador acerca a las partes para que ellas mismas planteen la resolución del conflicto.", "La mediación tiene efectos de cosa juzgada mientras que la conciliación solo genera acuerdos de carácter civil sin ese efecto.", "La conciliación es gratuita y la mediación es onerosa para las partes, siendo esta la principal diferencia entre los dos mecanismos."], "ok": 1, "fb": "La Corte Constitucional en C-015-24 establece esta distinción conceptual: en la conciliación el conciliador ofrece fórmulas de solución; en la mediación el mediador solo acerca a las partes para que ellas mismas planteen y construyan la solución. El JP puede hacer ambas cosas según la etapa del proceso."}, {"n": 2, "tema": "🕊️ Cultura de paz", "fuente": "T4 · Galtung (2003); ONU (1999)", "txt": "Para Johan Galtung, ¿cuáles son los tres 'puentes' necesarios para construir una cultura de solución de conflictos que contribuya a la paz?", "ops": ["Negociación, mediación y arbitraje: los tres MASC que deben usarse progresivamente antes de acudir a la justicia ordinaria.", "Empatía, No-violencia y Creatividad: tres capacidades que deben desarrollarse para construir una cultura más abierta a la paz.", "Verdad, Justicia y Reparación: los tres pilares de la justicia transicional que también aplican a la mediación comunitaria.", "Escucha, Acuerdo y Cumplimiento: las tres etapas del proceso de mediación que todo mediador comunitario debe dominar."], "ok": 1, "fb": "Galtung identifica Empatía, No-violencia y Creatividad como los tres puentes para una cultura de paz. El JP los encarna: escucha empáticamente las perspectivas de ambas partes, facilita soluciones no violentas y propone enfoques creativos cuando el diálogo directo se estanca."}, {"n": 3, "tema": "🗳️ Elección", "fuente": "T5 · Ley 497/1999, Art. 11", "txt": "¿Quién tiene la iniciativa para convocar las elecciones de Jueces de Paz según la Ley 497 de 1999?", "ops": ["Exclusivamente el Consejo Superior de la Judicatura, que es el órgano rector de la rama judicial y por tanto responsable de todos los procesos electorales judiciales.", "El Alcalde, el Personero, la mayoría de los concejales municipales, o grupos organizados de vecinos inscritos en la circunscripción.", "Solo la comunidad organizada: grupos de vecinos con más de 100 firmas pueden convocar al Concejo Municipal a realizar las elecciones.", "El Ministerio del Interior, como coordinador de los procesos de participación ciudadana en la administración de justicia comunitaria."], "ok": 1, "fb": "El artículo 11 de la Ley 497 establece que la iniciativa puede provenir del Alcalde, el Personero, la mayoría de miembros del Concejo Municipal, o grupos organizados de vecinos. Es el Concejo Municipal quien, mediante acuerdo, convoca las elecciones y determina las circunscripciones."}, {"n": 4, "tema": "👤 Perfil", "fuente": "T5 · Ley 497/1999, Arts. 14-15; SDSCJ", "txt": "¿Qué requisito académico exige la Ley 497 de 1999 para ser candidato a Juez de Paz?", "ops": ["Título de abogado o profesional del área jurídica, para garantizar que el JP pueda aplicar correctamente las normas en equidad.", "Mínimo bachillerato completo y dos años de experiencia en actividades comunitarias certificadas por organizaciones de base.", "No se exige título académico específico. Lo que se requiere es reconocimiento y liderazgo comunitario, honestidad, imparcialidad y empatía.", "Título de mediador certificado por el Ministerio de Justicia o una institución avalada por el Estado para ejercer funciones de conciliación."], "ok": 2, "fb": "Una de las características más democráticas de la justicia de paz es que no requiere título profesional específico. La ley no exige ser abogado ni tener estudios superiores. Lo fundamental es el reconocimiento comunitario, la honestidad, la imparcialidad y la capacidad de empatía."}, {"n": 5, "tema": "💵 Remuneración", "fuente": "T5 · Ley 497/1999, Art. 19", "txt": "¿Cómo es remunerado el Juez de Paz por su labor según la Ley 497 de 1999?", "ops": ["Recibe un salario mensual equivalente a 2 SMMLV, pagado por el Fondo de la Judicatura para garantizar su dedicación exclusiva.", "El Estado no lo remunera; ejerce una función pública voluntaria. La Corte Constitucional avaló esta disposición como constitucional.", "Las partes en conflicto deben pagar una tarifa acordada con el JP al inicio del proceso, que regula el Consejo Superior de la Judicatura.", "Recibe un incentivo económico anual del municipio equivalente a los honorarios de una conciliación exitosa por año de servicio."], "ok": 1, "fb": "El artículo 19 de la Ley 497 establece que los JP no reciben remuneración del Estado, ejerciendo una función pública voluntaria. La Corte Constitucional declaró esto exequible, entendiendo la justicia de paz como una manifestación del principio democrático-participativo de la Constitución."}, {"n": 6, "tema": "🎯 Mediación", "fuente": "T6 · Ministerio de Justicia (2020); ABA", "txt": "¿Cuál de los siguientes principios de la mediación implica que el JP no puede inducir a las partes hacia ninguna conclusión predeterminada?", "ops": ["Confidencialidad: lo que se expresa en la mediación no puede ser revelado a terceros ni usado fuera del proceso.", "Voluntariedad: las partes son libres de participar o retirarse del proceso de mediación en cualquier momento.", "Neutralidad: el mediador elude inducir a las partes a llegar a alguna conclusión, para que lleguen a sus propios acuerdos.", "Equidad: si entre las partes existe desequilibrio de poderes, el mediador procura igualarlas para garantizar un proceso justo."], "ok": 2, "fb": "La neutralidad implica que el JP no guía el proceso hacia ninguna solución predeterminada. Es distinta a la imparcialidad (no favorecer a ninguna parte) y a la equidad (equilibrar poderes). Un JP que tiene una solución preferida antes de escuchar a las partes viola el principio de neutralidad."}, {"n": 7, "tema": "🔄 Etapas", "fuente": "T6 · Lederach (2003, 2008)", "txt": "Según el modelo de Lederach aplicado a la mediación comunitaria, ¿en cuál etapa del proceso el mediador reformula afirmaciones acusatorias como necesidades o intereses?", "ops": ["Apertura: cuando el mediador presenta las reglas del proceso y crea un espacio seguro para el diálogo.", "Narración: cuando cada parte cuenta su versión de los hechos al mediador y a la otra parte.", "Exploración: cuando el mediador identifica intereses reales detrás de las posiciones y reformula el conflicto en términos de necesidades.", "Acuerdo: cuando el mediador documenta los compromisos y verifica que ambas partes han comprendido lo que acordaron."], "ok": 2, "fb": "La etapa de Exploración es donde el mediador usa técnicas como el reencuadre para transformar afirmaciones acusatorias ('él siempre hace...') en expresiones de necesidades o intereses ('parece que para usted es importante que...'). Esta etapa es crucial para pasar de posiciones a intereses."}, {"n": 8, "tema": "♻️ Restaurativa", "fuente": "T7 · Fiscalía General (2020); Ardila (2006)", "txt": "¿Cuál es la diferencia fundamental entre la justicia restaurativa y la justicia retributiva, tal como se aplica en el contexto del Juez de Paz?", "ops": ["La justicia restaurativa es más cara y lenta que la retributiva, pero produce mejores resultados a largo plazo para las comunidades.", "La justicia restaurativa busca reparar el daño y restaurar relaciones; la retributiva se centra en castigar al culpable. El JP opera desde un enfoque restaurativo.", "La justicia retributiva aplica normas jurídicas preexistentes; la restaurativa aplica el 'justo comunitario' que es la base de la justicia de paz.", "La diferencia es solo de nomenclatura: en la práctica, la justicia de paz combina elementos de ambas en cada proceso de mediación."], "ok": 1, "fb": "La distinción es fundamental: la justicia retributiva pregunta '¿qué norma se violó y qué pena corresponde?'; la justicia restaurativa pregunta '¿qué daño se causó, a quién, y cómo se repara?'. El JP, operando en equidad, tiene un enfoque naturalmente restaurativo orientado a la reconciliación."}, {"n": 9, "tema": "⚖️ Reconsideración", "fuente": "T7 · Ley 497/1999, Arts. 11, 32–33", "txt": "¿Cuál es la función del Juez de Paz de Reconsideración en el sistema de justicia comunitaria?", "ops": ["Es un juez de paz con competencia territorial más amplia, que puede conocer los mismos conflictos del JP ordinario pero en municipios más grandes.", "Es el mecanismo de revisión de las decisiones del JP: resuelve los recursos de reconsideración contra las decisiones en equidad.", "Es el juez encargado de ejecutar las decisiones del JP cuando las partes no las cumplen voluntariamente, con apoyo de la fuerza pública.", "Es el representante de la comunidad ante la Sala Administrativa del Consejo Seccional de la Judicatura para informar sobre el desempeño del JP."], "ok": 1, "fb": "El JP de Reconsideración (Arts. 32-33) resuelve los recursos contra las decisiones del JP, actuando en sala (los dos jueces de reconsideración elegidos). No es una apelación judicial tradicional: es una revisión comunitaria de la decisión en equidad. Sus decisiones son definitivas dentro del sistema de justicia de paz."}, {"n": 10, "tema": "🚀 Retos", "fuente": "T7 · Revista Derecho del Estado (2021); Lederach (2008)", "txt": "¿Por qué la justicia comunitaria y los Jueces de Paz adquieren especial relevancia en el contexto del posconflicto colombiano?", "ops": ["Porque el Acuerdo de Paz de 2016 les transfirió competencias judiciales que antes correspondían a la JEP y a los jueces ordinarios.", "Porque en las zonas donde las FARC-EP se desmovilizaron quedaron vacíos de poder y necesidades jurídicas insatisfechas que la justicia ordinaria no puede atender, donde la justicia comunitaria puede instaurar cultura de paz.", "Porque el gobierno determinó que los JP deben ser los principales encargados de la reintegración de excombatientes en las comunidades receptoras.", "Porque la Corte Constitucional determinó que en municipios con menos de 10.000 habitantes el JP es la única autoridad judicial válida."], "ok": 1, "fb": "La Revista Derecho del Estado (2021) señala que especialmente en zonas donde hay vacíos de poder dejados por la desmovilización de las FARC-EP, existe un cúmulo de necesidades jurídicas insatisfechas y proliferan los conflictos. La justicia comunitaria tiene la virtud de instaurar una cultura de paz y de derechos humanos donde la justicia formal no llega."}];
+const LL=['A','B','C','D'];
+let idx=0, resp=[], locked=false;
+
+function startTest(){
+  document.getElementById('sc-inicio').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  buildDots(); renderQ();
+}
+
+function buildDots(){
+  const c=document.getElementById('dotsRow'); c.innerHTML='';
+  QQ.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='qdot'+(i===0?' current':''); d.textContent=i+1; d.id='dot'+i; c.appendChild(d);
+  });
+}
+
+function renderQ(){
+  locked=false;
+  const q=QQ[idx];
+  document.getElementById('progFill').style.width=Math.round(idx/QQ.length*100)+'%';
+  document.getElementById('btnNext').classList.remove('show');
+  document.getElementById('qContainer').innerHTML=
+    '<div class="q-card">'+
+      '<div class="q-meta"><span class="q-num">Pregunta '+q.n+' de '+QQ.length+'</span><span class="q-topic">'+q.tema+'</span></div>'+
+      '<div class="q-source">'+q.fuente+'</div>'+
+      '<div class="q-text">'+q.txt+'</div>'+
+      '<div class="options" id="opts">'+
+        q.ops.map((o,i)=>'<button class="opt" data-l="'+LL[i]+'" onclick="choose('+i+')">'+o+'</button>').join('')+
+      '</div>'+
+      '<div id="fb"></div>'+
+    '</div>';
+}
+
+function choose(i){
+  if(locked)return; locked=true;
+  const q=QQ[idx]; const ok=(i===q.ok);
+  resp.push({qi:idx,chosen:i,correct:q.ok,ok});
+  document.querySelectorAll('.opt').forEach(b=>b.classList.add('locked'));
+  document.querySelectorAll('.opt')[i].classList.add(ok?'correct-ans':'wrong-ans');
+  if(!ok) document.querySelectorAll('.opt')[q.ok].classList.add('correct-ans');
+  const dot=document.getElementById('dot'+idx);
+  dot.classList.remove('current'); dot.classList.add(ok?'correct':'wrong');
+  document.getElementById('fb').innerHTML=
+    '<div class="feedback '+(ok?'ok':'wrong')+'">'+
+      '<span class="fb-icon">'+(ok?'&#x2705;':'&#x274C;')+'</span>'+
+      '<span class="fb-text">'+(ok?'<strong>Correcto.</strong> ':'<strong>Incorrecto.</strong> ')+q.fb+'</span>'+
+    '</div>';
+  const btn=document.getElementById('btnNext');
+  btn.textContent=idx<QQ.length-1?'Siguiente →':'Ver resultados →';
+  btn.classList.add('show');
+}
+
+function nextQ(){
+  idx++;
+  if(idx>=QQ.length){ showResult(); return; }
+  document.getElementById('dot'+idx).classList.add('current');
+  renderQ();
+}
+
+function showResult(){
+  document.getElementById('sc-quiz').classList.remove('active');
+  document.getElementById('sc-result').classList.add('active');
+  const cor=resp.filter(r=>r.ok).length;
+  const inc=QQ.length-cor;
+  const pct=Math.round(cor/QQ.length*100);
+  const pass=cor>=7;
+  const barColor=pass?'linear-gradient(90deg,#2d8a5e,#c8a84b)':'linear-gradient(90deg,#c0392b,#e74c3c)';
+  const review=resp.map((r,i)=>{
+    const q=QQ[r.qi];
+    return '<div class="review-item '+(r.ok?'ok':'wrong')+'">'+
+      '<div class="rq-text"><strong>'+(i+1)+'.</strong> '+q.txt+'</div>'+
+      '<span class="r-tag '+(r.ok?'ok':'wrong')+'">'+(r.ok?'&#x2713; Correcto':'&#x2717; Incorrecto')+'</span>'+
+      (!r.ok?'<div class="r-wrong-ans">Tu respuesta: '+q.ops[r.chosen]+'</div><div class="r-correct">Correcta: '+q.ops[r.correct]+'</div>':'')+
+      '<div class="r-explain">'+q.fb+'</div>'+
+    '</div>';
+  }).join('');
+  document.getElementById('resultContainer').innerHTML=
+    '<div class="result-header">'+
+      '<div style="font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:rgba(200,168,75,0.6);margin-bottom:14px">Resultado final</div>'+
+      '<span class="result-score">'+cor+'</span>'+
+      '<span class="result-denom">de '+QQ.length+' puntos</span>'+
+      '<div class="result-pct">'+pct+'% de efectividad</div>'+
+      '<div class="result-label '+(pass?'pass':'fail')+'">'+(pass?'&#x2714; Aprobado':'&#x2716; Reprobado')+'</div>'+
+      '<div class="result-bar"><div class="result-fill" style="width:'+pct+'%;background:'+barColor+'"></div></div>'+
+    '</div>'+
+    '<div class="stats-row">'+
+      '<div class="stat-box"><span class="n">'+cor+'</span><span class="l">Correctas</span></div>'+
+      '<div class="stat-box"><span class="n">'+inc+'</span><span class="l">Incorrectas</span></div>'+
+      '<div class="stat-box"><span class="n">'+pct+'%</span><span class="l">Efectividad</span></div>'+
+    '</div>'+
+    '<div class="review-title">Revisión detallada</div>'+
+    '<div class="review-items">'+review+'</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn-retry" onclick="retry()">&#x21BA; Reintentar</button>'+
+      (pass?'<button class="btn-retry" onclick="showCert('+cor+','+pct+')" style="background:var(--verde-medio);color:#fff">&#x1F4DC; Ver Certificado</button>':'')+
+    '</div>';
+}
+
+function retry(){
+  idx=0; resp=[];
+  document.getElementById('sc-result').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('progFill').style.width='0%';
+  buildDots(); renderQ();
+}
+
+function showCert(cor,pct){
+  const fecha=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('certBox').innerHTML=
+    '<button class="cert-close" onclick="closeCert()">&#x2715;</button>'+
+    '<div style="font-size:2.4rem;margin-bottom:12px">&#x1F4DC;</div>'+
+    '<div style="font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin-bottom:8px">Certificado de evaluación</div>'+
+    '<div style="width:50px;height:2px;background:var(--oro);margin:0 auto 16px"></div>'+
+    '<div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:700;color:var(--oro);margin-bottom:6px">Certificación Internacional en Jueces de Paz</div>'+
+    '<div style="font-size:0.82rem;color:rgba(244,239,230,0.8);margin-bottom:14px">Certifica haber completado satisfactoriamente</div>'+
+    '<div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:3px">Test 2 · Módulo 1 · Introducción a los Jueces de Paz</div>'+
+    '<div style="width:50px;height:2px;background:var(--oro);margin:14px auto"></div>'+
+    '<div style="font-family:Playfair Display,serif;font-size:3rem;font-weight:900;color:var(--oro)">'+cor+' / 10</div>'+
+    '<div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:rgba(244,239,230,0.35);margin-top:4px">'+cor+' respuestas correctas · '+pct+'% de efectividad</div>'+
+    '<div style="margin-top:18px;border-top:1px solid rgba(200,168,75,0.18);padding-top:14px;font-size:0.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(244,239,230,0.25)">'+
+      '<p>Fecha: '+fecha+'</p><p style="margin-top:3px">EDUCA · RUNIPAZ · Neuroimpact System</p>'+
+    '</div>';
+  document.getElementById('certModal').classList.add('open');
+}
+
+function closeCert(){ document.getElementById('certModal').classList.remove('open'); }
+</script>
+</body></html>

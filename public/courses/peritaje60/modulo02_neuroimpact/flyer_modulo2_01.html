@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuroimpact System y Peritaje Inteligente · Flyer 1 · Módulo 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ve:#1e2d10;--vm:#3a4e20;--cr:#f5f0e4;--cd:#ede8d8;--do:#c9a84c;--ne:#0a0a0a;--tx:#1a1a1a;--ts:#3a3a3a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cd);font-family:'Lora',serif;min-height:100vh;}
+.header{background-color:var(--ve);background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--do);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(5,10,3,0.4);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header-icon{width:54px;height:54px;background:var(--do);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 18px rgba(201,168,76,.4);}
+.header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.6vw,1.5rem);font-weight:700;color:var(--do);text-shadow:0 1px 6px rgba(0,0,0,.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+.header-text p{color:rgba(245,240,228,.92);font-size:.71rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+.header-badge{margin-left:auto;background:rgba(201,168,76,.22);border:1px solid rgba(201,168,76,.5);color:var(--do);font-family:'Oswald',sans-serif;font-size:.67rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;white-space:nowrap;}
+.progress-bar{height:4px;background:rgba(15,61,42,.12);}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--vm),var(--do));transition:width .4s ease;}
+.nav-tabs{background:var(--ve);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:3px solid var(--do);}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{flex:1;min-width:120px;padding:12px 14px;background:transparent;border:none;color:rgba(245,240,228,.38);font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;}
+.nav-tab:hover{color:var(--do);background:rgba(201,168,76,.06);}
+.nav-tab.active{color:var(--do);border-bottom-color:var(--do);background:rgba(201,168,76,.1);font-weight:600;}
+.seccion{display:none;animation:fadeIn .35s ease;}
+.seccion.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.triptico{display:grid;min-height:580px;}
+.t-3col{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+.panel{padding:40px 38px;position:relative;overflow:hidden;}
+.sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;}
+.sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:3px;text-transform:uppercase;color:var(--do);font-weight:600;}
+.panel.has-sidebar{padding-left:60px;}
+.panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8rem;font-weight:700;right:6px;top:-6px;opacity:.045;line-height:1;pointer-events:none;user-select:none;}
+/* Panel variants */
+.p-cr{background:var(--cr);color:var(--tx);}
+.p-cr .panel-label{color:var(--vm);}
+.p-cr h2,.p-cr h3{color:var(--ve);}
+.p-cr p,.p-cr li{color:var(--ts);}
+.p-cr .divider{background:var(--do);}
+.p-cr strong{color:var(--ve);}
+.p-cr .sidebar-label{background:var(--ve);}
+.p-cr .panel-bgnum{color:var(--ve);}
+.p-cr li{border-bottom-color:rgba(15,61,42,.09);}
+.p-cr li::before{color:var(--do);}
+.p-cd{background:var(--cd);color:var(--tx);}
+.p-cd .panel-label{color:var(--vm);}
+.p-cd h2,.p-cd h3{color:var(--ve);}
+.p-cd p,.p-cd li{color:var(--ts);}
+.p-cd .divider{background:var(--do);}
+.p-cd strong{color:var(--ve);}
+.p-cd .sidebar-label{background:var(--ve);}
+.p-cd .panel-bgnum{color:var(--ve);}
+.p-cd li::before{color:var(--do);}
+.p-ve{background:var(--ve);color:var(--cr);}
+.p-ve .panel-label,.p-ve h2,.p-ve h3{color:#e8c86a;}
+.p-ve p,.p-ve li{color:#fff;}
+.p-ve .divider{background:var(--do);}
+.p-ve strong{color:#fff;}
+.p-ve li::before{color:var(--do);}
+.p-ve .panel-bgnum{color:rgba(245,240,228,.04);}
+.p-do{background:var(--do);color:#111;}
+.p-do .panel-label,.p-do h2,.p-do h3{color:var(--ve);}
+.p-do p,.p-do li{color:#1a1a1a;}
+.p-do .divider{background:rgba(30,45,16,.5);}
+.p-do strong{color:var(--ve);font-weight:700;}
+.p-do .sidebar-label{background:rgba(0,0,0,.12);}
+.p-do .sidebar-label span{color:var(--ve);}
+.p-do li::before{color:var(--ve);}
+.p-do .panel-bgnum{color:#000;}
+/* Typography */
+.panel-label{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.panel-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25;}
+h2{font-family:'Oswald',sans-serif;font-size:clamp(1.02rem,2.3vw,1.38rem);font-weight:700;line-height:1.15;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+h3{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px;}
+p{font-size:.83rem;line-height:1.72;margin-bottom:10px;}
+ul{padding-left:0;list-style:none;margin:8px 0 12px;}
+li{font-size:.81rem;line-height:1.65;padding:5px 0 5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.07);}
+li::before{content:'▸';position:absolute;left:0;color:var(--do);font-size:.73rem;top:7px;}
+.divider{width:48px;height:3px;margin:14px 0 20px;}
+/* Components */
+.card-item{padding:12px 15px;margin-bottom:10px;border-left:3px solid var(--do);}
+.p-cr .card-item,.p-cd .card-item{background:rgba(30,45,16,.07);border-left-color:var(--ve);}
+.p-ve .card-item,.p-do .card-item{background:rgba(0,0,0,.18);}
+.card-item h4{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.p-cr .card-item h4,.p-cd .card-item h4{color:var(--ve);}
+.p-ve .card-item h4,.p-do .card-item h4{color:#e8c86a;}
+.card-item p{font-size:.79rem;margin:0;line-height:1.6;}
+.tl-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+.p-cr .tl-item,.p-cd .tl-item{border-bottom-color:rgba(15,61,42,.09);}
+.tl-icon{font-size:1.15rem;min-width:30px;padding-top:2px;text-align:center;}
+.tl-body{font-size:.81rem;line-height:1.65;margin:0;}
+.step-item{display:flex;gap:11px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:flex-start;}
+.p-cr .step-item,.p-cd .step-item{border-bottom-color:rgba(15,61,42,.09);}
+.step-num{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;color:var(--do);line-height:1;min-width:24px;}
+.p-cr .step-num,.p-cd .step-num{color:var(--ve);}
+.step-body{font-size:.81rem;line-height:1.65;}
+.quote-block{border-left:4px solid var(--do);padding:10px 15px;margin:13px 0;}
+.p-cr .quote-block,.p-cd .quote-block{background:rgba(30,45,16,.07);border-left-color:var(--ve);}
+.p-ve .quote-block,.p-do .quote-block{background:rgba(0,0,0,.18);}
+.quote-block p{font-style:italic;font-size:.82rem;margin:0;line-height:1.7;}
+.quote-attr{font-family:'Oswald',sans-serif;font-size:.61rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:5px;opacity:.65;}
+.cifra-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.cifra-box{padding:10px 11px;border-top:2px solid var(--do);}
+.p-cr .cifra-box,.p-cd .cifra-box{background:rgba(30,45,16,.08);border-top-color:var(--ve);}
+.p-ve .cifra-box,.p-do .cifra-box{background:rgba(0,0,0,.22);}
+.cifra-box .cv{font-family:'Oswald',sans-serif;font-size:1.22rem;font-weight:700;color:var(--do);letter-spacing:.5px;}
+.p-cr .cifra-box .cv,.p-cd .cifra-box .cv{color:var(--ve);}
+.cifra-box .cl{font-size:.7rem;line-height:1.4;margin-top:2px;}
+.p-cr .cifra-box .cl,.p-cd .cifra-box .cl{color:#3a3a3a;}
+.p-ve .cifra-box .cl{color:rgba(245,240,228,.75);}
+.gold-box{border:1px solid rgba(201,168,76,.4);padding:12px 15px;margin:12px 0;}
+.p-cr .gold-box,.p-cd .gold-box{background:rgba(201,168,76,.1);}
+.p-ve .gold-box{background:rgba(201,168,76,.1);}
+.gold-box p{font-size:.81rem;margin:0;line-height:1.65;}
+/* Portada hero */
+.portada-hero{background:linear-gradient(145deg,var(--ve) 0%,#0a1a06 70%);padding:52px 48px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;min-height:440px;}
+.portada-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 15%,rgba(58,78,32,.3) 0%,transparent 55%),radial-gradient(ellipse at 8% 80%,rgba(201,168,76,.08) 0%,transparent 45%);}
+.portada-eyebrow{font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:4px;text-transform:uppercase;color:var(--do);margin-bottom:18px;position:relative;z-index:1;}
+.portada-titulo{font-family:'Oswald',sans-serif;font-size:clamp(1.55rem,3.8vw,2.45rem);font-weight:700;color:var(--do);text-transform:uppercase;letter-spacing:.8px;line-height:1.1;margin-bottom:16px;position:relative;z-index:1;}
+.portada-titulo em{display:block;font-family:'Lora',serif;font-style:italic;font-size:.57em;color:rgba(255,255,255,.58);text-transform:none;letter-spacing:0;margin-top:6px;}
+.portada-desc{font-size:.83rem;line-height:1.72;color:rgba(255,255,255,.6);max-width:520px;position:relative;z-index:1;margin-bottom:22px;}
+.portada-chips{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1;}
+.chip{background:rgba(201,168,76,.13);border:1px solid rgba(201,168,76,.35);color:var(--do);font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;padding:4px 13px;}
+/* Footer */
+.pie{background:var(--ve);border-top:2px solid rgba(201,168,76,.2);padding:10px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.pie span{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(245,240,228,.38);}
+.pie-dot{display:inline-block;width:5px;height:5px;background:var(--do);border-radius:50%;margin-right:7px;vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">🧠</div>
+  <div class="header-text">
+    <h1>Módulo 2 · Neuroimpact System y Peritaje Inteligente</h1>
+    <p>Neurociencia · Comunicación · Persuasión ética · Impacto</p>
+  </div>
+  <div class="header-badge">Módulo 2</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="pr" style="width:20%"></div></div>
+<div class="nav-tabs">
+<button class="nav-tab active" onclick="ir(1,this)">I · Fundamentos neurocientíficos</button>
+<button class="nav-tab" onclick="ir(2,this)">II · El perito como comunicador</button>
+<button class="nav-tab" onclick="ir(3,this)">III · Neuroimpact aplicado</button>
+</div>
+
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+    <div class="panel p-ve has-sidebar">
+      <div class="sidebar-label"><span>Neurociencia</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">La ciencia del impacto</div>
+      <h2>Neuroimpact: Base Neurocientífica</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">🧠</span><p class="tl-body">El <strong>Neuroimpact System</strong> parte de un hallazgo de la neurociencia: el cerebro humano no procesa la información de manera puramente racional. Las emociones, el contexto y el modo de presentar la información determinan cómo se recibe y se recuerda.</p></div><div class="tl-item"><span class="tl-icon">⚗️</span><p class="tl-body">El modelo del cerebro trino (Paul MacLean): el cerebro <em>reptiliano</em> (supervivencia, reacciones automáticas), el <em>límbico</em> (emociones, memoria) y el <em>neocórtex</em> (razonamiento lógico). En situaciones de estrés o ambigüedad, el reptiliano y el límbico dominan.</p></div><div class="tl-item"><span class="tl-icon">📊</span><p class="tl-body">Estudios de psicología social demuestran que el 55% del impacto comunicativo proviene del lenguaje corporal, el 38% del tono de voz y solo el 7% del contenido verbal. Para el perito en el estrado, esto es transformador.</p></div><div class="quote-block"><p>La verdad técnica sin impacto comunicativo muere en el expediente. El Neuroimpact transforma datos en justicia.</p><div class='quote-attr'>Dr. Eduardo Carreón · Neuroimpact System</div></div>
+    </div>
+    <div class="panel p-cr has-sidebar">
+      <div class="sidebar-label"><span>Cómo aprende el cerebro</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">La retención del conocimiento</div>
+      <h2>Retención y Aprendizaje: La Curva de Ebbinghaus</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">📉</span><p class="tl-body"><strong>La Curva del Olvido (Ebbinghaus, 1885):</strong> sin refuerzo, olvidamos el 70% de la información nueva dentro de las primeras 24 horas. Al cabo de una semana, recordamos menos del 10%.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>Estrategias de retención del Neuroimpact:</strong> repetición espaciada (repasar el material en intervalos crecientes), recuperación activa (autoevaluación, tests), elaboración (conectar la nueva información con conocimientos previos).</p></div><div class="tl-item"><span class="tl-icon">🎭</span><p class="tl-body">La <strong>narrativa</strong> es el mecanismo de retención más poderoso. Un dato estadístico desnudo se olvida. El mismo dato envuelto en una historia real se recuerda hasta 22 veces más (estudio Stanford).</p></div><div class="cifra-grid"><div class="cifra-box"><div class="cv">22x</div><div class="cl">Mayor retención con narrativa — Stanford</div></div><div class="cifra-box"><div class="cv">70%</div><div class="cl">Lo que olvidamos en 24h sin refuerzo</div></div><div class="cifra-box"><div class="cv">7%</div><div class="cl">Impacto del contenido verbal solo</div></div></div>
+    </div>
+    <div class="panel p-do has-sidebar">
+      <div class="sidebar-label"><span>El cerebro bajo estrés</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">El perito ante el juez</div>
+      <h2>El Perito bajo Presión: Lo que Hace el Cortisol</h2>
+      <div class="divider"></div>
+      <div class="card-item"><h4>La amígdala al mando</h4><p>Bajo presión intensa (contrainterrogatorio agresivo, sala de audiencias), la amígdala activa la respuesta de estrés. El cortisol inunda el cerebro y reduce la capacidad de razonamiento complejo.</p></div><div class="card-item"><h4>Síntomas visibles</h4><p>Voz temblorosa, olvidos, respuestas defensivas o excesivamente extensas, postura encogida. El juez lee todos estos como señales de inseguridad o falta de credibilidad.</p></div><div class="card-item"><h4>La técnica de anclaje</h4><p>Antes de entrar al tribunal, el perito practica 5 respiraciones diafragmáticas. Esto activa el sistema parasimpático, reduce el cortisol y permite al neocórtex retomar el control.</p></div><div class="card-item"><h4>Reencuadre cognitivo</h4><p>En lugar de 'tengo que ser perfecto', el perito piensa: 'mi deber es comunicar la verdad con claridad'. Este cambio de marco reduce la presión y mejora el rendimiento.</p></div><div class="gold-box"><p>El estrés no desaparece: se regula. El Neuroimpact te da las herramientas para que tu cerebro trabaje contigo, no contra ti, en el momento crucial.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 2 · Flyer 1 · Sección 1/3</span><span><span class="pie-dot"></span>Peritaje Inteligente 6.0 · DDHH · Género · Grupos Vulnerables · Módulo 2</span></div>
+</div>
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+    <div class="panel p-cr has-sidebar">
+      <div class="sidebar-label"><span>Comunicación estratégica</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Herramientas del impacto</div>
+      <h2>Comunicación Estratégica del Perito</h2>
+      <div class="divider"></div>
+      <div class="step-item"><div class="step-num">01</div><p class="step-body"><strong>El título impactante:</strong> las primeras palabras del dictamen deben capturar la atención. En lugar de 'Informe pericial psicológico', usa 'Evaluación del impacto psicológico en víctima de tortura sistemática: evidencia de TEPT severo'.</p></div><div class="step-item"><div class="step-num">02</div><p class="step-body"><strong>La estructura narrativa:</strong> usa el esquema Situación-Complicación-Resolución. Primero, el contexto. Luego, el problema central. Finalmente, los hallazgos y conclusiones.</p></div><div class="step-item"><div class="step-num">03</div><p class="step-body"><strong>La regla de los tres:</strong> el cerebro humano procesa mejor la información en grupos de tres. Tres hallazgos principales, tres conclusiones, tres recomendaciones.</p></div><div class="step-item"><div class="step-num">04</div><p class="step-body"><strong>Las analogías:</strong> convierte conceptos técnicos en imágenes accesibles. 'El nivel de cortisol encontrado equivale al que experimenta un soldado bajo fuego directo'.</p></div><div class="step-item"><div class="step-num">05</div><p class="step-body"><strong>El cierre memorable:</strong> la última frase del dictamen debe resumir el hallazgo más importante con claridad y poder. Es lo que el juez recordará.</p></div><div class="gold-box"><p>El dictamen no termina cuando el perito firma. Termina cuando el juez recuerda su conclusión principal al redactar la sentencia.</p></div>
+    </div>
+    <div class="panel p-ve has-sidebar">
+      <div class="sidebar-label"><span>Lenguaje corporal</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">El cuerpo habla antes</div>
+      <h2>El Cuerpo del Perito en el Estrado</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">👁️</span><p class="tl-body"><strong>Contacto visual:</strong> mantenlo principalmente con el juez (tu audiencia principal), no con el abogado que hace las preguntas. Evita esquivar la mirada, que se interpreta como inseguridad.</p></div><div class="tl-item"><span class="tl-icon">🤲</span><p class="tl-body"><strong>Manos:</strong> visibles sobre la mesa o usadas para gestos descriptivos. Manos ocultas o movimientos nerviosos (jugar con el bolígrafo) transmiten ansiedad.</p></div><div class="tl-item"><span class="tl-icon">🚶</span><p class="tl-body"><strong>Postura:</strong> espalda recta, hombros hacia atrás. La postura abierta (expansiva) no solo transmite confianza al exterior: activa hormonas de confianza interior (Amy Cuddy, Harvard).</p></div><div class="tl-item"><span class="tl-icon">🗣️</span><p class="tl-body"><strong>Voz:</strong> velocidad moderada (no demasiado rápido por nerviosismo, no demasiado lento que aburra), pausas estratégicas para enfatizar puntos clave, volumen adecuado a la sala.</p></div><div class="quote-block"><p>En el estrado, eres el dictamen hecho persona. Tu cuerpo, tu voz y tus palabras deben contar la misma historia con coherencia.</p></div>
+    </div>
+    <div class="panel p-cd has-sidebar">
+      <div class="sidebar-label"><span>Persuasión ética</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Convencer sin manipular</div>
+      <h2>Persuasión Ética vs. Manipulación</h2>
+      <div class="divider"></div>
+      <div class="card-item"><h4>¿Cuál es la diferencia?</h4><p>La persuasión ética usa argumentos verídicos, evidencia sólida y presentación efectiva para ayudar al receptor a tomar la mejor decisión. La manipulación distorsiona, oculta o engaña.</p></div><div class="card-item"><h4>La regla de oro del perito</h4><p>El perito puede y debe ser persuasivo en la presentación de la verdad. No puede ser manipulador en la selección de qué verdad presentar.</p></div><div class="card-item"><h4>Técnica del 'inoculación'</h4><p>Anticipa las objeciones del contraperito o del abogado de la defensa en tu propio dictamen. Mencionarlas antes que el adversario y refutarlas fortalece tu credibilidad enormemente.</p></div><div class="card-item"><h4>El principio de autoridad bien usado</h4><p>Citar fuentes de autoridad (OMS, Corte IDH, ONU) refuerza el dictamen. El abuso de jerga técnica sin explicación es pseudo-autoridad que aleja al juez.</p></div><div class="gold-box"><p>Un dictamen persuasivo y ético es aquel que convence porque la evidencia lo sustenta, no porque las palabras la disfrazan.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 2 · Flyer 1 · Sección 2/3</span><span><span class="pie-dot"></span>Peritaje Inteligente 6.0 · DDHH · Género · Grupos Vulnerables · Módulo 2</span></div>
+</div>
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+    <div class="panel p-ve has-sidebar">
+      <div class="sidebar-label"><span>Casos con Neuroimpact</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Cómo cambia el resultado</div>
+      <h2>Neuroimpact en Casos Reales</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">📋</span><p class="tl-body"><strong>Caso A (sin Neuroimpact):</strong> Un perito psicólogo presenta el dictamen en un caso de violencia de género. Usa terminología técnica (DSM-5, escala de Hamilton, criterios diagnósticos). El juez asiente pero no comprende la magnitud del daño.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>Caso A (con Neuroimpact):</strong> El mismo perito abre con una cifra impactante ('Esta mujer ha vivido bajo el mismo nivel de estrés crónico que un combatiente en guerra durante tres años'), explica los hallazgos en lenguaje accesible y cierra con la consecuencia directa ('sin intervención, las secuelas serán permanentes'). El juez ordena la reparación máxima.</p></div><div class="tl-item"><span class="tl-icon">📋</span><p class="tl-body"><strong>Caso B:</strong> Un dictamen técnicamente idéntico producido por dos peritos diferentes logra resultados opuestos según el estudio de Groscup y Penrod (2009) sobre impacto de los peritos en jurados. La diferencia: habilidad comunicativa.</p></div><div class="quote-block"><p>La justicia no ocurre en el laboratorio. Ocurre en la sala de audiencias, donde el lenguaje, el cuerpo y la estructura narrativa deciden el destino de la víctima.</p></div>
+    </div>
+    <div class="panel p-cr has-sidebar">
+      <div class="sidebar-label"><span>Herramientas prácticas</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">El kit Neuroimpact</div>
+      <h2>Tu Kit Neuroimpact para el Dictamen</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">🔧</span><p class="tl-body"><strong>Herramienta 1 — El párrafo de apertura poderoso:</strong> Empieza con un hecho impactante y verificado. 'La evaluada presenta indicadores clínicos consistentes con tortura reiterada documentada en 12 consultas médicas previas.'</p></div><div class="tl-item"><span class="tl-icon">🔧</span><p class="tl-body"><strong>Herramienta 2 — La imagen visual:</strong> Incluye una representación gráfica de los hallazgos (línea de tiempo de los eventos, gráfico del deterioro psicológico). El cerebro procesa imágenes 60.000 veces más rápido que texto.</p></div><div class="tl-item"><span class="tl-icon">🔧</span><p class="tl-body"><strong>Herramienta 3 — La conclusión en tres palabras:</strong> Antes de la sección de conclusiones formales, sintetiza: 'El daño es grave, verificable e irreversible sin intervención'.</p></div><div class="tl-item"><span class="tl-icon">🔧</span><p class="tl-body"><strong>Herramienta 4 — El anclaje emocional controlado:</strong> No manipular las emociones del juez, pero sí conectar los hallazgos técnicos con el impacto humano real. Diferencia: 'presenta TEPT' vs. 'presenta TEPT: no puede estar en un espacio cerrado sin revivir el momento de la tortura'.</p></div>
+    </div>
+    <div class="panel p-do has-sidebar">
+      <div class="sidebar-label"><span>Evaluación Neuroimpact</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Autoevalúa tu dictamen</div>
+      <h2>Check-list Neuroimpact: ¿Tu Dictamen Impacta?</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿El título comunica el hallazgo central?</strong> Un lector que solo lea el título debe entender de qué va el dictamen.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿El primer párrafo captura la atención?</strong> Los primeros 30 segundos de lectura determinan si el juez leerá el resto con atención.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿Hay máximo 3 hallazgos principales claramente identificados?</strong> Más de 3 hace que ninguno sea memorable.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿Cada concepto técnico tiene su traducción en lenguaje accesible?</strong> Si no, añádela entre paréntesis.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿La conclusión es directa, breve y memorable?</strong> No debe requerir relectura para entenderse.</p></div><div class="tl-item"><span class="tl-icon">✅</span><p class="tl-body"><strong>¿Anticipaste y refutaste las objeciones más probables?</strong> Si no, el contraperito te lo hará en el estrado.</p></div><div class="quote-block"><p>El dictamen que supera este check-list no solo es técnicamente sólido. Es un instrumento de justicia listo para actuar.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 2 · Flyer 1 · Sección 3/3</span><span><span class="pie-dot"></span>Peritaje Inteligente 6.0 · DDHH · Género · Grupos Vulnerables · Módulo 2</span></div>
+</div>
+
+<script>
+var p={};
+  p[1]=33;
+  p[2]=67;
+  p[3]=100;
+function ir(n,btn){
+  document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('pr').style.width=p[n]+'%';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test · Humanitarismo Internacional y Crisis Humanitarias · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro: #0f3d2a;
+    --verde-medio:  #1e6b50;
+    --crema:        #f5f0e4;
+    --naranja:      #c9a84c;
+    --dorado:       #c9a84c;
+    --negro:        #111111;
+    --correcto:     #22c55e;
+    --incorrecto:   #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* ── HEADER ── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 20px 40px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 52px; height: 52px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(0.95rem, 2.5vw, 1.4rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px; text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p { color: rgba(245,240,228,0.95); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif; }
+  .header-badge { margin-left: auto; background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5); color:#c9a84c; font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 8px 18px; white-space: nowrap; }
+
+  /* ── PROGRESO GENERAL ── */
+  .prog-bar { height: 4px; background: #0a2018; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado)); transition: width 0.5s ease; width: 0%; }
+
+  /* ── PANTALLAS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── INTRO ── */
+  .intro-wrap {
+    max-width: 720px; margin: 60px auto; padding: 0 24px;
+  }
+  .intro-card {
+    background: var(--verde-oscuro); border: 1px solid rgba(201,168,76,0.25);
+    padding: 48px 44px; position: relative; overflow: hidden;
+  }
+  .intro-card::before {
+    content: '?'; position: absolute; right: 24px; top: -10px;
+    font-family: 'Oswald', sans-serif; font-size: 9rem; font-weight: 700;
+    color: rgba(201,168,76,0.06); line-height: 1;
+  }
+  .intro-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 16px; }
+  .intro-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; line-height: 1.1; margin-bottom: 14px; }
+  .intro-desc { font-size: 0.88rem; line-height: 1.75; color: rgba(245,240,228,0.75); margin-bottom: 28px; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+  .info-box { background: rgba(0,0,0,0.25); padding: 16px; border-top: 2px solid var(--dorado); text-align: center; }
+  .info-box .ib-num { font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .info-box .ib-lbl { font-family: 'Oswald', sans-serif; font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; margin-top: 5px; display: block; }
+  .chips-intro { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .chip-i { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.8px; text-transform: uppercase; padding: 5px 12px; }
+  .btn-start {
+    display: inline-block; background: var(--naranja); color: #1a1a1a; border: none;
+    font-family: 'Oswald', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 16px 40px; cursor: pointer; transition: opacity 0.2s;
+    width: 100%;
+  }
+  .btn-start:hover { opacity: 0.88; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 60px; }
+
+  .q-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .q-counter { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .q-seccion { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35); color: #c9a84c; padding: 4px 12px; }
+  .q-score-live { font-family: 'Oswald', sans-serif; font-size: 0.7rem; color: var(--dorado); letter-spacing: 1px; }
+
+  .q-card {
+    background: var(--verde-oscuro); border: 1px solid rgba(201,168,76,0.18);
+    padding: 36px 38px 28px; position: relative; overflow: hidden; margin-bottom: 20px;
+  }
+  .q-card::after {
+    content: attr(data-num); position: absolute; right: 10px; top: -8px;
+    font-family: 'Oswald', sans-serif; font-size: 7rem; font-weight: 700;
+    color: rgba(201,168,76,0.05); line-height: 1; pointer-events: none;
+  }
+  .q-label { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--dorado); opacity: 0.65; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .q-label::after { content: ''; flex: 1; height: 1px; background: var(--dorado); opacity: 0.2; }
+  .q-text { font-size: 1rem; line-height: 1.65; color: var(--crema); margin-bottom: 26px; font-weight: 400; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1);
+    padding: 13px 18px; display: flex; align-items: flex-start; gap: 14px;
+    cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .opt:hover:not(.disabled) { border-color: rgba(201,168,76,0.45); background: rgba(201,168,76,0.07); }
+  .opt.disabled { cursor: default; }
+  .opt.correct { background: rgba(34,197,94,0.15) !important; border-color: var(--correcto) !important; }
+  .opt.wrong   { background: rgba(239,68,68,0.15) !important; border-color: var(--incorrecto) !important; }
+  .opt-letra {
+    font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 700;
+    color: var(--dorado); min-width: 22px; padding-top: 1px;
+  }
+  .opt.correct .opt-letra { color: var(--correcto); }
+  .opt.wrong   .opt-letra { color: var(--incorrecto); }
+  .opt-text { font-size: 0.84rem; line-height: 1.6; color: rgba(245,240,228,0.85); }
+  .opt.correct .opt-text, .opt.wrong .opt-text { color: #fff; }
+
+  .feedback-box {
+    display: none; margin-top: 16px; padding: 14px 18px;
+    border-left: 4px solid var(--correcto); background: rgba(34,197,94,0.08);
+  }
+  .feedback-box.wrong-fb { border-left-color: var(--incorrecto); background: rgba(239,68,68,0.08); }
+  .feedback-box p { font-size: 0.82rem; line-height: 1.65; color: rgba(245,240,228,0.88); margin: 0; }
+  .feedback-box strong { color: var(--dorado); }
+
+  .btn-next {
+    display: none; margin-top: 22px; background: var(--verde-medio); color: #fff; border: none;
+    font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 14px 36px; cursor: pointer; transition: opacity 0.2s; width: 100%;
+  }
+  .btn-next:hover { opacity: 0.88; }
+  .btn-next.last-btn { background: var(--naranja); }
+
+  /* ── RESULTADO FINAL ── */
+  .result-wrap { max-width: 720px; margin: 60px auto; padding: 0 24px 60px; }
+  .result-card { background: var(--verde-oscuro); border: 1px solid rgba(201,168,76,0.25); padding: 48px 44px; text-align: center; position: relative; overflow: hidden; }
+  .result-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 65%);
+  }
+  .result-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 12px; position: relative; z-index: 1; }
+  .result-score { font-family: 'Oswald', sans-serif; font-size: clamp(3.5rem, 10vw, 5.5rem); font-weight: 700; color: var(--dorado); line-height: 1; position: relative; z-index: 1; }
+  .result-of { font-family: 'Oswald', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.4); margin-bottom: 6px; position: relative; z-index: 1; }
+  .result-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; color: #fff; text-transform: uppercase; margin-bottom: 10px; position: relative; z-index: 1; }
+  .result-msg { font-size: 0.88rem; line-height: 1.72; color: rgba(245,240,228,0.65); margin-bottom: 32px; position: relative; z-index: 1; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .result-bar-wrap { background: rgba(0,0,0,0.3); height: 10px; margin: 0 auto 32px; max-width: 400px; position: relative; z-index: 1; }
+  .result-bar-fill { height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado)); transition: width 1.2s ease; }
+
+  .breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; position: relative; z-index: 1; }
+  .bk-box { background: rgba(0,0,0,0.25); padding: 16px 12px; border-top: 2px solid var(--dorado); text-align: center; }
+  .bk-box.wrong-bk { border-top-color: var(--incorrecto); }
+  .bk-box .bk-n { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .bk-box.wrong-bk .bk-n { color: var(--incorrecto); }
+  .bk-box .bk-l { font-family: 'Oswald', sans-serif; font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; margin-top: 5px; display: block; }
+
+  .result-btns { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-retry { flex: 1; min-width: 160px; background: var(--naranja); color: #1a1a1a; border: none; font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 15px 28px; cursor: pointer; transition: opacity 0.2s; }
+  .btn-retry:hover { opacity: 0.88; }
+  .btn-review { flex: 1; min-width: 160px; background: rgba(201,168,76,0.12); color: var(--dorado); border: 1px solid rgba(201,168,76,0.35); font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 15px 28px; cursor: pointer; transition: all 0.2s; }
+  .btn-review:hover { background: rgba(201,168,76,0.2); }
+
+  /* ── REVIEW ── */
+  .review-wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 60px; }
+  .review-title { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid rgba(201,168,76,0.2); }
+  .review-item { background: var(--verde-oscuro); border: 1px solid rgba(255,255,255,0.08); padding: 22px 26px; margin-bottom: 14px; }
+  .review-item.ri-correct { border-left: 4px solid var(--correcto); }
+  .review-item.ri-wrong   { border-left: 4px solid var(--incorrecto); }
+  .ri-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .ri-badge { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; }
+  .ri-badge.ok  { background: rgba(34,197,94,0.15); color: var(--correcto); border: 1px solid rgba(34,197,94,0.3); }
+  .ri-badge.nok { background: rgba(239,68,68,0.15); color: var(--incorrecto); border: 1px solid rgba(239,68,68,0.3); }
+  .ri-q { font-size: 0.86rem; color: rgba(245,240,228,0.55); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; }
+  .ri-text { font-size: 0.88rem; line-height: 1.6; color: var(--crema); margin-bottom: 10px; }
+  .ri-answers { font-size: 0.8rem; line-height: 1.6; }
+  .ri-tu { color: rgba(245,240,228,0.55); }
+  .ri-tu span { color: var(--incorrecto); }
+  .ri-correcta { color: rgba(245,240,228,0.55); }
+  .ri-correcta span { color: var(--correcto); }
+  .btn-back { background: var(--naranja); color: #1a1a1a; border: none; font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 14px 36px; cursor: pointer; margin-top: 20px; width: 100%; transition: opacity 0.2s; }
+  .btn-back:hover { opacity: 0.88; }
+
+  @media(max-width:600px){
+    .info-grid, .breakdown, .result-btns { grid-template-columns: 1fr; }
+    .q-card { padding: 26px 22px 20px; }
+    .intro-card { padding: 32px 26px; }
+    .result-card { padding: 36px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">📝</div>
+  <div class="header-text">
+    <h1>Test · Humanitarismo Internacional y Crisis Humanitarias</h1>
+    <p>Certificación Internacional · Lecturas 1 y 2 · Evaluación de comprensión</p>
+  </div>
+  <div class="header-badge">Test</div>
+</div>
+<div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+
+<!-- ════════════════════════════════
+     PANTALLA 1: INTRO
+════════════════════════════════ -->
+<div class="screen active" id="screenIntro">
+  <div class="intro-wrap">
+    <div class="intro-card">
+      <div class="intro-eyebrow">CIDDHH · Evaluación de comprensión lectora</div>
+      <div class="intro-titulo">Test de Conocimientos</div>
+      <p class="intro-desc">
+        Este test evalúa tu comprensión de las dos últimas lecturas trabajadas: el <strong>Dossier "Humanitarismo en Latinoamérica: Pasado y Presente"</strong> de Gómez & Lucatello, y el estudio <strong>"La narrativa del L'Osservatore Romano sobre países en crisis humanitaria: ¿crisis o emergencia humanitaria?"</strong> de Portillo Ríos. Lee cada pregunta con atención y elige la opción más correcta.
+      </p>
+      <div class="info-grid">
+        <div class="info-box"><span class="ib-num">20</span><span class="ib-lbl">Preguntas</span></div>
+        <div class="info-box"><span class="ib-num">10</span><span class="ib-lbl">Por cada lectura</span></div>
+        <div class="info-box"><span class="ib-num">4</span><span class="ib-lbl">Opciones por pregunta</span></div>
+        <div class="info-box"><span class="ib-num">Sin</span><span class="ib-lbl">Límite de tiempo</span></div>
+      </div>
+      <div class="chips-intro">
+        <span class="chip-i">Humanitarismo</span>
+        <span class="chip-i">Sesgo Colonial</span>
+        <span class="chip-i">Sur-Sur</span>
+        <span class="chip-i">L'Osservatore Romano</span>
+        <span class="chip-i">países en crisis humanitaria 2018</span>
+        <span class="chip-i">Diplomacia Vaticana</span>
+        <span class="chip-i">Crisis vs. Emergencia</span>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">▶ Comenzar el test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PANTALLA 2: QUIZ
+════════════════════════════════ -->
+<div class="screen" id="screenQuiz">
+  <div class="quiz-wrap">
+    <div class="q-meta">
+      <span class="q-counter" id="qCounter">Pregunta 1 de 20</span>
+      <span class="q-seccion" id="qSeccion">Lectura 1</span>
+      <span class="q-score-live" id="qScoreLive">✔ 0 &nbsp;✘ 0</span>
+    </div>
+    <div class="q-card" id="qCard" data-num="1">
+      <div class="q-label" id="qLabel">Humanitarismo en Latinoamérica</div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="optionsWrap"></div>
+      <div class="feedback-box" id="feedbackBox"><p id="feedbackText"></p></div>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Siguiente pregunta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PANTALLA 3: RESULTADO
+════════════════════════════════ -->
+<div class="screen" id="screenResult">
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-eyebrow">Resultado final · CIDDHH</div>
+      <div class="result-score" id="rScore">0</div>
+      <div class="result-of" id="rOf">de 20 preguntas correctas</div>
+      <div class="result-bar-wrap"><div class="result-bar-fill" id="rBar" style="width:0%"></div></div>
+      <div class="result-titulo" id="rTitulo">—</div>
+      <p class="result-msg" id="rMsg">—</p>
+      <div class="breakdown">
+        <div class="bk-box"><span class="bk-n" id="bkOk">0</span><span class="bk-l">Respuestas correctas</span></div>
+        <div class="bk-box wrong-bk"><span class="bk-n" id="bkWrong">0</span><span class="bk-l">Respuestas incorrectas</span></div>
+        <div class="bk-box"><span class="bk-n" id="bkL1">0/10</span><span class="bk-l">Lectura 1 — Humanitarismo</span></div>
+        <div class="bk-box"><span class="bk-n" id="bkL2">0/10</span><span class="bk-l">Lectura 2 — países en crisis humanitaria</span></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-retry" onclick="retryQuiz()">↺ Reintentar</button>
+        <button class="btn-review" onclick="showReview()">📋 Ver respuestas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PANTALLA 4: REVISIÓN
+════════════════════════════════ -->
+<div class="screen" id="screenReview">
+  <div class="review-wrap">
+    <div class="review-title">📋 Revisión de respuestas</div>
+    <div id="reviewList"></div>
+    <button class="btn-back" onclick="showResult()">← Volver a resultados</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS
+// ══════════════════════════════════════════════════════════
+const preguntas = [
+  // ── LECTURA 1: Humanitarismo en Latinoamérica ──
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Cuál es la lógica asimétrica estructural que Gómez y Lucatello identifican en el origen del humanitarismo global?",
+    opciones: [
+      "Las ONG del Norte tienen más recursos financieros que las del Sur.",
+      "Las crisis ocurren en el Sur mientras el Norte viene al rescate, reproduciendo relaciones coloniales.",
+      "Los países del Sur no tienen capacidad para gestionar sus propias emergencias.",
+      "El sistema humanitario de la ONU favorece exclusivamente a los países africanos."
+    ],
+    correcta: 1,
+    feedback: "El sesgo colonial del humanitarismo es el argumento central del dossier: la lógica Norte-Sur que estructura el sistema desde sus orígenes en la abolición de la esclavitud y la Cruz Roja reproduce relaciones de dependencia y poder colonial."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Cuál de los siguientes países es considerado la ÚNICA excepción en la que la presencia humanitaria internacional es plenamente reconocida en América Latina?",
+    opciones: [
+      "Colombia, por el conflicto armado interno.",
+      "Guatemala, por el genocidio maya.",
+      "Haití, por sus crisis recurrentes y dependencia de ayuda exterior.",
+      "El Salvador, por la guerra civil de los años ochenta."
+    ],
+    correcta: 2,
+    feedback: "Haití es el único país de la región donde la presencia humanitaria internacional ha sido plenamente reconocida, aunque también ha sido ejemplo de las dinámicas problemáticas de paternalismo y condescendencia que acompañan a esa ayuda."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "Según el dossier, ¿cuál es la PRIMERA razón que explica la ausencia de Latinoamérica del canon humanitario global?",
+    opciones: [
+      "La falta de desastres naturales de magnitud comparable a los de África y Asia.",
+      "La Doctrina Monroe y la influencia estadounidense, que bloquearon las intervenciones humanitarias europeas.",
+      "La ausencia de conflictos armados internacionales en la región.",
+      "La incapacidad de las ONG locales para documentar las crisis adecuadamente."
+    ],
+    correcta: 1,
+    feedback: "La Doctrina Monroe y la hegemonía política de EE.UU. mantuvieron a raya las intervenciones humanitarias europeas, mientras las relaciones entre Washington y la región nunca se articularon en términos humanitarios sino geopolíticos."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Qué marco alternativo desarrolló Latinoamérica para enfrentar las consecuencias humanitarias de sus crisis, en lugar del lenguaje humanitario occidental?",
+    opciones: [
+      "El derecho internacional humanitario y los Convenios de Ginebra.",
+      "Los derechos humanos y la teología de la liberación.",
+      "El multilateralismo de la ONU y las agencias especializadas.",
+      "La cooperación bilateral con los países europeos."
+    ],
+    correcta: 1,
+    feedback: "La región desarrolló, a través de los derechos humanos y la teología de la liberación, su propio marco de referencia e institucionalidad para confrontar las consecuencias humanitarias de sus emergencias, reduciendo el espacio para el humanitarismo internacional de intervención."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Con qué número de sistemas nacionales de protección civil cuenta actualmente la región latinoamericana, según el dossier?",
+    opciones: ["Doce sistemas nacionales.", "Quince sistemas nacionales.", "Veintidós sistemas nacionales.", "Treinta sistemas nacionales."],
+    correcta: 2,
+    feedback: "La región cuenta con veintidós sistemas nacionales de protección civil, además de más de una decena de instituciones regionales de prevención y gestión de riesgos de desastre y más de 200 ONG locales."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Qué son los Mecanismos de Asistencia Humanitaria Internacional (MIAH) y desde cuándo funcionan?",
+    opciones: [
+      "Son fondos de emergencia de la ONU operativos desde 2001.",
+      "Son espacios de gobernanza de la ayuda humanitaria en la región, activos desde 2007 con nueve reuniones celebradas.",
+      "Son acuerdos bilaterales entre países del Caribe para gestión de desastres desde 1995.",
+      "Son protocolos militares de respuesta a desastres aprobados por la OEA desde 2010."
+    ],
+    correcta: 1,
+    feedback: "Desde 2007 se han impulsado nueve reuniones MIAH, enfocadas en generar una agenda contextualizada de asuntos humanitarios que abarca rendición de cuentas, financiación, cooperación regional, coordinación e innovación de la ayuda."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Qué mostró el caso de Brasil liderando la misión MINUSTAH en Haití, según el dossier?",
+    opciones: [
+      "Que los países del Sur pueden liderar misiones de paz con efectividad y sin generar controversias.",
+      "Que incluso los nuevos actores del Sur con buenas intenciones reproducen dinámicas de paternalismo y condescendencia.",
+      "Que las misiones de paz son instrumentos efectivos de cooperación Sur-Sur.",
+      "Que el liderazgo latinoamericano en la ONU ha crecido significativamente."
+    ],
+    correcta: 1,
+    feedback: "Zille muestra que hay algo inadecuado en la condescendencia y paternalismo que acompañan a la ayuda humanitaria, que termina mal aún para los nuevos actores con las mejores intenciones, como Brasil."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Cuál es el planteamiento central del debate sobre la 'localización' humanitaria, derivado de la Agenda de la Humanidad de 2016?",
+    opciones: [
+      "Centralizar toda la ayuda humanitaria en los organismos de la ONU.",
+      "Eliminar la participación de los actores militares en la respuesta a emergencias.",
+      "Dar mayor relevancia a las respuestas a emergencias desde lo local.",
+      "Crear un fondo global exclusivo para la región latinoamericana."
+    ],
+    correcta: 2,
+    feedback: "La Cumbre Mundial Humanitaria de 2016 y la Agenda de la Humanidad hacen énfasis en la importancia de dar mayor relevancia a la respuesta a emergencias desde lo local, un planteamiento que resuena profundamente con la experiencia latinoamericana."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "¿Cómo han manejado países como México y Colombia los movimientos de población masiva de venezolanos, según el dossier?",
+    opciones: [
+      "Declarándolos formalmente como refugiados con todos los derechos que eso implica.",
+      "Cerrando sus fronteras y deportando a los migrantes irregulares.",
+      "Evitando presentarlos como situaciones de refugio, pero manteniendo ambigüedad que permite otorgar protección e integración.",
+      "Solicitando formalmente a la ONU la declaración de emergencia humanitaria regional."
+    ],
+    correcta: 2,
+    feedback: "México y Colombia han mantenido una estrategia de 'ambigüedad productiva': no presentan los movimientos masivos como situaciones de refugio formal, pero mantienen condiciones que permiten otorgar protección y oportunidades de integración."
+  },
+  {
+    lectura: 1,
+    tema: "Humanitarismo en Latinoamérica",
+    texto: "Según el análisis de Kagan citado en el contexto del dossier, ¿cuál es una de las razones históricas que explica la aversión europea al uso de la fuerza en contextos humanitarios?",
+    opciones: [
+      "Los países europeos carecen de ejércitos profesionales con capacidad de intervención exterior.",
+      "La Unión Europea tiene prohibición constitucional de intervenciones militares fuera de su territorio.",
+      "El recuerdo de las dos guerras mundiales creó una fuerte aversión cultural al uso de la fuerza.",
+      "Los países europeos prefieren canalizar toda su ayuda a través de la Cruz Roja Internacional."
+    ],
+    correcta: 2,
+    feedback: "Kagan destaca el recuerdo de las dos terribles guerras mundiales y la experiencia posterior de la UE como razones históricas que explican la aversión europea al uso de la fuerza, sumado al hecho de que desarrollaron sus instituciones bajo el paraguas militar de la OTAN."
+  },
+
+  // ── LECTURA 2: L'Osservatore Romano sobre Venezuela ──
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Cuál es la diferencia conceptual clave entre 'emergencia humanitaria' y 'crisis humanitaria' según la literatura jurídica internacional?",
+    opciones: [
+      "La emergencia humanitaria implica desastres naturales, mientras la crisis humanitaria implica conflictos políticos.",
+      "La emergencia humanitaria requiere víctimas civiles en medio de un escenario bélico activo; la crisis humanitaria puede aplicarse sin conflicto armado formal.",
+      "La crisis humanitaria es más grave que la emergencia humanitaria en términos de número de víctimas.",
+      "La emergencia humanitaria es declarada por la ONU; la crisis humanitaria por los gobiernos nacionales."
+    ],
+    correcta: 1,
+    feedback: "La diferencia radica en la presencia de actores bélicos y militares: la emergencia humanitaria implica víctimas civiles en medio de una guerra. La crisis humanitaria puede aplicarse a situaciones de deterioro severo de las condiciones de vida sin conflicto armado formal."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Cuántas ediciones de L'Osservatore Romano conformaron la muestra del estudio de Portillo Ríos?",
+    opciones: ["295 ediciones.", "141 ediciones.", "47 ediciones.", "74 ediciones."],
+    correcta: 2,
+    feedback: "De las 295 ediciones publicadas en 2018, en 141 hubo mención de Venezuela. De esas, el 29.8% correspondió a contenido humanitario, conformando una muestra de 47 ediciones analizadas en el estudio."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Cuál fue la dimensión humanitaria más cubierta por L'Osservatore Romano en su cobertura sobre Venezuela durante 2018?",
+    opciones: [
+      "Las condiciones políticas y la crisis de legitimidad del gobierno.",
+      "Las condiciones sanitarias y el desabastecimiento de medicamentos.",
+      "La movilidad humana y el fenómeno migratorio, con el 76.6% de la cobertura.",
+      "Las condiciones de alimentación y los saqueos por escasez."
+    ],
+    correcta: 2,
+    feedback: "La movilidad humana representó el 76.6% de la cobertura humanitaria, muy por encima de la alimentación (21.3%), la salud (2.6%) y las condiciones políticas (0%). El impacto del éxodo venezolano en las fronteras fue el elemento más visible y cubierto."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Qué porcentaje de la cobertura humanitaria de L'Osservatore Romano sobre Venezuela correspondió a las condiciones políticas?",
+    opciones: ["21.3%", "10%", "2.6%", "0%"],
+    correcta: 3,
+    feedback: "Las condiciones políticas registraron cero apariciones dentro de las categorías humanitarias analizadas. El periódico vaticano optó deliberadamente por destacar a las víctimas antes que a los responsables políticos del conflicto."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Qué término utilizó el Papa Francisco en su discurso al cuerpo diplomático acreditado ante la Santa Sede el 18 de enero de 2018 para referirse a Venezuela?",
+    opciones: [
+      "Emergencia humanitaria compleja.",
+      "Crisis humanitaria, describiéndola como más dramática y sin precedente.",
+      "Emergencia política compleja.",
+      "Catástrofe humanitaria de proporciones inéditas."
+    ],
+    correcta: 1,
+    feedback: "El Papa Francisco utilizó el término 'crisis humanitaria' en su discurso del 18 de enero de 2018 al cuerpo diplomático, definiéndola como 'más dramática y sin precedente'. Fue la primera vez que se usó en un escenario global de mayor relevancia internacional."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Por qué tiene implicaciones diplomáticas que el Vaticano usara 'crisis humanitaria' y NO 'emergencia humanitaria' para Venezuela?",
+    opciones: [
+      "Porque la emergencia humanitaria es un término exclusivo para conflictos africanos según el derecho internacional.",
+      "Porque usar 'emergencia' hubiera implicado reconocer el colapso total de la autoridad estatal, comprometiendo la neutralidad vaticana como posible mediador.",
+      "Porque la Santa Sede no reconoce el concepto de emergencia humanitaria en su doctrina oficial.",
+      "Porque el Papa Francisco instruyó personalmente evitar ese término para no ofender al gobierno venezolano."
+    ],
+    correcta: 1,
+    feedback: "Usar 'emergencia' habría implicado reconocer el quiebre total de la autoridad, lo que comprometería la neutralidad positiva que el Vaticano necesita para actuar como testigo de buena fe o mediador en procesos de negociación política."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Qué grupo poblacional priorizó L'Osservatore Romano como las principales víctimas del conflicto venezolano, en las tres categorías de análisis humanitario?",
+    opciones: [
+      "Las mujeres venezolanas víctimas de violencia de género.",
+      "Los adultos mayores en situación de abandono institucional.",
+      "Los menores de edad, presentados como víctimas que no participan en las decisiones políticas.",
+      "Los profesionales de la salud obligados a migrar por la crisis médica."
+    ],
+    correcta: 2,
+    feedback: "En las tres categorías —movilidad, alimentación y salud— L'Osservatore Romano privilegió sistemáticamente a los menores de edad como representación de las víctimas inocentes del conflicto político, un grupo que no interviene ni decide en la vida pública."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Cómo describe Couldry (2021) el rol de los medios de comunicación en el contexto del análisis de Portillo Ríos?",
+    opciones: [
+      "Como herramientas neutrales que transmiten objetivamente los hechos a la sociedad.",
+      "Como herramientas que sirven para relatarnos la historia de nuestro propio mundo, construyendo activamente la realidad.",
+      "Como instrumentos exclusivamente de entretenimiento sin impacto político real.",
+      "Como sistemas de vigilancia social controlados por los gobiernos nacionales."
+    ],
+    correcta: 1,
+    feedback: "Couldry señala que los medios de comunicación son herramientas que sirven para relatarnos la historia de nuestro propio mundo, conllevando la construcción activa de la realidad social, no su simple descripción neutral."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "¿Para qué países usó L'Osservatore Romano el término 'emergencia humanitaria' durante 2018, en contraste con Venezuela?",
+    opciones: [
+      "Para Estados Unidos, Reino Unido y Francia, potencias con conflictos internos.",
+      "Para Indonesia, República del Congo, Myanmar, Líbano y Argelia, entre otros.",
+      "Exclusivamente para países africanos con conflictos armados activos.",
+      "Para ningún otro país; Venezuela fue el único caso cubierto ese año."
+    ],
+    correcta: 1,
+    feedback: "El término 'emergencia humanitaria' fue usado para Indonesia, República del Congo, Colombia, Myanmar, Líbano y Argelia, entre otros. Venezuela recibió siempre el término 'crisis humanitaria', evidenciando una distinción editorial deliberada."
+  },
+  {
+    lectura: 2,
+    tema: "L'Osservatore Romano sobre Venezuela",
+    texto: "Según Portillo Ríos, ¿cuál es el diseño metodológico del estudio sobre L'Osservatore Romano?",
+    opciones: [
+      "Experimental, con grupo de control y grupo experimental comparados estadísticamente.",
+      "Etnográfico, basado en entrevistas con periodistas del Vaticano.",
+      "Analítico-documental transeccional y cuantitativo, con muestreo no probabilístico intencional de tipo intensivo.",
+      "Cualitativo, basado en análisis del discurso de los editoriales principales."
+    ],
+    correcta: 2,
+    feedback: "La investigación es de tipo analítica, con diseño documental transeccional, abordando cronológicamente las ediciones publicadas en 2018 como unidades de estudio. El muestreo es no probabilístico intencional de tipo intensivo."
+  }
+];
+
+// ══════════════════════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════════════════════
+let orden = [];
+let qIdx = 0;
+let puntaje = 0;
+let respuestas = []; // {pregunta, elegida, correcta, ok}
+
+// ══════════════════════════════════════════════════════════
+// UTILIDADES
+// ══════════════════════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function updateProg(idx, total) {
+  document.getElementById('progFill').style.width = ((idx / total) * 100) + '%';
+}
+
+// ══════════════════════════════════════════════════════════
+// INICIO
+// ══════════════════════════════════════════════════════════
+function startQuiz() {
+  // separar por lectura y mezclar cada grupo
+  const l1 = shuffle(preguntas.filter(p => p.lectura === 1));
+  const l2 = shuffle(preguntas.filter(p => p.lectura === 2));
+  orden = [...l1, ...l2];
+  qIdx = 0; puntaje = 0; respuestas = [];
+  show('screenQuiz');
+  renderQuestion();
+}
+
+// ══════════════════════════════════════════════════════════
+// RENDER PREGUNTA
+// ══════════════════════════════════════════════════════════
+function renderQuestion() {
+  const q = orden[qIdx];
+  const total = orden.length;
+  updateProg(qIdx, total);
+
+  document.getElementById('qCounter').textContent = `Pregunta ${qIdx + 1} de ${total}`;
+  document.getElementById('qSeccion').textContent = `Lectura ${q.lectura}`;
+  document.getElementById('qScoreLive').innerHTML = `✔ ${puntaje} &nbsp;✘ ${qIdx - puntaje}`;
+  document.getElementById('qCard').setAttribute('data-num', qIdx + 1);
+  document.getElementById('qLabel').textContent = q.tema;
+  document.getElementById('qText').textContent = q.texto;
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  const letras = ['A', 'B', 'C', 'D'];
+  q.opciones.forEach((op, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.innerHTML = `<span class="opt-letra">${letras[i]}</span><span class="opt-text">${op}</span>`;
+    div.onclick = () => selectAnswer(i, q);
+    wrap.appendChild(div);
+  });
+
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('feedbackBox').className = 'feedback-box';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnNext').className = (qIdx === total - 1) ? 'btn-next last-btn' : 'btn-next';
+  document.getElementById('btnNext').textContent = (qIdx === total - 1) ? 'Ver resultados →' : 'Siguiente pregunta →';
+}
+
+// ══════════════════════════════════════════════════════════
+// SELECCIONAR RESPUESTA
+// ══════════════════════════════════════════════════════════
+function selectAnswer(idx, q) {
+  // Bloquear
+  document.querySelectorAll('.opt').forEach(o => { o.classList.add('disabled'); o.onclick = null; });
+
+  const opts = document.querySelectorAll('.opt');
+  const esCorrecta = idx === q.correcta;
+
+  if (esCorrecta) {
+    opts[idx].classList.add('correct');
+    puntaje++;
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.correcta].classList.add('correct');
+  }
+
+  // Feedback
+  const fb = document.getElementById('feedbackBox');
+  fb.style.display = 'block';
+  fb.className = esCorrecta ? 'feedback-box' : 'feedback-box wrong-fb';
+  document.getElementById('feedbackText').innerHTML =
+    (esCorrecta ? '<strong>✔ ¡Correcto!</strong> ' : '<strong>✘ Incorrecto.</strong> ') + q.feedback;
+
+  // Guardar
+  respuestas.push({
+    pregunta: q,
+    elegida: idx,
+    correcta: q.correcta,
+    ok: esCorrecta
+  });
+
+  document.getElementById('qScoreLive').innerHTML = `✔ ${puntaje} &nbsp;✘ ${respuestas.length - puntaje}`;
+  document.getElementById('btnNext').style.display = 'block';
+}
+
+// ══════════════════════════════════════════════════════════
+// SIGUIENTE
+// ══════════════════════════════════════════════════════════
+function nextQuestion() {
+  qIdx++;
+  if (qIdx >= orden.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// RESULTADO
+// ══════════════════════════════════════════════════════════
+function showResult() {
+  const total = orden.length;
+  const pct = Math.round((puntaje / total) * 100);
+
+  // Score por lectura
+  const l1Res = respuestas.filter(r => r.pregunta.lectura === 1);
+  const l2Res = respuestas.filter(r => r.pregunta.lectura === 2);
+  const l1Ok = l1Res.filter(r => r.ok).length;
+  const l2Ok = l2Res.filter(r => r.ok).length;
+
+  document.getElementById('rScore').textContent = puntaje;
+  document.getElementById('rOf').textContent = `de ${total} preguntas correctas (${pct}%)`;
+  document.getElementById('bkOk').textContent = puntaje;
+  document.getElementById('bkWrong').textContent = total - puntaje;
+  document.getElementById('bkL1').textContent = `${l1Ok}/${l1Res.length}`;
+  document.getElementById('bkL2').textContent = `${l2Ok}/${l2Res.length}`;
+
+  setTimeout(() => {
+    document.getElementById('rBar').style.width = pct + '%';
+  }, 300);
+
+  let titulo, msg;
+  if (pct >= 90) {
+    titulo = '🏆 Excelente dominio';
+    msg = 'Demuestras una comprensión sobresaliente de ambas lecturas. Tu manejo de los conceptos de humanitarismo regional, diplomacia vaticana y análisis de contenido es muy sólido.';
+  } else if (pct >= 75) {
+    titulo = '✅ Buen desempeño';
+    msg = 'Tienes una comprensión sólida del material. Algunos conceptos específicos —como la distinción entre crisis y emergencia humanitaria o la distribución temática de la cobertura vaticana— podrían reforzarse.';
+  } else if (pct >= 55) {
+    titulo = '📚 En proceso';
+    msg = 'Tienes una base correcta pero hay aspectos clave que requieren revisión. Te recomendamos repasar especialmente la sección sobre los mecanismos de protección regional y la metodología del estudio de Portillo Ríos.';
+  } else {
+    titulo = '🔄 Requiere repaso';
+    msg = 'Es recomendable releer ambas lecturas con atención. Presta especial atención a las tres razones de la ausencia latinoamericana en el canon humanitario, la distinción conceptual entre crisis y emergencia, y los resultados del análisis del L\'Osservatore Romano.';
+  }
+
+  document.getElementById('rTitulo').textContent = titulo;
+  document.getElementById('rMsg').textContent = msg;
+  updateProg(total, total);
+  show('screenResult');
+}
+
+// ══════════════════════════════════════════════════════════
+// REVISIÓN
+// ══════════════════════════════════════════════════════════
+function showReview() {
+  const letras = ['A', 'B', 'C', 'D'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+
+  respuestas.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (r.ok ? 'ri-correct' : 'ri-wrong');
+
+    const tuResp = r.pregunta.opciones[r.elegida];
+    const correctaResp = r.pregunta.opciones[r.correcta];
+
+    div.innerHTML = `
+      <div class="ri-header">
+        <span class="ri-badge ${r.ok ? 'ok' : 'nok'}">${r.ok ? '✔ Correcto' : '✘ Incorrecto'}</span>
+        <span class="ri-q">Pregunta ${i + 1} · Lectura ${r.pregunta.lectura}</span>
+      </div>
+      <p class="ri-text">${r.pregunta.texto}</p>
+      <div class="ri-answers">
+        ${!r.ok ? `<p class="ri-tu">Tu respuesta: <span>${letras[r.elegida]}. ${tuResp}</span></p>` : ''}
+        <p class="ri-correcta">Respuesta correcta: <span>${letras[r.correcta]}. ${correctaResp}</span></p>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  show('screenReview');
+}
+
+function showResult() {
+  const total = orden.length;
+  const pct = Math.round((puntaje / total) * 100);
+  const l1Res = respuestas.filter(r => r.pregunta.lectura === 1);
+  const l2Res = respuestas.filter(r => r.pregunta.lectura === 2);
+  const l1Ok = l1Res.filter(r => r.ok).length;
+  const l2Ok = l2Res.filter(r => r.ok).length;
+
+  document.getElementById('rScore').textContent = puntaje;
+  document.getElementById('rOf').textContent = `de ${total} preguntas correctas (${pct}%)`;
+  document.getElementById('bkOk').textContent = puntaje;
+  document.getElementById('bkWrong').textContent = total - puntaje;
+  document.getElementById('bkL1').textContent = `${l1Ok}/${l1Res.length}`;
+  document.getElementById('bkL2').textContent = `${l2Ok}/${l2Res.length}`;
+
+  setTimeout(() => { document.getElementById('rBar').style.width = pct + '%'; }, 300);
+
+  let titulo, msg;
+  if (pct >= 90) {
+    titulo = '🏆 Excelente dominio';
+    msg = 'Demuestras una comprensión sobresaliente de ambas lecturas. Tu manejo de los conceptos de humanitarismo regional, diplomacia vaticana y análisis de contenido es muy sólido.';
+  } else if (pct >= 75) {
+    titulo = '✅ Buen desempeño';
+    msg = 'Tienes una comprensión sólida del material. Algunos conceptos específicos —como la distinción entre crisis y emergencia humanitaria o la distribución temática de la cobertura vaticana— podrían reforzarse.';
+  } else if (pct >= 55) {
+    titulo = '📚 En proceso';
+    msg = 'Tienes una base correcta pero hay aspectos clave que requieren revisión. Te recomendamos repasar especialmente la sección sobre los mecanismos de protección regional y la metodología del estudio de Portillo Ríos.';
+  } else {
+    titulo = '🔄 Requiere repaso';
+    msg = 'Es recomendable releer ambas lecturas con atención. Presta especial atención a las tres razones de la ausencia latinoamericana en el canon humanitario, la distinción conceptual entre crisis y emergencia, y los resultados del análisis del L\'Osservatore Romano.';
+  }
+
+  document.getElementById('rTitulo').textContent = titulo;
+  document.getElementById('rMsg').textContent = msg;
+  updateProg(total, total);
+  show('screenResult');
+}
+
+function retryQuiz() { startQuiz(); }
+</script>
+</body>
+</html>

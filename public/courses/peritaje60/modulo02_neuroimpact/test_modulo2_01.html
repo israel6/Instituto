@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 1 · Módulo 2 · Neuroimpact System y Peritaje Inteligente</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ve:#1e2d10;--vm:#3a4e20;--cr:#f5f0e4;--cd:#ede8d8;--do:#c9a84c;--ne:#0a0a0a;--tx:#1a1a1a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cd);font-family:'Lora',serif;min-height:100vh;}
+.header{background:var(--ve);border-bottom:4px solid var(--do);padding:18px 36px;display:flex;align-items:center;gap:16px;}
+.header-icon{width:46px;height:46px;background:var(--do);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.3rem);font-weight:700;color:var(--do);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+.header-text p{color:rgba(245,240,228,.8);font-size:.67rem;letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Oswald',sans-serif;}
+.header-badge{margin-left:auto;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.5);color:var(--do);font-family:'Oswald',sans-serif;font-size:.64rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;}
+.screen{display:none;}
+.screen.active{display:block;animation:fIn .3s ease;}
+@keyframes fIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.inicio{max-width:700px;margin:0 auto;padding:48px 24px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.75rem;font-weight:700;color:var(--ve);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:var(--tx);opacity:.65;font-size:.86rem;line-height:1.8;margin-bottom:22px;}
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px;}
+.ibox{background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.65rem;font-weight:700;color:var(--ve);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.btn-start{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px 46px;cursor:pointer;transition:all .2s;border-right:4px solid var(--do);}
+.btn-start:hover{background:var(--vm);transform:translateY(-2px);}
+.quiz-wrap{max-width:880px;margin:0 auto;padding:28px 22px;}
+.prog-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:10px 0;border-bottom:1px solid rgba(30,45,16,.1);}
+.prog-bar{flex:1;height:4px;background:rgba(30,45,16,.1);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--vm),var(--do));border-radius:2px;transition:width .5s ease;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.74rem;font-weight:600;color:var(--ve);white-space:nowrap;}
+.nav-dots{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.ndot{width:32px;height:32px;border-radius:50%;background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;color:rgba(30,45,16,.35);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--ve);color:var(--ve);background:rgba(30,45,16,.12);}
+.ndot.ok{background:rgba(30,45,16,.35);border-color:var(--ve);color:#fff;}
+.ndot.mal{background:rgba(180,40,40,.25);border-color:#c0392b;color:#fff;}
+.qcard{background:var(--cr);border-left:5px solid var(--do);padding:26px 30px;margin-bottom:16px;animation:fIn .3s ease;}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.61rem;letter-spacing:3px;text-transform:uppercase;color:var(--do);}
+.qtxt{font-family:'Lora',serif;font-size:.96rem;line-height:1.82;color:var(--ve);font-weight:600;}
+.ops-grid{display:grid;gap:9px;margin-top:18px;}
+.op{background:rgba(30,45,16,.05);border:1px solid rgba(30,45,16,.15);padding:12px 16px 12px 50px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.86rem;line-height:1.6;color:var(--tx);}
+.op::before{content:attr(data-l);position:absolute;left:13px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:1px;color:var(--do);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);width:23px;height:23px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4);transform:translateX(3px);}
+.op.correcto{background:rgba(30,45,16,.18);border-color:var(--ve);color:var(--ve);}
+.op.incorrecto{background:rgba(180,40,40,.12);border-color:#c0392b;color:#c0392b;}
+.op.disabled{cursor:default;}
+.fb-box{padding:13px 17px;margin-top:12px;border-left:4px solid;display:flex;gap:11px;align-items:flex-start;animation:fIn .25s ease;}
+.fb-box.ok{background:rgba(30,45,16,.1);border-color:var(--ve);}
+.fb-box.mal{background:rgba(180,40,40,.08);border-color:#c0392b;}
+.fb-ico{font-size:1.15rem;flex-shrink:0;}
+.fb-txt{font-size:.83rem;line-height:1.72;color:var(--tx);}
+.btn-next{display:none;background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:11px 34px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--do);}
+.btn-next:hover{background:var(--vm);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+.result-wrap{max-width:740px;margin:0 auto;padding:36px 24px;}
+.score-box{background:var(--cr);border:2px solid var(--do);padding:36px 28px;text-align:center;margin-bottom:26px;}
+.score-num{font-family:'Oswald',sans-serif;font-size:4.5rem;font-weight:700;color:var(--ve);line-height:1;display:block;}
+.score-denom{font-family:'Oswald',sans-serif;font-size:1.35rem;color:rgba(30,45,16,.4);}
+.score-pct{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:600;color:rgba(30,45,16,.5);margin-top:8px;letter-spacing:2px;}
+.score-titulo{font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.4);margin-bottom:10px;}
+.score-estado{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:3px;margin-top:14px;padding:7px 18px;display:inline-block;}
+.aprobado{background:rgba(30,45,16,.12);border:1px solid var(--ve);color:var(--ve);}
+.reprobado{background:rgba(180,40,40,.1);border:1px solid #c0392b;color:#c0392b;}
+.score-bar-wrap{height:5px;background:rgba(30,45,16,.1);margin-top:14px;border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;}
+.stat{background:var(--cr);border:1px solid rgba(30,45,16,.15);padding:16px 10px;text-align:center;}
+.sn{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--ve);display:block;}
+.sl{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.rev-titulo{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.38);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid rgba(201,168,76,.2);}
+.rev-item{background:var(--cr);border:1px solid rgba(30,45,16,.12);padding:16px 18px;margin-bottom:12px;}
+.ok-r{border-left:4px solid var(--ve);}
+.mal-r{border-left:4px solid #c0392b;}
+.rev-q{font-size:.86rem;line-height:1.7;margin-bottom:8px;color:var(--tx);}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;padding:2px 9px;letter-spacing:1px;}
+.ok-t{background:rgba(30,45,16,.1);color:var(--ve);border:1px solid var(--ve);}
+.mal-t{background:rgba(180,40,40,.1);color:#c0392b;border:1px solid #c0392b;}
+.rev-r{font-size:.78rem;color:rgba(30,45,16,.5);margin-top:7px;}
+.rev-c{font-size:.78rem;color:var(--ve);margin-top:4px;font-weight:600;}
+.rev-fb{font-size:.8rem;line-height:1.7;color:var(--ts,#3a3a3a);margin-top:7px;padding-top:7px;border-top:1px solid rgba(30,45,16,.09);}
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.btn-reintentar{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.83rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;cursor:pointer;border-right:4px solid var(--do);transition:all .2s;}
+.btn-reintentar:hover{background:var(--vm);}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">📋</div>
+  <div class="header-text">
+    <h1>Evaluación 1 · Neuroimpact System y Peritaje Inteligente</h1>
+    <p>Evaluación 1 · Neurociencia · Comunicación · TEPT · Tecnología</p>
+  </div>
+  <div class="header-badge">Módulo 2</div>
+</div>
+<div id="s-inicio" class="screen active">
+  <div class="inicio">
+    <h2>Test de Evaluación 1</h2>
+    <p class="sub">Neuroimpact System y Peritaje Inteligente</p>
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">4</span><span class="il">Opciones</span></div>
+      <div class="ibox"><span class="in">70%</span><span class="il">Aprobación</span></div>
+      <div class="ibox"><span class="in">∞</span><span class="il">Intentos</span></div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">INICIAR EVALUACIÓN</button>
+  </div>
+</div>
+<div id="s-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-num" id="prog-num">1 / 10</span>
+      <div class="prog-bar"><div class="prog-fill" id="quiz-prog"></div></div>
+    </div>
+    <div class="nav-dots" id="dots"></div>
+    <div id="qzone"></div>
+  </div>
+</div>
+<div id="s-result" class="screen">
+  <div class="result-wrap">
+    <div class="score-box">
+      <div class="score-titulo">Resultado Final</div>
+      <span class="score-num" id="r-num">0</span>
+      <span class="score-denom">/ 10</span>
+      <div class="score-pct" id="r-pct">0%</div>
+      <div id="r-estado" class="score-estado">—</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="r-bar"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="sn" id="r-ok">0</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn" id="r-mal">0</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn" id="r-pct2">0%</span><span class="sl">Porcentaje</span></div>
+    </div>
+    <div class="rev-titulo">Revisión detallada</div>
+    <div id="revision"></div>
+    <div class="btns-res"><button class="btn-reintentar" onclick="reiniciar()">REINTENTAR</button></div>
+  </div>
+</div>
+<script>
+const preguntas=[{"txt":"¿Qué porcentaje del impacto comunicativo proviene del lenguaje corporal según los estudios citados?","ops":["7%","38%","55%","75%"],"cor":2,"fb":"Según estudios de psicología social, el 55% del impacto comunicativo proviene del lenguaje corporal, el 38% del tono de voz y solo el 7% del contenido verbal. Para el perito en el estrado, esto significa que cómo se presenta es tan importante como qué presenta."},
+{"txt":"¿Cuál es el 'estándar de oro' para el diagnóstico clínico de TEPT?","ops":["PCL-5 (autoadministrado)","CAPS-5 (entrevista estructurada)","Inventario de Depresión de Beck","Escala de Alexitimia de Toronto"],"cor":1,"fb":"La CAPS-5 (Clinician-Administered PTSD Scale for DSM-5) es considerada el 'estándar de oro' para el diagnóstico clínico del TEPT. Es una entrevista estructurada que requiere entrenamiento especializado y es la herramienta más validada científicamente."},
+{"txt":"¿Por qué el testimonio de una víctima de trauma puede cambiar entre declaraciones sin que eso indique mentira?","ops":["Porque las víctimas reciben instrucciones de sus abogados para cambiar los detalles","Porque la memoria traumática se almacena de forma fragmentada y el cortisol interfiere en la consolidación, produciendo inconsistencias normales","Porque las víctimas frecuentemente exageran el daño","Porque el tiempo simplemente borra los detalles con la misma intensidad en todos los recuerdos"],"cor":1,"fb":"La neurobiología del trauma explica por qué los testimonios pueden ser inconsistentes sin ser falsos: la memoria traumática se almacena fragmentadamente, el cortisol liberado interfiere en la consolidación, y la víctima puede recordar detalles centrales (el rostro del agresor) pero no periféricos (su ropa). Esto es neurobiología, no deshonestidad."},
+{"txt":"¿Qué demostró el estudio del MIT Media Lab (2019) sobre los sistemas de reconocimiento facial?","ops":["Que son perfectamente precisos en todas las circunstancias","Que muestran tasas de error hasta 34% más altas en personas afrodescendientes","Que solo funcionan con buena iluminación","Que son incompatibles con los sistemas judiciales latinoamericanos"],"cor":1,"fb":"El MIT Media Lab (Gender Shades Project, 2019) demostró que los sistemas de reconocimiento facial muestran tasas de error hasta 34% más altas en personas afrodescendientes en comparación con personas blancas. Este sesgo algorítmico puede resultar en identificaciones erróneas con consecuencias graves en procesos judiciales."},
+{"txt":"¿Cuántas veces citó la Corte IDH a los peritos en la sentencia del Caso Campo Algodonero (México)?","ops":["12 veces","25 veces","47 veces","70 veces"],"cor":2,"fb":"En la sentencia González y otras c. México (Campo Algodonero, 2009), la Corte IDH citó a los peritos 47 veces. Los dictámenes sobre el patrón sistemático de feminicidio y la negligencia investigativa fueron la base central de la condena al Estado mexicano."},
+{"txt":"¿Cuál es la 'regla de los tres' en el Neuroimpact System?","ops":["El perito debe presentar exactamente tres dictámenes por caso","El cerebro procesa mejor la información en grupos de tres: tres hallazgos principales, tres conclusiones, tres recomendaciones","El dictamen debe tener al menos tres páginas","Se debe entrevistar a la víctima al menos tres veces"],"cor":1,"fb":"La 'regla de los tres' del Neuroimpact System se basa en la evidencia de que el cerebro humano procesa y recuerda mejor la información organizada en grupos de tres. Para el dictamen pericial: tres hallazgos principales, tres conclusiones y tres recomendaciones maximizan la retención y el impacto."},
+{"txt":"¿Qué es el trauma complejo (C-TEPT) reconocido en la CIE-11 desde 2019?","ops":["Un TEPT causado por un único evento traumático de extrema severidad","El resultado de la exposición prolongada y repetida a eventos traumáticos interpersonales, con síntomas adicionales al TEPT simple","El trauma sufrido por los peritos que trabajan con víctimas de crímenes de guerra","Una forma de TEPT que solo afecta a combatientes en zonas de conflicto armado"],"cor":1,"fb":"El trauma complejo (C-TEPT, clasificación CIE-11 código 6B41, desde 2019) resulta de la exposición prolongada y repetida a eventos traumáticos interpersonales (tortura crónica, abuso sexual infantil sistemático, violencia doméstica). Además del TEPT, incluye desregulación emocional severa, alteraciones de la identidad y dificultades relacionales profundas."},
+{"txt":"¿Qué garantiza el hash criptográfico en la cadena de custodia de evidencia digital?","ops":["La identidad del perito que recolectó la evidencia","Que cualquier modificación posterior a la evidencia digital sea detectable","La autenticidad de la evidencia antes de ser recolectada","La velocidad de procesamiento de los análisis forenses"],"cor":1,"fb":"El hash criptográfico (MD5 o SHA-256) garantiza la integridad de la evidencia digital: cualquier modificación, por mínima que sea, produce un hash diferente que delata la alteración. Es el fundamento de la cadena de custodia digital y permite verificar que la evidencia no ha sido manipulada."},
+{"txt":"¿Qué demostró el GIEI sobre el Caso Ayotzinapa respecto a la 'verdad histórica' del gobierno mexicano?","ops":["Que la 'verdad histórica' era correcta y los estudiantes fueron quemados en el basurero de Cocula","Que era físicamente imposible quemar 43 cuerpos en el basurero de Cocula en esas condiciones y tiempo","Que los estudiantes habían cruzado la frontera y estaban en EE.UU.","Que el Ejército mexicano no tuvo ninguna participación en la desaparición"],"cor":1,"fb":"El GIEI (Grupo Interdisciplinario de Expertos Independientes), formado por la CIDH, y el Instituto Austríaco de Arqueología demostraron mediante peritaje científico que era físicamente imposible quemar 43 cuerpos en el basurero de Cocula en las condiciones y el tiempo establecidos por la 'verdad histórica' del gobierno Peña Nieto."},
+{"txt":"¿Cuántas veces más se retiene información presentada con narrativa versus solo datos, según el estudio de Stanford?","ops":["2 veces más","5 veces más","10 veces más","22 veces más"],"cor":3,"fb":"Según el estudio de la Universidad de Stanford sobre la psicología de la narrativa, la información presentada en forma de historia se recuerda hasta 22 veces más que la misma información presentada solo como datos o estadísticas. Este es el principio fundamental que sustenta el uso de narrativa en el Neuroimpact System."}];
+const letras=['A','B','C','D'];
+let idx=0,respuestas=[];
+function mostrar(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');}
+function iniciar(){idx=0;respuestas=[];mostrar('quiz');renderDots();renderQ();}
+function reiniciar(){iniciar();}
+function renderDots(){
+  const d=document.getElementById('dots');d.innerHTML='';
+  preguntas.forEach((_,i)=>{const s=document.createElement('div');s.className='ndot'+(i===idx?' act':'');s.textContent=i+1;d.appendChild(s);});
+}
+function renderQ(){
+  const q=preguntas[idx];
+  const pct=Math.round((idx+1)/preguntas.length*100);
+  document.getElementById('prog-num').textContent=(idx+1)+' / '+preguntas.length;
+  document.getElementById('quiz-prog').style.width=pct+'%';
+  let ops='';
+  q.ops.forEach((o,i)=>{ops+=`<div class="op" data-l="${letras[i]}" onclick="responder(${i})">${o}</div>`;});
+  document.getElementById('qzone').innerHTML=`<div class="qcard"><div class="qhead"><span class="qnum">PREGUNTA ${idx+1} / ${preguntas.length}</span></div><div class="qtxt">${q.txt}</div><div class="ops-grid">${ops}</div><div id="fb"></div></div><button class="btn-next" id="btn-sig" onclick="siguiente()">SIGUIENTE →</button>`;
+  renderDots();
+}
+function responder(i){
+  const q=preguntas[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const ok=(i===q.cor);
+  respuestas.push({idx:idx,resp:i,ok:ok});
+  ops[i].classList.add(ok?'correcto':'incorrecto');
+  if(!ok)ops[q.cor].classList.add('correcto');
+  const d=document.querySelectorAll('.ndot')[idx];
+  d.classList.remove('act');d.classList.add(ok?'ok':'mal');
+  document.getElementById('fb').innerHTML=`<div class="fb-box ${ok?'ok':'mal'}"><span class="fb-ico">${ok?'✅':'❌'}</span><p class="fb-txt">${q.fb}</p></div>`;
+  document.getElementById('btn-sig').classList.add('visible');
+}
+function siguiente(){idx++;if(idx<preguntas.length){renderQ();}else{mostrarResultado();}}
+function mostrarResultado(){
+  const ok=respuestas.filter(r=>r.ok).length;
+  const pct=Math.round(ok/preguntas.length*100);
+  document.getElementById('r-num').textContent=ok;
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-pct2').textContent=pct+'%';
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-mal').textContent=preguntas.length-ok;
+  const aprobado=pct>=70;
+  const est=document.getElementById('r-estado');
+  est.textContent=aprobado?'✅ APROBADO':'❌ REFUERZO NECESARIO';
+  est.className='score-estado '+(aprobado?'aprobado':'reprobado');
+  const bar=document.getElementById('r-bar');
+  bar.style.background=aprobado?'var(--ve)':'#c0392b';
+  setTimeout(()=>bar.style.width=pct+'%',100);
+  let rev='';
+  respuestas.forEach(r=>{
+    const q=preguntas[r.idx];
+    rev+=`<div class="rev-item ${r.ok?'ok-r':'mal-r'}"><div class="rev-q">${q.txt}</div><span class="rev-tag ${r.ok?'ok-t':'mal-t'}">${r.ok?'CORRECTA':'INCORRECTA'}</span>${!r.ok?`<div class="rev-r">Tu respuesta: ${q.ops[r.resp]}</div><div class="rev-c">Respuesta correcta: ${q.ops[q.cor]}</div>`:''}{<div class="rev-fb">${q.fb}</div>}</div>`;
+  });
+  document.getElementById('revision').innerHTML=rev;
+  mostrar('result');
+}
+</script>
+</body>
+</html>

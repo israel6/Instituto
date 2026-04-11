@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 1 · T1 · Origen e Historia de los Jueces de Paz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --verde-oscuro: #0d3b2e;
+  --verde-medio: #1a5c40;
+  --verde-claro: #2d8a5e;
+  --oro: #c8a84b;
+  --oro-claro: #e8c96a;
+  --crema: #f4efe6;
+  --crema-oscura: #e8dfc8;
+  --negro: #0a0a0a;
+  --gris: #3a3a3a;
+  --blanco: #ffffff;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--negro);
+  color: var(--crema);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+.site-header {
+  background: linear-gradient(135deg, #061c13 0%, #0d3b2e 50%, #0a2819 100%);
+  border-bottom: 3px solid var(--oro);
+  position: relative;
+  overflow: hidden;
+}
+.header-band {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--oro) 0px, var(--oro) 20px, transparent 20px, transparent 40px);
+  opacity: 0.4;
+}
+.header-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 48px;
+}
+.mod-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--oro);
+  color: var(--negro);
+  padding: 10px 16px;
+  min-width: 68px;
+}
+.mod-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.sub-num {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.curso-label {
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.7);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(244,239,230,0.7);
+  font-weight: 300;
+}
+.header-deco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.deco-line { width: 2px; height: 28px; background: var(--oro); opacity: 0.4; }
+.deco-icon {
+  font-size: 1.4rem;
+  color: var(--oro);
+  opacity: 0.6;
+}
+@media (max-width: 700px) {
+  .header-content { grid-template-columns: auto 1fr; }
+  .header-deco { display: none; }
+}
+
+
+.tri-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 600px;
+}
+@media (max-width: 900px) { .tri-wrapper { grid-template-columns: 1fr; } }
+
+/* Panel types */
+.panel { padding: 44px 36px; position: relative; overflow: hidden; }
+.panel-a {
+  background: var(--verde-oscuro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-b {
+  background: var(--crema);
+  color: var(--negro);
+  border-right: 1px solid rgba(200,168,75,0.2);
+}
+.panel-c {
+  background: #0a0a0a;
+}
+.panel-b .panel-accent { color: var(--verde-oscuro); }
+.panel-b .section-title { color: var(--verde-oscuro); }
+.panel-b p, .panel-b li { color: #1a1a1a; }
+.panel-b .info-box { background: rgba(13,59,46,0.07); border-left-color: var(--verde-oscuro); }
+.panel-b .tag { background: var(--verde-oscuro); }
+.panel-b .source-ref { color: rgba(10,10,10,0.45); border-top-color: rgba(10,10,10,0.1); }
+.panel-b .cite-block { background: rgba(13,59,46,0.06); border-left-color: var(--verde-medio); }
+.panel-b .cite-block .cite-text { color: var(--gris); }
+.panel-b .cite-block .cite-author { color: var(--verde-medio); }
+
+/* Panel header */
+.panel-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.3;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.section-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.55);
+  margin-bottom: 20px;
+}
+.divider { width: 40px; height: 3px; background: var(--oro); margin-bottom: 20px; opacity: 0.7; }
+
+/* Content elements */
+p { font-size: 0.86rem; line-height: 1.72; margin-bottom: 12px; }
+.panel-b p { color: #222; }
+ul { padding-left: 18px; margin-bottom: 12px; }
+li { font-size: 0.84rem; line-height: 1.65; margin-bottom: 6px; }
+
+.tag {
+  display: inline-block;
+  background: var(--oro);
+  color: var(--negro);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+
+.info-box {
+  border-left: 3px solid var(--oro);
+  background: rgba(200,168,75,0.07);
+  padding: 13px 16px;
+  margin: 16px 0;
+  font-size: 0.83rem;
+  line-height: 1.68;
+}
+.info-box strong { color: var(--oro-claro); font-size: 0.78rem; letter-spacing: 0.5px; }
+.panel-b .info-box strong { color: var(--verde-oscuro); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.stat-item {
+  background: rgba(200,168,75,0.08);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 11px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--oro);
+  line-height: 1;
+  display: block;
+}
+.stat-lbl {
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.5);
+  display: block;
+  margin-top: 3px;
+}
+.panel-b .stat-num { color: var(--verde-oscuro); }
+.panel-b .stat-lbl { color: rgba(10,10,10,0.4); }
+
+.item-list { list-style: none; padding: 0; }
+.item-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200,168,75,0.1);
+}
+.panel-b .item-list li { border-bottom-color: rgba(10,10,10,0.07); }
+.item-list li:last-child { border-bottom: none; }
+.item-icon { font-size: 1rem; flex-shrink: 0; }
+.item-text { font-size: 0.82rem; line-height: 1.6; }
+
+.cite-block {
+  background: rgba(200,168,75,0.06);
+  border-left: 3px solid var(--oro);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.cite-text {
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(244,239,230,0.88);
+  margin-bottom: 6px;
+}
+.cite-author {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--oro);
+  opacity: 0.75;
+}
+
+.norm-box {
+  background: rgba(13,59,46,0.4);
+  border: 1px solid rgba(200,168,75,0.2);
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.norm-title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 6px;
+}
+
+/* Source ref */
+.source-ref {
+  font-size: 0.65rem;
+  color: rgba(244,239,230,0.35);
+  border-top: 1px solid rgba(200,168,75,0.1);
+  padding-top: 8px;
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+/* Bibliography */
+.biblio-section {
+  background: #0a1a12;
+  border-top: 2px solid rgba(200,168,75,0.25);
+  padding: 32px 48px;
+}
+.biblio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--oro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.biblio-title::after { content: ''; flex:1; height:1px; background: rgba(200,168,75,0.25); }
+.biblio-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.biblio-list li {
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: rgba(244,239,230,0.6);
+  padding-left: 16px;
+  position: relative;
+}
+.biblio-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1px;
+  background: var(--oro);
+  opacity: 0.5;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--negro);
+  border-top: 1px solid rgba(200,168,75,0.15);
+  padding: 12px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-text {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.25);
+}
+.footer-dot {
+  display: inline-block;
+  width: 4px; height: 4px;
+  background: var(--oro);
+  border-radius: 50%;
+  margin: 0 8px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-band"></div>
+  <div class="header-content">
+    <div class="mod-badge">
+      <span class="mod-num">M1</span>
+      <span class="sub-num">T1</span>
+    </div>
+    <div class="header-text">
+      <p class="curso-label">Certificación Internacional · Jueces de Paz · EDUCA / RUNIPAZ</p>
+      <h1 class="header-title">Origen e Historia de los Jueces de Paz</h1>
+      <p class="header-sub">Del artículo 247 de la Constitución de 1991 a la realidad comunitaria latinoamericana</p>
+    </div>
+    <div class="header-deco">
+      <div class="deco-line"></div>
+      <span class="deco-icon">⚖</span>
+      <div class="deco-line"></div>
+    </div>
+  </div>
+</header>
+<main class="tri-wrapper">
+  <div class="panel panel-a">
+<div class="tag">Contexto histórico</div>
+<h2 class="section-title">Origen de la Justicia de Paz en Colombia</h2>
+<p class="section-subtitle">Del texto constitucional a la realidad comunitaria</p>
+<div class="divider"></div>
+<p>La figura del <strong>Juez de Paz</strong> en Colombia nace del artículo 247 de la Constitución Política de 1991, que abrió la puerta a una justicia comunitaria, oral y en equidad, elegida por votación popular. Sin embargo, debieron transcurrir ocho años para que el Congreso la reglamentara mediante la Ley 497 de 1999.</p>
+<div class="info-box">
+<strong>Artículo 247 CP 1991:</strong><br>
+"La ley podrá crear jueces de paz encargados de resolver en equidad conflictos individuales y comunitarios. También podrá ordenar que se elijan por votación popular."
+</div>
+<p>Este modelo no surge de la nada: tiene antecedentes en las prácticas de mediación de pueblos indígenas y afrodescendientes que, antes de 1991, ya resolvían sus conflictos mediante mecanismos propios de justicia comunitaria.</p>
+<ul>
+<li><strong>1886–1991:</strong> Constitución anterior sin mecanismos alternativos formales</li>
+<li><strong>1991:</strong> Nueva Constitución: Art. 247 y Art. 116 (participación ciudadana en la justicia)</li>
+<li><strong>1999:</strong> Ley 497 reglamenta la jurisdicción de paz</li>
+<li><strong>2003:</strong> Primeras elecciones de jueces de paz en Colombia</li>
+</ul>
+<div class="source-ref">Fuente: Ardila (2003); Congreso de Colombia (1999); Constitución Política (1991).</div>
+</div>
+  <div class="panel panel-b">
+<div class="tag">Marco comparado</div>
+<h2 class="section-title">La Justicia de Paz en América Latina</h2>
+<p class="section-subtitle">Un fenómeno regional de acceso a la justicia</p>
+<div class="divider"></div>
+<p>La justicia de paz no es exclusiva de Colombia. En distintas formas y denominaciones, existe en varios países latinoamericanos como mecanismo de descongestión judicial y de acceso a la justicia para poblaciones históricamente excluidas.</p>
+<div class="stat-grid">
+<div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">Depts. con JP en Colombia</span></div>
+<div class="stat-item"><span class="stat-num">&lt;20%</span><span class="stat-lbl">Del territorio con cobertura real</span></div>
+</div>
+<ul class="item-list">
+<li><span class="item-icon">🇨🇴</span><span class="item-text"><strong>Colombia:</strong> Ley 497/1999; fallo en equidad; elección popular; competencia hasta 100 SMMLV</span></li>
+<li><span class="item-icon">🇵🇪</span><span class="item-text"><strong>Perú:</strong> Juzgados de Paz no letrados; justicia rural e intercultural; formación jurídica mínima</span></li>
+<li><span class="item-icon">🇻🇪</span><span class="item-text"><strong>Venezuela:</strong> Reforma 2024 Ley Orgánica de Justicia de Paz Comunal; hasta 3 jueces por entidad territorial</span></li>
+<li><span class="item-icon">🇺🇸</span><span class="item-text"><strong>Texas (EE.UU.):</strong> Justice of the Peace; competencia small claims; formación por módulos estatales</span></li>
+</ul>
+<p>La Corporación Excelencia en la Justicia (2021) denominó a los jueces de paz colombianos como <em>"jueces de papel"</em> por la precaria institucionalización, presente en menos del 20% del territorio nacional.</p>
+<div class="source-ref">Fuente: CEJ (2021); Uprimny Yepes (1995); derecho.uprrp.edu (2024).</div>
+</div>
+  <div class="panel panel-c">
+<div class="tag">Reflexión crítica</div>
+<h2 class="section-title">Entre la norma y la práctica</h2>
+<p class="section-subtitle">La brecha institucional de la justicia comunitaria</p>
+<div class="divider"></div>
+<p>El principal problema de los jueces de paz en Colombia es la brecha entre el ideal constitucional y la realidad: solo 12 de los 32 departamentos tienen jueces de paz activos, y más de la mitad de ellos carecen de recursos suficientes para cumplir su función.</p>
+<div class="cite-block">
+<p class="cite-text">"La justicia comunitaria, especialmente en zonas de caos donde hay vacíos de poder dejados por la desmovilización de las FARC-EP, cuenta con la virtud de instaurar una cultura de paz y de derechos humanos."</p>
+<span class="cite-author">Revista Derecho del Estado, Universidad Externado de Colombia (2021)</span>
+</div>
+<ul class="item-list">
+<li><span class="item-icon">⚠️</span><span class="item-text">La falta de remuneración desincentiva la postulación de candidatos calificados</span></li>
+<li><span class="item-icon">⚠️</span><span class="item-text">La ausencia de procesos electorales periódicos deja comunidades sin cobertura</span></li>
+<li><span class="item-icon">💡</span><span class="item-text">La RUNIPAZ busca articular formación continua y red de apoyo entre mediadores</span></li>
+<li><span class="item-icon">💡</span><span class="item-text">La Ley 2220/2022 refuerza el ecosistema de MASC que integra a los jueces de paz</span></li>
+</ul>
+<div class="info-box"><strong>Reflexión:</strong> ¿Puede la formación internacional certificada compensar la precariedad institucional? ¿Qué papel puede jugar RUNIPAZ en este vacío?</div>
+<div class="source-ref">Fuente: CEJ (2021); Ley 2220 de 2022; Revista Derecho del Estado (2021).</div>
+</div>
+</main>
+<section class="biblio-section">
+  <h2 class="biblio-title">Referencias Bibliográficas</h2>
+  <ul class="biblio-list"><li>Colombia. Asamblea Nacional Constituyente. (1991). <em>Constitución Política de Colombia</em>. Artículo 247. Imprenta Nacional.</li>
+<li>Colombia. Congreso de la República. (1999). <em>Ley 497 de 1999: por la cual se crean los jueces de paz y se reglamenta su organización y funcionamiento</em>. Diario Oficial 43.499.</li>
+<li>Colombia. Congreso de la República. (2022). <em>Ley 2220 de 2022: Estatuto de Conciliación</em>. Diario Oficial 52.091.</li>
+<li>Ardila, É. (2003). Jueces de paz: ¿un nuevo modelo de justicia? En Instituto Popular de Capacitación (Ed.), <em>Contrastes sobre lo justo: debates sobre justicia comunitaria</em>. IPC.</li>
+<li>Ardila, É. (2006). Justicia comunitaria y justicia en equidad: los conceptos y su sentido en Colombia. En É. Ardila (Ed.), <em>¿A dónde va la justicia con equidad?</em> Corporación Región.</li>
+<li>Lederach, J. P. (2008). <em>La imaginación moral: el arte y el alma de construir la paz</em>. Norma.</li>
+<li>Lederach, J. P. (2003). <em>The Little Book of Conflict Transformation</em>. Good Books.</li>
+<li>Uprimny Yepes, R. (1995). Jueces de paz y justicia informal: una aproximación conceptual a sus potencialidades y limitaciones. <em>Dejusticia</em>, (3).</li>
+<li>Corporación Excelencia en la Justicia. (2021). <em>Diagnóstico del estado de la justicia de paz en Colombia</em>. CEJ.</li>
+<li>Secretaría Distrital de Seguridad, Convivencia y Justicia de Bogotá. (2023). <em>Jueces de Paz y Reconsideración: guía para ciudadanos</em>. Alcaldía Mayor de Bogotá.</li>
+<li>Ministerio de Justicia y del Derecho. (2020). <em>Guía para la implementación de la mediación comunitaria</em>. Dirección de MASC.</li>
+<li>Pérez Sauceda, J. B. (2015). Cultura de paz y resolución de conflictos: la importancia de la mediación en la construcción de un estado de paz. <em>Ra Ximhai</em>, <em>11</em>(1), 109–131.</li>
+<li>Galtung, J. (2003). <em>Paz por medios pacíficos: paz y conflicto, desarrollo y civilización</em>. Bakeaz / Gernika Gogoratuz.</li>
+<li>Naciones Unidas. (1999). <em>Declaración y Programa de Acción sobre una Cultura de Paz</em>. Resolución A/53/243. ONU.</li></ul>
+</section>
+<footer class="site-footer">
+  <span class="footer-text">Módulo 1 · Subtema 1 · Origen e Historia de los Jueces de Paz</span>
+  <span class="footer-text"><span class="footer-dot"></span>EDUCA · RUNIPAZ · Neuroimpact System · 2025</span>
+</footer>
+</body></html>

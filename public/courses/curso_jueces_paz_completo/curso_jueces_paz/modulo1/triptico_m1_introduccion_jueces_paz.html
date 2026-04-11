@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a la Certificación Internacional en Jueces de Paz</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --v1:#0f3d2a;--v2:#1e6b50;--v3:#2a8a66;
+  --cr:#f5f0e4;--do:#c9a84c;--ng:#111111;--nr:#f5f0e4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#07251a;color:var(--cr);min-height:100vh;}
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAQABAUBAABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--do);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.hicon{width:54px;height:54px;background:var(--do);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 18px rgba(201,168,76,0.4);}
+.htxt h1{font-family:'Oswald',sans-serif;font-size:clamp(1rem,2.8vw,1.55rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+.htxt p{color:rgba(245,240,228,0.95);font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+.hbadge{margin-left:auto;background:rgba(201,168,76,0.25);border:1px solid rgba(201,168,76,0.5);color:#c9a84c;font-family:'Oswald',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;white-space:nowrap;}
+.pbar{height:4px;background:#0a2018;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--v2),var(--do));transition:width .4s ease;width:20%;}
+.navtabs{background:var(--ng);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,0.18);}
+.navtabs::-webkit-scrollbar{display:none;}
+.ntab{flex:1;min-width:120px;padding:13px 14px;background:transparent;border:none;color:rgba(255,255,255,0.38);font-family:'Oswald',sans-serif;font-size:0.66rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:400;cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.ntab:hover{color:var(--do);background:rgba(201,168,76,0.04);}
+.ntab.active{color:var(--do);border-bottom-color:var(--do);background:rgba(201,168,76,0.07);font-weight:600;}
+.sec{display:none;animation:fi .35s ease;}
+.sec.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.tri{display:grid;min-height:580px;}
+.t2{grid-template-columns:1fr 1fr;}
+.t3{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.t2,.t3{grid-template-columns:1fr;}}
+.panel{padding:40px 38px;position:relative;overflow:hidden;}
+.slabel{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,0.22);display:flex;align-items:center;justify-content:center;}
+.slabel span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:0.69rem;letter-spacing:3px;text-transform:uppercase;color:var(--do);font-weight:600;}
+.hs{padding-left:60px;}
+.bgn{position:absolute;font-family:'Oswald',sans-serif;font-size:8.5rem;font-weight:700;right:8px;top:-8px;opacity:0.055;color:#fff;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--v1);color:var(--cr);}
+.pv .plbl,.pv h2,.pv h3{color:var(--do);}
+.pv p,.pv li{color:rgba(245,240,228,0.85);}
+.pv .div{background:var(--do);}
+.pv strong{color:var(--do);}
+.pvm{background:var(--v2);color:var(--cr);}
+.pvm .plbl,.pvm h2,.pvm h3{color:var(--do);}
+.pvm p,.pvm li{color:rgba(245,240,228,0.88);}
+.pvm .div{background:var(--do);}
+.pvm strong{color:#fff;}
+.pcr{background:var(--cr);color:#1a1a1a;}
+.pcr .plbl{color:var(--v1);opacity:.6;}
+.pcr .slabel{background:rgba(15,61,42,0.12);}
+.pcr .slabel span{color:var(--v1);}
+.pcr h2,.pcr h3{color:var(--v1);}
+.pcr p,.pcr li{color:#2a2a2a;}
+.pcr .div{background:var(--v1);}
+.pcr strong{color:var(--v1);}
+.pcr .bgn{color:var(--v1);opacity:.06;}
+.png2{background:var(--ng);color:var(--cr);}
+.png2 .plbl,.png2 h2,.png2 h3{color:var(--nr);}
+.png2 .slabel{background:rgba(255,255,255,.05);}
+.png2 .slabel span{color:var(--nr);}
+.png2 p,.png2 li{color:rgba(245,240,228,0.8);}
+.png2 .div{background:var(--nr);}
+.png2 strong{color:var(--nr);}
+.plbl{font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:400;}
+h2{font-family:'Oswald',sans-serif;font-size:clamp(1.1rem,2vw,1.45rem);font-weight:700;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px;}
+h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;}
+h4{font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+p{font-size:.84rem;line-height:1.65;margin-bottom:10px;}
+ul{padding-left:16px;}
+li{font-size:.82rem;line-height:1.6;margin-bottom:5px;}
+.div{height:3px;width:44px;margin:10px 0 18px;border-radius:2px;}
+.hbox{margin-top:16px;padding:14px 16px;border-left:3px solid var(--do);background:rgba(201,168,76,.08);border-radius:0 4px 4px 0;}
+.pcr .hbox{border-left-color:var(--v1);background:rgba(15,61,42,.07);}
+.png2 .hbox{border-left-color:var(--nr);background:rgba(232,96,42,.09);}
+.card{padding:12px 14px;margin-bottom:10px;border-radius:4px;background:rgba(0,0,0,.12);}
+.pcr .card{background:rgba(15,61,42,.07);}
+.png2 .card{background:rgba(255,255,255,.04);}
+.tli{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px;}
+.tlic{font-size:1.1rem;flex-shrink:0;margin-top:1px;line-height:1;}
+.tlib{font-size:.82rem;line-height:1.6;margin:0;}
+.paso{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;}
+.pnum{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;color:var(--do);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pcr .pnum{color:var(--v1);background:rgba(15,61,42,.1);border-color:rgba(15,61,42,.25);}
+.png2 .pnum{color:var(--nr);background:rgba(232,96,42,.1);border-color:rgba(232,96,42,.3);}
+.ptxt{font-size:.82rem;line-height:1.58;margin:0;padding-top:3px;}
+.cita{margin:14px 0;padding:14px 16px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-top:3px solid var(--do);position:relative;}
+.cita::before{content:'"';position:absolute;top:-12px;left:14px;font-family:'Lora',serif;font-size:2.5rem;line-height:1;color:var(--do);background:var(--v1);padding:0 4px;}
+.pcr .cita{background:rgba(15,61,42,.06);border-color:rgba(15,61,42,.2);border-top-color:var(--v1);}
+.pcr .cita::before{background:var(--cr);color:var(--v1);}
+.ctxt{font-style:italic;font-size:.83rem;line-height:1.7;margin:0 0 6px;}
+.caut{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;opacity:.6;}
+.stat-r{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;}
+.sbox{flex:1;min-width:70px;padding:11px 8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);text-align:center;border-radius:3px;}
+.pcr .sbox{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.2);}
+.snum{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--do);line-height:1;display:block;}
+.pcr .snum{color:var(--v1);}
+.slb{font-family:'Oswald',sans-serif;font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;display:block;opacity:.7;}
+.pie{background:var(--ng);border-top:2px solid rgba(201,168,76,.2);padding:12px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.pie span{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.pdot{display:inline-block;width:5px;height:5px;background:var(--do);border-radius:50%;margin-right:8px;vertical-align:middle;}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="hicon">⚖️</div>
+  <div class="htxt">
+    <h1>Introducción a la Certificación Internacional en Jueces de Paz</h1>
+    <p>Módulo 1 · Fundamentos y propósito del programa · EDUCA / RUNIPAZ · Lectura 1</p>
+  </div>
+  <div class="hbadge">MÓDULO 1 · 5 Temas</div>
+</div>
+<div class="pbar"><div class="pfill" id="progress"></div></div>
+<div class="navtabs">
+<button class="ntab active" onclick="ir(1,this)">I · ¿Qué es un Juez de Paz?</button>
+<button class="ntab" onclick="ir(2,this)">II · Rol y Funciones</button>
+<button class="ntab" onclick="ir(3,this)">III · Marco Filosófico</button>
+<button class="ntab" onclick="ir(4,this)">IV · El Mediador Ideal</button>
+<button class="ntab" onclick="ir(5,this)">V · Recursos y Bibliografía</button>
+</div>
+<div class="sec active" id="s1">
+  <div class="tri t3">
+<div class="panel pv hs">
+  <div class="slabel"><span>Módulo I</span></div>
+  <div class="bgn">I</div>
+  <div class="plbl">El origen del concepto</div>
+  <h2>¿Qué es un Juez de Paz?</h2>
+  <div class="div"></div>
+  <p>Un <strong>Juez de Paz</strong> es un líder comunitario formado para mediar, conciliar y facilitar la resolución de conflictos de manera pacífica, imparcial y fundamentada en principios éticos universales.</p><p>A diferencia del sistema judicial formal, el Juez de Paz opera desde la <strong>confianza de la comunidad</strong>, apoyándose en el diálogo, la empatía y el conocimiento del contexto local para transformar conflictos en oportunidades de reconciliación.</p><div class="tli"><span class="tlic">🌍</span><p class="tlib"><strong>Tradición histórica:</strong> La figura del mediador de paz existe en todas las culturas humanas. Desde los ancianos sabios de las comunidades indígenas hasta los mediadores diplomáticos internacionales.</p></div><div class="tli"><span class="tlic">📜</span><p class="tlib"><strong>Reconocimiento internacional:</strong> La ONU y múltiples organismos de derechos humanos reconocen la mediación comunitaria como herramienta clave para la paz sostenible.</p></div><div class="tli"><span class="tlic">🤝</span><p class="tlib"><strong>Impacto local:</strong> Un Juez de Paz bien formado puede transformar dinámicas de conflicto en su comunidad, reduciendo violencia y fortaleciendo el tejido social.</p></div><div class="hbox"><p><strong>Definición esencial:</strong> El Juez de Paz es el puente entre la justicia formal y la justicia comunitaria, actuando con imparcialidad, ética y compromiso con la dignidad humana.</p></div>
+</div><div class="panel pcr hs">
+  <div class="slabel"><span>Contexto</span></div>
+  <div class="bgn">I</div>
+  <div class="plbl">Por qué este programa</div>
+  <h2>La Necesidad Global de Constructores de Paz</h2>
+  <div class="div"></div>
+  <p>El mundo del siglo XXI enfrenta conflictos de creciente complejidad: disputas territoriales, violencia intercultural, crisis humanitarias y fractura del tejido social. Los sistemas de justicia formal son <strong>insuficientes por sí solos</strong> para responder a esta realidad.</p><div class="card"><h4>La crisis de la justicia formal</h4><p>Los tribunales están saturados, los procesos son lentos y costosos, y frecuentemente no abordan las causas profundas del conflicto. La justicia restaurativa y comunitaria emerge como respuesta complementaria.</p></div><div class="card"><h4>El vacío de liderazgo ético</h4><p>Las comunidades necesitan líderes formados que puedan actuar como referentes morales y facilitadores del diálogo. Este vacío es especialmente crítico en zonas rurales, indígenas y posconflicto.</p></div><div class="card"><h4>La demanda internacional</h4><p>Organizaciones como la ONU, la OEA y múltiples ONG's buscan activamente mediadores comunitarios certificados para trabajar en escenarios de conflicto a nivel mundial.</p></div><div class="hbox"><p><strong>Oportunidad única:</strong> Esta certificación te posiciona como parte de la solución global, con herramientas técnicas y éticas para transformar conflictos desde la raíz.</p></div>
+</div><div class="panel pvm hs">
+  <div class="slabel"><span>Programa</span></div>
+  <div class="bgn">I</div>
+  <div class="plbl">Estructura del programa</div>
+  <h2>La Certificación Internacional en Jueces de Paz</h2>
+  <div class="div"></div>
+  <p>Este programa de <strong>9 semanas y 90 horas académicas</strong>, desarrollado por Inteligencia Educa International y la Comisión Latinoamericana de Derechos Humanos, ofrece una formación integral y multidisciplinaria.</p><div class="tli"><span class="tlic">🎓</span><p class="tlib"><strong>Enfoque Neuroimpact System:</strong> Metodología innovadora que integra neurociencias, comunicación no violenta y técnicas de mediación avanzada para un aprendizaje profundo y duradero.</p></div><div class="tli"><span class="tlic">🌐</span><p class="tlib"><strong>100% Online:</strong> Clases síncronas y actividades asincrónicas diseñadas para adaptarse a tu ritmo, con acompañamiento permanente de tutores expertos.</p></div><div class="tli"><span class="tlic">🏆</span><p class="tlib"><strong>Red RUNIPAZ:</strong> Al certificarte, ingresas a la Red Universal por la Paz América 2030, una comunidad global de más de 500 líderes comprometidos con la paz sostenible.</p></div><div class="tli"><span class="tlic">📋</span><p class="tlib"><strong>12 módulos temáticos:</strong> Desde fundamentos jurídicos hasta técnicas avanzadas de mediación, estudios de caso reales y talleres prácticos de simulación.</p></div><div class="hbox"><p><strong>Impacto comprobado:</strong> Egresados del programa trabajan actualmente en México, Guatemala, Perú, Chile, Colombia, Ecuador y Argentina en iniciativas de paz comunitaria.</p></div>
+</div>
+  </div>
+  <div class="pie">
+    <span>Módulo 1 · ¿Qué es un Juez de Paz?, Necesidad Global y Programa</span>
+    <span><span class="pdot"></span>Mediación · Paz · RUNIPAZ · EDUCA · Certificación Internacional</span>
+  </div>
+</div>
+<div class="sec" id="s2">
+  <div class="tri t3">
+<div class="panel png2 hs">
+  <div class="slabel"><span>Módulo II</span></div>
+  <div class="bgn">II</div>
+  <div class="plbl">Funciones esenciales</div>
+  <h2>El Rol del Juez de Paz en la Comunidad</h2>
+  <div class="div"></div>
+  <p>El Juez de Paz ejerce <strong>múltiples roles complementarios</strong> que van más allá de la simple mediación. Su presencia en la comunidad representa un punto de referencia ético y un puente entre el conflicto y la reconciliación.</p><div class="paso"><span class="pnum">1</span><p class="ptxt"><strong>Mediador:</strong> Facilita el diálogo entre partes en conflicto sin imponer soluciones, creando espacio para el entendimiento mutuo.</p></div><div class="paso"><span class="pnum">2</span><p class="ptxt"><strong>Conciliador:</strong> Ayuda a las partes a encontrar acuerdos satisfactorios para todos, con validez legal y moral en la comunidad.</p></div><div class="paso"><span class="pnum">3</span><p class="ptxt"><strong>Educador:</strong> Promueve la cultura de paz, los derechos humanos y los mecanismos alternativos de solución de conflictos.</p></div><div class="paso"><span class="pnum">4</span><p class="ptxt"><strong>Orientador:</strong> Deriva casos complejos al sistema formal de justicia cuando es necesario, actuando como puente entre ambos sistemas.</p></div><div class="paso"><span class="pnum">5</span><p class="ptxt"><strong>Guardián ético:</strong> Preserva los valores de la comunidad y vela porque los acuerdos respeten la dignidad de todos los involucrados.</p></div><div class="hbox"><p><strong>Principio rector:</strong> El Juez de Paz no decide quién tiene razón — facilita que las propias partes descubran su camino hacia la solución.</p></div>
+</div><div class="panel pcr hs">
+  <div class="slabel"><span>Ámbitos</span></div>
+  <div class="bgn">II</div>
+  <div class="plbl">Donde actúa</div>
+  <h2>Ámbitos de Intervención del Juez de Paz</h2>
+  <div class="div"></div>
+  <p>La actuación del Juez de Paz abarca <strong>múltiples dimensiones del conflicto humano</strong>, desde disputas vecinales hasta procesos de reconciliación posconflicto.</p><div class="card"><h4>Conflictos familiares y vecinales</h4><p>Disputas de herencias, linderos, convivencia. Son los más frecuentes y los que mayor impacto tienen en la cohesión social cotidiana.</p></div><div class="card"><h4>Conflictos comunitarios y territoriales</h4><p>Disputa de recursos naturales, acceso a servicios, uso del espacio público. Frecuentes en comunidades rurales e indígenas.</p></div><div class="card"><h4>Conflictos interculturales</h4><p>Entre comunidades de diferentes tradiciones culturales, étnicas o religiosas. Requieren sensibilidad especial y conocimiento del contexto.</p></div><div class="card"><h4>Conflictos posconflicto</h4><p>Reintegración de excombatientes, reparación a víctimas, reconstrucción del tejido social tras períodos de violencia armada.</p></div><div class="hbox"><p><strong>Competencia complementaria:</strong> El Juez de Paz conoce los límites de su actuación y sabe cuándo y cómo derivar un caso al sistema formal de justicia.</p></div>
+</div><div class="panel pv hs">
+  <div class="slabel"><span>Habilidades</span></div>
+  <div class="bgn">II</div>
+  <div class="plbl">Competencias requeridas</div>
+  <h2>El Perfil de Competencias del Juez de Paz</h2>
+  <div class="div"></div>
+  <p>Para ejercer efectivamente su rol, el Juez de Paz debe desarrollar un conjunto integrado de <strong>competencias técnicas, emocionales y éticas</strong>.</p><div class="tli"><span class="tlic">🧠</span><p class="tlib"><strong>Inteligencia emocional:</strong> Capacidad de reconocer y gestionar las propias emociones y las de los demás en situaciones de alta tensión.</p></div><div class="tli"><span class="tlic">🗣️</span><p class="tlib"><strong>Comunicación no violenta:</strong> Dominio de técnicas de escucha activa, reformulación y comunicación empática que faciliten el diálogo.</p></div><div class="tli"><span class="tlic">⚖️</span><p class="tlib"><strong>Conocimiento jurídico básico:</strong> Comprensión del marco legal nacional e internacional de derechos humanos para orientar los acuerdos.</p></div><div class="tli"><span class="tlic">🌐</span><p class="tlib"><strong>Sensibilidad intercultural:</strong> Respeto y comprensión de las diversas tradiciones culturales que coexisten en su entorno de actuación.</p></div><div class="tli"><span class="tlic">🔒</span><p class="tlib"><strong>Ética y confidencialidad:</strong> Compromiso inquebrantable con la imparcialidad, la confidencialidad y el respeto a la dignidad de todas las partes.</p></div><div class="hbox"><p><strong>Formación continua:</strong> El Juez de Paz comprende que su formación es un proceso permanente que se enriquece con cada caso y cada experiencia de mediación.</p></div>
+</div>
+  </div>
+  <div class="pie">
+    <span>Módulo 1 · Rol, Ámbitos de Actuación y Perfil de Competencias</span>
+    <span><span class="pdot"></span>Mediación · Conciliación · Perfil · Competencias · Paz Comunitaria</span>
+  </div>
+</div>
+<div class="sec" id="s3">
+  <div class="tri t2">
+<div class="panel pvm hs">
+  <div class="slabel"><span>Módulo III</span></div>
+  <div class="bgn">III</div>
+  <div class="plbl">Fundamentos filosóficos</div>
+  <h2>El Marco Filosófico de la Justicia Restaurativa</h2>
+  <div class="div"></div>
+  <p>La labor del Juez de Paz se fundamenta en la <strong>justicia restaurativa</strong>, un paradigma filosófico que transforma la manera de entender el conflicto y la respuesta social ante él.</p><h3>Justicia retributiva vs. restaurativa</h3><div class="card"><h4>Justicia Retributiva (Sistema Tradicional)</h4><p>Se centra en el delito como violación a la ley. Pregunta: ¿Qué ley se violó? ¿Quién es el culpable? ¿Qué castigo merece? El Estado es el actor principal; la víctima es secundaria.</p></div><div class="card"><h4>Justicia Restaurativa (Enfoque del Juez de Paz)</h4><p>Se centra en el daño causado a personas y relaciones. Pregunta: ¿Quién fue dañado? ¿Qué necesitan? ¿Cómo se puede reparar el daño? Las partes directamente afectadas son los actores principales.</p></div><div class="hbox"><p><strong>Principio central:</strong> El conflicto es una oportunidad para restaurar relaciones, sanar heridas y fortalecer la comunidad. La reconciliación es más valiosa que el castigo.</p></div><div class="cita"><p class="ctxt">La paz no es simplemente la ausencia de guerra, sino la presencia de justicia, igualdad y respeto por los derechos humanos.</p><span class="caut">Johan Galtung · Padre de los Estudios de Paz</span></div>
+</div><div class="panel pcr hs">
+  <div class="slabel"><span>Valores</span></div>
+  <div class="bgn">III</div>
+  <div class="plbl">Pilares éticos</div>
+  <h2>Los Cuatro Pilares Éticos del Juez de Paz</h2>
+  <div class="div"></div>
+  <p>La práctica del Juez de Paz se sostiene sobre <strong>cuatro pilares éticos fundamentales</strong> que orientan cada decisión y cada intervención.</p><div class="card"><h4>🔍 Imparcialidad</h4><p>El Juez de Paz no toma partido. Su único compromiso es con el proceso justo. No tiene interés personal en el resultado y trata a todas las partes con igual respeto y atención.</p></div><div class="card"><h4>🤐 Confidencialidad</h4><p>Todo lo expresado en el proceso de mediación es confidencial. Esta garantía es el fundamento de la confianza que hace posible el diálogo honesto entre las partes.</p></div><div class="card"><h4>🌱 Voluntariedad</h4><p>La participación en el proceso de mediación debe ser libre y voluntaria. Nadie puede ser obligado a participar o a llegar a un acuerdo que no refleje su genuina voluntad.</p></div><div class="card"><h4>⚖️ Legalidad</h4><p>Los acuerdos alcanzados no pueden contradecir el ordenamiento jurídico vigente ni violar derechos fundamentales de ninguna de las partes.</p></div><div class="hbox"><p><strong>La intersección ética:</strong> Cuando estos cuatro pilares operan simultáneamente, se genera el espacio seguro que hace posible la transformación del conflicto en reconciliación.</p></div>
+</div>
+  </div>
+  <div class="pie">
+    <span>Módulo 1 · Justicia Restaurativa y Pilares Éticos</span>
+    <span><span class="pdot"></span>Justicia Restaurativa · Imparcialidad · Confidencialidad · Galtung</span>
+  </div>
+</div>
+<div class="sec" id="s4">
+  <div class="tri t3">
+<div class="panel pv hs">
+  <div class="slabel"><span>Módulo IV</span></div>
+  <div class="bgn">IV</div>
+  <div class="plbl">El mediador ideal</div>
+  <h2>Las Virtudes del Mediador de Paz</h2>
+  <div class="div"></div>
+  <p>El Juez de Paz no es simplemente un técnico de la mediación: es una <strong>persona de carácter</strong>, cuyas virtudes personales son tan importantes como sus conocimientos técnicos.</p><div class="tli"><span class="tlic">💚</span><p class="tlib"><strong>Compasión activa:</strong> Capacidad de sentir con el otro sin perder la objetividad necesaria para facilitar el proceso. La compasión sin límites lleva al involucramiento emocional destructivo.</p></div><div class="tli"><span class="tlic">🦁</span><p class="tlib"><strong>Valentía ética:</strong> Disposición a sostener el proceso incluso cuando es incómodo, a decir verdades difíciles con amabilidad y a no ceder ante presiones para ser parcial.</p></div><div class="tli"><span class="tlic">🧘</span><p class="tlib"><strong>Ecuanimidad:</strong> Capacidad de mantener la calma y la claridad en situaciones de alta tensión emocional, siendo un ancla de serenidad para las partes en conflicto.</p></div><div class="tli"><span class="tlic">🌊</span><p class="tlib"><strong>Flexibilidad creativa:</strong> Habilidad para adaptar las técnicas y el proceso a las necesidades específicas de cada situación, sin perder de vista el objetivo de la reconciliación.</p></div><div class="tli"><span class="tlic">🎯</span><p class="tlib"><strong>Perseverancia:</strong> Los procesos de mediación pueden ser largos y difíciles. El mediador eficaz sabe sostener el proceso con paciencia sin renunciar a la posibilidad del acuerdo.</p></div><div class="hbox"><p><strong>La paradoja del mediador:</strong> Debe estar completamente presente con las partes y al mismo tiempo mantenerse neutral. Este equilibrio es el arte central de la mediación.</p></div>
+</div><div class="panel pcr hs">
+  <div class="slabel"><span>Errores</span></div>
+  <div class="bgn">IV</div>
+  <div class="plbl">Lo que NO hacer</div>
+  <h2>Los Errores que Destruyen la Mediación</h2>
+  <div class="div"></div>
+  <p>Tan importante como conocer las buenas prácticas es reconocer los <strong>errores más comunes</strong> que pueden destruir un proceso de mediación bien intencionado.</p><div class="paso"><span class="pnum">✗</span><p class="ptxt"><strong>Parcialidad encubierta:</strong> Cuando el mediador tiene preferencia por una de las partes, aunque intente ocultarlo, las partes lo perciben y el proceso pierde credibilidad.</p></div><div class="paso"><span class="pnum">✗</span><p class="ptxt"><strong>Imponer soluciones:</strong> El mediador que propone activamente soluciones deja de ser mediador y se convierte en árbitro. Las soluciones deben emerger de las partes.</p></div><div class="paso"><span class="pnum">✗</span><p class="ptxt"><strong>Romper la confidencialidad:</strong> Comentar detalles del proceso con terceros es una violación ética grave que destruye la confianza y puede tener consecuencias legales.</p></div><div class="paso"><span class="pnum">✗</span><p class="ptxt"><strong>Mediar en conflictos propios:</strong> El Juez de Paz no debe mediar en conflictos donde tiene relación directa con alguna de las partes o interés en el resultado.</p></div><div class="paso"><span class="pnum">✗</span><p class="ptxt"><strong>Ignorar la violencia:</strong> En situaciones de violencia doméstica o amenaza real a la seguridad, la mediación no es el instrumento adecuado. Derivar es la decisión correcta.</p></div><div class="hbox"><p><strong>Regla de oro:</strong> Cuando dudes sobre si puedes mediar un caso con plena neutralidad, la respuesta es no mediarlo. Excusarse no es debilidad: es integridad.</p></div>
+</div><div class="panel pvm hs">
+  <div class="slabel"><span>Herramientas</span></div>
+  <div class="bgn">IV</div>
+  <div class="plbl">Técnicas fundamentales</div>
+  <h2>Las 5 Técnicas Esenciales del Mediador</h2>
+  <div class="div"></div>
+  <p>El Juez de Paz cuenta con un <strong>repertorio técnico específico</strong> que domina y adapta creativamente a cada situación de mediación.</p><div class="paso"><span class="pnum">1</span><p class="ptxt"><strong>Escucha activa:</strong> Atención plena, sin interrupciones, que incluye el lenguaje no verbal. Hacer sentir a la otra persona que es genuinamente escuchada es ya un acto transformador.</p></div><div class="paso"><span class="pnum">2</span><p class="ptxt"><strong>Reformulación:</strong> Parafrasear lo que dice la parte para verificar comprensión y ayudar a clarificar su propio mensaje. 'Si entiendo bien, lo que usted siente es...'</p></div><div class="paso"><span class="pnum">3</span><p class="ptxt"><strong>Reencuadre:</strong> Presentar el conflicto desde una perspectiva diferente que permita nuevas posibilidades. Transformar 'él me robó' en 'hay una necesidad de reconocimiento no satisfecha'.</p></div><div class="paso"><span class="pnum">4</span><p class="ptxt"><strong>Caucus o reuniones privadas:</strong> Encuentros individuales con cada parte para explorar intereses profundos que no pueden expresarse en presencia del otro.</p></div><div class="paso"><span class="pnum">5</span><p class="ptxt"><strong>Brainstorming de opciones:</strong> Generación conjunta de posibles soluciones sin evaluarlas en primera instancia, ampliando el espacio de posibilidades creativas.</p></div><div class="hbox"><p><strong>El proceso:</strong> Apertura → Construcción de confianza → Exploración → Generación de opciones → Acuerdo → Cierre. Cada fase tiene su tiempo y sus técnicas específicas.</p></div>
+</div>
+  </div>
+  <div class="pie">
+    <span>Módulo 1 · Virtudes, Errores y Técnicas del Mediador de Paz</span>
+    <span><span class="pdot"></span>Virtudes · Técnicas · Escucha Activa · Reformulación · Mediación</span>
+  </div>
+</div>
+<div class="sec" id="s5">
+  <div class="tri t3">
+<div class="panel png2 hs">
+  <div class="slabel"><span>Módulo V</span></div>
+  <div class="bgn">V</div>
+  <div class="plbl">Marco normativo</div>
+  <h2>Fundamentos Jurídicos Internacionales</h2>
+  <div class="div"></div>
+  <p>La labor del Juez de Paz se enmarca en un <strong>robusto corpus normativo internacional</strong> que reconoce y protege los mecanismos alternativos de resolución de conflictos.</p><div class="card"><h4>Declaración Universal de DDHH (1948)</h4><p>Artículo 1: Todos los seres humanos nacen libres e iguales en dignidad y derechos. Fundamento de la dignidad humana que el Juez de Paz está llamado a proteger.</p></div><div class="card"><h4>Resolución ONU 57/202 (2002)</h4><p>Principios básicos sobre la utilización de programas de justicia restaurativa en materia penal. Reconocimiento formal de la mediación como herramienta de justicia.</p></div><div class="card"><h4>Convenio 169 OIT (1989)</h4><p>Reconoce el derecho de los pueblos indígenas a mantener sus propias instituciones de resolución de conflictos, siempre que no contradigan derechos fundamentales.</p></div><div class="hbox"><p><strong>Marco regional:</strong> La Convención Americana sobre Derechos Humanos y múltiples constituciones latinoamericanas reconocen expresamente la justicia comunitaria y los mecanismos alternativos.</p></div>
+</div><div class="panel pcr hs">
+  <div class="slabel"><span>Síntesis</span></div>
+  <div class="bgn">V</div>
+  <div class="plbl">Ideas clave del módulo</div>
+  <h2>Conclusiones Esenciales del Módulo 1</h2>
+  <div class="div"></div>
+  <div class="tli"><span class="tlic">🎯</span><p class="tlib"><strong>El Juez de Paz</strong> es un líder ético formado para facilitar la resolución de conflictos desde los valores de imparcialidad, confidencialidad, voluntariedad y legalidad.</p></div><div class="tli"><span class="tlic">🌍</span><p class="tlib"><strong>La necesidad global</strong> de constructores de paz cualificados nunca ha sido mayor. Los sistemas de justicia formal son insuficientes por sí solos ante la complejidad actual.</p></div><div class="tli"><span class="tlic">⚖️</span><p class="tlib"><strong>La justicia restaurativa</strong> ofrece un paradigma superior al retributivo para transformar el conflicto en oportunidad de reconciliación y fortalecimiento comunitario.</p></div><div class="tli"><span class="tlic">🤝</span><p class="tlib"><strong>Las virtudes personales</strong> del mediador son tan importantes como sus conocimientos técnicos. El carácter se construye antes y durante el proceso de formación.</p></div><div class="tli"><span class="tlic">📚</span><p class="tlib"><strong>El marco jurídico internacional</strong> respalda y promueve la mediación comunitaria como herramienta legítima y complementaria al sistema formal de justicia.</p></div><div class="hbox"><p><strong>Próximo paso:</strong> El Módulo 2 profundizará en el Marco Jurídico Internacional y Nacional que regula y protege la labor del Juez de Paz.</p></div>
+</div><div class="panel pv hs">
+  <div class="slabel"><span>Referencias</span></div>
+  <div class="bgn">V</div>
+  <div class="plbl">Bibliografía del módulo</div>
+  <h2>Fuentes y Recursos</h2>
+  <div class="div"></div>
+  <div class="card"><h4>Galtung, J. (1969)</h4><p>Violence, peace, and peace research. Journal of Peace Research. El concepto de paz positiva como presencia de justicia y bienestar, no solo ausencia de guerra.</p></div><div class="card"><h4>Zehr, H. (2002)</h4><p>The Little Book of Restorative Justice. Good Books. Referencia fundamental sobre justicia restaurativa y sus principios aplicados.</p></div><div class="card"><h4>Moore, C. (2014)</h4><p>The Mediation Process: Practical Strategies for Resolving Conflict. Jossey-Bass. Manual técnico de referencia para mediadores profesionales.</p></div><div class="card"><h4>ONU (2006)</h4><p>Manual sobre programas de justicia restaurativa. UNODC. Marco institucional para la implementación de programas de mediación.</p></div><div class="stat-r"><div class="sbox"><span class="snum">9</span><span class="slb">Semanas</span></div><div class="sbox"><span class="snum">90</span><span class="slb">Horas</span></div><div class="sbox"><span class="snum">12</span><span class="slb">Módulos</span></div><div class="sbox"><span class="snum">500+</span><span class="slb">Egresados</span></div></div>
+</div>
+  </div>
+  <div class="pie">
+    <span>Módulo 1 · Marco Jurídico, Conclusiones y Bibliografía</span>
+    <span><span class="pdot"></span>ONU · Galtung · Zehr · Moore · RUNIPAZ · EDUCA</span>
+  </div>
+</div>
+
+<div class="pie">
+  <span>Módulo 1 · Introducción a los Jueces de Paz</span>
+  <span><span class="pdot"></span>Certificación Internacional · EDUCA · RUNIPAZ · Neuroimpact System</span>
+</div>
+<script>
+const prog={"1":"20%","2":"40%","3":"60%","4":"80%","5":"100%"};
+function ir(i,b){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('s'+i).classList.add('active');
+  b.classList.add('active');
+  document.getElementById('progress').style.width=prog[i]||'100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

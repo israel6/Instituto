@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mental Interactivo — Módulo 4 · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a1f14;color:var(--crema);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:3px solid var(--dorado);padding:12px 24px;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.htag{background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;padding:3px 10px;}
+.header h1{font-family:'Oswald',sans-serif;font-size:clamp(.85rem,2vw,1.25rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;}
+.header p{color:rgba(245,240,228,.4);font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.hinfo{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1.5px;color:rgba(245,240,228,.3);text-transform:uppercase;margin-left:auto;white-space:nowrap;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;border-bottom:2px solid rgba(201,168,76,.15);flex-shrink:0;}
+.tab{flex:1;padding:11px 10px;background:transparent;border:none;color:rgba(255,255,255,.32);font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.06);font-weight:600;}
+
+/* CANVAS AREA */
+.canvas-area{flex:1;position:relative;overflow:hidden;}
+.map-view{position:absolute;inset:0;display:none;cursor:grab;}
+.map-view.active{display:block;}
+.map-view:active{cursor:grabbing;}
+.map-svg{position:absolute;transform-origin:0 0;}
+
+/* CONTROLES */
+.controls{position:absolute;bottom:16px;right:16px;display:flex;gap:8px;z-index:10;}
+.ctrl-btn{background:rgba(15,61,42,.92);border:1px solid rgba(201,168,76,.35);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;width:34px;height:34px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;border-radius:4px;}
+.ctrl-btn:hover{background:rgba(30,107,80,.9);border-color:var(--dorado);}
+.zoom-lbl{background:rgba(15,61,42,.92);border:1px solid rgba(201,168,76,.2);color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;padding:0 10px;height:34px;display:flex;align-items:center;border-radius:4px;}
+
+/* INFO PANEL */
+.info-panel{position:absolute;bottom:0;left:0;right:0;background:var(--negro);border-top:3px solid var(--dorado);padding:16px 24px;transform:translateY(100%);transition:transform .3s ease;z-index:20;max-height:38%;}
+.info-panel.show{transform:translateY(0);}
+.ip-inner{display:flex;gap:16px;align-items:flex-start;max-height:calc(38vh - 40px);overflow-y:auto;}
+.ip-tag{background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;}
+.ip-content{flex:1;}
+.ip-title{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.ip-body{font-size:.82rem;line-height:1.78;color:rgba(245,240,228,.8);}
+.ip-close{background:none;border:1px solid rgba(245,240,228,.2);color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;cursor:pointer;flex-shrink:0;transition:all .2s;border-radius:3px;}
+.ip-close:hover{border-color:var(--dorado);color:var(--dorado);}
+
+/* HINT */
+.hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);border:1px solid rgba(201,168,76,.2);color:rgba(245,240,228,.5);font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;pointer-events:none;transition:opacity 1s;z-index:5;}
+.hint.hidden{opacity:0;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="htag">Módulo 4 · CIDDHH</div>
+  <div>
+    <h1>Delitos de Lesa Humanidad y Responsabilidad Internacional</h1>
+    <p>Mapa mental interactivo · Arrastra para mover · Rueda para zoom · Clic en nodos para ampliar</p>
+  </div>
+  <span class="hinfo">⚖️ CPI · CIDH · OEA</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab(0,this)">⚖️ Responsabilidad Internacional</button>
+  <button class="tab" onclick="switchTab(1,this)">🔴 Delitos de Lesa Humanidad</button>
+  <button class="tab" onclick="switchTab(2,this)">🛡️ Prevención y Sanción</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- MAP 0: RESPONSABILIDAD INTERNACIONAL           -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="canvas-area">
+
+<div class="map-view active" id="map-0">
+  <div class="hint" id="hint-0">Arrastra el mapa · Rueda para zoom · Clic en nodos</div>
+  <svg class="map-svg" id="svg-0" width="1100" height="680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- ── NODO CENTRAL ── -->
+    <g class="node" data-id="ri" style="cursor:pointer">
+      <rect x="390" y="290" width="270" height="68" rx="12" fill="#1a3a5c" stroke="#4a9eff" stroke-width="2.5"/>
+      <text x="525" y="316" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#a8d4ff" letter-spacing="1">RESPONSABILIDAD</text>
+      <text x="525" y="336" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" fill="#7ab8f5">INTERNACIONAL</text>
+      <text x="525" y="352" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.6)">Clic para saber más</text>
+    </g>
+
+    <!-- ── CPI ── -->
+    <path d="M390 315 C300 315 260 200 200 190" stroke="#4a9eff" stroke-width="1.8" fill="none" marker-end="url(#a0)" stroke-dasharray="6,3" opacity=".75"/>
+    <g class="node" data-id="cpi" style="cursor:pointer">
+      <rect x="40" y="155" width="260" height="70" rx="10" fill="#0f2540" stroke="#4a9eff" stroke-width="1.8"/>
+      <text x="170" y="180" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#a8d4ff">Corte Penal Internacional</text>
+      <text x="170" y="198" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#7ab8f5">(CPI) · Estatuto de Roma 1998</text>
+      <text x="170" y="214" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">← clic para ampliar</text>
+    </g>
+
+    <!-- CPI hijos -->
+    <path d="M40 175 C20 175 0 120 0 110" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="cpi-j" style="cursor:pointer">
+      <rect x="0" y="72" width="210" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="105" y="90" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Juzgar crímenes graves</text>
+      <text x="105" y="108" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">genocidio · guerra · lesa humanidad</text>
+    </g>
+
+    <path d="M40 205 C20 205 0 240 0 240" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="cpi-i" style="cursor:pointer">
+      <rect x="0" y="220" width="210" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="105" y="238" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Prevenir impunidad</text>
+      <text x="105" y="256" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">ningún cargo exime · imprescriptible</text>
+    </g>
+
+    <!-- ── CIDH ── -->
+    <path d="M390 340 C300 340 260 460 200 470" stroke="#4a9eff" stroke-width="1.8" fill="none" marker-end="url(#a0)" stroke-dasharray="6,3" opacity=".75"/>
+    <g class="node" data-id="cidh" style="cursor:pointer">
+      <rect x="40" y="440" width="260" height="70" rx="10" fill="#0f2540" stroke="#4a9eff" stroke-width="1.8"/>
+      <text x="170" y="463" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#a8d4ff">Corte Interamericana</text>
+      <text x="170" y="481" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#7ab8f5">de DDHH (CIDH) · OEA</text>
+      <text x="170" y="499" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">← clic para ampliar</text>
+    </g>
+
+    <path d="M40 460 C20 460 0 420 0 410" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="cidh-p" style="cursor:pointer">
+      <rect x="0" y="374" width="210" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="105" y="392" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Protección DDHH en América</text>
+      <text x="105" y="410" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">35 países miembros OEA</text>
+    </g>
+
+    <path d="M40 500 C20 500 0 540 0 540" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="cidh-r" style="cursor:pointer">
+      <rect x="0" y="522" width="210" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="105" y="540" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Reparación a víctimas</text>
+      <text x="105" y="558" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">sentencias vinculantes · indemnización</text>
+    </g>
+
+    <!-- ── RESPONSABILIDAD ESTADOS ── -->
+    <path d="M660 305 C740 305 780 240 820 230" stroke="#4a9eff" stroke-width="1.8" fill="none" marker-end="url(#a0)" stroke-dasharray="6,3" opacity=".75"/>
+    <g class="node" data-id="re" style="cursor:pointer">
+      <rect x="820" y="195" width="260" height="70" rx="10" fill="#0f2540" stroke="#4a9eff" stroke-width="1.8"/>
+      <text x="950" y="218" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#a8d4ff">Responsabilidad</text>
+      <text x="950" y="236" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#7ab8f5">de los Estados</text>
+      <text x="950" y="254" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">clic para ampliar →</text>
+    </g>
+
+    <path d="M1080 215 L1080 165" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="re-p" style="cursor:pointer">
+      <rect x="882" y="112" width="230" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="997" y="130" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Prevenir crímenes</text>
+      <text x="997" y="148" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">alerta temprana · marcos legales</text>
+    </g>
+
+    <path d="M1080 255 L1080 318" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="re-pol" style="cursor:pointer">
+      <rect x="882" y="318" width="230" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="997" y="336" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Implementar políticas nacionales</text>
+      <text x="997" y="354" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">Estatuto de Roma en derecho interno</text>
+    </g>
+
+    <!-- ── COOPERACIÓN INTERNACIONAL ── -->
+    <path d="M660 340 C740 340 780 440 820 450" stroke="#4a9eff" stroke-width="1.8" fill="none" marker-end="url(#a0)" stroke-dasharray="6,3" opacity=".75"/>
+    <g class="node" data-id="oc" style="cursor:pointer">
+      <rect x="820" y="415" width="260" height="70" rx="10" fill="#0f2540" stroke="#4a9eff" stroke-width="1.8"/>
+      <text x="950" y="438" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#a8d4ff">Cooperación</text>
+      <text x="950" y="456" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#7ab8f5">Internacional</text>
+      <text x="950" y="474" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">clic para ampliar →</text>
+    </g>
+
+    <path d="M1080 435 L1080 380" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="oc-a" style="cursor:pointer">
+      <rect x="882" y="336" width="230" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="997" y="354" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Apoyo a investigaciones</text>
+      <text x="997" y="372" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">acceso a testigos y documentos</text>
+    </g>
+
+    <path d="M1080 475 L1080 535" stroke="#4a9eff" stroke-width="1.2" fill="none" marker-end="url(#a0)" opacity=".6"/>
+    <g class="node" data-id="oc-e" style="cursor:pointer">
+      <rect x="882" y="535" width="230" height="44" rx="8" fill="#081828" stroke="#4a9eff" stroke-width="1"/>
+      <text x="997" y="553" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#7ab8f5">Intercambio de pruebas</text>
+      <text x="997" y="571" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(122,184,245,.55)">evidencia con tribunales internacionales</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- MAP 1: DELITOS DE LESA HUMANIDAD               -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="map-view" id="map-1">
+  <div class="hint" id="hint-1">Arrastra el mapa · Rueda para zoom · Clic en nodos</div>
+  <svg class="map-svg" id="svg-1" width="1000" height="640" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- NODO CENTRAL -->
+    <g class="node" data-id="dlh" style="cursor:pointer">
+      <rect x="350" y="268" width="280" height="72" rx="14" fill="#3a1010" stroke="#a8b870" stroke-width="2.5"/>
+      <text x="490" y="294" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ffaa88" letter-spacing="1">DELITOS DE</text>
+      <text x="490" y="314" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" fill="#ff8866">LESA HUMANIDAD</text>
+      <text x="490" y="330" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,136,102,.55)">Clic para saber más</text>
+    </g>
+
+    <!-- TORTURA -->
+    <path d="M350 285 C260 285 200 180 160 165" stroke="#a8b870" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="tor" style="cursor:pointer">
+      <rect x="30" y="128" width="240" height="74" rx="10" fill="#2a0808" stroke="#a8b870" stroke-width="1.8"/>
+      <text x="150" y="153" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ff9977">TORTURA</text>
+      <text x="150" y="172" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="rgba(255,153,119,.75)">Sufrimiento físico o psicológico</text>
+      <text x="150" y="190" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">intencional y deliberado</text>
+    </g>
+
+    <!-- Tortura hijos -->
+    <path d="M30 148 L0 120" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="tor-1" style="cursor:pointer">
+      <rect x="0" y="78" width="200" height="44" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="100" y="96" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Prohibición absoluta</text>
+      <text x="100" y="112" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">Convención CAT 1984</text>
+    </g>
+    <path d="M30 192 L0 218" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="tor-2" style="cursor:pointer">
+      <rect x="0" y="200" width="200" height="44" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="100" y="218" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Sin excepciones</text>
+      <text x="100" y="234" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">ni guerra ni órdenes superiores</text>
+    </g>
+
+    <!-- GENOCIDIO -->
+    <path d="M350 295 C280 295 220 350 160 360" stroke="#a8b870" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="gen" style="cursor:pointer">
+      <rect x="30" y="328" width="240" height="74" rx="10" fill="#2a0808" stroke="#a8b870" stroke-width="1.8"/>
+      <text x="150" y="353" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ff9977">GENOCIDIO</text>
+      <text x="150" y="372" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="rgba(255,153,119,.75)">Destrucción de un grupo</text>
+      <text x="150" y="390" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">étnico · racial · religioso · nacional</text>
+    </g>
+    <path d="M30 348 L0 330" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="gen-1" style="cursor:pointer">
+      <rect x="0" y="288" width="200" height="44" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="100" y="306" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Ruanda 1994</text>
+      <text x="100" y="322" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">caso histórico emblemático</text>
+    </g>
+    <path d="M30 392 L0 420" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="gen-2" style="cursor:pointer">
+      <rect x="0" y="402" width="200" height="44" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="100" y="420" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Crimen más grave CPI</text>
+      <text x="100" y="436" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">Estatuto de Roma · Art. 6</text>
+    </g>
+
+    <!-- DESAPARICIONES FORZADAS -->
+    <path d="M630 295 C700 295 760 220 800 210" stroke="#a8b870" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="desap" style="cursor:pointer">
+      <rect x="730" y="170" width="260" height="74" rx="10" fill="#2a0808" stroke="#a8b870" stroke-width="1.8"/>
+      <text x="860" y="193" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ff9977">DESAPARICIONES</text>
+      <text x="860" y="211" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" fill="rgba(255,153,119,.8)">FORZADAS</text>
+      <text x="860" y="232" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">privación de libertad sin rastro</text>
+    </g>
+    <path d="M990 185 L990 140" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="desap-1" style="cursor:pointer">
+      <rect x="790" y="88" width="200" height="54" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="890" y="108" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Argentina 1976–1983</text>
+      <text x="890" y="124" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">30.000 desaparecidos</text>
+      <text x="890" y="136" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">durante la dictadura militar</text>
+    </g>
+
+    <!-- EXTERMINIO -->
+    <path d="M630 340 C700 340 760 450 800 460" stroke="#a8b870" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="ext" style="cursor:pointer">
+      <rect x="730" y="428" width="260" height="74" rx="10" fill="#2a0808" stroke="#a8b870" stroke-width="1.8"/>
+      <text x="860" y="451" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ff9977">EXTERMINIO</text>
+      <text x="860" y="469" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" fill="rgba(255,153,119,.8)">DE GRUPOS</text>
+      <text x="860" y="490" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">condiciones de destrucción masiva</text>
+    </g>
+    <path d="M990 448 L990 400" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="ext-1" style="cursor:pointer">
+      <rect x="790" y="348" width="200" height="54" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="890" y="368" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Masacre Srebrenica</text>
+      <text x="890" y="384" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">8.000 víctimas · Bosnia 1995</text>
+      <text x="890" y="396" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">juzgado por TPIY</text>
+    </g>
+    <path d="M990 498 L990 555" stroke="#a8b870" stroke-width="1" fill="none" marker-end="url(#a1)" opacity=".55"/>
+    <g class="node" data-id="ext-2" style="cursor:pointer">
+      <rect x="790" y="555" width="200" height="44" rx="7" fill="#1a0505" stroke="#a8b870" stroke-width=".8"/>
+      <text x="890" y="573" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="#ff9977">Hambrunas inducidas</text>
+      <text x="890" y="589" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">epidemias · ejecuciones masivas</text>
+    </g>
+
+    <!-- ESCLAVITUD (5to tipo) -->
+    <path d="M490 340 C490 410 490 460 490 490" stroke="#a8b870" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="escl" style="cursor:pointer">
+      <rect x="350" y="490" width="280" height="74" rx="10" fill="#2a0808" stroke="#a8b870" stroke-width="1.8"/>
+      <text x="490" y="515" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#ff9977">ESCLAVITUD</text>
+      <text x="490" y="533" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="rgba(255,153,119,.75)">trabajo forzado · trata de personas</text>
+      <text x="490" y="551" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(255,153,119,.5)">comercialización de seres humanos</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- MAP 2: PREVENCIÓN Y SANCIÓN                    -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="map-view" id="map-2">
+  <div class="hint" id="hint-2">Arrastra el mapa · Rueda para zoom · Clic en nodos</div>
+  <svg class="map-svg" id="svg-2" width="1050" height="680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- NODO CENTRAL -->
+    <g class="node" data-id="ps" style="cursor:pointer">
+      <rect x="355" y="280" width="290" height="72" rx="14" fill="#261a02" stroke="#c9a84c" stroke-width="2.5"/>
+      <text x="500" y="305" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#f5d989" letter-spacing="1">PREVENCIÓN</text>
+      <text x="500" y="325" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" fill="#e8c055">Y SANCIÓN</text>
+      <text x="500" y="343" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">Clic para saber más</text>
+    </g>
+
+    <!-- PREVENCIÓN DE CRÍMENES -->
+    <path d="M355 295 C270 295 220 200 175 190" stroke="#c9a84c" stroke-width="1.8" fill="none" marker-end="url(#a2)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="prev" style="cursor:pointer">
+      <rect x="30" y="155" width="256" height="74" rx="10" fill="#1a1202" stroke="#c9a84c" stroke-width="1.8"/>
+      <text x="158" y="179" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#f5d989">PREVENCIÓN</text>
+      <text x="158" y="197" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="rgba(245,217,137,.75)">DE CRÍMENES</text>
+      <text x="158" y="217" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.5)">medidas proactivas del Estado</text>
+    </g>
+
+    <!-- Prevención hijos: izquierda -->
+    <path d="M30 172 L0 140" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="pc-pol" style="cursor:pointer">
+      <rect x="0" y="92" width="210" height="50" rx="8" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="105" y="112" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" font-weight="600" fill="#e8c055">Política pública</text>
+      <text x="105" y="130" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">alerta temprana · monitoreo</text>
+    </g>
+
+    <path d="M30 198 L0 220" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="pc-edu" style="cursor:pointer">
+      <rect x="0" y="202" width="210" height="50" rx="8" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="105" y="222" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" font-weight="600" fill="#e8c055">Educación en DDHH</text>
+      <text x="105" y="240" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">cultura de respeto y rendición</text>
+    </g>
+
+    <path d="M30 222 L0 310" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="pc-ley" style="cursor:pointer">
+      <rect x="0" y="292" width="210" height="50" rx="8" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="105" y="312" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" font-weight="600" fill="#e8c055">Legislación nacional</text>
+      <text x="105" y="330" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">tipificar Estatuto de Roma</text>
+    </g>
+
+    <!-- SANCIÓN Y REPARACIÓN -->
+    <path d="M355 340 C270 340 220 460 175 470" stroke="#c9a84c" stroke-width="1.8" fill="none" marker-end="url(#a2)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="sanc" style="cursor:pointer">
+      <rect x="30" y="435" width="256" height="74" rx="10" fill="#1a1202" stroke="#c9a84c" stroke-width="1.8"/>
+      <text x="158" y="459" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" font-weight="700" fill="#f5d989">SANCIÓN</text>
+      <text x="158" y="477" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" fill="rgba(245,217,137,.75)">Y REPARACIÓN</text>
+      <text x="158" y="497" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.5)">tras la comisión del crimen</text>
+    </g>
+
+    <path d="M30 452 L0 420" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="sr-j" style="cursor:pointer">
+      <rect x="0" y="378" width="210" height="50" rx="8" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="105" y="398" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" font-weight="600" fill="#e8c055">Justicia para víctimas</text>
+      <text x="105" y="416" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">verdad · justicia · reparación</text>
+    </g>
+
+    <path d="M30 502 L0 545" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="sr-c" style="cursor:pointer">
+      <rect x="0" y="528" width="210" height="50" rx="8" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="105" y="548" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" font-weight="600" fill="#e8c055">Castigo a responsables</text>
+      <text x="105" y="566" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">responsabilidad penal individual</text>
+    </g>
+
+    <!-- RESPONSABILIDAD INDIVIDUAL -->
+    <path d="M645 295 C730 295 770 200 810 190" stroke="#c9a84c" stroke-width="1.8" fill="none" marker-end="url(#a2)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="rpi" style="cursor:pointer">
+      <rect x="760" y="152" width="278" height="74" rx="10" fill="#1a1202" stroke="#c9a84c" stroke-width="1.8"/>
+      <text x="899" y="175" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#f5d989">RESPONSABILIDAD</text>
+      <text x="899" y="193" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" fill="rgba(245,217,137,.8)">PENAL INDIVIDUAL</text>
+      <text x="899" y="213" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.5)">Art. 25 · Estatuto de Roma</text>
+    </g>
+    <path d="M1038 165 L1038 112" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="rpi-1" style="cursor:pointer">
+      <rect x="828" y="58" width="210" height="56" rx="7" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="933" y="78" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#e8c055">Ningún cargo exime</text>
+      <text x="933" y="96" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">presidentes · generales</text>
+      <text x="933" y="108" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.5)">funcionarios de Estado</text>
+    </g>
+    <path d="M1038 222 L1038 280" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="rpi-2" style="cursor:pointer">
+      <rect x="828" y="280" width="210" height="50" rx="7" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="933" y="300" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#e8c055">Imprescriptibilidad</text>
+      <text x="933" y="318" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">pueden juzgarse en cualquier momento</text>
+    </g>
+
+    <!-- JUSTICIA TRANSICIONAL -->
+    <path d="M645 340 C730 340 770 450 810 465" stroke="#c9a84c" stroke-width="1.8" fill="none" marker-end="url(#a2)" stroke-dasharray="6,3" opacity=".8"/>
+    <g class="node" data-id="jt" style="cursor:pointer">
+      <rect x="760" y="432" width="278" height="74" rx="10" fill="#1a1202" stroke="#c9a84c" stroke-width="1.8"/>
+      <text x="899" y="455" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#f5d989">JUSTICIA</text>
+      <text x="899" y="473" text-anchor="middle" font-family="Oswald,sans-serif" font-size="12" fill="rgba(245,217,137,.8)">TRANSICIONAL</text>
+      <text x="899" y="493" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.5)">memoria · no repetición</text>
+    </g>
+    <path d="M1038 448 L1038 398" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="jt-1" style="cursor:pointer">
+      <rect x="828" y="348" width="210" height="52" rx="7" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="933" y="368" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#e8c055">Comisiones de la verdad</text>
+      <text x="933" y="386" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">esclarecer hechos · memoria histórica</text>
+    </g>
+    <path d="M1038 500 L1038 558" stroke="#c9a84c" stroke-width="1.1" fill="none" marker-end="url(#a2)" opacity=".6"/>
+    <g class="node" data-id="jt-2" style="cursor:pointer">
+      <rect x="828" y="558" width="210" height="52" rx="7" fill="#100e00" stroke="#c9a84c" stroke-width="1"/>
+      <text x="933" y="578" text-anchor="middle" font-family="Oswald,sans-serif" font-size="11" font-weight="600" fill="#e8c055">Garantías de no repetición</text>
+      <text x="933" y="596" text-anchor="middle" font-family="Oswald,sans-serif" font-size="10" fill="rgba(232,192,85,.55)">reformas · instituciones · educación</text>
+    </g>
+  </svg>
+</div>
+
+<!-- INFO PANEL (shared) -->
+<div class="info-panel" id="info-panel">
+  <div class="ip-inner">
+    <span class="ip-tag" id="ip-tag">Nodo</span>
+    <div class="ip-content">
+      <div class="ip-title" id="ip-title"></div>
+      <div class="ip-body" id="ip-body"></div>
+    </div>
+    <button class="ip-close" onclick="closeInfo()">✕ Cerrar</button>
+  </div>
+</div>
+
+<!-- CONTROLES (shared, visible on active map) -->
+<div class="controls" id="controls">
+  <button class="ctrl-btn" onclick="zoom(1.2)" title="Acercar">＋</button>
+  <span class="zoom-lbl" id="zoom-lbl">100%</span>
+  <button class="ctrl-btn" onclick="zoom(0.8)" title="Alejar">－</button>
+  <button class="ctrl-btn" onclick="resetView()" title="Restablecer vista">⌂</button>
+</div>
+
+</div><!-- canvas-area -->
+
+<script>
+const INFO = {
+  ri:{tag:'Concepto Central',title:'Responsabilidad Internacional',body:'Los mecanismos de responsabilidad internacional garantizan que los crímenes de lesa humanidad no queden impunes. Incluyen la CPI, la CIDH y la obligación de los Estados de cooperar con los tribunales internacionales. Operan bajo el principio de que la soberanía estatal no puede proteger a los perpetradores de crímenes graves.'},
+  cpi:{tag:'Tribunal Global',title:'Corte Penal Internacional (CPI)',body:'Creada por el Estatuto de Roma en 1998 y con sede en La Haya. Juzga a individuos (no a Estados) por genocidio, crímenes de guerra y delitos de lesa humanidad. Opera bajo el principio de complementariedad: solo actúa cuando el Estado no puede o no quiere juzgar. Ha procesado a líderes como Omar al-Bashir (Sudán) y Joseph Kony (Uganda).'},
+  'cpi-j':{tag:'Función · CPI',title:'Juzgar crímenes graves',body:'La CPI tiene competencia para juzgar genocidio, crímenes de guerra y lesa humanidad cometidos en el territorio de un Estado parte del Estatuto de Roma, o cuando el Consejo de Seguridad de la ONU remite el caso. Su jurisdicción es global e imprescriptible.'},
+  'cpi-i':{tag:'Principio · CPI',title:'Prevenir impunidad',body:'Ningún cargo oficial exime de responsabilidad ante la CPI. Presidentes, generales y funcionarios pueden ser enjuiciados. Los crímenes de lesa humanidad no prescriben: pueden juzgarse décadas después de ocurridos. Este principio fue establecido por los Juicios de Núremberg (1945-46) y codificado en el Estatuto de Roma.'},
+  cidh:{tag:'Sistema Interamericano',title:'Corte Interamericana de DDHH (CIDH)',body:'Órgano de la OEA con sede en San José, Costa Rica. Supervisa la aplicación de la Convención Americana sobre DDHH en los 35 países miembros. Emite sentencias vinculantes contra los Estados, puede ordenar medidas cautelares urgentes e imponer reparaciones económicas e institucionales. Caso emblemático: dictadura argentina.'},
+  'cidh-p':{tag:'Función · CIDH',title:'Protección de DDHH en América',body:'Supervisa que los 35 países de la OEA respeten la Convención Americana sobre Derechos Humanos. Puede admitir peticiones individuales y estatales, realizar visitas in loco e investigar patrones de violaciones. Sus resoluciones son de obligatorio cumplimiento.'},
+  'cidh-r':{tag:'Función · CIDH',title:'Reparación a víctimas',body:'La CIDH ordena a los Estados: pagar indemnizaciones económicas, restablecer derechos vulnerados, publicar disculpas oficiales, localizar restos de desaparecidos e implementar reformas institucionales. Las sentencias son vinculantes para los Estados miembros de la OEA y su incumplimiento puede acarrear sanciones.'},
+  re:{tag:'Deber Estatal',title:'Responsabilidad de los Estados',body:'Los Estados tienen obligación primaria de proteger a sus ciudadanos, prevenir crímenes de lesa humanidad en su territorio, garantizar justicia a las víctimas y cooperar con la CPI y otros tribunales. El incumplimiento genera responsabilidad internacional del Estado ante la Corte Internacional de Justicia (CIJ).'},
+  'oc':{tag:'Deber Estatal',title:'Cooperación Internacional',body:'Los Estados deben colaborar activamente con la CPI: extraditar sospechosos, entregar evidencias, dar acceso a investigadores y cumplir las sentencias. Los Estados que obstaculizan pueden ser llevados ante el Consejo de Seguridad de la ONU, que puede aplicar sanciones o autorizar intervenciones.'},
+  'oc-a':{tag:'Cooperación',title:'Apoyo a investigaciones',body:'Los Estados deben facilitar el acceso de la CPI y otros tribunales a sus territorios, testigos y documentos. Deben proteger a los testigos y cooperar con la Fiscalía de la CPI en la recopilación de evidencias. Este deber prevalece sobre el secreto de Estado en casos de crímenes graves.'},
+  'oc-e':{tag:'Cooperación',title:'Intercambio de pruebas',body:'Compartir información y evidencias con la CPI y otros tribunales internacionales es una obligación jurídica vinculante para los Estados parte del Estatuto de Roma. El incumplimiento puede ser reportado por la CPI al Consejo de Seguridad de la ONU para que tome medidas.'},
+  're-p':{tag:'Deber Estatal',title:'Prevenir crímenes',body:'Los Estados deben implementar sistemas de alerta temprana, reformar las fuerzas de seguridad, aprobar leyes que tipifiquen los crímenes de lesa humanidad y crear mecanismos de supervisión independientes para detectar y frenar situaciones de riesgo.'},
+  're-pol':{tag:'Deber Estatal',title:'Implementar políticas nacionales',body:'Los Estados deben incorporar el Estatuto de Roma en su derecho interno, crear tribunales especializados, capacitar a jueces y fiscales, y garantizar que las víctimas tengan acceso efectivo a la justicia y a mecanismos de reparación.'},
+  dlh:{tag:'Concepto',title:'Delitos de Lesa Humanidad',body:'Son crímenes de extrema gravedad cometidos como parte de un ataque sistemático o generalizado contra la población civil. No requieren contexto de guerra. Son imprescriptibles y generan responsabilidad penal individual. Están definidos en el Artículo 7 del Estatuto de Roma (1998). Afectan a la humanidad en su conjunto.'},
+  tor:{tag:'Tipo de Crimen',title:'Tortura',body:'Infligir sufrimiento físico o psicológico intenso de forma deliberada, con un fin específico (obtener información, castigar, intimidar o discriminar). Está prohibida absolutamente por la Convención contra la Tortura (CAT, 1984) y el Artículo 7 del Estatuto de Roma. Ni el estado de guerra ni las órdenes superiores la justifican.'},
+  'tor-1':{tag:'Marco Legal',title:'Prohibición absoluta — CAT 1984',body:'La Convención contra la Tortura (CAT) de 1984 establece una prohibición absoluta e inderogable de la tortura. Ningún Estado puede invocar circunstancias excepcionales para justificarla. El Comité contra la Tortura supervisa el cumplimiento por los 170 Estados parte.'},
+  'tor-2':{tag:'Principio',title:'Sin excepciones',body:'La prohibición de la tortura es absoluta bajo el derecho internacional: no admite excepciones por estado de guerra, emergencia nacional, orden superior ni objetivo de seguridad. Es una norma de ius cogens (norma imperativa del derecho internacional general).'},
+  gen:{tag:'Tipo de Crimen',title:'Genocidio',body:'Intento sistemático de destruir total o parcialmente a un grupo nacional, étnico, racial o religioso. Requiere el elemento de intención especial (dolus specialis): destruir el grupo como tal. Es el crimen más grave del Estatuto de Roma (Art. 6). Ejemplos: Ruanda (1994), Bosnia (1995), Holocausto (1941-45).'},
+  'gen-1':{tag:'Caso Histórico',title:'Genocidio de Ruanda 1994',body:'En 100 días (abril-julio 1994) fueron asesinadas entre 500.000 y 800.000 personas de la minoría tutsi. El Tribunal Penal Internacional para Ruanda (TPIR) juzgó a los responsables. Es uno de los casos más estudiados en derecho internacional penal.'},
+  'gen-2':{tag:'Marco Legal',title:'Crimen más grave — Estatuto de Roma',body:'El genocidio está tipificado en el Artículo 6 del Estatuto de Roma. Requiere la intención de destruir total o parcialmente a un grupo protegido. La CPI puede juzgar genocidio cuando el Estado parte no actúa. Omar al-Bashir fue el primer jefe de Estado procesado por genocidio.'},
+  desap:{tag:'Tipo de Crimen',title:'Desapariciones Forzadas',body:'Privación de libertad por agentes del Estado o con su aquiescencia, seguida de la negativa a reconocerla o revelar el paradero de la persona, sustrayéndola de la protección de la ley. Viola múltiples derechos: libertad, vida, integridad, tutela judicial. Está tipificada en el Art. 7 del Estatuto de Roma.'},
+  'desap-1':{tag:'Caso Histórico',title:'Argentina 1976–1983',body:'Durante la dictadura militar argentina, entre 10.000 y 30.000 personas fueron secuestradas y desaparecidas. Muchas permanecen sin encontrar. La CIDH ordenó al Estado argentino la reparación de víctimas y el esclarecimiento de los hechos. Las Madres de Plaza de Mayo son símbolo de esta lucha.'},
+  ext:{tag:'Tipo de Crimen',title:'Exterminio de Grupos',body:'Imposición deliberada de condiciones de vida que llevan a la destrucción de un grupo: hambrunas inducidas, epidemias provocadas, ejecuciones masivas, privación de agua y medicinas. Va más allá del asesinato individual: es la destrucción sistemática de las condiciones de vida de una comunidad.'},
+  'ext-1':{tag:'Caso Histórico',title:'Masacre de Srebrenica 1995',body:'En julio de 1995, más de 8.000 hombres y niños bosnios musulmanes fueron asesinados en Srebrenica por fuerzas serbias. El Tribunal Penal Internacional para la ex Yugoslavia (TPIY) calificó estos hechos como genocidio. Es considerada la peor masacre en Europa desde la Segunda Guerra Mundial.'},
+  'ext-2':{tag:'Modalidades',title:'Modalidades de exterminio',body:'El exterminio puede ejecutarse mediante hambrunas deliberadas (como en el Holodomor en Ucrania), epidemias inducidas, privación de agua y medicinas, trabajo forzado hasta la muerte (campos de concentración) o ejecuciones masivas sistemáticas de una población.'},
+  escl:{tag:'Tipo de Crimen',title:'Esclavitud',body:'Ejercer atributos del derecho de propiedad sobre una persona: comprarla, venderla, prestarla, permutarla o imponerle trabajo forzado. Incluye la servidumbre, el trabajo forzado, la esclavitud sexual y la trata de personas. Está tipificada en el Artículo 7 del Estatuto de Roma como crimen de lesa humanidad.'},
+  ps:{tag:'Respuesta Internacional',title:'Prevención y Sanción',body:'Los crímenes de lesa humanidad exigen dos respuestas complementarias: prevención activa para que no ocurran (políticas, educación, leyes), y sanción efectiva después de que ocurren (juicios, reparaciones, garantías de no repetición). Ambas son obligaciones del Estado y de la comunidad internacional.'},
+  prev:{tag:'Eje Preventivo',title:'Prevención de crímenes',body:'La prevención es el mecanismo más eficaz contra los crímenes de lesa humanidad. Incluye: sistemas de alerta temprana para detectar riesgo de masacres, educación en DDHH, reformas institucionales, y supervisión internacional. El principio de Responsabilidad de Proteger (R2P, ONU 2005) obliga a la comunidad internacional a intervenir preventivamente.'},
+  'pc-pol':{tag:'Prevención',title:'Política pública de prevención',body:'Los Estados deben diseñar políticas de alerta temprana que detecten y frenen situaciones de riesgo: incremento de discurso de odio, militarización irregular, impunidad sistemática. La ONU tiene el Consejo de Derechos Humanos para monitorear situaciones de riesgo en tiempo real.'},
+  'pc-edu':{tag:'Prevención',title:'Educación en Derechos Humanos',body:'Formar ciudadanos en DDHH genera sociedades resilientes capaces de rechazar narrativas de odio y exigir rendición de cuentas. La UNESCO promueve la educación en DDHH como herramienta preventiva fundamental. Debe incluirse desde la educación básica hasta la formación de fuerzas militares y policiales.'},
+  'pc-ley':{tag:'Prevención',title:'Legislación nacional',body:'Los Estados deben tipificar los crímenes de lesa humanidad en su derecho penal interno, adoptando el Estatuto de Roma como mínimo. Esto incluye crear tribunales especializados, establecer procedimientos para la denuncia y protección de testigos, y garantizar que las sanciones sean proporcionales a la gravedad.'},
+  sanc:{tag:'Eje Punitivo',title:'Sanción y Reparación',body:'Tras la comisión de crímenes de lesa humanidad, la comunidad internacional exige: enjuiciamiento penal de los responsables (ante tribunales nacionales, CPI o tribunales ad hoc), y reparación integral de las víctimas. Ambas obligaciones son complementarias e insustituibles para lograr justicia duradera.'},
+  'sr-j':{tag:'Sanción',title:'Justicia para las víctimas',body:'Las víctimas tienen derecho a tres garantías: 1) VERDAD: saber qué ocurrió y quiénes son los responsables; 2) JUSTICIA: que los responsables sean procesados y condenados; 3) REPARACIÓN INTEGRAL: compensación económica, rehabilitación psicológica, restitución de derechos y garantías de no repetición.'},
+  'sr-c':{tag:'Sanción',title:'Castigo a los responsables',body:'El principio de responsabilidad penal individual (Art. 25 del Estatuto de Roma) establece que cada persona que cometa, ordene, induzca o encubra un crimen de lesa humanidad es penalmente responsable. No existe prescripción ni inmunidad. Las órdenes superiores no eximen de responsabilidad.'},
+  rpi:{tag:'Principio Clave',title:'Responsabilidad Penal Individual',body:'Principio fundamental establecido en Núremberg (1945-46) y codificado en el Estatuto de Roma: los individuos —no solo los Estados— son responsables de crímenes internacionales graves. Ningún cargo oficial (presidente, ministro, general) otorga inmunidad frente a la CPI. Es el fundamento de la justicia penal internacional.'},
+  'rpi-1':{tag:'Principio',title:'Ningún cargo oficial exime',body:'Presidentes, primeros ministros, jefes de Estado, ministros y generales pueden ser procesados por la CPI. La inmunidad soberana no opera frente a crímenes de lesa humanidad. Omar al-Bashir (presidente de Sudán) fue el primer jefe de Estado vigente procesado por la CPI (2009).'},
+  'rpi-2':{tag:'Principio',title:'Imprescriptibilidad',body:'Los crímenes de lesa humanidad no prescriben. Pueden juzgarse décadas después de cometidos, en cualquier momento, ante cualquier tribunal con jurisdicción. Esto permite procesar a responsables de la Segunda Guerra Mundial, dictaduras latinoamericanas y guerras civiles africanas décadas después.'},
+  jt:{tag:'Marco Conceptual',title:'Justicia Transicional',body:'Conjunto de mecanismos utilizados por las sociedades para hacer frente a violaciones masivas de DDHH, especialmente al salir de un conflicto o dictadura. Incluye: juicios penales, comisiones de la verdad, programas de reparación, reformas institucionales y políticas de memoria. Busca reconciliar la necesidad de justicia con la construcción de paz.'},
+  'jt-1':{tag:'Mecanismo',title:'Comisiones de la verdad',body:'Organismos temporales que investigan patrones de violaciones masivas de DDHH, documentan los hechos, identifican responsables y elaboran recomendaciones. Ejemplos emblemáticos: Comisión de la Verdad y Reconciliación de Sudáfrica (1995) y Comisión de la Verdad de Colombia (2022).'},
+  'jt-2':{tag:'Mecanismo',title:'Garantías de no repetición',body:'Medidas estructurales para evitar que se repitan los crímenes: reforma de fuerzas militares y policiales, depuración de funcionarios comprometidos, educación en DDHH, reformas constitucionales, creación de sistemas de alerta temprana y fortalecimiento de instituciones democráticas.'},
+};
+
+let activeTab = 0;
+const states = [
+  {scale:1, tx:60, ty:60, dragging:false, startX:0, startY:0, startTx:0, startTy:0},
+  {scale:1, tx:60, ty:60, dragging:false, startX:0, startY:0, startTx:0, startTy:0},
+  {scale:1, tx:60, ty:60, dragging:false, startX:0, startY:0, startTx:0, startTy:0},
+];
+
+function getView(i){return document.getElementById('map-'+i);}
+function getSvg(i){return document.getElementById('svg-'+i);}
+
+function applyTransform(i){
+  const s=states[i];
+  getSvg(i).style.transform=`translate(${s.tx}px,${s.ty}px) scale(${s.scale})`;
+  document.getElementById('zoom-lbl').textContent=Math.round(s.scale*100)+'%';
+}
+
+function switchTab(i, btn){
+  document.querySelectorAll('.map-view').forEach(m=>m.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  getView(i).classList.add('active');
+  btn.classList.add('active');
+  activeTab=i;
+  applyTransform(i);
+  closeInfo();
+}
+
+function zoom(f){
+  const s=states[activeTab];
+  s.scale=Math.min(3,Math.max(.25,s.scale*f));
+  applyTransform(activeTab);
+}
+
+function resetView(){
+  const s=states[activeTab];
+  s.scale=1; s.tx=60; s.ty=60;
+  applyTransform(activeTab);
+}
+
+// Drag
+[0,1,2].forEach(i=>{
+  const view=getView(i);
+  view.addEventListener('mousedown',e=>{
+    if(e.target.closest('.node'))return;
+    const s=states[i];
+    s.dragging=true; s.startX=e.clientX; s.startY=e.clientY;
+    s.startTx=s.tx; s.startTy=s.ty;
+  });
+  view.addEventListener('mousemove',e=>{
+    const s=states[i];
+    if(!s.dragging)return;
+    s.tx=s.startTx+(e.clientX-s.startX);
+    s.ty=s.startTy+(e.clientY-s.startY);
+    applyTransform(i);
+  });
+  view.addEventListener('mouseup',()=>{states[i].dragging=false;});
+  view.addEventListener('mouseleave',()=>{states[i].dragging=false;});
+
+  // Touch
+  view.addEventListener('touchstart',e=>{
+    if(e.target.closest('.node'))return;
+    const s=states[i]; const t=e.touches[0];
+    s.dragging=true; s.startX=t.clientX; s.startY=t.clientY;
+    s.startTx=s.tx; s.startTy=s.ty;
+  },{passive:true});
+  view.addEventListener('touchmove',e=>{
+    const s=states[i];
+    if(!s.dragging)return;
+    const t=e.touches[0];
+    s.tx=s.startTx+(t.clientX-s.startX);
+    s.ty=s.startTy+(t.clientY-s.startY);
+    applyTransform(i);
+  },{passive:true});
+  view.addEventListener('touchend',()=>{states[i].dragging=false;});
+
+  // Wheel zoom
+  view.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const s=states[i];
+    s.scale=Math.min(3,Math.max(.25,s.scale*(e.deltaY<0?1.1:.9)));
+    applyTransform(i);
+    document.getElementById('zoom-lbl').textContent=Math.round(s.scale*100)+'%';
+  },{passive:false});
+
+  // Node clicks
+  view.querySelectorAll('.node').forEach(n=>{
+    n.addEventListener('click',e=>{
+      e.stopPropagation();
+      const id=n.dataset.id;
+      const d=INFO[id];
+      if(!d)return;
+      document.getElementById('ip-tag').textContent=d.tag;
+      document.getElementById('ip-title').textContent=d.title;
+      document.getElementById('ip-body').textContent=d.body;
+      document.getElementById('info-panel').classList.add('show');
+    });
+  });
+});
+
+function closeInfo(){document.getElementById('info-panel').classList.remove('show');}
+
+// Hide hints
+[0,1,2].forEach(i=>{
+  const h=document.getElementById('hint-'+i);
+  setTimeout(()=>h.classList.add('hidden'),3000);
+});
+
+// Initial transform
+applyTransform(0);
+</script>
+</body>
+</html>

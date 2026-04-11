@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 MÓDULO 11: SER EMPRENDEDOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#7C2D12;--c2:#EA580C;--c3:#FBBF24;--bg:#FFF7ED;--texto:#1C0F05;--gris:#78350F;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#431407 0%,#7C2D12 30%,#C2410C 65%,#FBBF24 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FBBF24,#FDE68A);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#7C2D12,#FBBF24)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.orange{background:#FFF7ED;border-left:5px solid #EA580C}
+.hbox.yellow{background:#FFFBEB;border-left:5px solid #FBBF24}
+.hbox.green{background:#ECFDF5;border-left:5px solid #22C55E}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #3B82F6}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+.hbox.dark{background:#FFF7ED;border-left:5px solid #431407}
+/* LEAN CANVAS */
+.canvas-wrap{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto;gap:10px;margin:15px 0}
+.canvas-cell{background:#F8FAFC;border-radius:14px;padding:14px;border:2px solid #E2E8F0;min-height:90px}
+.canvas-cell-title{font-family:'Fredoka One',cursive;font-size:0.85rem;color:#7C2D12;margin-bottom:6px}
+.canvas-cell-body{font-size:11px;color:#78350F;font-weight:600;line-height:1.5}
+/* IDEA GENERATOR */
+.idea-gen{background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border-radius:20px;padding:25px;margin:20px 0}
+.idea-card{background:white;border-radius:16px;padding:20px;border:2px solid #FED7AA;text-align:center;display:none;animation:rv 0.4s ease}
+.idea-card.show{display:block}
+/* PITCH BUILDER */
+.pitch-step{background:#F8FAFC;border-radius:14px;padding:16px;margin-bottom:10px;border-left:4px solid #EA580C}
+.pitch-label{font-family:'Fredoka One',cursive;font-size:0.9rem;color:#7C2D12;margin-bottom:6px}
+.pitch-input{width:100%;border:2px solid #FED7AA;border-radius:10px;padding:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;resize:none;background:#FFFBEB;color:#1C0F05}
+.pitch-input:focus{outline:none;border-color:#EA580C}
+/* EMPRENDEDOR MATCH */
+.match-grid{display:grid;gap:10px;margin:15px 0}
+.match-card{background:white;border-radius:14px;padding:15px;border:2px solid #FED7AA;cursor:pointer;transition:all 0.3s}
+.match-card:hover{border-color:#EA580C;transform:translateX(5px)}
+.match-card.selected{background:#FFF7ED;border-color:#EA580C}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#7C2D12,#FBBF24);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#FFF7ED}
+.opt.correct{background:#ECFDF5;border-color:#22C55E;color:#052E16}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#FFF7ED}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#052E16}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C2D12,#FBBF24);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center}
+.q-result.show{display:block;animation:rv 0.5s ease}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#7C2D12}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C2D12,#FBBF24);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#FFF7ED;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C2D12,#FBBF24);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,45,18,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#FFF7ED;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #EA580C}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#7C2D12;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">🚀</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">💡</span>
+    <span class="hfloat" style="top:60%;left:3%;animation-delay:2s">💰</span>
+    <span class="hfloat" style="top:70%;right:5%;animation-delay:0.5s">🌟</span>
+  </div>
+  <div class="mod-pill">🎓 SERES BRILLANTES · MÓDULO 11 DE 12</div>
+  <span class="hero-emoji">🚀</span>
+  <h1>SER EMPRENDEDOR</h1>
+  <p class="hero-sub">Convierte tus ideas en realidad, crea valor para el mundo y lidera el cambio económico y social</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">🧠 6 temas</div>
+    <div class="stat-pill">🎯 Quiz final</div>
+    <div class="stat-pill">🌟 Interactivo</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--bg)"/>
+</svg>
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="goSec(0)">🚀 Mentalidad Emprendedora</button>
+    <button class="nav-tab" onclick="goSec(1)">💡 Design Thinking</button>
+    <button class="nav-tab" onclick="goSec(2)">📋 Lean Canvas</button>
+    <button class="nav-tab" onclick="goSec(3)">🌍 Emprendimiento Social</button>
+    <button class="nav-tab" onclick="goSec(4)">🌟 Referentes</button>
+    <button class="nav-tab" onclick="goSec(5)">🎤 Mi Pitch</button>
+    <button class="nav-tab" onclick="goSec(6)">📝 Quiz</button>
+  </div>
+</nav>
+<div class="container">
+
+<!-- SEC 1: MENTALIDAD EMPRENDEDORA -->
+<div class="section active" id="sec0">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">🚀</div>
+    <div><div class="sec-title">Mentalidad Emprendedora</div></div>
+  </div>
+  <p class="sec-desc">El emprendimiento no es solo crear empresas — es una forma de ver el mundo: identificar problemas, imaginar soluciones y actuar para generar valor</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#7C2D12">🧠 ¿Qué es la mentalidad emprendedora?</h3>
+    <p style="font-size:14px;color:#78350F;margin-bottom:15px;font-weight:600">Según Schumpeter (1942), el emprendedor es un agente de <em>destrucción creativa</em>: transforma el mercado con innovaciones que hacen obsoleto lo anterior. Drucker (1985) añade que el emprendimiento es una práctica sistemática basada en la observación y el conocimiento, no el talento innato.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:15px 0">
+      <div style="background:#FFF7ED;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🔍</div><div style="font-family:'Fredoka One',cursive;color:#7C2D12;font-size:0.9rem">Ver oportunidades</div><div style="font-size:11px;color:#78350F;margin-top:5px;font-weight:600">Donde otros ven problemas, ves soluciones</div></div>
+      <div style="background:#FFFBEB;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">⚡</div><div style="font-family:'Fredoka One',cursive;color:#7C2D12;font-size:0.9rem">Tomar acción</div><div style="font-size:11px;color:#78350F;margin-top:5px;font-weight:600">Pasar de la idea al primer paso concreto</div></div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🔄</div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Aprender del error</div><div style="font-size:11px;color:#78350F;margin-top:5px;font-weight:600">El fracaso es datos, no derrota</div></div>
+      <div style="background:#EFF6FF;border-radius:16px;padding:16px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">🤝</div><div style="font-family:'Fredoka One',cursive;color:#1D4ED8;font-size:0.9rem">Crear valor</div><div style="font-size:11px;color:#78350F;margin-top:5px;font-weight:600">El propósito es resolver algo real</div></div>
+    </div>
+    <div class="hbox orange">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>El emprendimiento en números:</strong> Según la GEM (Global Entrepreneurship Monitor 2023), el 38% de adultos en Latinoamérica percibe oportunidades para emprender en su entorno. El 68% de los emprendedores en la región lo hacen por oportunidad, no por necesidad. América Latina es la región con más intención emprendedora del mundo.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px;color:#7C2D12">🧩 Mindset fijo vs. Mindset de crecimiento</h3>
+    <p style="font-size:13px;color:#78350F;font-weight:600;margin-bottom:12px">Carol Dweck (2006) identificó dos tipos de mentalidad que determinan el éxito emprendedor:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+      <div style="background:#FEF2F2;border-radius:16px;padding:18px">
+        <div style="font-family:'Fredoka One',cursive;color:#991B1B;margin-bottom:12px;font-size:1rem">🔒 Mentalidad Fija</div>
+        <div style="font-size:12px;color:#78350F;font-weight:600;line-height:1.8">❌ "No soy bueno para los negocios"<br>❌ "El éxito es talento, no esfuerzo"<br>❌ "Si fallo, soy un fracasado"<br>❌ "Evito los retos difíciles"<br>❌ "Las críticas me destruyen"</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:18px">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:12px;font-size:1rem">🚀 Mentalidad de Crecimiento</div>
+        <div style="font-size:12px;color:#052E16;font-weight:600;line-height:1.8">✅ "Puedo aprender cualquier habilidad"<br>✅ "El esfuerzo construye el talento"<br>✅ "El fracaso enseña, el error es data"<br>✅ "Los retos me hacen crecer"<br>✅ "Las críticas son retroalimentación"</div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Schumpeter, J. A. (1942). <em>Capitalism, socialism and democracy.</em> Harper & Brothers.</p>
+    <p>Drucker, P. F. (1985). <em>Innovation and entrepreneurship.</em> Harper & Row.</p>
+    <p>Dweck, C. S. (2006). <em>Mindset: The new psychology of success.</em> Random House.</p>
+    <p>GEM (2023). <em>Global Entrepreneurship Monitor 2022/2023 Global Report.</em> GEM Consortium.</p>
+  </div>
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="goSec(1)">Design Thinking 💡</button>
+  </div>
+</div>
+
+<!-- SEC 2: DESIGN THINKING -->
+<div class="section" id="sec1">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">💡</div>
+    <div><div class="sec-title">Design Thinking</div></div>
+  </div>
+  <p class="sec-desc">Una metodología centrada en las personas para innovar y resolver problemas complejos de forma creativa y colaborativa</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#7C2D12">🎯 Las 5 etapas del Design Thinking (IDEO/Stanford d.school)</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="background:linear-gradient(135deg,#FEF2F2,#FFF7ED);border-radius:16px;padding:18px;display:flex;gap:15px;align-items:flex-start">
+        <div style="background:#EF4444;border-radius:12px;padding:10px;color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;min-width:50px;text-align:center">1</div>
+        <div><div style="font-family:'Fredoka One',cursive;color:#991B1B;font-size:1rem;margin-bottom:5px">❤️ Empatizar</div><div style="font-size:13px;color:#78350F;font-weight:600">Observa y comprende profundamente a las personas para las que diseñas. Haz entrevistas, observa, escucha sin juzgar. El objetivo: entender sus necesidades reales, no las que asumes.</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border-radius:16px;padding:18px;display:flex;gap:15px;align-items:flex-start">
+        <div style="background:#F97316;border-radius:12px;padding:10px;color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;min-width:50px;text-align:center">2</div>
+        <div><div style="font-family:'Fredoka One',cursive;color:#7C2D12;font-size:1rem;margin-bottom:5px">🔍 Definir</div><div style="font-size:13px;color:#78350F;font-weight:600">Sintetiza lo que aprendiste en un enunciado del problema claro. Usa el formato: "¿Cómo podríamos [verbo] para [persona] que [necesidad]?" Este marco define el territorio de soluciones.</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFFBEB,#FEF9C3);border-radius:16px;padding:18px;display:flex;gap:15px;align-items:flex-start">
+        <div style="background:#FBBF24;border-radius:12px;padding:10px;color:#7C2D12;font-family:'Fredoka One',cursive;font-size:1.2rem;min-width:50px;text-align:center">3</div>
+        <div><div style="font-family:'Fredoka One',cursive;color:#78350F;font-size:1rem;margin-bottom:5px">🌪️ Idear</div><div style="font-size:13px;color:#78350F;font-weight:600">Genera la mayor cantidad posible de ideas sin juzgar. Brainstorming, SCAMPER, mapas mentales. La cantidad produce calidad: de 100 ideas malas emerge la idea brillante.</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:16px;padding:18px;display:flex;gap:15px;align-items:flex-start">
+        <div style="background:#22C55E;border-radius:12px;padding:10px;color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;min-width:50px;text-align:center">4</div>
+        <div><div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:1rem;margin-bottom:5px">🛠️ Prototipar</div><div style="font-size:13px;color:#78350F;font-weight:600">Construye versiones simples y rápidas de tu solución. No necesita ser perfecto. Un prototipo en papel, una maqueta, un video, un roleplay. El objetivo: aprender rápido y barato.</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:16px;padding:18px;display:flex;gap:15px;align-items:flex-start">
+        <div style="background:#3B82F6;border-radius:12px;padding:10px;color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;min-width:50px;text-align:center">5</div>
+        <div><div style="font-family:'Fredoka One',cursive;color:#1D4ED8;font-size:1rem;margin-bottom:5px">🧪 Evaluar</div><div style="font-size:13px;color:#78350F;font-weight:600">Prueba el prototipo con usuarios reales. Observa, recoge feedback honesto. Usa lo aprendido para mejorar o redefinir el problema. El proceso es iterativo, no lineal.</div></div>
+      </div>
+    </div>
+    <div class="hbox yellow">
+      <div class="hbox-icon">💡</div>
+      <div class="hbox-text"><strong>Design Thinking en acción:</strong> Airbnb usó DT para descubrir que las fotos malas de las propiedades eran su mayor problema. Solución: enviaron fotógrafos profesionales a los anfitriones. Resultado: las reservas se triplicaron en semanas. La observación empática transformó el negocio.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#7C2D12">🎲 Generador de Ideas de Negocio</h3>
+    <div class="idea-gen">
+      <div style="text-align:center;margin-bottom:15px;font-size:14px;color:#78350F;font-weight:700">Presiona el botón para inspirarte con una idea de emprendimiento social</div>
+      <button onclick="generateIdea()" style="width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C2D12,#FBBF24);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:15px">💡 ¡Generar idea!</button>
+      <div class="idea-card" id="ideaCard">
+        <div id="ideaEmoji" style="font-size:3rem;margin-bottom:10px"></div>
+        <div id="ideaTitle" style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#7C2D12;margin-bottom:8px"></div>
+        <div id="ideaDesc" style="font-size:13px;color:#78350F;font-weight:600;line-height:1.6"></div>
+        <div id="ideaOds" style="margin-top:12px;background:#FFFBEB;border-radius:10px;padding:8px;font-size:12px;font-weight:700;color:#7C2D12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Brown, T. (2009). <em>Change by design: How design thinking transforms organizations and inspires innovation.</em> HarperBusiness.</p>
+    <p>IDEO (2012). <em>Design thinking for educators.</em> IDEO & Riverdale Country School.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(0)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(2)">Lean Canvas 📋</button>
+  </div>
+</div>
+
+<!-- SEC 3: LEAN CANVAS -->
+<div class="section" id="sec2">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">📋</div>
+    <div><div class="sec-title">Lean Canvas</div></div>
+  </div>
+  <p class="sec-desc">Una herramienta de una página para planificar un negocio de forma ágil, visual y centrada en resolver problemas reales</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#7C2D12">📐 Las 9 piezas del Lean Canvas (Ash Maurya, 2012)</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:15px 0">
+      <div style="background:#FEF2F2;border-radius:12px;padding:14px;border-top:3px solid #EF4444">
+        <div style="font-family:'Fredoka One',cursive;color:#991B1B;font-size:0.85rem;margin-bottom:5px">🎯 Problema</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Los 3 problemas principales que experimentan tus clientes</div>
+      </div>
+      <div style="background:#FFF7ED;border-radius:12px;padding:14px;border-top:3px solid #F97316;grid-row:span 2">
+        <div style="font-family:'Fredoka One',cursive;color:#7C2D12;font-size:0.85rem;margin-bottom:5px">💎 Propuesta de valor</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">El mensaje claro y convincente de por qué eres diferente y vale la pena</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:12px;padding:14px;border-top:3px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.85rem;margin-bottom:5px">⚡ Ventaja especial</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Algo que no puede ser fácilmente copiado</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:12px;padding:14px;border-top:3px solid #FBBF24">
+        <div style="font-family:'Fredoka One',cursive;color:#78350F;font-size:0.85rem;margin-bottom:5px">🔧 Solución</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Las 3 funcionalidades clave de tu producto o servicio</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:12px;padding:14px;border-top:3px solid #3B82F6">
+        <div style="font-family:'Fredoka One',cursive;color:#1D4ED8;font-size:0.85rem;margin-bottom:5px">📣 Canales</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Cómo llegas a tus clientes (redes, boca a boca, alianzas)</div>
+      </div>
+      <div style="background:#FEF2F2;border-radius:12px;padding:14px;border-top:3px solid #EF4444">
+        <div style="font-family:'Fredoka One',cursive;color:#991B1B;font-size:0.85rem;margin-bottom:5px">👥 Segmento de clientes</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Define exactamente para quién es tu solución</div>
+      </div>
+      <div style="background:#D1FAE5;border-radius:12px;padding:14px;border-top:3px solid #10B981">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.85rem;margin-bottom:5px">📊 Métricas clave</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">Los números que miden si tu negocio está funcionando</div>
+      </div>
+      <div style="background:#FFF7ED;border-radius:12px;padding:14px;border-top:3px solid #F97316">
+        <div style="font-family:'Fredoka One',cursive;color:#7C2D12;font-size:0.85rem;margin-bottom:5px">💰 Estructura de costos</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">¿Qué cuesta operar el negocio?</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:12px;padding:14px;border-top:3px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.85rem;margin-bottom:5px">💵 Fuentes de ingresos</div>
+        <div style="font-size:11px;color:#78350F;font-weight:600">¿Cómo y cuánto ganas por tu propuesta de valor?</div>
+      </div>
+    </div>
+    <div class="hbox orange">
+      <div class="hbox-icon">🚀</div>
+      <div class="hbox-text"><strong>Lean Startup (Eric Ries, 2011):</strong> La metodología que revolucionó el emprendimiento. En lugar de planear durante años, construye un MVP (Producto Mínimo Viable), lánzalo, mide los resultados y aprende. Repite el ciclo: Construir → Medir → Aprender. Lanza rápido, falla barato, aprende pronto.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Maurya, A. (2012). <em>Running Lean: Iterate from plan A to a plan that works.</em> O'Reilly Media.</p>
+    <p>Ries, E. (2011). <em>The Lean Startup.</em> Crown Business.</p>
+    <p>Osterwalder, A., & Pigneur, Y. (2010). <em>Business model generation.</em> Wiley.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(1)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(3)">Emprendimiento Social 🌍</button>
+  </div>
+</div>
+
+<!-- SEC 4: EMPRENDIMIENTO SOCIAL -->
+<div class="section" id="sec3">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">🌍</div>
+    <div><div class="sec-title">Emprendimiento Social</div></div>
+  </div>
+  <p class="sec-desc">Empresas que generan ganancias Y resuelven problemas sociales o ambientales — la economía al servicio de las personas y el planeta</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#7C2D12">💡 ¿Qué lo hace "social"?</h3>
+    <div style="display:grid;gap:12px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:#FEF2F2;border-radius:14px;padding:16px;text-align:center">
+          <div style="font-size:2rem;margin-bottom:8px">💸</div>
+          <div style="font-family:'Fredoka One',cursive;color:#991B1B;font-size:0.9rem">Empresa Tradicional</div>
+          <div style="font-size:11px;color:#78350F;font-weight:600;margin-top:6px">Objetivo principal: maximizar ganancias para accionistas</div>
+        </div>
+        <div style="background:#ECFDF5;border-radius:14px;padding:16px;text-align:center">
+          <div style="font-size:2rem;margin-bottom:8px">🌍</div>
+          <div style="font-family:'Fredoka One',cursive;color:#052E16;font-size:0.9rem">Empresa Social</div>
+          <div style="font-size:11px;color:#78350F;font-weight:600;margin-top:6px">Objetivo doble: ganancias Y impacto social/ambiental positivo</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;margin-top:15px">
+      <div style="background:#FFF7ED;border-radius:14px;padding:16px;border-left:4px solid #EA580C">
+        <div style="font-family:'Fredoka One',cursive;color:#7C2D12;margin-bottom:8px">🏦 Grameen Bank — Muhammad Yunus (Bangladesh)</div>
+        <div style="font-size:13px;color:#78350F;font-weight:600">Microcréditos para personas en situación de pobreza que los bancos tradicionales rechazaban. Más de 9 millones de prestatarios, el 97% mujeres. Premio Nobel de la Paz 2006. Demostró que los pobres son excelentes sujetos de crédito.</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:16px;border-left:4px solid #22C55E">
+        <div style="font-family:'Fredoka One',cursive;color:#052E16;margin-bottom:8px">👟 TOMS Shoes — Blake Mycoskie (EE.UU.)</div>
+        <div style="font-size:13px;color:#78350F;font-weight:600">Modelo "uno por uno": por cada par de zapatos vendido, dona uno a un niño en necesidad. Ha donado más de 100 millones de pares. Creó el concepto del emprendimiento social de consumo masivo.</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:16px;border-left:4px solid #3B82F6">
+        <div style="font-family:'Fredoka One',cursive;color:#1D4ED8;margin-bottom:8px">🌞 SOLAREVER (México)</div>
+        <div style="font-size:13px;color:#78350F;font-weight:600">Paneles solares accesibles para familias de bajos ingresos en México, con financiamiento flexible. Combina energía limpia con inclusión financiera. Ha instalado más de 50,000 sistemas en comunidades rurales.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:12px;color:#7C2D12">🌿 La economía de impacto</h3>
+    <div class="hbox green">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Triple resultado (TBL — Elkington, 1994):</strong> Las empresas sostenibles miden su éxito en 3 dimensiones: <em>Profit</em> (ganancias económicas), <em>People</em> (impacto en personas y comunidades) y <em>Planet</em> (huella ambiental). Las 3 P son igualmente importantes.</div>
+    </div>
+    <div class="hbox yellow">
+      <div class="hbox-icon">🌱</div>
+      <div class="hbox-text"><strong>Mercado gigante:</strong> Los emprendimientos de impacto en Latinoamérica mueven más de $150 mil millones anuales y emplean a 750 millones de personas (BID, 2022). El 72% de los millennials prefieren comprar a marcas comprometidas con el impacto social.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Yunus, M. (2007). <em>Creating a world without poverty.</em> PublicAffairs.</p>
+    <p>Elkington, J. (1998). <em>Cannibals with forks: The triple bottom line of 21st century business.</em> New Society Publishers.</p>
+    <p>BID (2022). <em>Empresa e impacto en América Latina.</em> Banco Interamericano de Desarrollo.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(2)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(4)">Referentes 🌟</button>
+  </div>
+</div>
+
+<!-- SEC 5: REFERENTES -->
+<div class="section" id="sec4">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">🌟</div>
+    <div><div class="sec-title">Referentes del Emprendimiento</div></div>
+  </div>
+  <p class="sec-desc">Emprendedores que transformaron industrias, crearon empleos y cambiaron vidas con sus ideas</p>
+  <div class="card">
+    <div style="display:grid;gap:15px">
+      <div style="background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border-radius:18px;padding:22px;border-left:5px solid #EA580C">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🍫</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#7C2D12">Valentina Piccolo</div>
+            <div style="font-size:12px;color:#78350F;font-weight:700">Ecuador · Emprendedora social de cacao</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#78350F;font-weight:600;line-height:1.7">Fundó una cooperativa de cacao fino de aroma en la Amazonía ecuatoriana, conectando directamente a comunidades indígenas con mercados gourmet globales. Su modelo elimina intermediarios, paga precios justos y preserva variedades de cacao ancestrales. El modelo del comercio justo aplicado al chocolate premium.</p>
+        <div style="background:rgba(251,191,36,0.15);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#7C2D12;font-weight:700">💬 "El emprendimiento social no es filantropía. Es el mejor modelo de negocios posible."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;padding:22px;border-left:5px solid #22C55E">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🌾</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#052E16">Muhammad Yunus</div>
+            <div style="font-size:12px;color:#78350F;font-weight:700">Bangladesh · Nobel de la Paz 2006 · Grameen Bank</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#78350F;font-weight:600;line-height:1.7">Economista que prestó $27 a 42 mujeres tejedoras de bambú cuando los bancos las rechazaban. Eso se convirtió en el Grameen Bank, con 9+ millones de clientes. Demostró que los pobres no son irresponsables — son ignorados por el sistema financiero. Inventó el microcrédito moderno.</p>
+        <div style="background:rgba(34,197,94,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#052E16;font-weight:700">💬 "La pobreza no es creada por los pobres. Es creada por el sistema que construimos."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FEF2F2,#FFF7ED);border-radius:18px;padding:22px;border-left:5px solid #EF4444">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">💄</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#991B1B">Rihanna (Robyn Fenty)</div>
+            <div style="font-size:12px;color:#78350F;font-weight:700">Barbados/EE.UU. · Fenty Beauty · $1.4 billones</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#78350F;font-weight:600;line-height:1.7">Lanzó Fenty Beauty en 2017 con 40 tonos de base, cuando la industria ignoraba a personas de tono de piel oscuro. La estrategia de inclusión radical transformó toda la industria cosmética: las marcas existentes tuvieron que expandir sus gamas o perder mercado. Impacto social como ventaja competitiva.</p>
+        <div style="background:rgba(239,68,68,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#991B1B;font-weight:700">💬 "No importa cuánto dinero tienes en el banco. Si no puedes encontrar tu tono, te sientes invisible."</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;padding:22px;border-left:5px solid #3B82F6">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px">
+          <div style="font-size:3rem">🏠</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#1D4ED8">Brian Chesky & Joe Gebbia</div>
+            <div style="font-size:12px;color:#78350F;font-weight:700">EE.UU. · Airbnb · Economía colaborativa</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#78350F;font-weight:600;line-height:1.7">Comenzaron alquilando un colchón inflable en su apartamento para pagar el arriendo. Vieron un problema (alojamiento caro en conferencias) y crearon una solución: permitir a personas alojar a viajeros. Airbnb redefinió el turismo, creó 4+ millones de anfitriones y vale $75 mil millones, sin ser dueños de un solo cuarto.</p>
+        <div style="background:rgba(59,130,246,0.1);border-radius:10px;padding:10px;margin-top:10px;font-size:12px;color:#1D4ED8;font-weight:700">💬 "Diseña para los extremos y el centro se cuida solo."</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(3)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(5)">Mi Pitch 🎤</button>
+  </div>
+</div>
+
+<!-- SEC 6: MI PITCH -->
+<div class="section" id="sec5">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">🎤</div>
+    <div><div class="sec-title">Mi Pitch de Emprendimiento</div></div>
+  </div>
+  <p class="sec-desc">Construye tu elevator pitch: la presentación de 60 segundos que puede cambiar tu vida</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:15px;color:#7C2D12">⏱️ El Elevator Pitch — 60 segundos para convencer</h3>
+    <div class="hbox orange">
+      <div class="hbox-icon">🛗</div>
+      <div class="hbox-text"><strong>La historia del nombre:</strong> Imagina que estás en un ascensor con el inversor más importante del mundo. Tienes exactamente el tiempo del viaje — 60 segundos — para explicar tu idea y convencerle. Si no puedes hacerlo en ese tiempo, tu idea no está lo suficientemente clara.</div>
+    </div>
+    <div id="pitchForm">
+      <div class="pitch-step">
+        <div class="pitch-label">1️⃣ El Problema — ¿Qué problema resuelves?</div>
+        <textarea class="pitch-input" id="p1" rows="2" placeholder="Ej: En Latinoamérica, 40% de los alimentos se desperdician antes de llegar a la mesa..."></textarea>
+      </div>
+      <div class="pitch-step">
+        <div class="pitch-label">2️⃣ Mi Solución — ¿Cómo lo resuelves?</div>
+        <textarea class="pitch-input" id="p2" rows="2" placeholder="Ej: Creamos una app que conecta restaurantes con excedentes con familias de bajos ingresos..."></textarea>
+      </div>
+      <div class="pitch-step">
+        <div class="pitch-label">3️⃣ Mi Cliente — ¿Para quién es?</div>
+        <textarea class="pitch-input" id="p3" rows="2" placeholder="Ej: Restaurantes y supermercados que quieren reducir pérdidas y familias que necesitan acceso a alimentos..."></textarea>
+      </div>
+      <div class="pitch-step">
+        <div class="pitch-label">4️⃣ Mi Diferenciador — ¿Por qué tú?</div>
+        <textarea class="pitch-input" id="p4" rows="2" placeholder="Ej: Somos la única plataforma que combina impacto social con ahorro económico medible para ambos lados..."></textarea>
+      </div>
+      <div class="pitch-step">
+        <div class="pitch-label">5️⃣ Mi Llamado — ¿Qué necesitas?</div>
+        <textarea class="pitch-input" id="p5" rows="2" placeholder="Ej: Buscamos alianzas con municipios para el piloto inicial y $15,000 de inversión semilla..."></textarea>
+      </div>
+      <button onclick="buildPitch()" style="margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#7C2D12,#FBBF24);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">🚀 ¡Construir mi pitch!</button>
+    </div>
+    <div id="pitchResult" style="display:none;background:linear-gradient(135deg,#431407,#7C2D12);border-radius:18px;padding:25px;margin-top:15px;color:white">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;text-align:center">🎤 Mi Elevator Pitch</div>
+      <div id="pitchText" style="font-size:14px;font-weight:600;line-height:1.8;color:rgba(255,255,255,0.95)"></div>
+      <button onclick="document.getElementById('pitchResult').style.display='none'" style="margin-top:15px;padding:10px 20px;border-radius:50px;border:2px solid rgba(255,255,255,0.3);background:transparent;color:white;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer">✏️ Editar</button>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Kawasaki, G. (2015). <em>The art of the start 2.0.</em> Portfolio/Penguin.</p>
+    <p>Osterwalder, A., Pigneur, Y., Bernarda, G., & Smith, A. (2014). <em>Value proposition design.</em> Wiley.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(4)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(6)">📝 Quiz Final</button>
+  </div>
+</div>
+
+<!-- SEC 7: QUIZ -->
+<div class="section" id="sec6">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#7C2D12,#FBBF24)">📝</div>
+    <div><div class="sec-title">Quiz: ¿Eres un emprendedor brillante?</div></div>
+  </div>
+  <p class="sec-desc">Pon a prueba todo lo aprendido sobre mentalidad emprendedora, Design Thinking y emprendimiento social</p>
+  <div class="q-wrap">
+    <div class="q-progress"><div class="q-fill" id="qFill"></div></div>
+    <div id="qMain"></div>
+    <div class="q-result" id="qResult"></div>
+  </div>
+  <div class="btn-nav" style="margin-top:20px">
+    <button class="btn-back" onclick="goSec(5)">← Anterior</button>
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+// PARTICLES
+const emojis=['🚀','💡','💰','🌟','📈','🔥','💎','⚡'];
+const pc=document.getElementById('particles');
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=emojis[i%emojis.length];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+
+// PROGRESS
+const VISITED=new Set();
+const MOD=11;
+function saveProgress(){
+  const pct=VISITED.size>=6?100:Math.round((VISITED.size/6)*85);
+  localStorage.setItem('module'+MOD+'_progress',pct);
+  document.getElementById('progFill').style.width=pct+'%';
+}
+function loadProgress(){
+  const p=parseInt(localStorage.getItem('module'+MOD+'_progress')||0);
+  document.getElementById('progFill').style.width=p+'%';
+}
+loadProgress();
+
+// NAV
+const tabs=document.querySelectorAll('.nav-tab');
+function goSec(n){
+  document.querySelectorAll('.section').forEach((s,i)=>{s.classList.toggle('active',i===n)});
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===n));
+  VISITED.add(n);saveProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// IDEA GENERATOR
+const ideas=[
+  {e:'🌊',t:'AguaClara — Purificador Solar',d:'Un purificador de agua de bajo costo que usa energía solar para comunidades rurales sin acceso a agua potable. El modelo incluye microcréditos para las familias y mantenimiento comunitario.',o:'🎯 ODS relacionados: ODS 6 (Agua limpia), ODS 7 (Energía), ODS 11 (Ciudades)'},
+  {e:'🌾',t:'CosechaDigital — Mercado Campesino',d:'App que conecta directamente a agricultores familiares con consumidores urbanos, eliminando intermediarios. Los agricultores reciben 3x más por su producto y el consumidor paga menos que en el supermercado.',o:'🎯 ODS relacionados: ODS 2 (Hambre cero), ODS 8 (Trabajo decente), ODS 10 (Reducir desigualdades)'},
+  {e:'📚',t:'TecnoAbuelo — Inclusión Digital Senior',d:'Programa de alfabetización digital para adultos mayores, impartido por jóvenes voluntarios capacitados. Los seniors pagan con servicios (cocina, jardinería, idiomas) creando economía circular intergeneracional.',o:'🎯 ODS relacionados: ODS 4 (Educación), ODS 10 (Desigualdades), ODS 17 (Alianzas)'},
+  {e:'♻️',t:'ModaCircular — Ropa que Renace',d:'Plataforma de intercambio y reparación de ropa que extiende la vida útil de las prendas. Cada prenda tiene un pasaporte digital que registra su historia y facilita el intercambio o venta entre usuarios.',o:'🎯 ODS relacionados: ODS 12 (Producción responsable), ODS 13 (Clima), ODS 8 (Trabajo)'},
+  {e:'🧠',t:'MenteSana — Salud Mental Accesible',d:'Servicio de apoyo psicológico vía chat y videollamada a precio accesible, con psicólogos certificados. Para jóvenes de 13-25 años que enfrentan ansiedad, estrés escolar o problemas familiares.',o:'🎯 ODS relacionados: ODS 3 (Salud), ODS 4 (Educación), ODS 10 (Desigualdades)'},
+  {e:'🏘️',t:'Vecinos Activos — Comunidades Fuertes',d:'Red social hiperlocal que conecta vecinos para intercambiar habilidades, herramientas y tiempo. Un médico enseña primeros auxilios, una chef enseña cocina saludable, un abogado da asesoría básica — todo sin dinero.',o:'🎯 ODS relacionados: ODS 11 (Ciudades), ODS 17 (Alianzas), ODS 1 (Pobreza)'},
+];
+function generateIdea(){
+  const idea=ideas[Math.floor(Math.random()*ideas.length)];
+  const card=document.getElementById('ideaCard');
+  document.getElementById('ideaEmoji').textContent=idea.e;
+  document.getElementById('ideaTitle').textContent=idea.t;
+  document.getElementById('ideaDesc').textContent=idea.d;
+  document.getElementById('ideaOds').textContent=idea.o;
+  card.classList.add('show');
+  launchConfetti();
+}
+
+// PITCH BUILDER
+function buildPitch(){
+  const p1=document.getElementById('p1').value.trim();
+  const p2=document.getElementById('p2').value.trim();
+  const p3=document.getElementById('p3').value.trim();
+  const p4=document.getElementById('p4').value.trim();
+  const p5=document.getElementById('p5').value.trim();
+  if(!p1&&!p2&&!p3&&!p4&&!p5){alert('Completa al menos algunos campos para construir tu pitch.');return;}
+  let text='';
+  if(p1)text+=`🔴 <strong>El problema:</strong> ${p1}<br><br>`;
+  if(p2)text+=`💡 <strong>Nuestra solución:</strong> ${p2}<br><br>`;
+  if(p3)text+=`👥 <strong>Para quién:</strong> ${p3}<br><br>`;
+  if(p4)text+=`⚡ <strong>Por qué nosotros:</strong> ${p4}<br><br>`;
+  if(p5)text+=`🚀 <strong>Lo que necesitamos:</strong> ${p5}`;
+  document.getElementById('pitchText').innerHTML=text;
+  document.getElementById('pitchResult').style.display='block';
+  launchConfetti();
+}
+
+// QUIZ
+const QS=[
+  {e:'🧠',q:'¿Qué investigadora de Stanford identificó los conceptos de "mindset fijo" y "mindset de crecimiento"?',opts:['A. Carol Dweck','B. Angela Duckworth','C. Sheryl Sandberg','D. Brené Brown'],ans:0,fb:'Carol Dweck (2006) demostró que la creencia sobre la naturaleza de la inteligencia afecta profundamente el éxito. El mindset de crecimiento es clave para el emprendimiento.'},
+  {e:'💡',q:'En Design Thinking, ¿cuál es la primera etapa del proceso?',opts:['A. Idear','B. Prototipar','C. Empatizar','D. Definir'],ans:2,fb:'Empatizar siempre va primero. Sin entender profundamente a las personas para quienes diseñas, cualquier solución será una suposición, no una respuesta real.'},
+  {e:'📋',q:'¿Qué significa MVP en el contexto del Lean Startup?',opts:['A. Most Valuable Player','B. Minimal Viable Product (Producto Mínimo Viable)','C. Maximum Value Proposal','D. Market Validation Process'],ans:1,fb:'El MVP es la versión más simple de tu producto que permite aprender con el mínimo esfuerzo. La clave es lanzar rápido, medir y aprender (Ries, 2011).'},
+  {e:'🌍',q:'Muhammad Yunus ganó el Nobel de la Paz 2006 por crear:',opts:['A. Un sistema de energía solar rural','B. Una red de transporte sostenible','C. El Grameen Bank y el microcrédito moderno','D. Una plataforma de educación digital'],ans:2,fb:'Yunus fundó el Grameen Bank en Bangladesh, prestando a personas en pobreza que los bancos rechazaban. Demostró que los pobres son excelentes sujetos de crédito con el apoyo correcto.'},
+  {e:'🚀',q:'El modelo de "Triple Bottom Line" (TBL) mide el éxito empresarial en tres dimensiones:',opts:['A. Producto, Precio y Plaza','B. Profit, People y Planet','C. Planificar, Producir y Publicitar','D. Posicionar, Penetrar y Preservar'],ans:1,fb:'John Elkington (1994) propuso que las empresas deben medir Ganancias (Profit), Impacto en Personas (People) e Impacto Ambiental (Planet). Las 3 P son el estándar del emprendimiento sostenible.'}
+];
+let qi=0,score=0,answered=false;
+function renderQ(){
+  const q=QS[qi];
+  document.getElementById('qFill').style.width=((qi/QS.length)*100)+'%';
+  document.getElementById('qMain').innerHTML=`
+    <div class="q-num">Pregunta ${qi+1} de ${QS.length}</div>
+    <span class="q-emoji-big">${q.e}</span>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="pickOpt(${i})"><div class="opt-let">${'ABCD'[i]}</div>${o}</button>`).join('')}</div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()">${qi<QS.length-1?'Siguiente →':'Ver resultado 🚀'}</button>`;
+  answered=false;
+}
+function pickOpt(i){
+  if(answered)return;answered=true;
+  const q=QS[qi];const correct=i===q.ans;
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q.ans)o.classList.add('correct');else if(j===i)o.classList.add('wrong');});
+  const fb=document.getElementById('qFb');fb.textContent=(correct?'✅ ':'❌ ')+q.fb;fb.className='q-fb show '+(correct?'c':'w');
+  document.getElementById('qNext').classList.add('show');
+  if(correct)launchConfetti();
+}
+function nextQ(){qi++;if(qi>=QS.length)showResult();else renderQ();}
+function showResult(){
+  document.getElementById('qFill').style.width='100%';
+  const stars=score>=5?'⭐⭐⭐':score>=3?'⭐⭐':'⭐';
+  const msgs=['🌱 El emprendimiento es una práctica — ¡sigue aprendiendo!','🚀 ¡Bien! Tu mentalidad emprendedora está despertando','🌟 ¡Eres un emprendedor brillante!'];
+  const msg=score>=5?msgs[2]:score>=3?msgs[1]:msgs[0];
+  document.getElementById('qMain').style.display='none';
+  const r=document.getElementById('qResult');r.classList.add('show');
+  r.innerHTML=`<span class="r-emoji">🚀</span><div class="r-score">${score}/${QS.length}</div><span class="r-stars">${stars}</span><div class="r-msg">${msg}</div><button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>`;
+  localStorage.setItem('module11_quiz_done','true');
+  localStorage.setItem('module11_progress','100');
+  document.getElementById('progFill').style.width='100%';
+  launchConfetti();
+}
+function retryQ(){qi=0;score=0;document.getElementById('qResult').classList.remove('show');document.getElementById('qMain').style.display='block';renderQ();}
+function launchConfetti(){
+  const colors=['#FBBF24','#EA580C','#F97316','#22C55E','#FDE68A','#FCA5A5'];
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-delay:${Math.random()*1}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3000);
+  }
+}
+renderQ();
+</script>
+</body>
+</html>

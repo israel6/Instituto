@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🗳️ MÓDULO 8: SER CIUDADANO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#1E3A5F;--c2:#2563EB;--c3:#FBBF24;--bg:#F0F4FF;--texto:#1E293B;--gris:#64748B;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 30%,#2563EB 65%,#FBBF24 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FBBF24,#2563EB);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#1E3A5F,#2563EB)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.navy{background:#EFF6FF;border-left:5px solid #1E3A5F}
+.hbox.blue{background:#DBEAFE;border-left:5px solid #2563EB}
+.hbox.gold{background:#FFFBEB;border-left:5px solid #FBBF24}
+.hbox.green{background:#ECFDF5;border-left:5px solid #10B981}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+.hbox.purple{background:#FAF5FF;border-left:5px solid #8B5CF6}
+/* RIGHTS GAME */
+.rights-game{display:grid;gap:10px;margin:20px 0}
+.right-item{border-radius:16px;padding:18px;cursor:pointer;transition:all 0.3s;border:2px solid transparent;background:white;box-shadow:0 3px 12px rgba(0,0,0,0.07)}
+.right-item:hover{transform:translateX(5px);border-color:#2563EB}
+.right-item.revealed{border-color:#10B981;background:#ECFDF5}
+.right-header{display:flex;align-items:center;gap:12px}
+.right-emoji{font-size:2rem;flex-shrink:0}
+.right-title{font-family:'Fredoka One',cursive;font-size:1rem;color:#1E3A5F}
+.right-detail{display:none;margin-top:12px;font-size:13px;color:#64748B;line-height:1.7;padding-top:12px;border-top:1px solid #E2E8F0}
+.right-item.revealed .right-detail{display:block}
+/* DEMOCRACY VOTE */
+.vote-area{background:linear-gradient(135deg,#EFF6FF,#FFFBEB);border-radius:20px;padding:25px;margin:20px 0}
+.vote-question{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#1E3A5F;margin-bottom:15px}
+.vote-opts{display:grid;gap:10px}
+.vote-btn{padding:14px 18px;border-radius:14px;border:2px solid #BFDBFE;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.3s;text-align:left;display:flex;align-items:center;gap:12px}
+.vote-btn:hover{border-color:#2563EB;background:#EFF6FF}
+.vote-btn.voted{border-color:#10B981;background:#ECFDF5;color:#065F46}
+.vote-result{display:none;margin-top:15px;padding:15px;border-radius:14px;background:#EFF6FF;font-size:13px;font-weight:700;color:#1E3A5F;line-height:1.5}
+.vote-result.show{display:block;animation:rv 0.3s ease}
+/* CONSTITUTION EXPLORER */
+.article-cards{display:grid;gap:12px;margin:20px 0}
+.article-card{border-radius:16px;padding:18px;border-left:5px solid #2563EB;background:white;box-shadow:0 3px 12px rgba(0,0,0,0.06);cursor:pointer;transition:all 0.3s}
+.article-card:hover{transform:translateX(5px);box-shadow:0 8px 25px rgba(37,99,235,0.15)}
+.article-num{font-family:'Fredoka One',cursive;font-size:0.9rem;color:#2563EB;margin-bottom:4px}
+.article-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:#1E293B;margin-bottom:6px}
+.article-text{font-size:13px;color:#64748B;line-height:1.6}
+/* CIVIC ACTION PLANNER */
+.action-planner{background:white;border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 5px 20px rgba(0,0,0,0.07)}
+.action-steps{display:grid;gap:12px}
+.action-step{background:#F8FAFC;border-radius:14px;padding:15px;border-left:4px solid #2563EB}
+.action-step label{font-size:12px;font-weight:800;color:#1E3A5F;display:block;margin-bottom:6px}
+.action-step select,.action-step input,.action-step textarea{width:100%;padding:10px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:13px}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#1E3A5F,#FBBF24);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC}
+.opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#065F46}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#1E3A5F,#2563EB);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.3s}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center;animation:rv 0.5s ease}
+.q-result.show{display:block}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#1E3A5F}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#1E3A5F,#2563EB);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#1E3A5F,#2563EB);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,58,95,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F8FAFC;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #2563EB}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#1E3A5F;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">🗳️</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">⚖️</span>
+    <span class="hfloat" style="top:60%;left:3%;animation-delay:2s">🌍</span>
+    <span class="hfloat" style="top:70%;right:5%;animation-delay:0.5s">🏛️</span>
+  </div>
+  <div class="mod-pill">🎓 SERES BRILLANTES · MÓDULO 8 DE 12</div>
+  <span class="hero-emoji">🗳️</span>
+  <h1>SER CIUDADANO</h1>
+  <p class="hero-sub">Conoce tus derechos, ejerce tu voz y participa activamente en la construcción de una sociedad más justa</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">🧠 6 temas</div>
+    <div class="stat-pill">🎯 Quiz final</div>
+    <div class="stat-pill">🌟 Interactivo</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--bg)"/>
+</svg>
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="goSec(0)">🗳️ Ciudadanía</button>
+    <button class="nav-tab" onclick="goSec(1)">⚖️ Derechos</button>
+    <button class="nav-tab" onclick="goSec(2)">🏛️ Democracia</button>
+    <button class="nav-tab" onclick="goSec(3)">🌍 Participación</button>
+    <button class="nav-tab" onclick="goSec(4)">🤝 Justicia social</button>
+    <button class="nav-tab" onclick="goSec(5)">🌟 Referentes</button>
+    <button class="nav-tab" onclick="goSec(6)">📝 Quiz</button>
+  </div>
+</nav>
+<div class="container">
+
+<!-- SECCIÓN 1: CIUDADANÍA -->
+<div class="section active" id="sec0">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">🗳️</div>
+    <div><div class="sec-title">¿Qué es Ser Ciudadano?</div></div>
+  </div>
+  <p class="sec-desc">Ser ciudadano no es solo tener un documento — es un conjunto de derechos, responsabilidades y el poder de transformar tu comunidad</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">🌐 Los 3 pilares de la ciudadanía</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:15px 0">
+      <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;padding:20px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:10px">⚖️</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#1E3A5F;margin-bottom:6px">Civil</div>
+        <div style="font-size:12px;color:#64748B">Libertades individuales: expresión, religión, propiedad, justicia</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;padding:20px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:10px">🗳️</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#065F46;margin-bottom:6px">Política</div>
+        <div style="font-size:12px;color:#64748B">Votar, ser elegido, participar en la vida pública</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFFBEB,#FDE68A);border-radius:18px;padding:20px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:10px">🏥</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#92400E;margin-bottom:6px">Social</div>
+        <div style="font-size:12px;color:#64748B">Educación, salud, seguridad social, vivienda</div>
+      </div>
+    </div>
+    <div class="hbox navy">
+      <div class="hbox-icon">📖</div>
+      <div class="hbox-text"><strong>T. H. Marshall (1950)</strong> fue el primero en sistematizar los tres tipos de ciudadanía en su obra "Ciudadanía y clase social". Su análisis sigue siendo la base teórica más citada en estudios de derechos humanos y ciencias políticas.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">🌍 Ciudadanía global</h3>
+    <p style="font-size:14px;line-height:1.8;margin-bottom:15px">La Declaración Universal de Derechos Humanos (1948) reconoce que la ciudadanía no termina en las fronteras nacionales. Todos los seres humanos somos ciudadanos del mundo.</p>
+    <div class="hbox gold">
+      <div class="hbox-icon">🌟</div>
+      <div class="hbox-text"><strong>Dato ONU:</strong> Según el Informe de Desarrollo Humano 2022, los países con mayor participación ciudadana activa tienen índices de desarrollo humano hasta un 40% más altos. La participación no es un lujo — es un motor del progreso.</div>
+    </div>
+    <div class="hbox green">
+      <div class="hbox-icon">👦</div>
+      <div class="hbox-text"><strong>Ciudadanía desde joven:</strong> La Convención sobre los Derechos del Niño (ONU, 1989) reconoce en su Artículo 12 el derecho de niñas y niños a expresar su opinión en todos los asuntos que los afecten y a que esa opinión sea tomada en cuenta.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Marshall, T. H. (1950). <em>Citizenship and social class.</em> Cambridge University Press.</p>
+    <p>ONU (1948). <em>Declaración Universal de Derechos Humanos.</em> Asamblea General de las Naciones Unidas.</p>
+    <p>UNICEF (1989). <em>Convención sobre los Derechos del Niño.</em> ONU.</p>
+  </div>
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="goSec(1)">Derechos humanos ⚖️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 2: DERECHOS HUMANOS -->
+<div class="section" id="sec1">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">⚖️</div>
+    <div><div class="sec-title">Derechos Humanos</div></div>
+  </div>
+  <p class="sec-desc">Los derechos humanos son universales, inalienables e indivisibles — descúbrelos y defiéndelos</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">📜 Explorador de Derechos</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">Haz clic en cada derecho para descubrir por qué importa:</p>
+    <div class="rights-game">
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">🗣️</span><span class="right-title">Libertad de expresión</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Reconocida en el Art. 19 de la DUDH, protege tu derecho a opinar, informarte y comunicarte libremente. Sin ella, no hay democracia posible. Incluye la libertad de prensa, el arte y la protesta pacífica.</div>
+      </div>
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">📚</span><span class="right-title">Derecho a la educación</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Art. 26 DUDH — La educación debe ser gratuita en los niveles básico y fundamental. Es la llave que abre todos los demás derechos. La UNESCO estima que cada año adicional de educación aumenta los ingresos en un 10% y reduce la pobreza.</div>
+      </div>
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">🏥</span><span class="right-title">Derecho a la salud</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Art. 25 DUDH — Toda persona tiene derecho a un nivel de vida adecuado que le asegure la salud y el bienestar. Incluye alimentación, vestido, vivienda, asistencia médica y servicios sociales necesarios.</div>
+      </div>
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">⚖️</span><span class="right-title">Igualdad ante la ley</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Art. 7 DUDH — Todos somos iguales ante la ley sin distinción de raza, género, idioma, religión, opinión política, origen nacional o social, posición económica o nacimiento. Nadie está por encima de la ley.</div>
+      </div>
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">🌱</span><span class="right-title">Derecho a un ambiente sano</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Reconocido en 2022 por la ONU como un derecho humano universal, el acceso a un medioambiente limpio, sano y sostenible es fundamental para el ejercicio de todos los demás derechos humanos.</div>
+      </div>
+      <div class="right-item" onclick="toggleRight(this)">
+        <div class="right-header"><span class="right-emoji">🛡️</span><span class="right-title">Prohibición de la tortura</span><span style="margin-left:auto;color:#2563EB;font-size:1.2rem">+</span></div>
+        <div class="right-detail">Art. 5 DUDH — Nadie será sometido a torturas ni a penas o tratos crueles, inhumanos o degradantes. Este es un derecho absoluto que no admite excepciones bajo ninguna circunstancia.</div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>ONU (1948). <em>Declaración Universal de Derechos Humanos.</em> Art. 1-30. Asamblea General.</p>
+    <p>UNESCO (2023). <em>Global Education Monitoring Report.</em> UNESCO Publishing.</p>
+    <p>ONU (2022). Resolución A/76/L.75 — Reconocimiento del derecho a un ambiente sano. Asamblea General.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(0)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(2)">La democracia 🏛️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: DEMOCRACIA -->
+<div class="section" id="sec2">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">🏛️</div>
+    <div><div class="sec-title">La Democracia</div></div>
+  </div>
+  <p class="sec-desc">La democracia no es solo votar — es un sistema de valores y prácticas que protege la dignidad de todos</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">🗳️ Tipos de democracia</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:15px 0">
+      <div style="background:#EFF6FF;border-radius:16px;padding:18px;border-top:4px solid #1E3A5F">
+        <div style="font-size:2rem;margin-bottom:8px">🗳️</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#1E3A5F;margin-bottom:6px">Representativa</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5">Los ciudadanos eligen representantes que toman decisiones en su nombre. Parlamentos, congresos y asambleas.</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:18px;border-top:4px solid #10B981">
+        <div style="font-size:2rem;margin-bottom:8px">🤝</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#065F46;margin-bottom:6px">Directa</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5">Los ciudadanos votan directamente sobre leyes y decisiones. Referéndums, iniciativas populares.</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:16px;padding:18px;border-top:4px solid #FBBF24">
+        <div style="font-size:2rem;margin-bottom:8px">🌱</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#92400E;margin-bottom:6px">Participativa</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.5">Combina representación con mecanismos de participación directa y consulta ciudadana permanente.</div>
+      </div>
+    </div>
+    <div class="vote-area">
+      <div class="vote-question">¿Cuál es el principio más importante de la democracia?</div>
+      <div class="vote-opts" id="voteOpts">
+        <button class="vote-btn" onclick="castVote(this,'🗳️ Voto — La igualdad de voto garantiza que cada ciudadano tiene el mismo poder político, independientemente de su riqueza o estatus.')">🗳️ La igualdad del voto</button>
+        <button class="vote-btn" onclick="castVote(this,'⚖️ División de poderes — Sin separación entre Ejecutivo, Legislativo y Judicial, el poder se concentra y genera abuso. Montesquieu (1748) fue pionero en este concepto.')">⚖️ La división de poderes</button>
+        <button class="vote-btn" onclick="castVote(this,'🛡️ Protección de minorías — La democracia no es solo la tiranía de la mayoría: debe proteger los derechos de quienes piensan diferente.')">🛡️ La protección de las minorías</button>
+        <button class="vote-btn" onclick="castVote(this,'📰 Libertad de prensa — Sin medios libres e independientes, los ciudadanos no pueden tomar decisiones informadas. Es el cuarto poder.')">📰 La libertad de prensa</button>
+      </div>
+      <div class="vote-result" id="voteResult"></div>
+    </div>
+    <div class="hbox navy">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Democracia en cifras (2023):</strong> Según el Índice de Democracia del Economist Intelligence Unit, solo el 8% de la población mundial vive en "democracias plenas". El 39% en "democracias defectuosas" y el 53% en regímenes autoritarios o híbridos. La democracia requiere participación activa para sobrevivir.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Montesquieu, C. (1748). <em>El espíritu de las leyes.</em> (De l'Esprit des lois).</p>
+    <p>Dahl, R. A. (1998). <em>On democracy.</em> Yale University Press.</p>
+    <p>Economist Intelligence Unit (2023). <em>Democracy Index 2023.</em> The Economist Group.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(1)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(3)">Participación ciudadana 🌍</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: PARTICIPACIÓN -->
+<div class="section" id="sec3">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">🌍</div>
+    <div><div class="sec-title">Participación Ciudadana</div></div>
+  </div>
+  <p class="sec-desc">Cada acción cuenta — desde votar hasta participar en tu barrio, todo construye la sociedad que queremos</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">📊 Escalera de participación de Hart</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">Roger Hart (1992) creó esta escalera para medir el nivel real de participación, especialmente de jóvenes:</p>
+    <div style="display:grid;gap:8px;margin:15px 0">
+      <div style="background:linear-gradient(135deg,#1E3A5F,#2563EB);border-radius:14px;padding:15px;color:white;display:flex;align-items:center;gap:15px">
+        <div style="font-size:1.8rem">8️⃣</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem">Iniciada y compartida</div><div style="font-size:11px;opacity:0.9">Los jóvenes inician proyectos y comparten decisiones con adultos</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#2563EB,#3B82F6);border-radius:14px;padding:15px;color:white;display:flex;align-items:center;gap:15px">
+        <div style="font-size:1.8rem">7️⃣</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem">Iniciada y dirigida</div><div style="font-size:11px;opacity:0.9">Los jóvenes inician y dirigen proyectos propios</div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#3B82F6,#60A5FA);border-radius:14px;padding:15px;color:white;display:flex;align-items:center;gap:15px">
+        <div style="font-size:1.8rem">6️⃣</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem">Consultada e informada</div><div style="font-size:11px;opacity:0.9">Los jóvenes son consultados y entienden el proceso completo</div></div>
+      </div>
+      <div style="background:#E2E8F0;border-radius:14px;padding:15px;color:#64748B;display:flex;align-items:center;gap:15px">
+        <div style="font-size:1.8rem">3️⃣</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:0.9rem">Tokenismo / Decorativa / Manipulación</div><div style="font-size:11px">Falsa participación — aparentan incluirte sin escucharte de verdad</div></div>
+      </div>
+    </div>
+    <div class="hbox gold">
+      <div class="hbox-icon">🎯</div>
+      <div class="hbox-text"><strong>Tu objetivo:</strong> Subir en esta escalera. Los peldaños 6, 7 y 8 representan participación genuina que transforma comunidades y forma líderes reales.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">🗺️ Mi plan de acción cívica</h3>
+    <div class="action-planner">
+      <div class="action-steps">
+        <div class="action-step">
+          <label>🎯 ¿Qué problema de tu comunidad quieres resolver?</label>
+          <select>
+            <option>Selecciona un área...</option>
+            <option>Medio ambiente y espacios verdes</option>
+            <option>Seguridad y convivencia</option>
+            <option>Educación y deporte juvenil</option>
+            <option>Cultura y arte comunitario</option>
+            <option>Infraestructura y servicios públicos</option>
+            <option>Inclusión y derechos de grupos vulnerables</option>
+          </select>
+        </div>
+        <div class="action-step">
+          <label>📍 ¿Dónde? Describe el lugar o comunidad específica:</label>
+          <input type="text" placeholder="Mi barrio, mi escuela, mi municipio...">
+        </div>
+        <div class="action-step">
+          <label>💡 ¿Qué acción concreta puedes tomar en los próximos 30 días?</label>
+          <textarea style="resize:none;min-height:80px" placeholder="Organizar una reunión vecinal, crear una petición, hablar con representantes estudiantiles..."></textarea>
+        </div>
+        <div class="action-step">
+          <label>🤝 ¿A quién puedes sumar a tu causa?</label>
+          <input type="text" placeholder="Amigos, familia, profesores, organizaciones...">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Hart, R. A. (1992). <em>Children's participation: From tokenism to citizenship.</em> UNICEF International Child Development Centre.</p>
+    <p>Putnam, R. D. (2000). <em>Bowling alone: The collapse and revival of American community.</em> Simon & Schuster.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(2)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(4)">Justicia social 🤝</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 5: JUSTICIA SOCIAL -->
+<div class="section" id="sec4">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">🤝</div>
+    <div><div class="sec-title">Justicia Social e Inclusión</div></div>
+  </div>
+  <p class="sec-desc">Una sociedad justa es aquella donde todos tienen las mismas oportunidades, independientemente de su origen</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">⚖️ Igualdad vs. Equidad</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0">
+      <div style="background:#EFF6FF;border-radius:16px;padding:20px;text-align:center;border:2px solid #BFDBFE">
+        <div style="font-size:3rem;margin-bottom:10px">⚖️</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#1E3A5F;margin-bottom:8px">IGUALDAD</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.6">Dar lo mismo a todos. Tres personas de diferente estatura reciben la misma caja para ver sobre una valla — pero no todas pueden ver.</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:20px;text-align:center;border:2px solid #A7F3D0">
+        <div style="font-size:3rem;margin-bottom:10px">🌱</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#065F46;margin-bottom:8px">EQUIDAD</div>
+        <div style="font-size:12px;color:#64748B;line-height:1.6">Dar a cada quien lo que necesita. La persona más baja recibe más apoyo para que todas puedan ver. El objetivo es la justicia, no la uniformidad.</div>
+      </div>
+    </div>
+    <div class="hbox gold">
+      <div class="hbox-icon">📖</div>
+      <div class="hbox-text"><strong>John Rawls (1971)</strong> propuso el "velo de la ignorancia": imagina que no sabes qué posición tendrás en la sociedad — ni tu raza, género, riqueza, ni habilidades. ¿Qué reglas harías? Esas son las reglas más justas. Esta idea guía las discusiones de justicia social a nivel mundial.</div>
+    </div>
+    <div class="hbox red">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Desigualdad en cifras:</strong> Según Oxfam (2023), el 1% más rico del mundo posee más riqueza que el 99% restante combinado. En América Latina y el Caribe, la región más desigual del mundo, el 10% más rico concentra el 54% del ingreso nacional (CEPAL, 2023).</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">🛡️ Grupos históricamente marginados</h3>
+    <div style="display:grid;gap:12px">
+      <div style="background:#FEF2F2;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2.5rem">♀️</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#991B1B;margin-bottom:5px">Mujeres y niñas</div><div style="font-size:12px;color:#64748B;line-height:1.5">En el mundo, las mujeres ganan en promedio 20% menos que los hombres por el mismo trabajo. 131 millones de niñas no asisten a la escuela (UNESCO, 2023).</div></div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2.5rem">🌺</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#1E3A5F;margin-bottom:5px">Pueblos indígenas</div><div style="font-size:12px;color:#64748B;line-height:1.5">Representan el 5% de la población mundial pero el 15% de los más pobres. Sus territorios albergan el 80% de la biodiversidad mundial (Banco Mundial, 2022).</div></div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2.5rem">♿</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#065F46;margin-bottom:5px">Personas con discapacidad</div><div style="font-size:12px;color:#64748B;line-height:1.5">1,300 millones de personas — el 16% de la humanidad — viven con alguna discapacidad. Enfrentan tasas de pobreza hasta un 30% más altas (OMS, 2023).</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Rawls, J. (1971). <em>A theory of justice.</em> Harvard University Press.</p>
+    <p>Oxfam International (2023). <em>Survival of the richest.</em> Oxfam GB.</p>
+    <p>CEPAL (2023). <em>Panorama social de América Latina 2023.</em> Naciones Unidas.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(3)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(5)">Referentes cívicos 🌟</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 6: REFERENTES -->
+<div class="section" id="sec5">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">🌟</div>
+    <div><div class="sec-title">Ciudadanos que cambiaron el mundo</div></div>
+  </div>
+  <p class="sec-desc">Personas comunes con convicción extraordinaria que transformaron la historia</p>
+  <div class="card">
+    <div style="display:grid;gap:18px">
+      <div style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;padding:20px;display:flex;gap:18px;align-items:flex-start">
+        <div style="font-size:3.5rem;flex-shrink:0">✊</div>
+        <div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#1E3A5F">Rosa Parks (1913–2005)</div>
+          <div style="font-size:11px;font-weight:800;color:#2563EB;margin-bottom:8px;text-transform:uppercase">EE.UU. · Activista por los derechos civiles</div>
+          <p style="font-size:13px;color:#64748B;line-height:1.7">En 1955 se negó a ceder su asiento en un autobús a un hombre blanco en Alabama. Su acto de desobediencia civil desencadenó el boicot de los autobuses de Montgomery (381 días) y fue un catalizador del movimiento por los derechos civiles.</p>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;padding:20px;display:flex;gap:18px;align-items:flex-start">
+        <div style="font-size:3.5rem;flex-shrink:0">🌺</div>
+        <div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#065F46">Berta Cáceres (1971–2016)</div>
+          <div style="font-size:11px;font-weight:800;color:#10B981;margin-bottom:8px;text-transform:uppercase">Honduras · Defensora de territorios indígenas</div>
+          <p style="font-size:13px;color:#64748B;line-height:1.7">Cofundadora del COPINH, lideró resistencia pacífica contra la construcción de una represa que amenazaba el río Gualcarque, sagrado para el pueblo Lenca. Ganó el Premio Goldman de Medio Ambiente en 2015 — el "Nobel verde". Fue asesinada en 2016 por su activismo.</p>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#FFFBEB,#FDE68A);border-radius:18px;padding:20px;display:flex;gap:18px;align-items:flex-start">
+        <div style="font-size:3.5rem;flex-shrink:0">🕊️</div>
+        <div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#92400E">Mahatma Gandhi (1869–1948)</div>
+          <div style="font-size:11px;font-weight:800;color:#FBBF24;margin-bottom:8px;text-transform:uppercase">India · Padre de la no violencia</div>
+          <p style="font-size:13px;color:#64748B;line-height:1.7">Desarrolló la filosofía de la Satyagraha (resistencia pacífica) y lideró la independencia de India del Imperio Británico sin recurrir a la violencia. Su método inspiró a Martin Luther King Jr., Nelson Mandela y decenas de movimientos de derechos civiles en el mundo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#1E3A5F">📣 Mi causa ciudadana</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">Inspirado por estos referentes, ¿cuál es la causa por la que tú quieres luchar?</p>
+    <textarea style="width:100%;padding:15px;border-radius:14px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:13px;resize:none;min-height:120px;line-height:1.7" placeholder="Mi causa ciudadana es... porque... y creo que puedo contribuir..."></textarea>
+    <button onclick="this.textContent='✅ ¡Guardado!';this.style.background='#10B981'" style="margin-top:12px;padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#1E3A5F,#2563EB);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer">💾 Guardar mi causa</button>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(4)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(6)">📝 Quiz final</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="sec6">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">📝</div>
+    <div><div class="sec-title">Quiz: Ser Ciudadano</div></div>
+  </div>
+  <p class="sec-desc">Demuestra tu conocimiento sobre ciudadanía, derechos y democracia</p>
+  <div class="q-wrap" id="quizWrap">
+    <div class="q-progress"><div class="q-fill" id="qFill" style="width:0%"></div></div>
+    <div id="qMain">
+      <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+      <span class="q-emoji-big" id="qEmoji">🗳️</span>
+      <div class="q-text" id="qText"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-fb" id="qFb"></div>
+      <button class="q-next" id="qNext" onclick="nextQ()">Siguiente →</button>
+    </div>
+    <div class="q-result" id="qResult">
+      <span class="r-emoji" id="rEmoji"></span>
+      <div class="r-score" id="rScore"></div>
+      <span class="r-stars" id="rStars"></span>
+      <div class="r-msg" id="rMsg"></div>
+      <button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+  <div class="btn-nav" style="margin-top:20px">
+    <button class="btn-back" onclick="goSec(5)">← Anterior</button>
+    <a href="../dashboard/dashboard.html" class="btn-next" style="text-decoration:none;justify-content:center">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div>
+<script>
+const emojis=['🗳️','⚖️','🏛️','🌍','🤝','🌟','📝'];
+const pDiv=document.getElementById('particles');
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=emojis[i%emojis.length];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*8}s`;
+  pDiv.appendChild(p);
+}
+const MOD='module8';
+let visited=new Set(JSON.parse(localStorage.getItem(MOD+'_visited')||'[]'));
+function saveProgress(){
+  const pct=Math.min(100,Math.round((visited.size/7)*100));
+  localStorage.setItem(MOD+'_progress',pct);
+  localStorage.setItem(MOD+'_visited',JSON.stringify([...visited]));
+  document.getElementById('progFill').style.width=pct+'%';
+}
+function goSec(n){
+  document.querySelectorAll('.section').forEach((s,i)=>s.classList.toggle('active',i===n));
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  visited.add(n);saveProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===6&&!quizStarted)startQ();
+}
+saveProgress();
+function toggleRight(el){
+  const wasOpen=el.classList.contains('revealed');
+  document.querySelectorAll('.right-item').forEach(r=>r.classList.remove('revealed'));
+  if(!wasOpen)el.classList.add('revealed');
+}
+function castVote(btn,msg){
+  document.querySelectorAll('.vote-btn').forEach(b=>b.disabled=true);
+  btn.classList.add('voted');
+  const r=document.getElementById('voteResult');
+  r.textContent=msg;r.className='vote-result show';
+}
+const questions=[
+  {e:'🌍',q:'Según T.H. Marshall, ¿cuáles son los tres tipos de ciudadanía?',opts:['Económica, política y cultural','Civil, política y social','Nacional, regional y global','Activa, pasiva y digital'],c:1,fb:'Marshall (1950) identificó estos tres tipos que se desarrollaron históricamente: primero los derechos civiles (siglo XVIII), luego políticos (XIX) y finalmente sociales (XX).'},
+  {e:'⚖️',q:'La Declaración Universal de Derechos Humanos fue adoptada por la ONU en:',opts:['1945','1948','1960','1975'],c:1,fb:'El 10 de diciembre de 1948, la Asamblea General de la ONU adoptó la DUDH. Por eso cada 10 de diciembre se celebra el Día Internacional de los Derechos Humanos.'},
+  {e:'🏛️',q:'¿Qué filósofo propuso el "velo de la ignorancia" como principio de justicia?',opts:['Karl Marx','Jean-Paul Sartre','John Rawls','Platón'],c:2,fb:'Rawls (1971) en "A Theory of Justice" propuso imaginar una "posición original" donde diseñamos las reglas sociales sin saber qué lugar ocuparemos en la sociedad — esto garantiza reglas verdaderamente justas.'},
+  {e:'🗳️',q:'En la escalera de participación de Hart, ¿qué nivel representa la participación más genuina de los jóvenes?',opts:['Nivel 1 — Manipulación','Nivel 4 — Asignados e informados','Nivel 6 — Consultados e informados','Nivel 8 — Iniciada y compartida con adultos'],c:3,fb:'El nivel 8 de Hart representa la cima: proyectos iniciados por jóvenes que luego son compartidos con adultos. Los niveles 1-3 son "no participación" real — son manipulación, decoración o tokenismo.'},
+  {e:'🤝',q:'¿Cuál es la diferencia entre igualdad y equidad?',opts:['Son lo mismo, solo se dicen diferente','Igualdad da lo mismo a todos; equidad da a cada quien lo que necesita','Equidad es para ricos; igualdad para pobres','La igualdad es mejor porque es más justa'],c:1,fb:'¡Exacto! La equidad considera las diferentes necesidades y circunstancias de las personas. La igualdad trata a todos igual; la equidad busca el mismo resultado para todos, aunque el camino sea diferente.'},
+];
+let qIdx=0,score=0,answered=false,quizStarted=false;
+function startQ(){quizStarted=true;renderQ();}
+function renderQ(){
+  const q=questions[qIdx];
+  document.getElementById('qFill').style.width=((qIdx/questions.length)*100)+'%';
+  document.getElementById('qNum').textContent=`Pregunta ${qIdx+1} de ${questions.length}`;
+  document.getElementById('qEmoji').textContent=q.e;
+  document.getElementById('qText').textContent=q.q;
+  const opts=document.getElementById('qOpts');opts.innerHTML='';
+  const lets=['A','B','C','D'];
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="opt-let">${lets[i]}</span>${o}`;b.onclick=()=>pickOpt(i);opts.appendChild(b);});
+  document.getElementById('qFb').className='q-fb';
+  document.getElementById('qNext').className='q-next';
+  answered=false;
+}
+function pickOpt(i){
+  if(answered)return;answered=true;
+  const q=questions[qIdx];
+  const opts=document.querySelectorAll('.opt');
+  opts[i].classList.add(i===q.c?'correct':'wrong');
+  if(i!==q.c)opts[q.c].classList.add('correct');
+  if(i===q.c)score++;
+  const fb=document.getElementById('qFb');
+  fb.textContent=(i===q.c?'✅ ':'❌ ')+q.fb;
+  fb.className='q-fb show '+(i===q.c?'c':'w');
+  document.getElementById('qNext').className='q-next show';
+}
+function nextQ(){qIdx++;if(qIdx>=questions.length)showResult();else renderQ();}
+function showResult(){
+  document.getElementById('qMain').style.display='none';
+  const res=document.getElementById('qResult');res.className='q-result show';
+  const lvl=Math.floor(score/questions.length*4);
+  const emj=['😔','😊','🌟','🔥','🏆'];
+  const msgs=['Sigue aprendiendo sobre ciudadanía','Buen inicio — la democracia también se aprende','¡Bien! Entiendes los fundamentos cívicos','¡Excelente ciudadano/a! Gran conocimiento','¡Perfecto! Eres un ejemplo de ciudadanía activa 🌟'];
+  document.getElementById('rEmoji').textContent=emj[lvl];
+  document.getElementById('rScore').textContent=`${score}/${questions.length}`;
+  document.getElementById('rStars').textContent='⭐'.repeat(Math.max(1,lvl+1));
+  document.getElementById('rMsg').textContent=msgs[lvl];
+  document.getElementById('qFill').style.width='100%';
+  if(score>=3){launchConfetti();localStorage.setItem('module8_quiz_done','true');}
+  localStorage.setItem('module8_progress','100');
+  visited.add(6);saveProgress();
+}
+function retryQ(){qIdx=0;score=0;answered=false;document.getElementById('qMain').style.display='block';document.getElementById('qResult').className='q-result';renderQ();}
+function launchConfetti(){
+  const colors=['#1E3A5F','#2563EB','#FBBF24','#10B981','#EF4444','#8B5CF6'];
+  for(let i=0;i<60;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*1.5}s;border-radius:${Math.random()>0.5?'50%':'0'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}
+}
+const sv=JSON.parse(localStorage.getItem(MOD+'_visited')||'[]');
+visited=new Set(sv);saveProgress();
+</script>
+</body>
+</html>

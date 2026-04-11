@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 2 · Módulo 3 · Perspectiva de Género y Peritaje</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ve:#1e2d10;--vm:#3a4e20;--cr:#f5f0e4;--cd:#ede8d8;--do:#c9a84c;--ne:#0a0a0a;--tx:#1a1a1a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cd);font-family:'Lora',serif;min-height:100vh;}
+.header{background:var(--ve);border-bottom:4px solid var(--do);padding:18px 36px;display:flex;align-items:center;gap:16px;}
+.header-icon{width:46px;height:46px;background:var(--do);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.3rem);font-weight:700;color:var(--do);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+.header-text p{color:rgba(245,240,228,.8);font-size:.67rem;letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Oswald',sans-serif;}
+.header-badge{margin-left:auto;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.5);color:var(--do);font-family:'Oswald',sans-serif;font-size:.64rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;}
+.screen{display:none;}
+.screen.active{display:block;animation:fIn .3s ease;}
+@keyframes fIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.inicio{max-width:700px;margin:0 auto;padding:48px 24px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.75rem;font-weight:700;color:var(--ve);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:var(--tx);opacity:.65;font-size:.86rem;line-height:1.8;margin-bottom:22px;}
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px;}
+.ibox{background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.65rem;font-weight:700;color:var(--ve);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.btn-start{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px 46px;cursor:pointer;transition:all .2s;border-right:4px solid var(--do);}
+.btn-start:hover{background:var(--vm);transform:translateY(-2px);}
+.quiz-wrap{max-width:880px;margin:0 auto;padding:28px 22px;}
+.prog-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:10px 0;border-bottom:1px solid rgba(30,45,16,.1);}
+.prog-bar{flex:1;height:4px;background:rgba(30,45,16,.1);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--vm),var(--do));border-radius:2px;transition:width .5s ease;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.74rem;font-weight:600;color:var(--ve);white-space:nowrap;}
+.nav-dots{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.ndot{width:32px;height:32px;border-radius:50%;background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;color:rgba(30,45,16,.35);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--ve);color:var(--ve);background:rgba(30,45,16,.12);}
+.ndot.ok{background:rgba(30,45,16,.35);border-color:var(--ve);color:#fff;}
+.ndot.mal{background:rgba(180,40,40,.25);border-color:#c0392b;color:#fff;}
+.qcard{background:var(--cr);border-left:5px solid var(--do);padding:26px 30px;margin-bottom:16px;animation:fIn .3s ease;}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.61rem;letter-spacing:3px;text-transform:uppercase;color:var(--do);}
+.qtxt{font-family:'Lora',serif;font-size:.96rem;line-height:1.82;color:var(--ve);font-weight:600;}
+.ops-grid{display:grid;gap:9px;margin-top:18px;}
+.op{background:rgba(30,45,16,.05);border:1px solid rgba(30,45,16,.15);padding:12px 16px 12px 50px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.86rem;line-height:1.6;color:var(--tx);}
+.op::before{content:attr(data-l);position:absolute;left:13px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:1px;color:var(--do);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);width:23px;height:23px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4);transform:translateX(3px);}
+.op.correcto{background:rgba(30,45,16,.18);border-color:var(--ve);color:var(--ve);}
+.op.incorrecto{background:rgba(180,40,40,.12);border-color:#c0392b;color:#c0392b;}
+.op.disabled{cursor:default;}
+.fb-box{padding:13px 17px;margin-top:12px;border-left:4px solid;display:flex;gap:11px;align-items:flex-start;animation:fIn .25s ease;}
+.fb-box.ok{background:rgba(30,45,16,.1);border-color:var(--ve);}
+.fb-box.mal{background:rgba(180,40,40,.08);border-color:#c0392b;}
+.fb-ico{font-size:1.15rem;flex-shrink:0;}
+.fb-txt{font-size:.83rem;line-height:1.72;color:var(--tx);}
+.btn-next{display:none;background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:11px 34px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--do);}
+.btn-next:hover{background:var(--vm);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+.result-wrap{max-width:740px;margin:0 auto;padding:36px 24px;}
+.score-box{background:var(--cr);border:2px solid var(--do);padding:36px 28px;text-align:center;margin-bottom:26px;}
+.score-num{font-family:'Oswald',sans-serif;font-size:4.5rem;font-weight:700;color:var(--ve);line-height:1;display:block;}
+.score-denom{font-family:'Oswald',sans-serif;font-size:1.35rem;color:rgba(30,45,16,.4);}
+.score-pct{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:600;color:rgba(30,45,16,.5);margin-top:8px;letter-spacing:2px;}
+.score-titulo{font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.4);margin-bottom:10px;}
+.score-estado{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:3px;margin-top:14px;padding:7px 18px;display:inline-block;}
+.aprobado{background:rgba(30,45,16,.12);border:1px solid var(--ve);color:var(--ve);}
+.reprobado{background:rgba(180,40,40,.1);border:1px solid #c0392b;color:#c0392b;}
+.score-bar-wrap{height:5px;background:rgba(30,45,16,.1);margin-top:14px;border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;}
+.stat{background:var(--cr);border:1px solid rgba(30,45,16,.15);padding:16px 10px;text-align:center;}
+.sn{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--ve);display:block;}
+.sl{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.rev-titulo{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.38);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid rgba(201,168,76,.2);}
+.rev-item{background:var(--cr);border:1px solid rgba(30,45,16,.12);padding:16px 18px;margin-bottom:12px;}
+.ok-r{border-left:4px solid var(--ve);}
+.mal-r{border-left:4px solid #c0392b;}
+.rev-q{font-size:.86rem;line-height:1.7;margin-bottom:8px;color:var(--tx);}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;padding:2px 9px;letter-spacing:1px;}
+.ok-t{background:rgba(30,45,16,.1);color:var(--ve);border:1px solid var(--ve);}
+.mal-t{background:rgba(180,40,40,.1);color:#c0392b;border:1px solid #c0392b;}
+.rev-r{font-size:.78rem;color:rgba(30,45,16,.5);margin-top:7px;}
+.rev-c{font-size:.78rem;color:var(--ve);margin-top:4px;font-weight:600;}
+.rev-fb{font-size:.8rem;line-height:1.7;color:var(--ts,#3a3a3a);margin-top:7px;padding-top:7px;border-top:1px solid rgba(30,45,16,.09);}
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.btn-reintentar{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.83rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;cursor:pointer;border-right:4px solid var(--do);transition:all .2s;}
+.btn-reintentar:hover{background:var(--vm);}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">📋</div>
+  <div class="header-text">
+    <h1>Evaluación 2 · Perspectiva de Género y Peritaje</h1>
+    <p>Evaluación 2 · Protocolos · Herramientas · Casos prácticos</p>
+  </div>
+  <div class="header-badge">Módulo 3</div>
+</div>
+<div id="s-inicio" class="screen active">
+  <div class="inicio">
+    <h2>Test de Evaluación 2</h2>
+    <p class="sub">Perspectiva de Género y Peritaje</p>
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">4</span><span class="il">Opciones</span></div>
+      <div class="ibox"><span class="in">70%</span><span class="il">Aprobación</span></div>
+      <div class="ibox"><span class="in">∞</span><span class="il">Intentos</span></div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">INICIAR EVALUACIÓN</button>
+  </div>
+</div>
+<div id="s-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-num" id="prog-num">1 / 10</span>
+      <div class="prog-bar"><div class="prog-fill" id="quiz-prog"></div></div>
+    </div>
+    <div class="nav-dots" id="dots"></div>
+    <div id="qzone"></div>
+  </div>
+</div>
+<div id="s-result" class="screen">
+  <div class="result-wrap">
+    <div class="score-box">
+      <div class="score-titulo">Resultado Final</div>
+      <span class="score-num" id="r-num">0</span>
+      <span class="score-denom">/ 10</span>
+      <div class="score-pct" id="r-pct">0%</div>
+      <div id="r-estado" class="score-estado">—</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="r-bar"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="sn" id="r-ok">0</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn" id="r-mal">0</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn" id="r-pct2">0%</span><span class="sl">Porcentaje</span></div>
+    </div>
+    <div class="rev-titulo">Revisión detallada</div>
+    <div id="revision"></div>
+    <div class="btns-res"><button class="btn-reintentar" onclick="reiniciar()">REINTENTAR</button></div>
+  </div>
+</div>
+<script>
+const preguntas=[{"txt":"¿Cuál es el Protocolo de Naciones Unidas específico para la documentación de violencia sexual?","ops":["Protocolo de Estambul original (1999)","Protocolo de Estambul adaptado para violencia sexual (2022)","Protocolo de Minnesota para muertes ilícitas","Protocolo de São Paulo para violencia digital"],"cor":1,"fb":"El Protocolo de Estambul adaptado para violencia sexual (ONU, 2022) es la actualización específica del manual original para la documentación de violencia sexual, incluyendo casos históricos. Es el estándar técnico actual para el peritaje en casos de violación, abuso sexual y otras formas de violencia sexual."},
+{"txt":"¿Qué sentenció la Corte IDH en el Caso Karen Atala Riffo c. Chile (2012)?","ops":["Que Chile debía implementar el matrimonio igualitario","Que Chile había discriminado a una madre lesbiana en la custodia de sus hijos por su orientación sexual","Que la discriminación por orientación sexual no era competencia de la Corte IDH","Que Chile había cometido violencia física contra una persona LGBTI"],"cor":1,"fb":"En el Caso Karen Atala Riffo c. Chile (2012), la Corte IDH condenó a Chile por discriminar a Karen Atala en la custodia de sus hijos basándose en su orientación sexual lesbiana. Fue la primera sentencia de la Corte IDH que reconoció la orientación sexual como categoría protegida."},
+{"txt":"¿Qué es el ciclo de la violencia de género desarrollado por Leonore Walker (1979)?","ops":["El proceso por el cual la violencia escala de verbal a física","El patrón cíclico de acumulación de tensión → incidente de violencia → reconciliación → calma, que explica la dinámica de la violencia doméstica","La secuencia de eventos que llevan a un femicidio","El ciclo burocrático de la denuncia policial hasta la sentencia"],"cor":1,"fb":"El ciclo de la violencia (Walker, 1979) describe el patrón repetitivo de la violencia doméstica: acumulación de tensión → incidente de violencia aguda → reconciliación y 'luna de miel' → calma relativa. Este ciclo explica por qué las víctimas no abandonan la relación y es relevante para comprender el dictamen pericial."},
+{"txt":"¿Qué establece el Modelo de Protocolo Latinoamericano para la investigación de muertes violentas de mujeres?","ops":["Solo los estándares para el análisis de ADN en femicidios","Los estándares regionales para la investigación de feminicidios, incluyendo peritaje forense, entrevista con familiares y análisis del contexto de género","Las normas de actuación policial en la primera respuesta a denuncias de violencia","Los requisitos para tipificar una muerte como femicidio en los códigos penales"],"cor":1,"fb":"El Modelo de Protocolo Latinoamericano de Investigación de Muertes Violentas de Mujeres por Razones de Género (ONU Mujeres / ACNUDH, 2014) establece los estándares regionales para la investigación de feminicidios, incluyendo peritaje forense, entrevista con familiares y testigos, y análisis del contexto de género en la relación."},
+{"txt":"¿Cuál es la Ley ecuatoriana que establece la ruta integral de atención a víctimas de violencia de género?","ops":["Ley de Violencia contra la Mujer (1995)","Ley Orgánica Integral para la Prevención y Erradicación de la Violencia de Género contra las Mujeres (2018)","Código de la Niñez y Adolescencia","Ley de Protección de la Familia"],"cor":1,"fb":"La Ley Orgánica Integral para la Prevención y Erradicación de la Violencia de Género contra las Mujeres (2018) establece en Ecuador la ruta integral de atención, los mecanismos de protección, las medidas cautelares y el sistema de seguimiento de casos de violencia de género."},
+{"txt":"¿Qué es la violencia simbólica en el contexto del análisis de género?","ops":["La violencia cometida a través de imágenes o símbolos religiosos","La reproducción cultural de roles de género que justifican la desigualdad y hacen 'naturales' las relaciones de dominación","La violencia representada en los medios de comunicación","La violencia ejercida a través de lenguaje formal o documentos legales"],"cor":1,"fb":"La violencia simbólica (Pierre Bourdieu) es la reproducción cultural de roles de género que justifican la desigualdad y hacen que las relaciones de dominación parezcan 'naturales'. Es la forma más difícil de documentar en el peritaje pero la más profunda: es el sustrato cultural que hace posible todas las demás formas de violencia de género."},
+{"txt":"¿Qué porcentaje del daño real de la violencia de género deja invisible el peritaje que solo documenta violencia física?","ops":["20%","40%","60%","80%"],"cor":3,"fb":"El peritaje que solo documenta violencia física deja invisible aproximadamente el 80% del daño real de la violencia de género, que incluye: violencia psicológica (la más frecuente), violencia sexual, violencia económica, violencia simbólica y el impacto sobre el proyecto de vida. Un dictamen completo debe abordar todas estas dimensiones."},
+{"txt":"¿Qué instrumento evalúa el riesgo de reiteración o escalada de violencia contra la pareja?","ops":["CAPS-5","PCL-5","RVD-BCN (Valoración del Riesgo de Violencia contra la Pareja)","DSM-5"],"cor":2,"fb":"El RVD-BCN (Baremo de Valoración del Riesgo de Violencia contra la Pareja) es un instrumento validado en español para evaluar el riesgo de que la violencia se reitere o escale, incluyendo el riesgo de femicidio. Es fundamental para las medidas de protección urgente."},
+{"txt":"¿Cuál fue la primera sentencia de la Corte IDH que condenó a Ecuador por discriminación basada en orientación sexual?","ops":["Caso Suárez Rosero c. Ecuador (1997)","Caso Pueblo Sarayaku c. Ecuador (2012)","Caso Pavez Fierro c. Ecuador (2022)","Caso Chaparro Álvarez c. Ecuador (2007)"],"cor":2,"fb":"El Caso Pavez Fierro c. Ecuador (2022) fue la primera condena de la Corte IDH a Ecuador por discriminación basada en orientación sexual. La Corte determinó que Ecuador había discriminado a la docente Sandra Pavez Fierro al no renovarle su licencia de religión por ser lesbiana. El peritaje psicológico documentó el daño a su proyecto de vida."},
+{"txt":"¿Qué establece el COIP Ecuador sobre las circunstancias agravantes del femicidio?","ops":["No contempla agravantes: siempre se aplica la misma pena","Son agravantes: cometido por cónyuge, perpetrado frente a los hijos, cometido con crueldad o cuando la víctima estaba embarazada","La pena base es de 10 años y puede llegar a 40 con agravantes","Solo hay agravante cuando el femicidio fue precedido de violación"],"cor":1,"fb":"El COIP Ecuador establece en el Art. 141 que el femicidio tiene pena base de 22 a 26 años. Son circunstancias agravantes: ser cometido por el cónyuge o conviviente, perpetrarse frente a los hijos de la víctima, cometerse con sevicia o crueldad, cuando la víctima se encontraba en estado de gestación, entre otras."}];
+const letras=['A','B','C','D'];
+let idx=0,respuestas=[];
+function mostrar(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');}
+function iniciar(){idx=0;respuestas=[];mostrar('quiz');renderDots();renderQ();}
+function reiniciar(){iniciar();}
+function renderDots(){
+  const d=document.getElementById('dots');d.innerHTML='';
+  preguntas.forEach((_,i)=>{const s=document.createElement('div');s.className='ndot'+(i===idx?' act':'');s.textContent=i+1;d.appendChild(s);});
+}
+function renderQ(){
+  const q=preguntas[idx];
+  const pct=Math.round((idx+1)/preguntas.length*100);
+  document.getElementById('prog-num').textContent=(idx+1)+' / '+preguntas.length;
+  document.getElementById('quiz-prog').style.width=pct+'%';
+  let ops='';
+  q.ops.forEach((o,i)=>{ops+=`<div class="op" data-l="${letras[i]}" onclick="responder(${i})">${o}</div>`;});
+  document.getElementById('qzone').innerHTML=`<div class="qcard"><div class="qhead"><span class="qnum">PREGUNTA ${idx+1} / ${preguntas.length}</span></div><div class="qtxt">${q.txt}</div><div class="ops-grid">${ops}</div><div id="fb"></div></div><button class="btn-next" id="btn-sig" onclick="siguiente()">SIGUIENTE →</button>`;
+  renderDots();
+}
+function responder(i){
+  const q=preguntas[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const ok=(i===q.cor);
+  respuestas.push({idx:idx,resp:i,ok:ok});
+  ops[i].classList.add(ok?'correcto':'incorrecto');
+  if(!ok)ops[q.cor].classList.add('correcto');
+  const d=document.querySelectorAll('.ndot')[idx];
+  d.classList.remove('act');d.classList.add(ok?'ok':'mal');
+  document.getElementById('fb').innerHTML=`<div class="fb-box ${ok?'ok':'mal'}"><span class="fb-ico">${ok?'✅':'❌'}</span><p class="fb-txt">${q.fb}</p></div>`;
+  document.getElementById('btn-sig').classList.add('visible');
+}
+function siguiente(){idx++;if(idx<preguntas.length){renderQ();}else{mostrarResultado();}}
+function mostrarResultado(){
+  const ok=respuestas.filter(r=>r.ok).length;
+  const pct=Math.round(ok/preguntas.length*100);
+  document.getElementById('r-num').textContent=ok;
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-pct2').textContent=pct+'%';
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-mal').textContent=preguntas.length-ok;
+  const aprobado=pct>=70;
+  const est=document.getElementById('r-estado');
+  est.textContent=aprobado?'✅ APROBADO':'❌ REFUERZO NECESARIO';
+  est.className='score-estado '+(aprobado?'aprobado':'reprobado');
+  const bar=document.getElementById('r-bar');
+  bar.style.background=aprobado?'var(--ve)':'#c0392b';
+  setTimeout(()=>bar.style.width=pct+'%',100);
+  let rev='';
+  respuestas.forEach(r=>{
+    const q=preguntas[r.idx];
+    rev+=`<div class="rev-item ${r.ok?'ok-r':'mal-r'}"><div class="rev-q">${q.txt}</div><span class="rev-tag ${r.ok?'ok-t':'mal-t'}">${r.ok?'CORRECTA':'INCORRECTA'}</span>${!r.ok?`<div class="rev-r">Tu respuesta: ${q.ops[r.resp]}</div><div class="rev-c">Respuesta correcta: ${q.ops[q.cor]}</div>`:''}{<div class="rev-fb">${q.fb}</div>}</div>`;
+  });
+  document.getElementById('revision').innerHTML=rev;
+  mostrar('result');
+}
+</script>
+</body>
+</html>

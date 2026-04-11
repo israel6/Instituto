@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación — Lecturas 3 y 4 · Intervención Psicológica y Acción Humanitaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a; --verde-m:#1e6b50; --verde-c:#2a8a66;
+  --crema:#f5f0e4; --naranja:#c9a84c; --dorado:#c9a84c;
+  --negro:#111111; --texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);min-height:100vh;}
+
+/* ── HEADER ── */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:30px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-icon{width:64px;height:64px;background:var(--dorado);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;box-shadow:0 0 18px rgba(201,168,76,.4);}
+.header-info{flex:1;}
+.htag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.9rem,2.2vw,1.45rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* ── BARRA PROGRESO ── */
+.prog-wrap{background:var(--negro);padding:11px 32px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(201,168,76,.1);}
+.prog-lbl{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.4);white-space:nowrap;}
+.prog-bar{flex:1;height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--verde-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:600;color:var(--dorado);white-space:nowrap;min-width:56px;text-align:right;}
+.pts-badge{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);padding:6px 16px;font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:1px;color:var(--dorado);white-space:nowrap;}
+
+/* ── SCREENS ── */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ── PANTALLA INICIO ── */
+.inicio{max-width:700px;margin:0 auto;padding:48px 28px;text-align:center;}
+.inicio-icon{width:110px;height:110px;background:linear-gradient(135deg,var(--verde),#071d12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 24px;box-shadow:0 0 32px rgba(201,168,76,.25);border:3px solid rgba(201,168,76,.2);}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:rgba(245,240,228,.6);font-size:.9rem;line-height:1.78;margin-bottom:26px;}
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 28px;}
+.ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.42);margin-top:4px;display:block;}
+
+.pts-table{width:100%;border-collapse:collapse;margin:18px 0 28px;text-align:left;}
+.pts-table th{background:var(--verde-m);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;}
+.pts-table td{padding:9px 14px;font-size:.83rem;color:rgba(245,240,228,.78);border-bottom:1px solid rgba(201,168,76,.08);}
+.pts-table tr:hover td{background:rgba(201,168,76,.05);}
+.pts-pill{display:inline-block;font-family:'Oswald',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:1px;padding:2px 10px;}
+.p05{background:rgba(42,138,102,.25);color:#4ecf9a;border:1px solid rgba(42,138,102,.3);}
+.p10{background:rgba(201,168,76,.2);color:#f4956a;border:1px solid rgba(201,168,76,.3);}
+
+.btn-start{background:var(--naranja);color: #1a1a1a;border:none;font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:15px 46px;cursor:pointer;transition:all .2s;display:inline-block;}
+.btn-start:hover{background:#d4521f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,168,76,.3);}
+
+/* ── QUIZ ── */
+.quiz-wrap{max-width:880px;margin:0 auto;padding:34px 26px;}
+
+.nav-dots{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;}
+.ndot{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;cursor:default;}
+.ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+.ndot.ok{background:rgba(30,107,80,.4);border-color:var(--verde-c);color:#fff;}
+.ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+.ndot .dp{font-size:.45rem;opacity:.7;}
+
+.qcard{background:var(--verde);border-left:5px solid var(--dorado);padding:30px 34px;margin-bottom:20px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+.qcard::before{content:'';position:absolute;right:-15px;top:-15px;width:90px;height:90px;border-radius:50%;background:rgba(201,168,76,.04);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:#c9a84c;}
+.qpill{font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:1px;padding:3px 10px;flex-shrink:0;}
+.qpill.p05{background:rgba(42,138,102,.2);color:#4ecf9a;border:1px solid rgba(42,138,102,.25);}
+.qpill.p10{background:rgba(201,168,76,.18);color:#f4956a;border:1px solid rgba(201,168,76,.22);}
+.qtxt{font-family:'Lora',serif;font-size:1rem;line-height:1.75;color:#fff;font-weight:600;}
+
+.opts{display:grid;gap:9px;margin-top:22px;}
+.opt{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.17);padding:13px 18px;cursor:pointer;display:flex;align-items:center;gap:13px;transition:all .22s;position:relative;}
+.opt:hover:not(.disabled){background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.38);transform:translateX(4px);}
+.opt-ltr{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.15);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .22s;}
+.opt-txt{font-size:.87rem;line-height:1.55;color:rgba(245,240,228,.88);}
+.opt.correcta{background:rgba(30,107,80,.35);border-color:var(--verde-c);}
+.opt.correcta .opt-ltr{background:var(--verde-c);color:#fff;}
+.opt.incorrecta{background:rgba(192,57,43,.22);border-color:#c0392b;}
+.opt.incorrecta .opt-ltr{background:#c0392b;color:#fff;}
+.opt.mostrar-ok{border-color:var(--verde-c);background:rgba(30,107,80,.12);}
+.opt.mostrar-ok .opt-ltr{border:2px solid var(--verde-c);color:var(--verde-c);}
+.opt.disabled{cursor:default;}
+
+.fb{margin-top:12px;padding:12px 16px;display:none;font-size:.85rem;line-height:1.65;border-left:4px solid;}
+.fb.ok{background:rgba(30,107,80,.18);border-color:var(--verde-c);color:rgba(245,240,228,.9);}
+.fb.err{background:rgba(192,57,43,.13);border-color:#c0392b;color:rgba(245,240,228,.9);}
+.fb.show{display:block;animation:fadeUp .22s ease;}
+
+.btn-next{background:var(--dorado);color:var(--verde);border:none;font-family:'Oswald',sans-serif;font-size:.83rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 34px;cursor:pointer;transition:all .2s;margin-top:18px;display:none;}
+.btn-next:hover{background:#b8922a;transform:translateY(-2px);}
+.btn-next.show{display:inline-block;}
+
+/* ── RESULTADO ── */
+.result-wrap{max-width:740px;margin:0 auto;padding:44px 26px;text-align:center;}
+.result-icon{width:96px;height:96px;background:linear-gradient(135deg,var(--verde),#071d12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 20px;box-shadow:0 0 24px rgba(201,168,76,.3);}
+
+.result-circle{width:170px;height:170px;border-radius:50%;margin:0 auto 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;}
+.result-circle::before{content:'';position:absolute;inset:0;border-radius:50%;border:6px solid rgba(201,168,76,.18);}
+.result-circle.ap{background:radial-gradient(circle,rgba(30,107,80,.45),rgba(15,61,42,.85));box-shadow:0 0 42px rgba(42,138,102,.28);}
+.result-circle.rep{background:radial-gradient(circle,rgba(192,57,43,.32),rgba(15,61,42,.85));box-shadow:0 0 42px rgba(192,57,43,.18);}
+.rc-pts{font-family:'Oswald',sans-serif;font-size:3.2rem;font-weight:700;line-height:1;}
+.rc-de{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-top:2px;}
+
+.rt{font-family:'Oswald',sans-serif;font-size:1.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.rt.ap{color:var(--dorado);}
+.rt.rep{color:#e74c3c;}
+.rdesc{color:rgba(245,240,228,.62);font-size:.9rem;line-height:1.75;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0;}
+@media(max-width:600px){.rstats{grid-template-columns:repeat(2,1fr);}}
+.rsbox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.16);padding:13px 6px;text-align:center;}
+.rsbox .rn{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;line-height:1;display:block;}
+.rsbox .rl{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+.rsbox.verde .rn{color:var(--verde-c);}
+.rsbox.rojo  .rn{color:#e74c3c;}
+.rsbox.dor   .rn{color:var(--dorado);}
+.rsbox.nar   .rn{color:#c9a84c;}
+
+.resumen-hdr{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:#c9a84c;margin:26px 0 12px;text-align:left;}
+.res-list{background:rgba(15,61,42,.3);border:1px solid rgba(201,168,76,.08);}
+.ri{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid rgba(201,168,76,.06);text-align:left;align-items:flex-start;}
+.ri:last-child{border-bottom:none;}
+.ri-ic{font-size:.95rem;flex-shrink:0;margin-top:2px;}
+.ri-body{flex:1;}
+.ri-qnum{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;}
+.ri-qnum.ok{color:var(--verde-c);}
+.ri-qnum.mal{color:#e74c3c;}
+.ri-qtxt{font-size:.82rem;line-height:1.58;color:rgba(245,240,228,.78);}
+.ri-ans{font-size:.77rem;color:rgba(245,240,228,.45);font-style:italic;margin-top:2px;}
+.ri-pts{font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+
+.btns-f{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+.btn-retry{background:var(--naranja);color: #1a1a1a;border:none;font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;cursor:pointer;transition:all .2s;}
+.btn-retry:hover{background:#d4521f;}
+
+/* ── CERT OVERLAY ── */
+.cert-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cert-overlay.show{opacity:1;pointer-events:all;}
+.cert-box{background:linear-gradient(145deg,var(--verde) 0%,#071d12 100%);border:2px solid var(--dorado);padding:42px 48px;max-width:520px;width:90%;text-align:center;position:relative;box-shadow:0 0 60px rgba(201,168,76,.2);}
+.cert-close{position:absolute;top:12px;right:16px;background:none;border:none;color:rgba(245,240,228,.4);font-size:1.1rem;cursor:pointer;transition:color .2s;}
+.cert-close:hover{color:var(--dorado);}
+.cert-icon{font-size:3rem;margin-bottom:12px;}
+.cert-title{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dorado);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.cert-inst{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.5);margin-bottom:16px;}
+.cert-sub{font-size:.85rem;color:rgba(245,240,228,.6);margin-bottom:6px;}
+.cert-mod{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.cert-desc{font-size:.82rem;color:rgba(245,240,228,.55);margin-bottom:18px;line-height:1.5;}
+.cert-pts{display:inline-block;font-family:'Oswald',sans-serif;font-size:2.4rem;font-weight:700;color:var(--dorado);border:2px solid rgba(201,168,76,.3);padding:8px 28px;margin-bottom:12px;}
+.cert-det{font-size:.78rem;color:rgba(245,240,228,.45);margin-bottom:18px;}
+.cert-footer{border-top:1px solid rgba(201,168,76,.15);padding-top:14px;font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🧠</div>
+  <div class="header-info">
+    <div class="htag">CIDDHH · Evaluación</div>
+    <h1>Test — Lecturas 3 y 4 · Intervención Psicológica y Acción Humanitaria en Conflicto</h1>
+    <p>Alejandro Becerra · Fernando Estrada Ramírez · PIUPC · Módulo 2</p>
+  </div>
+  <div id="pts-top" class="pts-badge" style="display:none;">0.00 / 10.00 pts</div>
+</div>
+
+<div class="prog-wrap">
+  <span class="prog-lbl">Progreso</span>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="prog-num" id="prog-num">0 / 10</span>
+</div>
+
+<!-- ══════════════ PANTALLA INICIO ══════════════ -->
+<div class="screen active" id="sc-inicio">
+  <div class="inicio">
+    <div class="inicio-icon">🧠</div>
+    <h2>Evaluación — Lecturas 3 y 4</h2>
+    <p class="sub">Este test evalúa los conceptos centrales del Protocolo de Intervención Psicológica en Emergencias (Lectura 3) y la Acción Humanitaria en Contextos de Conflicto (Lectura 4). Demuestra tu comprensión de los principios, fases, roles y dilemas éticos que guían la intervención humanitaria.</p>
+
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">10</span><span class="il">Puntos totales</span></div>
+      <div class="ibox"><span class="in">7</span><span class="il">Mín. aprobación</span></div>
+      <div class="ibox"><span class="in">2</span><span class="il">Niveles de valor</span></div>
+    </div>
+
+    <table class="pts-table">
+      <thead><tr><th>Preguntas</th><th>Valor unitario</th><th>Subtotal</th><th>Temática</th></tr></thead>
+      <tbody>
+        <tr><td>1 – 6</td><td><span class="pts-pill p05">0.50 pts</span></td><td>3.00 pts</td><td>Protocolo de Intervención Psicológica (Lectura 3)</td></tr>
+        <tr><td>7 – 10</td><td><span class="pts-pill p10">1.75 pts</span></td><td>7.00 pts</td><td>Acción Humanitaria en Conflicto (Lectura 4)</td></tr>
+        <tr><td colspan="2"><strong>Total general</strong></td><td><strong>10.00 pts</strong></td><td>Nota mínima de aprobación: 7.00</td></tr>
+      </tbody>
+    </table>
+
+    <button class="btn-start" onclick="iniciar()">▶ &nbsp;Comenzar Evaluación</button>
+  </div>
+</div>
+
+<!-- ══════════════ PANTALLA QUIZ ══════════════ -->
+<div class="screen" id="sc-quiz">
+  <div class="quiz-wrap">
+    <div class="nav-dots" id="navdots"></div>
+    <div id="qcontenedor"></div>
+    <button class="btn-next" id="btn-next" onclick="siguiente()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ══════════════ PANTALLA RESULTADO ══════════════ -->
+<div class="screen" id="sc-resultado">
+  <div class="result-wrap" id="rcontenido"></div>
+</div>
+
+<!-- ══════════════ MODAL CERTIFICADO ══════════════ -->
+<div class="cert-overlay" id="cert-overlay">
+  <div class="cert-box" id="cert-box">
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS
+// Preguntas 1-6: 0.50 pts (Lectura 3 · Intervención Psicológica)
+// Preguntas 7-10: 1.75 pts (Lectura 4 · Acción Humanitaria)
+// Total: 10 pts
+// ═══════════════════════════════════════════════════════
+const PREGUNTAS = [
+
+  // ── BLOQUE 1: Lectura 3 · 0.50 pts c/u ──
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "Según el protocolo de intervención psicológica en emergencias, ¿cuánto tiempo puede durar el estado de crisis activo en una persona afectada?",
+    ops: ["De 1 a 2 semanas","De 4 a 6 semanas","De 2 a 3 meses","De 6 meses a un año"],
+    ok: 1,
+    fb: "El estado de crisis activo tiene una duración de 4 a 6 semanas, durante las cuales se produce el desequilibrio psicológico y físico. Pasado ese tiempo, comienza un proceso de reajuste gradual."
+  },
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "¿Cuál es el objetivo principal de la técnica de 'enraizamiento' (grounding) dentro del protocolo de estabilización emocional?",
+    ops: [
+      "Lograr que la persona exprese sus emociones más profundas sin restricción",
+      "Dirigir los pensamientos del afectado nuevamente hacia el mundo externo para reducir el agobio",
+      "Provocar un estado de sueño ligero para disminuir la ansiedad",
+      "Aplicar técnicas de hipnosis rápida para calmar al paciente"
+    ],
+    ok: 1,
+    fb: "El enraizamiento funciona porque logra que los pensamientos se dirijan nuevamente hacia el mundo externo. Se aplica cuando la persona no puede dejar de pensar en lo que sucedió o está abrumada emocionalmente."
+  },
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "Dentro del equipo interventor en una emergencia humanitaria, ¿cuál es la función específica del 'Responsable Técnico de Intervención'?",
+    ops: [
+      "Coordinar desde nivel provincial y puede no estar presente en el lugar",
+      "Realizar la intervención psicológica directa con los afectados y sus familias",
+      "Organizar y coordinar el equipo desde el lugar del suceso, siendo su presencia indispensable",
+      "Elaborar los informes estadísticos finales para los medios de comunicación"
+    ],
+    ok: 2,
+    fb: "El Responsable Técnico de Intervención debe estar presente en el lugar del suceso. Es la persona de referencia para tomar decisiones, organizar actuaciones, repartir trabajo y valorar situaciones especiales."
+  },
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "Según Alarcón (2005), ¿cuál de las siguientes es una regla del NO durante la intervención en crisis?",
+    ops: [
+      "Fortalecer la confianza y la seguridad del afectado",
+      "Ser respetuoso con las creencias religiosas del afectado",
+      "No confrontar a una persona en crisis si esto le generará sensación de amenaza",
+      "Realizar preguntas saludables y efectivas para comprender la situación"
+    ],
+    ok: 2,
+    fb: "No confrontar a una persona en crisis es una de las reglas fundamentales del NO. Si el afectado se va a sentir amenazado, la confrontación puede empeorar el estado emocional y cortar la comunicación con el interventor."
+  },
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "En el contexto del autocuidado del equipo interventor, ¿qué es el 'debriefing' y cuándo se aplica?",
+    ops: [
+      "Una técnica de relajación individual aplicada durante la intervención en terreno",
+      "Una reunión grupal breve de 20 minutos aplicada inmediatamente al terminar la intervención",
+      "Una estrategia grupal estructurada aplicada entre las 24 y 72 horas después de la intervención",
+      "Un protocolo médico de evaluación física del equipo tras exposición a situaciones traumáticas"
+    ],
+    ok: 2,
+    fb: "El debriefing es una estrategia grupal altamente estructurada que se aplica entre las 24 y 72 horas después de la intervención. Es más formal que el defusing, separa participantes según nivel de exposición y busca aliviar el estrés, expresar sentimientos y prevenir secuelas psicopatológicas."
+  },
+  {
+    pts: 0.5,
+    lectura: "Lectura 3",
+    q: "Según el protocolo (Alarcón, 2005), ¿cuál es el principal indicador de riesgo de conducta parasuicida que la diferencia de una conducta autolítica real?",
+    ops: [
+      "El alto grado de planificación del acto y el método escogido",
+      "La necesidad de llamar la atención y el bajo nivel de madurez emocional",
+      "Los antecedentes de trastornos del estado de ánimo y alcoholismo",
+      "La presencia de ideas sobre la muerte y planes concretos para consumarla"
+    ],
+    ok: 1,
+    fb: "La conducta parasuicida se caracteriza principalmente por la necesidad de llamar la atención y un bajo nivel de madurez intelectual y emocional. A diferencia de la conducta autolítica, el riesgo real de letalidad es bajo, aunque siempre debe tomarse con seriedad."
+  },
+
+  // ── BLOQUE 2: Lectura 4 · 1.75 pts c/u ──
+  {
+    pts: 1.75,
+    lectura: "Lectura 4",
+    q: "¿Cuál fue la consecuencia directa de la crisis de Biafra (1967-1970) para la historia del humanitarismo organizado?",
+    ops: [
+      "Fortaleció el modelo clásico del CICR y consolidó el principio de neutralidad como herramienta universal",
+      "Provocó la creación de la ONU y sus primeras resoluciones humanitarias vinculantes",
+      "Generó una ruptura dentro del humanitarismo clásico y dio origen a Médicos Sin Fronteras, que combinó asistencia humanitaria con denuncia pública",
+      "Llevó a los gobiernos del norte a prohibir la intervención humanitaria privada en conflictos internos"
+    ],
+    ok: 2,
+    fb: "Biafra fue el escenario donde la neutralidad del CICR demostró sus límites: Nigeria le negó acceso a las víctimas. Un grupo de médicos franceses fundó MSF en 1971, combinando acción humanitaria con denuncia pública de violaciones a los DDHH — una ruptura histórica con el modelo clásico."
+  },
+  {
+    pts: 1.75,
+    lectura: "Lectura 4",
+    q: "Según Estrada Ramírez (2008), ¿cuál es la diferencia conceptual fundamental entre el 'continuum' y el 'contiguum' humanitario?",
+    ops: [
+      "El continuum prioriza la acción en conflictos armados; el contiguum se aplica solo a desastres naturales",
+      "El continuum plantea fases lineales sucesivas (emergencia → rehabilitación → desarrollo), mientras el contiguum reconoce que todas las necesidades coexisten simultáneamente en contextos de conflicto complejo",
+      "El continuum requiere autorización estatal; el contiguum puede ejecutarse sin ella",
+      "El continuum es un modelo de ONG internacionales; el contiguum es un modelo exclusivo de gobiernos locales"
+    ],
+    ok: 1,
+    fb: "El continuum supone que primero se atiende la emergencia y luego el desarrollo. El contiguum reconoce que en conflictos complejos las necesidades de sobrevivencia, protección y desarrollo coexisten al mismo tiempo y deben abordarse de forma simultánea e integral."
+  },
+  {
+    pts: 1.75,
+    lectura: "Lectura 4",
+    q: "El módulo describe el 'daño humanitario' como un fenómeno que ocurre sin intención de hacer daño. ¿Cuál de las siguientes situaciones ejemplifica mejor este concepto en el contexto colombiano?",
+    ops: [
+      "Una ONG que decide retirarse de una zona de conflicto para proteger a su personal",
+      "Comunidades amenazadas que se declararon 'neutrales' frente a actores armados, lo que provocó señalamientos, masacres y desplazamientos al ser interpretado como rechazo a la autoridad armada",
+      "Un organismo internacional que denuncia públicamente las violaciones del DIH cometidas por el Estado",
+      "Una agencia humanitaria que entrega alimentos exclusivamente a la población civil no combatiente"
+    ],
+    ok: 1,
+    fb: "La apropiación social del principio de neutralidad por parte de comunidades en los años 90 es el ejemplo paradigmático de daño no intencional en Colombia: la buena intención de declararse neutral generó el efecto opuesto, pues los actores armados lo interpretaron como un rechazo a su control territorial."
+  },
+  {
+    pts: 1.75,
+    lectura: "Lectura 4",
+    q: "Según el módulo, ¿por qué el principio de neutralidad, aplicado de forma irrestricta, puede convertirse en un obstáculo ético para la acción humanitaria?",
+    ops: [
+      "Porque impide a las organizaciones recaudar fondos públicos internacionales para sus operaciones",
+      "Porque obliga a las ONG a trabajar únicamente con poblaciones aprobadas por el gobierno receptor",
+      "Porque cuando el conflicto se convierte en una guerra contra la población, la neutralidad puede implicar complicidad pasiva al impedir la denuncia de crímenes de Estado o genocidios",
+      "Porque las organizaciones neutrales no pueden firmar acuerdos de cooperación con organismos multilaterales"
+    ],
+    ok: 2,
+    fb: "Castilla y Terry (2001) argumentan que cuando el objetivo del conflicto es el exterminio o despojo de la población, neutralidad e imparcialidad entran en contradicción. El CICR lo demostró en el Holocausto nazi, guardando silencio para preservar el acceso — un caso histórico de cómo la neutralidad irrestricta puede volverse complicidad."
+  }
+];
+
+// ═══════════════════════════════════════════════
+// VARIABLES DE ESTADO
+// ═══════════════════════════════════════════════
+let actual = 0;
+let puntaje = 0;
+let respondidas = [];
+let resultado_guardado = [];
+
+// ═══════════════════════════════════════════════
+// INICIAR
+// ═══════════════════════════════════════════════
+function iniciar() {
+  actual = 0; puntaje = 0; respondidas = []; resultado_guardado = [];
+  mostrarScreen('sc-quiz');
+  document.getElementById('pts-top').style.display = 'block';
+  renderDots();
+  renderPregunta();
+  actualizarBarra();
+}
+
+function mostrarScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════
+// DOTS NAVEGACIÓN
+// ═══════════════════════════════════════════════
+function renderDots() {
+  const c = document.getElementById('navdots');
+  c.innerHTML = '';
+  PREGUNTAS.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'ndot' + (i === actual ? ' act' : '');
+    d.id = 'dot-' + i;
+    d.innerHTML = `${i+1}<span class="dp">${p.pts}pt</span>`;
+    c.appendChild(d);
+  });
+}
+
+function updateDot(idx, correcto) {
+  const d = document.getElementById('dot-' + idx);
+  if (!d) return;
+  d.classList.remove('act');
+  d.classList.add(correcto ? 'ok' : 'mal');
+  if (idx + 1 < PREGUNTAS.length) {
+    const next = document.getElementById('dot-' + (idx + 1));
+    if (next) next.classList.add('act');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// RENDER PREGUNTA
+// ═══════════════════════════════════════════════
+function renderPregunta() {
+  const p = PREGUNTAS[actual];
+  const letras = ['A','B','C','D'];
+  const pillClass = p.pts <= 0.5 ? 'p05' : 'p10';
+  const pillLabel = p.pts.toFixed(2) + ' pts';
+
+  let optsHTML = p.ops.map((o, i) => `
+    <div class="opt" id="opt-${i}" onclick="responder(${i})">
+      <div class="opt-ltr">${letras[i]}</div>
+      <div class="opt-txt">${o}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('qcontenedor').innerHTML = `
+    <div class="qcard">
+      <div class="qhead">
+        <div>
+          <div class="qnum">Pregunta ${actual + 1} de ${PREGUNTAS.length} · ${p.lectura}</div>
+          <div class="qtxt">${p.q}</div>
+        </div>
+        <div class="qpill ${pillClass}">${pillLabel}</div>
+      </div>
+      <div class="opts">${optsHTML}</div>
+      <div class="fb" id="feedback"></div>
+    </div>
+  `;
+  document.getElementById('btn-next').classList.remove('show');
+  actualizarBarra();
+}
+
+// ═══════════════════════════════════════════════
+// RESPONDER
+// ═══════════════════════════════════════════════
+function responder(idx) {
+  const p = PREGUNTAS[actual];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(o => { o.classList.add('disabled'); o.onclick = null; });
+
+  const correcto = idx === p.ok;
+  const fb = document.getElementById('feedback');
+
+  opts[idx].classList.add(correcto ? 'correcta' : 'incorrecta');
+  if (!correcto) opts[p.ok].classList.add('mostrar-ok');
+
+  fb.className = 'fb ' + (correcto ? 'ok' : 'err') + ' show';
+  fb.innerHTML = (correcto ? '✅ <strong>¡Correcto!</strong> ' : '❌ <strong>Incorrecto.</strong> ') + p.fb;
+
+  if (correcto) puntaje += p.pts;
+
+  updateDot(actual, correcto);
+  respondidas.push({ correcto, pts: correcto ? p.pts : 0 });
+  resultado_guardado.push({
+    q: p.q,
+    elegida: p.ops[idx],
+    correcta: p.ops[p.ok],
+    correcto,
+    pts: correcto ? p.pts : 0,
+    maxPts: p.pts
+  });
+
+  document.getElementById('pts-top').textContent = puntaje.toFixed(2) + ' / 10.00 pts';
+  document.getElementById('btn-next').classList.add('show');
+  document.getElementById('btn-next').textContent = actual + 1 < PREGUNTAS.length ? 'Siguiente →' : 'Ver resultados →';
+  actualizarBarra();
+}
+
+// ═══════════════════════════════════════════════
+// SIGUIENTE
+// ═══════════════════════════════════════════════
+function siguiente() {
+  actual++;
+  if (actual < PREGUNTAS.length) {
+    renderPregunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+// ═══════════════════════════════════════════════
+// BARRA PROGRESO
+// ═══════════════════════════════════════════════
+function actualizarBarra() {
+  const pct = (respondidas.length / PREGUNTAS.length) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-num').textContent = respondidas.length + ' / ' + PREGUNTAS.length;
+}
+
+// ═══════════════════════════════════════════════
+// RESULTADO FINAL
+// ═══════════════════════════════════════════════
+function mostrarResultado() {
+  mostrarScreen('sc-resultado');
+  const correctas = respondidas.filter(r => r.correcto).length;
+  const pct = Math.round((puntaje / 10) * 100);
+  const aprobado = puntaje >= 7;
+  const apClass = aprobado ? 'ap' : 'rep';
+
+  let resumen = resultado_guardado.map((r, i) => `
+    <div class="ri">
+      <div class="ri-ic">${r.correcto ? '✅' : '❌'}</div>
+      <div class="ri-body">
+        <div class="ri-qnum ${r.correcto ? 'ok' : 'mal'}">Pregunta ${i+1} · ${r.correcto ? 'Correcta' : 'Incorrecta'}</div>
+        <div class="ri-qtxt">${r.q}</div>
+        <div class="ri-ans">Tu respuesta: ${r.elegida}${!r.correcto ? ' · Correcta: ' + r.correcta : ''}</div>
+      </div>
+      <div class="ri-pts" style="color:${r.correcto ? 'var(--verde-c)' : '#e74c3c'}">
+        ${r.correcto ? '+' + r.pts.toFixed(2) : '0.00'} pts
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('rcontenido').innerHTML = `
+    <div class="result-icon">🧠</div>
+    <div class="result-circle ${apClass}">
+      <span class="rc-pts" style="color:${aprobado ? 'var(--dorado)' : '#e74c3c'}">${puntaje.toFixed(2)}</span>
+      <span class="rc-de">de 10.00 pts</span>
+    </div>
+    <div class="rt ${apClass}">${aprobado ? '¡Aprobado!' : 'No aprobado'}</div>
+    <p class="rdesc">${aprobado
+      ? 'Excelente manejo de los conceptos de intervención psicológica en emergencias y acción humanitaria. Demuestra comprensión sólida de los principios éticos y procedimientos clave.'
+      : 'Revisa los conceptos del Protocolo de Intervención Psicológica (Lectura 3) y los principios éticos de la Acción Humanitaria en conflicto (Lectura 4) antes de volver a intentarlo.'
+    }</p>
+
+    <div class="rstats">
+      <div class="rsbox verde"><span class="rn">${correctas}</span><span class="rl">Correctas</span></div>
+      <div class="rsbox rojo"><span class="rn">${PREGUNTAS.length - correctas}</span><span class="rl">Incorrectas</span></div>
+      <div class="rsbox dor"><span class="rn">${pct}%</span><span class="rl">Efectividad</span></div>
+      <div class="rsbox nar"><span class="rn">${puntaje.toFixed(1)}</span><span class="rl">Puntaje</span></div>
+    </div>
+
+    <div class="resumen-hdr">Resumen pregunta a pregunta</div>
+    <div class="res-list">${resumen}</div>
+
+    <div class="btns-f">
+      <button class="btn-retry" onclick="iniciar()">↺ &nbsp;Reintentar</button>
+      ${aprobado ? `<button class="btn-cert" style="background:var(--verde-m);color:var(--dorado);border:none;font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;cursor:pointer;" onclick="verCert()">🏅 &nbsp;Ver Certificado</button>` : ''}
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════
+// CERTIFICADO
+// ═══════════════════════════════════════════════
+function verCert() {
+  const correctas = respondidas.filter(r => r.correcto).length;
+  const pct = Math.round((puntaje / 10) * 100);
+  const fecha = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  document.getElementById('cert-box').innerHTML = `
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+    <div class="cert-icon">🏅</div>
+    <div class="cert-title">Certificado de Evaluación</div>
+    <div class="cert-inst">CIDDHH · Certificación Internacional en DDHH</div>
+    <div class="cert-sub">Certifica que ha completado satisfactoriamente</div>
+    <div class="cert-mod">Evaluación — Lecturas 3 y 4</div>
+    <div class="cert-desc">Protocolo de Intervención Psicológica en Emergencias<br>Acción Humanitaria en Contextos de Conflicto</div>
+    <span class="cert-pts">${puntaje.toFixed(2)} / 10.00 pts</span>
+    <div class="cert-det">${correctas} de ${PREGUNTAS.length} respuestas correctas · ${pct}% de efectividad</div>
+    <div class="cert-footer">
+      <p>Fecha de emisión: ${fecha}</p>
+      <p style="margin-top:3px">CIDDHH · Certificación Internacional en Manejo y Defensa de los Derechos Humanos</p>
+    </div>
+  `;
+  document.getElementById('cert-overlay').classList.add('show');
+}
+
+function cerrarCert() {
+  document.getElementById('cert-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

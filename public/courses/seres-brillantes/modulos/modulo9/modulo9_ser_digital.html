@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 MÓDULO 9: SER DIGITAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#0F172A;--c2:#3B82F6;--c3:#06B6D4;--bg:#F0F9FF;--texto:#1E293B;--gris:#64748B;--blanco:#fff;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#020617 0%,#0F172A 30%,#1D4ED8 65%,#06B6D4 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");animation:bgM 25s linear infinite;pointer-events:none}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#06B6D4,#3B82F6);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#0F172A,#3B82F6)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.dark{background:#F1F5F9;border-left:5px solid #0F172A}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #3B82F6}
+.hbox.cyan{background:#ECFEFF;border-left:5px solid #06B6D4}
+.hbox.green{background:#ECFDF5;border-left:5px solid #10B981}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+.hbox.yellow{background:#FFFBEB;border-left:5px solid #FBBF24}
+/* FAKE NEWS DETECTOR */
+.fakenews-game{background:linear-gradient(135deg,#F1F5F9,#EFF6FF);border-radius:20px;padding:25px;margin:20px 0}
+.news-card{background:white;border-radius:16px;padding:20px;margin-bottom:12px;border:2px solid #E2E8F0;cursor:pointer;transition:all 0.3s}
+.news-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+.news-headline{font-family:'Fredoka One',cursive;font-size:1.1rem;color:#1E293B;margin-bottom:8px}
+.news-source{font-size:11px;color:#64748B;font-weight:800;margin-bottom:10px}
+.news-verdict{display:none;padding:10px;border-radius:10px;font-size:12px;font-weight:700;margin-top:8px}
+.news-verdict.show{display:block;animation:rv 0.3s ease}
+/* PRIVACY SETTINGS */
+.privacy-panel{background:white;border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 5px 20px rgba(0,0,0,0.07)}
+.privacy-toggle{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:14px;margin-bottom:10px;background:#F8FAFC;border:2px solid #E2E8F0}
+.toggle-info{display:flex;align-items:center;gap:12px}
+.toggle-emoji{font-size:1.8rem}
+.toggle-label{font-weight:800;font-size:14px;color:#1E293B}
+.toggle-desc{font-size:11px;color:#64748B}
+.toggle-switch{width:50px;height:26px;border-radius:50px;border:none;cursor:pointer;transition:all 0.3s;position:relative;flex-shrink:0}
+.toggle-switch.on{background:#10B981}
+.toggle-switch.off{background:#CBD5E1}
+.toggle-switch::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:white;top:3px;transition:left 0.3s;box-shadow:0 2px 4px rgba(0,0,0,0.2)}
+.toggle-switch.on::after{left:27px}
+.toggle-switch.off::after{left:3px}
+/* DIGITAL FOOTPRINT */
+.footprint-items{display:grid;gap:10px;margin:15px 0}
+.footprint-item{border-radius:14px;padding:14px;display:flex;align-items:center;gap:15px;background:white;border:2px solid #E2E8F0;transition:all 0.3s}
+.footprint-item:hover{border-color:#3B82F6}
+.footprint-risk{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:800;margin-left:auto;flex-shrink:0}
+.risk-high{background:#FEE2E2;color:#991B1B}
+.risk-med{background:#FEF3C7;color:#92400E}
+.risk-low{background:#D1FAE5;color:#065F46}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#0F172A,#06B6D4);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC}
+.opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#065F46}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F172A,#3B82F6);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center}
+.q-result.show{display:block;animation:rv 0.5s ease}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#0F172A}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F172A,#3B82F6);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#0F172A,#3B82F6);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,0.3)}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F8FAFC;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #3B82F6}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#0F172A;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">💻</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">🔐</span>
+    <span class="hfloat" style="top:60%;left:3%;animation-delay:2s">🌐</span>
+    <span class="hfloat" style="top:70%;right:5%;animation-delay:0.5s">📱</span>
+  </div>
+  <div class="mod-pill">🎓 SERES BRILLANTES · MÓDULO 9 DE 12</div>
+  <span class="hero-emoji">💻</span>
+  <h1>SER DIGITAL</h1>
+  <p class="hero-sub">Navega el mundo digital con inteligencia, seguridad y pensamiento crítico</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">🧠 6 temas</div>
+    <div class="stat-pill">🎯 Quiz final</div>
+    <div class="stat-pill">🌟 Interactivo</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--bg)"/>
+</svg>
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="goSec(0)">💻 Ciudadanía digital</button>
+    <button class="nav-tab" onclick="goSec(1)">🔍 Fake News</button>
+    <button class="nav-tab" onclick="goSec(2)">🔐 Privacidad</button>
+    <button class="nav-tab" onclick="goSec(3)">🤖 Inteligencia Artificial</button>
+    <button class="nav-tab" onclick="goSec(4)">💬 Ciberacoso</button>
+    <button class="nav-tab" onclick="goSec(5)">🌐 Huella digital</button>
+    <button class="nav-tab" onclick="goSec(6)">📝 Quiz</button>
+  </div>
+</nav>
+<div class="container">
+
+<!-- SEC 1: CIUDADANÍA DIGITAL -->
+<div class="section active" id="sec0">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">💻</div>
+    <div><div class="sec-title">Ciudadanía Digital</div></div>
+  </div>
+  <p class="sec-desc">La ciudadanía digital es el conjunto de normas de comportamiento apropiado y responsable respecto al uso de la tecnología</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">🌐 Los 9 elementos de la ciudadanía digital</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">Mike Ribble (2011) definió 9 elementos fundamentales:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:15px 0">
+      <div style="background:#EFF6FF;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">🔑</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Acceso digital</div><div style="font-size:10px;color:#64748B;margin-top:3px">Derecho a participar</div></div>
+      <div style="background:#ECFEFF;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">🛒</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Comercio digital</div><div style="font-size:10px;color:#64748B;margin-top:3px">Compras seguras</div></div>
+      <div style="background:#ECFDF5;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">💬</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Comunicación</div><div style="font-size:10px;color:#64748B;margin-top:3px">Intercambio responsable</div></div>
+      <div style="background:#FEF2F2;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">📚</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Alfabetización</div><div style="font-size:10px;color:#64748B;margin-top:3px">Aprender y enseñar</div></div>
+      <div style="background:#FFFBEB;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">⚖️</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Etiqueta</div><div style="font-size:10px;color:#64748B;margin-top:3px">Normas de conducta</div></div>
+      <div style="background:#FAF5FF;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">🛡️</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Ley digital</div><div style="font-size:10px;color:#64748B;margin-top:3px">Responsabilidad legal</div></div>
+      <div style="background:#F0FDF4;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">🔐</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Derechos y deberes</div><div style="font-size:10px;color:#64748B;margin-top:3px">Libertades digitales</div></div>
+      <div style="background:#FFF7ED;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">❤️</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Salud digital</div><div style="font-size:10px;color:#64748B;margin-top:3px">Bienestar en pantalla</div></div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:15px;text-align:center"><div style="font-size:1.8rem;margin-bottom:6px">🔒</div><div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:#0F172A">Seguridad</div><div style="font-size:10px;color:#64748B;margin-top:3px">Protección digital</div></div>
+    </div>
+    <div class="hbox cyan">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Brecha digital 2024:</strong> El 37% de la población mundial — cerca de 2,900 millones de personas — aún no tiene acceso a internet (ITU, 2023). La ciudadanía digital comienza por reconocer que el acceso es un derecho, no un privilegio.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Ribble, M. (2011). <em>Digital citizenship in schools.</em> International Society for Technology in Education.</p>
+    <p>ITU (2023). <em>Measuring digital development: Facts and figures 2023.</em> International Telecommunication Union.</p>
+  </div>
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="goSec(1)">Detector de Fake News 🔍</button>
+  </div>
+</div>
+
+<!-- SEC 2: FAKE NEWS -->
+<div class="section" id="sec1">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">🔍</div>
+    <div><div class="sec-title">Fake News y Desinformación</div></div>
+  </div>
+  <p class="sec-desc">En la era de la información, saber distinguir lo verdadero de lo falso es una habilidad de supervivencia digital</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">🎮 Detector de Noticias</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">¿Puedes identificar cuáles son reales y cuáles son falsas?</p>
+    <div class="fakenews-game">
+      <div class="news-card" onclick="revealNews(this,'FALSE','❌ FALSA — Este es un titular típico de desinformación: exagerado, sin fuente específica, diseñado para provocar pánico. Siempre verifica con fuentes oficiales como la OMS.')">
+        <div class="news-source">🌐 saludmundial-noticias.blog</div>
+        <div class="news-headline">"¡URGENTE! Los móviles 5G causan daño cerebral permanente según científicos secretos"</div>
+        <div style="font-size:11px;color:#64748B">Haz clic para revelar</div>
+        <div class="news-verdict"></div>
+      </div>
+      <div class="news-card" onclick="revealNews(this,'TRUE','✅ REAL — Esta noticia tiene una fuente verificable (OMS), datos específicos y puede confirmarse en el sitio oficial de la organización.')">
+        <div class="news-source">🏛️ Organización Mundial de la Salud (OMS)</div>
+        <div class="news-headline">"La OMS declara el fin de la emergencia de salud pública internacional por COVID-19"</div>
+        <div style="font-size:11px;color:#64748B">Haz clic para revelar</div>
+        <div class="news-verdict"></div>
+      </div>
+      <div class="news-card" onclick="revealNews(this,'FALSE','❌ FALSA — Los titulares sobre conspiraciones entre celebridades y gobiernos sin fuentes verificables son una señal de alerta. Las noticias reales citan declaraciones específicas, fechas y pruebas.')">
+        <div class="news-source">📱 WhatsApp Forward (sin autor)</div>
+        <div class="news-headline">"Elon Musk revela en entrevista secreta que los gobiernos controlan el clima con satélites"</div>
+        <div style="font-size:11px;color:#64748B">Haz clic para revelar</div>
+        <div class="news-verdict"></div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#EFF6FF,#ECFEFF);margin-top:0">
+      <h4 style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#0F172A;margin-bottom:15px">🔬 El método SIFT para verificar noticias</h4>
+      <div style="display:grid;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#0F172A;color:white;border-radius:10px;padding:6px 12px;font-family:'Fredoka One',cursive;font-size:1.1rem;flex-shrink:0">S</div><div><strong style="color:#0F172A">Stop (Para)</strong> — Antes de compartir, detente. ¿Estás reaccionando emocionalmente? Las noticias falsas están diseñadas para provocar emociones fuertes.</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#1D4ED8;color:white;border-radius:10px;padding:6px 12px;font-family:'Fredoka One',cursive;font-size:1.1rem;flex-shrink:0">I</div><div><strong style="color:#1D4ED8">Investigate (Investiga)</strong> — ¿Quién publicó esto? ¿Cuál es su reputación? ¿Tienen un historial de desinformación?</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#0891B2;color:white;border-radius:10px;padding:6px 12px;font-family:'Fredoka One',cursive;font-size:1.1rem;flex-shrink:0">F</div><div><strong style="color:#0891B2">Find (Encuentra)</strong> — Busca la misma información en otras fuentes independientes. Si solo un medio lo dice, desconfía.</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#10B981;color:white;border-radius:10px;padding:6px 12px;font-family:'Fredoka One',cursive;font-size:1.1rem;flex-shrink:0">T</div><div><strong style="color:#10B981">Trace (Rastrea)</strong> — Encuentra el origen de la información. Las noticias falsas suelen "descontextualizar" imágenes o citas reales.</div></div>
+      </div>
+    </div>
+    <div class="hbox red">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Dato alarmante:</strong> Vosoughi et al. (2018) en el MIT estudiaron 126,000 noticias en Twitter y descubrieron que las falsas se difunden hasta 6 veces más rápido que las verdaderas, llegan más lejos y las comparten personas reales —no bots. La desinformación explota nuestra psicología.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news online. <em>Science, 359</em>(6380), 1146–1151.</p>
+    <p>Wineburg, S., et al. (2016). <em>Evaluating information: The cornerstone of civic online reasoning.</em> Stanford Digital Repository.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(0)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(2)">Privacidad y seguridad 🔐</button>
+  </div>
+</div>
+
+<!-- SEC 3: PRIVACIDAD -->
+<div class="section" id="sec2">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">🔐</div>
+    <div><div class="sec-title">Privacidad y Seguridad Digital</div></div>
+  </div>
+  <p class="sec-desc">Tus datos digitales son parte de ti — aprender a protegerlos es proteger tu libertad</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">⚙️ Configuración de Privacidad</h3>
+    <p style="font-size:13px;color:#64748B;margin-bottom:15px;font-weight:600">Practica configurando tus ajustes de privacidad. Haz clic en cada switch:</p>
+    <div class="privacy-panel" id="privacyPanel">
+      <div class="privacy-toggle">
+        <div class="toggle-info"><span class="toggle-emoji">📍</span><div><div class="toggle-label">Ubicación siempre activa</div><div class="toggle-desc">Las apps rastrean tu posición continuamente</div></div></div>
+        <button class="toggle-switch off" onclick="togglePrivacy(this)"></button>
+      </div>
+      <div class="privacy-toggle">
+        <div class="toggle-info"><span class="toggle-emoji">🎤</span><div><div class="toggle-label">Micrófono para todas las apps</div><div class="toggle-desc">Apps pueden escucharte aunque no las uses</div></div></div>
+        <button class="toggle-switch off" onclick="togglePrivacy(this)"></button>
+      </div>
+      <div class="privacy-toggle">
+        <div class="toggle-info"><span class="toggle-emoji">📸</span><div><div class="toggle-label">Acceso a cámara sin restricción</div><div class="toggle-desc">Permite fotos sin que lo sepas</div></div></div>
+        <button class="toggle-switch off" onclick="togglePrivacy(this)"></button>
+      </div>
+      <div class="privacy-toggle">
+        <div class="toggle-info"><span class="toggle-emoji">🔔</span><div><div class="toggle-label">Autenticación de 2 factores</div><div class="toggle-desc">Segunda verificación al iniciar sesión</div></div></div>
+        <button class="toggle-switch off" onclick="togglePrivacy(this)"></button>
+      </div>
+      <div class="privacy-toggle">
+        <div class="toggle-info"><span class="toggle-emoji">🛡️</span><div><div class="toggle-label">VPN al usar WiFi público</div><div class="toggle-desc">Cifra tu conexión en redes inseguras</div></div></div>
+        <button class="toggle-switch off" onclick="togglePrivacy(this)"></button>
+      </div>
+    </div>
+    <div id="privacyScore" style="background:#F0F9FF;border-radius:14px;padding:15px;font-family:'Fredoka One',cursive;font-size:1.1rem;color:#0F172A;text-align:center;margin-top:10px">Tu puntaje de seguridad: <span id="pScore" style="color:#3B82F6">0/5</span> 🔐</div>
+    <div class="hbox blue" style="margin-top:15px">
+      <div class="hbox-icon">🔑</div>
+      <div class="hbox-text"><strong>Contraseñas seguras:</strong> Una contraseña de 8 caracteres puede romperse en segundos. Una de 16 caracteres aleatorios tardaría billones de años. Usa un administrador de contraseñas como Bitwarden (gratuito) y nunca repitas contraseñas. El NIST (2017) recomienda frases largas sobre combinaciones complejas cortas.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Westin, A. F. (1967). <em>Privacy and freedom.</em> Atheneum.</p>
+    <p>NIST (2017). <em>Digital identity guidelines (SP 800-63B).</em> National Institute of Standards and Technology.</p>
+    <p>Zuboff, S. (2019). <em>The age of surveillance capitalism.</em> PublicAffairs.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(1)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(3)">Inteligencia Artificial 🤖</button>
+  </div>
+</div>
+
+<!-- SEC 4: IA -->
+<div class="section" id="sec3">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">🤖</div>
+    <div><div class="sec-title">Inteligencia Artificial</div></div>
+  </div>
+  <p class="sec-desc">La IA está transformando el mundo — entenderla te da el poder de usarla éticamente y con propósito</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">🧠 ¿Qué puede (y no puede) hacer la IA?</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0">
+      <div style="background:#ECFDF5;border-radius:16px;padding:20px">
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#065F46;margin-bottom:12px">✅ IA puede...</div>
+        <div style="display:grid;gap:6px;font-size:12px;color:#064E3B;line-height:1.5">
+          <div>• Reconocer patrones en grandes datos</div>
+          <div>• Generar texto, imágenes y música</div>
+          <div>• Diagnosticar enfermedades con alta precisión</div>
+          <div>• Traducir entre miles de idiomas</div>
+          <div>• Conducir vehículos autónomos</div>
+          <div>• Predecir el clima con exactitud</div>
+        </div>
+      </div>
+      <div style="background:#FEF2F2;border-radius:16px;padding:20px">
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem;color:#991B1B;margin-bottom:12px">❌ IA no puede...</div>
+        <div style="display:grid;gap:6px;font-size:12px;color:#7F1D1D;line-height:1.5">
+          <div>• Sentir emociones genuinas</div>
+          <div>• Tener consciencia propia</div>
+          <div>• Garantizar que todo lo que dice es verdad</div>
+          <div>• Reemplazar el juicio ético humano</div>
+          <div>• Ser completamente imparcial</div>
+          <div>• Predecir el futuro con certeza</div>
+        </div>
+      </div>
+    </div>
+    <div class="hbox yellow">
+      <div class="hbox-icon">⚠️</div>
+      <div class="hbox-text"><strong>Sesgos algorítmicos:</strong> Si la IA se entrena con datos históricos sesgados, reproduce y amplifica esos sesgos. Un algoritmo de contratación de Amazon fue descartado en 2018 por discriminar a las mujeres porque había sido entrenado con los currículos de los últimos 10 años (donde la mayoría eran hombres). La IA no es neutral.</div>
+    </div>
+    <div class="hbox blue">
+      <div class="hbox-icon">🎯</div>
+      <div class="hbox-text"><strong>Uso ético de la IA:</strong> La UNESCO aprobó en 2021 la primera recomendación mundial sobre ética de la IA, estableciendo principios como transparencia, rendición de cuentas, no discriminación, sostenibilidad y privacidad como pilares fundamentales del desarrollo de IA responsable.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>UNESCO (2021). <em>Recommendation on the ethics of artificial intelligence.</em> United Nations Educational, Scientific and Cultural Organization.</p>
+    <p>Russell, S. (2019). <em>Human compatible: Artificial intelligence and the problem of control.</em> Viking.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(2)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(4)">Ciberacoso 💬</button>
+  </div>
+</div>
+
+<!-- SEC 5: CIBERACOSO -->
+<div class="section" id="sec4">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">💬</div>
+    <div><div class="sec-title">Ciberacoso y Bienestar Digital</div></div>
+  </div>
+  <p class="sec-desc">El bienestar digital importa tanto como el físico — aprende a protegerte y a ayudar a otros en línea</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">🚨 ¿Qué es el ciberacoso?</h3>
+    <p style="font-size:14px;line-height:1.8;margin-bottom:15px">El ciberacoso (cyberbullying) es el uso de tecnologías digitales para acosar, amenazar, humillar o intimidar a otras personas de manera repetida.</p>
+    <div style="display:grid;gap:10px;margin:15px 0">
+      <div style="background:#FEF2F2;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2rem">😤</div>
+        <div><div style="font-weight:800;color:#991B1B;margin-bottom:4px">Acoso (Harassment)</div><div style="font-size:12px;color:#64748B;line-height:1.5">Mensajes ofensivos, amenazantes o crueles repetidos a través de plataformas digitales.</div></div>
+      </div>
+      <div style="background:#FFF7ED;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2rem">🎭</div>
+        <div><div style="font-weight:800;color:#C2410C;margin-bottom:4px">Suplantación de identidad</div><div style="font-size:12px;color:#64748B;line-height:1.5">Crear cuentas falsas usando la identidad de otra persona para dañar su reputación.</div></div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:14px;padding:16px;display:flex;gap:15px">
+        <div style="font-size:2rem">📸</div>
+        <div><div style="font-weight:800;color:#1D4ED8;margin-bottom:4px">Exposición (Outing)</div><div style="font-size:12px;color:#64748B;line-height:1.5">Compartir información íntima o privada de alguien sin su consentimiento.</div></div>
+      </div>
+    </div>
+    <div class="hbox red">
+      <div class="hbox-icon">📊</div>
+      <div class="hbox-text"><strong>Cifras globales:</strong> Según UNICEF (2021), 1 de cada 3 jóvenes en 30 países reportó haber sido víctima de ciberacoso. El 20% de ellos faltó a la escuela por miedo. En América Latina, el 64% de los jóvenes ha experimentado alguna forma de violencia en línea (Plan International, 2020).</div>
+    </div>
+    <div class="hbox green">
+      <div class="hbox-icon">🛡️</div>
+      <div class="hbox-text"><strong>Protocolo ante el ciberacoso:</strong> (1) No respondas en el momento — el agresor busca reacción. (2) Bloquea al agresor. (3) Documenta todo con capturas de pantalla. (4) Habla con un adulto de confianza. (5) Reporta a la plataforma. (6) Si es amenaza real, a las autoridades.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>UNICEF (2021). <em>Adolescents and young people: Online safety, privacy, and risks.</em> UNICEF.</p>
+    <p>Hinduja, S., & Patchin, J. W. (2014). <em>Bullying beyond the schoolyard: Preventing and responding to cyberbullying.</em> Corwin Press.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(3)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(5)">Huella digital 🌐</button>
+  </div>
+</div>
+
+<!-- SEC 6: HUELLA DIGITAL -->
+<div class="section" id="sec5">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">🌐</div>
+    <div><div class="sec-title">Tu Huella Digital</div></div>
+  </div>
+  <p class="sec-desc">Todo lo que haces en internet deja rastros permanentes — aprende a curar tu identidad digital</p>
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px;color:#0F172A">👣 ¿Qué revela tu huella digital?</h3>
+    <div class="footprint-items">
+      <div class="footprint-item"><span style="font-size:1.8rem">📱</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Publicaciones en redes sociales</div><div style="font-size:11px;color:#64748B">Fotos, comentarios, likes, stories — todo queda registrado indefinidamente</div></div><span class="footprint-risk risk-high">ALTO RIESGO</span></div>
+      <div class="footprint-item"><span style="font-size:1.8rem">🔍</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Historial de búsquedas</div><div style="font-size:11px;color:#64748B">Los motores de búsqueda guardan y analizan lo que buscas para mostrarte publicidad</div></div><span class="footprint-risk risk-med">MEDIO RIESGO</span></div>
+      <div class="footprint-item"><span style="font-size:1.8rem">📧</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Correos electrónicos</div><div style="font-size:11px;color:#64748B">Pueden ser analizados por plataformas gratuitas para dirigir publicidad</div></div><span class="footprint-risk risk-med">MEDIO RIESGO</span></div>
+      <div class="footprint-item"><span style="font-size:1.8rem">💳</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Compras online</div><div style="font-size:11px;color:#64748B">Construyen tu perfil de consumidor — qué, cuándo y cuánto gastas</div></div><span class="footprint-risk risk-med">MEDIO RIESGO</span></div>
+      <div class="footprint-item"><span style="font-size:1.8rem">📍</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Datos de ubicación</div><div style="font-size:11px;color:#64748B">Tu teléfono registra dónde estás en todo momento si los permisos están activos</div></div><span class="footprint-risk risk-high">ALTO RIESGO</span></div>
+      <div class="footprint-item"><span style="font-size:1.8rem">💬</span><div><div style="font-weight:800;font-size:13px;color:#0F172A">Mensajes en apps cifradas</div><div style="font-size:11px;color:#64748B">WhatsApp con cifrado de extremo a extremo — más seguro aunque no invulnerable</div></div><span class="footprint-risk risk-low">BAJO RIESGO</span></div>
+    </div>
+    <div class="hbox dark">
+      <div class="hbox-icon">💡</div>
+      <div class="hbox-text"><strong>Googlea tu nombre:</strong> Busca tu nombre en Google ahora mismo. Lo que encuentres es tu reputación digital pública. Los reclutadores, universidades y empleadores hacen exactamente esto. Tu huella digital es tu primera impresión — cuídala.</div>
+    </div>
+  </div>
+  <div class="biblio">
+    <h4>📚 Referencias Bibliográficas</h4>
+    <p>Palfrey, J., & Gasser, U. (2008). <em>Born digital: Understanding the first generation of digital natives.</em> Basic Books.</p>
+    <p>Solove, D. J. (2007). <em>The future of reputation: Gossip, rumor, and privacy on the internet.</em> Yale University Press.</p>
+  </div>
+  <div class="btn-nav">
+    <button class="btn-back" onclick="goSec(4)">← Anterior</button>
+    <button class="btn-next" onclick="goSec(6)">📝 Quiz final</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="sec6">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#0F172A,#3B82F6)">📝</div>
+    <div><div class="sec-title">Quiz: Ser Digital</div></div>
+  </div>
+  <p class="sec-desc">Demuestra tus habilidades como ciudadano digital inteligente y seguro</p>
+  <div class="q-wrap" id="quizWrap">
+    <div class="q-progress"><div class="q-fill" id="qFill" style="width:0%"></div></div>
+    <div id="qMain">
+      <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+      <span class="q-emoji-big" id="qEmoji">💻</span>
+      <div class="q-text" id="qText"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-fb" id="qFb"></div>
+      <button class="q-next" id="qNext" onclick="nextQ()">Siguiente →</button>
+    </div>
+    <div class="q-result" id="qResult">
+      <span class="r-emoji" id="rEmoji"></span>
+      <div class="r-score" id="rScore"></div>
+      <span class="r-stars" id="rStars"></span>
+      <div class="r-msg" id="rMsg"></div>
+      <button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>
+    </div>
+  </div>
+  <div class="btn-nav" style="margin-top:20px">
+    <button class="btn-back" onclick="goSec(5)">← Anterior</button>
+    <a href="../dashboard/dashboard.html" class="btn-next" style="text-decoration:none;justify-content:center">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div>
+<script>
+const emojis2=['💻','🔐','🌐','📱','🤖','🛡️'];
+const pDiv=document.getElementById('particles');
+for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';p.textContent=emojis2[i%emojis2.length];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*8}s`;pDiv.appendChild(p);}
+const MOD='module9';
+let visited=new Set(JSON.parse(localStorage.getItem(MOD+'_visited')||'[]'));
+function saveProgress(){const pct=Math.min(100,Math.round((visited.size/7)*100));localStorage.setItem(MOD+'_progress',pct);localStorage.setItem(MOD+'_visited',JSON.stringify([...visited]));document.getElementById('progFill').style.width=pct+'%';}
+function goSec(n){document.querySelectorAll('.section').forEach((s,i)=>s.classList.toggle('active',i===n));document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',i===n));visited.add(n);saveProgress();window.scrollTo({top:0,behavior:'smooth'});if(n===6&&!quizStarted)startQ();}
+saveProgress();
+function revealNews(card,verdict,msg){
+  const v=card.querySelector('.news-verdict');
+  v.textContent=msg;
+  v.style.background=verdict==='TRUE'?'#ECFDF5':'#FEF2F2';
+  v.style.color=verdict==='TRUE'?'#065F46':'#991B1B';
+  v.className='news-verdict show';
+  card.style.borderColor=verdict==='TRUE'?'#10B981':'#EF4444';
+}
+let privScore=0;
+function togglePrivacy(btn){
+  btn.classList.toggle('on');btn.classList.toggle('off');
+  const allOn=document.querySelectorAll('.toggle-switch.on').length;
+  document.getElementById('pScore').textContent=allOn+'/5';
+  const colors=['#EF4444','#F97316','#FBBF24','#10B981','#10B981'];
+  document.getElementById('pScore').style.color=colors[Math.min(allOn,4)];
+}
+const questions=[
+  {e:'🔍',q:'¿Cuántas veces más rápido se propagan las noticias falsas que las verdaderas en redes sociales, según el MIT?',opts:['2 veces más rápido','6 veces más rápido','10 veces más rápido','Son iguales'],c:1,fb:'Vosoughi et al. (2018) en MIT analizaron 126,000 noticias y encontraron que las falsas se difunden hasta 6 veces más rápido, en parte porque generan mayor sorpresa y emoción.'},
+  {e:'🤖',q:'¿Qué organización aprobó en 2021 la primera recomendación mundial sobre ética de la IA?',opts:['Google','ONU General','UNESCO','MIT'],c:2,fb:'La UNESCO adoptó en noviembre de 2021 la primera recomendación global sobre ética de la IA, estableciendo principios como transparencia, privacidad y no discriminación.'},
+  {e:'🔐',q:'En el método SIFT para verificar noticias, ¿qué significa la "S"?',opts:['Search (Buscar en Google)','Stop (Parar antes de compartir)','Share (Compartir rápidamente)','Source (Ver la fuente)'],c:1,fb:'Stop significa DETENERSE antes de reaccionar o compartir. Las fake news están diseñadas para provocar emociones fuertes que nos hacen actuar sin pensar. El primer paso es una pausa consciente.'},
+  {e:'💬',q:'¿Cuántos jóvenes en el mundo reportan haber sido víctimas de ciberacoso, según UNICEF (2021)?',opts:['1 de cada 10','1 de cada 3','1 de cada 2','Casi ninguno'],c:1,fb:'UNICEF reportó que 1 de cada 3 jóvenes en 30 países fue víctima de ciberacoso — y el 20% faltó a la escuela por miedo. Es un problema global que requiere respuesta colectiva.'},
+  {e:'🌐',q:'¿Qué es la huella digital?',opts:['Una contraseña especial','Los datos biométricos de tu dedo','El rastro de información que dejas al usar internet','Una tecnología de reconocimiento facial'],c:2,fb:'La huella digital es todo el rastro de información que generas al usar internet: búsquedas, publicaciones, compras, ubicaciones, comentarios. Todo queda registrado y puede ser permanente.'},
+];
+let qIdx=0,score=0,answered=false,quizStarted=false;
+function startQ(){quizStarted=true;renderQ();}
+function renderQ(){const q=questions[qIdx];document.getElementById('qFill').style.width=((qIdx/questions.length)*100)+'%';document.getElementById('qNum').textContent=`Pregunta ${qIdx+1} de ${questions.length}`;document.getElementById('qEmoji').textContent=q.e;document.getElementById('qText').textContent=q.q;const opts=document.getElementById('qOpts');opts.innerHTML='';const lets=['A','B','C','D'];q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="opt-let">${lets[i]}</span>${o}`;b.onclick=()=>pickOpt(i);opts.appendChild(b);});document.getElementById('qFb').className='q-fb';document.getElementById('qNext').className='q-next';answered=false;}
+function pickOpt(i){if(answered)return;answered=true;const q=questions[qIdx];const opts=document.querySelectorAll('.opt');opts[i].classList.add(i===q.c?'correct':'wrong');if(i!==q.c)opts[q.c].classList.add('correct');if(i===q.c)score++;const fb=document.getElementById('qFb');fb.textContent=(i===q.c?'✅ ':'❌ ')+q.fb;fb.className='q-fb show '+(i===q.c?'c':'w');document.getElementById('qNext').className='q-next show';}
+function nextQ(){qIdx++;if(qIdx>=questions.length)showResult();else renderQ();}
+function showResult(){document.getElementById('qMain').style.display='none';const res=document.getElementById('qResult');res.className='q-result show';const lvl=Math.floor(score/questions.length*4);const emj=['😔','😊','🌟','🔥','🏆'];const msgs=['Sigue explorando el mundo digital','Buen inicio — la ciudadanía digital se aprende','¡Muy bien! Navegas con pensamiento crítico','¡Excelente! Eres un ciudadano digital avanzado','¡Perfecto! Eres un referente de seguridad digital 🌐'];document.getElementById('rEmoji').textContent=emj[lvl];document.getElementById('rScore').textContent=`${score}/${questions.length}`;document.getElementById('rStars').textContent='⭐'.repeat(Math.max(1,lvl+1));document.getElementById('rMsg').textContent=msgs[lvl];document.getElementById('qFill').style.width='100%';if(score>=3){launchConfetti();localStorage.setItem('module9_quiz_done','true');}localStorage.setItem('module9_progress','100');visited.add(6);saveProgress();}
+function retryQ(){qIdx=0;score=0;answered=false;document.getElementById('qMain').style.display='block';document.getElementById('qResult').className='q-result';renderQ();}
+function launchConfetti(){const colors=['#0F172A','#3B82F6','#06B6D4','#10B981','#FBBF24'];for(let i=0;i<60;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*1.5}s;border-radius:${Math.random()>0.5?'50%':'0'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+const sv=JSON.parse(localStorage.getItem(MOD+'_visited')||'[]');visited=new Set(sv);saveProgress();
+</script>
+</body>
+</html>

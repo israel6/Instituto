@@ -1,0 +1,119 @@
+.contacto-page {
+  padding-top: 100px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image: 
+    linear-gradient(rgba(21, 27, 50, 0.85), rgba(21, 27, 50, 0.95)),
+    url('/tarjeta-contacto.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-blend-mode: multiply, normal;
+  position: relative;
+  overflow: hidden;
+}
+
+.contacto-page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 400px;
+  background: radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contacto-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.contacto-header {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--spacing-2xl);
+}
+
+.contacto-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.info-card {
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.info-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.info-content p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.contacto-form-container {
+  padding: var(--spacing-2xl);
+}
+
+.form-title {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-display);
+}
+
+.form-desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .contacto-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .contacto-form-container {
+    padding: var(--spacing-lg);
+  }
+}

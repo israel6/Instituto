@@ -1,0 +1,293 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CourseCard – Premium card design without images
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.course-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.course-card-hero {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gradient overlay that darkens the bottom */
+.course-card-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Decorative pattern circles ──────────────────────────────────────────── */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-card-hero.has-image .hero-pattern,
+.course-card-hero.has-image .course-emoji {
+  display: none !important;
+}
+
+.pattern-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.6s ease;
+}
+.course-card:hover .pattern-circle {
+  transform: scale(1.15);
+}
+
+.pattern-circle.c1 {
+  width: 180px;
+  height: 180px;
+  top: -60px;
+  right: -40px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.pattern-circle.c2 {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  left: -20px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.pattern-circle.c3 {
+  width: 50px;
+  height: 50px;
+  top: 30px;
+  left: 40%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Emoji icon ──────────────────────────────────────────────────────────── */
+.course-emoji {
+  font-size: 3.8rem;
+  z-index: 2;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+  transition: transform 0.4s ease;
+}
+.course-card:hover .course-emoji {
+  transform: scale(1.12) translateY(-4px);
+}
+
+/* ── Hero badges (top-right stack) ───────────────────────────────────────── */
+.hero-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 3;
+}
+
+.course-discount-badge,
+.course-free-badge,
+.course-cert-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.course-discount-badge {
+  background: rgba(239, 68, 68, 0.85);
+  color: #fff;
+}
+.course-free-badge {
+  background: rgba(34, 197, 94, 0.85);
+  color: #fff;
+}
+.course-cert-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Level pill (bottom-left of hero) ────────────────────────────────────── */
+.course-level-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 600;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.level-beginner {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.level-intermediate {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.level-advanced {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* ── Card body ───────────────────────────────────────────────────────────── */
+.course-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.course-card-category {
+  font-size: 0.7rem;
+  align-self: flex-start;
+}
+
+.course-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.course-card-description {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Meta row (duration, students, modules) ──────────────────────────────── */
+.course-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+.meta-item svg {
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+/* ── Footer (price + CTA) ────────────────────────────────────────────────── */
+.course-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.course-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-current {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.price-original {
+  font-size: 0.82rem;
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+.price-free {
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #22c55e, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.card-cta svg {
+  transition: transform 0.25s ease;
+}
+.course-card:hover .card-cta {
+  opacity: 1;
+  transform: translateX(0);
+}
+.course-card:hover .card-cta svg {
+  transform: translateX(3px);
+}
+
+/* ── Hover glow effect ───────────────────────────────────────────────────── */
+.course-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, transparent, transparent);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.course-card:hover::before {
+  opacity: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.15),
+    rgba(234, 179, 8, 0.1)
+  );
+}

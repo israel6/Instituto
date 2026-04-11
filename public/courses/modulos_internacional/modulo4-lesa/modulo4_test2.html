@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test — Genocidio en Ruanda · Módulo 4 CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);min-height:100vh;}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-45px;top:-45px;width:190px;height:190px;border-radius:50%;border:32px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.htag{display:inline-block;background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.42rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.48);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.hright{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;}
+
+/* BARRA PROGRESO */
+.prog-wrap{background:var(--negro);padding:10px 32px;display:flex;align-items:center;gap:13px;border-bottom:1px solid rgba(201,168,76,.1);}
+.prog-lbl{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.38);white-space:nowrap;}
+.prog-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--verde-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+.pts-live{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22);padding:5px 14px;font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:1px;color:var(--dorado);white-space:nowrap;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;color:var(--dorado);white-space:nowrap;min-width:54px;text-align:right;}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* INICIO */
+.inicio{max-width:720px;margin:0 auto;padding:46px 26px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.85rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:rgba(245,240,228,.58);font-size:.88rem;line-height:1.8;margin-bottom:22px;max-width:540px;margin-left:auto;margin-right:auto;}
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;}
+.ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.42);margin-top:4px;display:block;}
+.tipo-nota{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:14px 18px;margin:12px 0 24px;text-align:left;display:flex;gap:12px;align-items:flex-start;}
+.tipo-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.tipo-txt{font-size:.84rem;line-height:1.75;color:rgba(245,240,228,.75);}
+.tipo-txt strong{color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;}
+.btn-start{background:var(--naranja);color:#1e2d10;border:none;font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px 44px;cursor:pointer;transition:all .2s;display:inline-block;}
+.btn-start:hover{background:#d4521f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(90,110,42,.28);}
+
+/* QUIZ */
+.quiz-wrap{max-width:900px;margin:0 auto;padding:32px 24px;}
+.nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.ndot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+.ndot.ok{background:rgba(30,107,80,.4);border-color:var(--verde-c);color:#fff;}
+.ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+
+/* Tarjeta pregunta */
+.qcard{background:var(--verde);border-left:5px solid var(--dorado);padding:30px 34px;margin-bottom:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+.qcard::before{content:'';position:absolute;right:-15px;top:-15px;width:90px;height:90px;border-radius:50%;background:rgba(201,168,76,.04);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--naranja);}
+.qpills{display:flex;gap:6px;flex-wrap:wrap;}
+.qpill{font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:1px;padding:3px 10px;background:rgba(90,110,42,.2);color:#f4956a;border:1px solid rgba(90,110,42,.28);}
+.qpill.pts{background:rgba(201,168,76,.15);color:var(--dorado);border-color:rgba(201,168,76,.3);}
+.qtxt{font-family:'Lora',serif;font-size:1rem;line-height:1.85;color:#fff;font-weight:600;margin-bottom:4px;}
+.qsub{font-size:.83rem;line-height:1.65;color:rgba(245,240,228,.55);margin-bottom:4px;font-style:italic;}
+
+/* Columnas de relación */
+.col-a-label{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-bottom:8px;display:block;}
+.col-a-term{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);padding:10px 16px;margin-bottom:8px;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:var(--dorado);letter-spacing:.5px;}
+
+/* Opciones */
+.ops-grid{display:grid;gap:10px;margin-top:18px;}
+.op{background:rgba(245,240,228,.04);border:1px solid rgba(201,168,76,.18);padding:14px 18px 14px 52px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.88rem;line-height:1.6;color:rgba(245,240,228,.8);}
+.op::before{content:attr(data-l);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--dorado);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.38);transform:translateX(3px);}
+.op.sel{background:rgba(201,168,76,.12);border-color:var(--dorado);color:var(--crema);}
+.op.correcto{background:rgba(30,107,80,.35);border-color:var(--verde-c);color:#fff;}
+.op.incorrecto{background:rgba(192,57,43,.25);border-color:#c0392b;color:#fff;}
+.op.disabled{cursor:default;}
+
+/* Feedback */
+.fb-box{padding:16px 20px;margin-top:14px;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .25s ease;}
+.fb-box.ok{background:rgba(30,107,80,.22);border-color:var(--verde-c);}
+.fb-box.mal{background:rgba(192,57,43,.18);border-color:#c0392b;}
+.fb-ico{font-size:1.2rem;flex-shrink:0;}
+.fb-txt{font-size:.85rem;line-height:1.7;color:rgba(245,240,228,.85);}
+
+/* Botón siguiente */
+.btn-next{display:none;background:var(--verde-m);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 36px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--dorado);}
+.btn-next:hover{background:var(--verde-c);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+
+/* RESULTADO */
+.result-wrap{max-width:760px;margin:0 auto;padding:40px 24px;}
+.res-header{background:var(--verde);border:2px solid var(--dorado);padding:32px;text-align:center;margin-bottom:22px;position:relative;overflow:hidden;}
+.res-header::after{content:'';position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;border:28px solid rgba(201,168,76,.05);}
+.res-badge{display:inline-block;background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;padding:3px 14px;margin-bottom:12px;text-transform:uppercase;}
+.res-pts{font-family:'Oswald',sans-serif;font-size:3.5rem;font-weight:700;color:var(--dorado);line-height:1;}
+.res-total{font-family:'Oswald',sans-serif;font-size:.9rem;color:rgba(245,240,228,.45);margin-top:4px;letter-spacing:1px;}
+.res-estado{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;margin-top:14px;letter-spacing:2px;text-transform:uppercase;}
+.res-estado.aprobado{color:var(--verde-c);}
+.res-estado.reprobado{color:#e74c3c;}
+.res-bar-wrap{margin:14px auto 0;max-width:340px;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.res-bar-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+.rs-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:16px 10px;text-align:center;}
+.rs-n{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--dorado);}
+.rs-l{font-family:'Oswald',sans-serif;font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.42);margin-top:4px;}
+.revisiones{display:grid;gap:12px;margin-bottom:28px;}
+.rev-item{background:rgba(15,61,42,.6);border:1px solid rgba(201,168,76,.14);padding:16px 18px;border-left:4px solid transparent;}
+.rev-item.ok-r{border-left-color:var(--verde-c);}
+.rev-item.mal-r{border-left-color:#c0392b;}
+.rev-q{font-size:.84rem;line-height:1.6;color:rgba(245,240,228,.7);margin-bottom:6px;}
+.rev-term{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:700;color:var(--dorado);margin-bottom:8px;}
+.rev-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:5px;}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;}
+.rev-tag.ok-t{background:rgba(30,107,80,.3);color:var(--verde-c);border:1px solid rgba(42,138,102,.3);}
+.rev-tag.mal-t{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid rgba(192,57,43,.3);}
+.rev-r{font-size:.82rem;color:rgba(245,240,228,.6);}
+.rev-pts{font-family:'Oswald',sans-serif;font-size:.6rem;color:var(--dorado);letter-spacing:1px;}
+.rev-fb{font-size:.78rem;line-height:1.6;color:rgba(245,240,228,.5);border-top:1px solid rgba(201,168,76,.1);padding-top:8px;margin-top:8px;}
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-reintentar{background:var(--naranja);color:#1e2d10;border:none;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 32px;cursor:pointer;transition:all .2s;}
+.btn-reintentar:hover{background:#d4521f;transform:translateY(-2px);}
+.btn-cert{background:transparent;color:var(--dorado);border:2px solid var(--dorado);font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 32px;cursor:pointer;transition:all .2s;}
+.btn-cert:hover{background:rgba(201,168,76,.1);}
+
+/* CERTIFICADO */
+.cert-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.cert-overlay.show{display:flex;}
+.cert-box{background:linear-gradient(145deg,#0f3d2a,#0a2018);border:2px solid var(--dorado);padding:40px 36px;max-width:560px;width:100%;text-align:center;position:relative;}
+.cert-box::before{content:'';position:absolute;inset:8px;border:1px solid rgba(201,168,76,.18);pointer-events:none;}
+.cert-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(245,240,228,.4);font-size:1.1rem;cursor:pointer;}
+.cert-close:hover{color:var(--crema);}
+.cert-seal{font-size:2.4rem;margin-bottom:10px;}
+.cert-title{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--naranja);margin-bottom:6px;}
+.cert-inst{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dorado);letter-spacing:2px;margin-bottom:4px;}
+.cert-sub{font-size:.84rem;color:rgba(245,240,228,.55);margin-bottom:12px;}
+.cert-mod{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--crema);text-transform:uppercase;letter-spacing:1.5px;line-height:1.2;margin-bottom:4px;}
+.cert-desc{font-size:.84rem;color:rgba(245,240,228,.55);margin-bottom:16px;}
+.cert-line{width:60px;height:3px;background:var(--dorado);margin:0 auto 16px;}
+.cert-pts{display:inline-block;font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:var(--dorado);}
+.cert-det{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:5px;}
+.cert-footer{margin-top:18px;border-top:1px solid rgba(201,168,76,.2);padding-top:14px;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.35);}
+
+@media(max-width:540px){
+  .header{padding:12px 16px;}
+  .quiz-wrap,.result-wrap,.inicio{padding:20px 14px;}
+  .qcard{padding:20px 18px;}
+  .info-g{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="htag">Test · Módulo 4 · CIDDHH</div>
+    <h1>Genocidio en Ruanda — Relación de Conceptos</h1>
+    <p>Certificación Internacional · Manejo y Defensa de los Derechos Humanos</p>
+  </div>
+  <span class="hright">🇷🇼 Ruanda · 1994</span>
+</div>
+
+<div class="prog-wrap" id="prog-wrap" style="display:none;">
+  <span class="prog-lbl">Progreso</span>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="prog-num" id="prog-num">0 / 10</span>
+  <div class="pts-live" id="pts-live">0.00 pts</div>
+</div>
+
+<!-- INICIO -->
+<div class="screen active" id="sc-inicio">
+  <div class="inicio">
+    <h2>Test — Genocidio en Ruanda</h2>
+    <p class="sub">Este test evalúa tu comprensión sobre el genocidio de Ruanda: actores clave, contexto histórico, instrumentos internacionales y la respuesta de la comunidad internacional. Para cada concepto, selecciona la definición correcta.</p>
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">10</span><span class="il">Puntos totales</span></div>
+      <div class="ibox"><span class="in">7</span><span class="il">Mín. aprobación</span></div>
+      <div class="ibox"><span class="in">1 pt</span><span class="il">Por pregunta</span></div>
+    </div>
+    <div class="tipo-nota">
+      <div class="tipo-icon">🔗</div>
+      <div class="tipo-txt">
+        <strong>Tipo: relacionar concepto con su definición</strong><br>
+        Se te presenta un término de la Columna A (concepto clave del genocidio de Ruanda). Debes seleccionar la definición correcta de entre 4 opciones. Cada respuesta correcta vale <strong>1.00 punto</strong>.
+      </div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">▶ &nbsp;Comenzar Test</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="sc-quiz">
+  <div class="quiz-wrap">
+    <div class="nav-dots" id="navdots"></div>
+    <div id="qcontenedor"></div>
+    <button class="btn-next" id="btn-next" onclick="siguiente()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="screen" id="sc-resultado">
+  <div class="result-wrap" id="rcontenido"></div>
+</div>
+
+<!-- CERTIFICADO -->
+<div class="cert-overlay" id="cert-overlay">
+  <div class="cert-box" id="cert-box">
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS — Genocidio en Ruanda
+// Columna A → Término  |  Columna B → 4 opciones (1 correcta)
+// Cada una vale 1.00 pt · Total: 10.00 pts
+// ═══════════════════════════════════════════════════════════
+const PREGUNTAS = [
+  {
+    termino: "800,000",
+    enunciado: "¿Qué representa el número 800,000 en el contexto del genocidio de Ruanda?",
+    ops: [
+      "La cantidad aproximada de personas asesinadas durante el genocidio en solo 100 días.",
+      "El número de refugiados que huyeron hacia países vecinos durante el conflicto.",
+      "La cantidad de soldados de la ONU desplegados en Ruanda en 1994.",
+      "El total de habitantes de Kigali, capital de Ruanda, en 1994."
+    ],
+    ok: 0,
+    fb: "Se estima que entre 500,000 y 800,000 personas, en su mayoría tutsis, fueron asesinadas en aproximadamente 100 días (abril-julio de 1994). Es considerada una de las masacres más rápidas de la historia."
+  },
+  {
+    termino: "Tutsis",
+    enunciado: "¿Cuál fue el rol de los tutsis en el genocidio de Ruanda?",
+    ops: [
+      "Fueron el grupo étnico que planificó y ejecutó el genocidio contra los hutus.",
+      "Fueron el grupo étnico principalmente atacado y víctima del genocidio organizado por los hutus extremistas.",
+      "Fueron intermediarios entre las facciones hutus y la comunidad internacional.",
+      "Fueron el grupo étnico que conformaba la mayoría de las fuerzas armadas del gobierno de Habyarimana."
+    ],
+    ok: 1,
+    fb: "Los tutsis fueron la principal víctima del genocidio de Ruanda. Los hutus extremistas, apoyados por el gobierno de Habyarimana, los señalaron como enemigos del Estado, lo que desató una campaña sistemática de exterminio contra ellos."
+  },
+  {
+    termino: "La intervención de la ONU",
+    enunciado: "¿Cómo fue evaluada la actuación de la ONU durante el genocidio de Ruanda?",
+    ops: [
+      "Fue ampliamente elogiada por haber detenido el genocidio a tiempo y con eficacia.",
+      "Fue reconocida como el principal mecanismo que procesó a los responsables del genocidio.",
+      "Fue ampliamente criticada por no haber intervenido de forma eficaz para prevenir la masacre.",
+      "Fue la única institución que logró proteger a la población tutsi de los ataques masivos."
+    ],
+    ok: 2,
+    fb: "La comunidad internacional y la ONU fueron fuertemente criticadas por su inacción durante el genocidio. A pesar de las advertencias previas y la presencia de tropas de la UNAMIR, no se tomaron medidas efectivas para detener la masacre. El entonces Secretario General Kofi Annan reconoció públicamente el fracaso."
+  },
+  {
+    termino: "Hutus",
+    enunciado: "¿Cuál fue el rol de los hutus extremistas en el genocidio de Ruanda?",
+    ops: [
+      "Fueron el grupo étnico que huyó masivamente hacia el Congo durante el conflicto.",
+      "Fueron las principales víctimas de las represalias internacionales tras el genocidio.",
+      "Fueron los perpetradores principales del genocidio, apoyados por el gobierno de Habyarimana.",
+      "Fueron el grupo que conformaba la mayoría de los jueces del Tribunal Penal Internacional para Ruanda."
+    ],
+    ok: 2,
+    fb: "Los hutus extremistas, organizados en milicias como las Interahamwe y apoyados por el gobierno de Habyarimana, fueron los principales perpetradores del genocidio. Utilizaron radio y propaganda para incitar y coordinar los ataques sistemáticos contra la población tutsi."
+  },
+  {
+    termino: "El rol de la comunidad internacional",
+    enunciado: "¿Cómo se describe el rol de la comunidad internacional ante el genocidio de Ruanda?",
+    ops: [
+      "Intervino de forma decisiva y rápida para frenar el genocidio en sus primeras semanas.",
+      "Su respuesta fue ampliamente criticada por no haber intervenido de forma eficaz para prevenir la masacre.",
+      "Envió miles de soldados que lograron proteger a la mayoría de la población tutsi.",
+      "Aplicó sanciones económicas inmediatas al gobierno ruandés que detuvieron el conflicto."
+    ],
+    ok: 1,
+    fb: "El rol de la comunidad internacional fue considerado un fracaso histórico. Muchos países retiraron sus tropas o se negaron a autorizar intervenciones militares mientras el genocidio ocurría. Esta falla impulsó la adopción del principio de Responsabilidad de Proteger (R2P) en la ONU en 2005."
+  },
+  {
+    termino: "1994",
+    enunciado: "¿Qué importancia tiene el año 1994 en relación con el genocidio de Ruanda?",
+    ops: [
+      "Fue el año en que se firmó el Estatuto de Roma creando la Corte Penal Internacional.",
+      "Fue el año en que la ONU aprobó la Convención contra el Genocidio.",
+      "Fue el año en que ocurrió el genocidio en Ruanda, entre abril y julio.",
+      "Fue el año en que el Tribunal Penal Internacional para Ruanda (TPIR) dictó sus primeras sentencias."
+    ],
+    ok: 2,
+    fb: "El genocidio de Ruanda ocurrió en 1994, entre el 7 de abril y el 15 de julio, en un período de aproximadamente 100 días. Fue desencadenado por el asesinato del presidente Juvénal Habyarimana el 6 de abril de ese año."
+  },
+  {
+    termino: "Corte Penal Internacional (CPI)",
+    enunciado: "¿Qué relación tiene la Corte Penal Internacional (CPI) con crímenes como los del genocidio de Ruanda?",
+    ops: [
+      "Fue creada exclusivamente para juzgar los crímenes del genocidio de Ruanda.",
+      "Es el organismo encargado de juzgar a los responsables de crímenes internacionales graves como los de lesa humanidad.",
+      "Es el organismo de la OEA que supervisa los derechos humanos en América Latina.",
+      "Fue el tribunal que en 1994 juzgó y condenó a los líderes hutus responsables del genocidio."
+    ],
+    ok: 1,
+    fb: "La Corte Penal Internacional (CPI), establecida por el Estatuto de Roma en 1998 —cuatro años después del genocidio—, es el organismo permanente encargado de juzgar crímenes de guerra, genocidio y crímenes de lesa humanidad. Para Ruanda se creó previamente el Tribunal Penal Internacional para Ruanda (TPIR)."
+  },
+  {
+    termino: "Juvénal Habyarimana",
+    enunciado: "¿Quién fue Juvénal Habyarimana y qué rol tuvo en el contexto del genocidio de Ruanda?",
+    ops: [
+      "Fue el líder del Frente Patriótico Ruandés que detuvo el genocidio en julio de 1994.",
+      "Fue el presidente de Ruanda cuya muerte al ser derribado su avión desató el genocidio.",
+      "Fue el fiscal principal del Tribunal Penal Internacional para Ruanda encargado de juzgar a los perpetradores.",
+      "Fue el Secretario General de la ONU durante el genocidio que ordenó la intervención de las fuerzas de paz."
+    ],
+    ok: 1,
+    fb: "Juvénal Habyarimana fue el presidente de Ruanda. El 6 de abril de 1994, su avión fue derribado al aterrizar en Kigali. Este hecho sirvió como detonante para que los hutus extremistas iniciaran el genocidio contra los tutsis, culpándolos del atentado."
+  },
+  {
+    termino: "Milicias Interahamwe",
+    enunciado: "¿Quiénes fueron las Milicias Interahamwe y cuál fue su responsabilidad en el genocidio?",
+    ops: [
+      "Fueron grupos de defensa tutsi que combatieron a los hutus extremistas durante el genocidio.",
+      "Fueron las fuerzas militares de la ONU desplegadas en Ruanda para proteger a los civiles.",
+      "Fueron acusados de ser los responsables del ataque al avión del presidente, lo que desató la violencia.",
+      "Fueron los perpetradores organizados del genocidio que lo planificaron y ejecutaron principalmente contra los tutsis."
+    ],
+    ok: 3,
+    fb: "Las Milicias Interahamwe ('los que atacan juntos') fueron grupos paramilitares hutus que ejecutaron gran parte de los asesinatos durante el genocidio. Estaban organizadas, entrenadas y armadas por el gobierno de Habyarimana, y coordinaron los ataques masivos contra la población tutsi en todo el país."
+  },
+  {
+    termino: "Genocidio",
+    enunciado: "¿Cuál es la definición jurídica del genocidio, tal como se aplicó en el caso de Ruanda?",
+    ops: [
+      "Cualquier acto de violencia colectiva cometido durante una guerra civil entre grupos étnicos.",
+      "El desplazamiento forzado de una población hacia otro país como consecuencia de un conflicto armado.",
+      "La persecución de líderes políticos por motivos ideológicos mediante el uso de la fuerza del Estado.",
+      "Un crimen que se organizó y perpetró principalmente contra los tutsis con la intención de destruirlos como grupo étnico."
+    ],
+    ok: 3,
+    fb: "El genocidio de Ruanda es el ejemplo paradigmático de crimen de genocidio en el derecho internacional: un ataque sistemático y planificado contra los tutsis con la intención de destruirlos como grupo étnico. Esta definición coincide con la del Artículo 6 del Estatuto de Roma: destrucción intencional, total o parcial, de un grupo nacional, étnico, racial o religioso."
+  }
+];
+
+const TOTAL_PTS = PREGUNTAS.length;
+const LETRAS = ['A','B','C','D'];
+
+let idx = 0, puntaje = 0, respuestas = [], respondida = false;
+
+function iniciar() {
+  document.getElementById('sc-inicio').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('prog-wrap').style.display = 'flex';
+  renderDots();
+  renderPregunta();
+}
+
+function renderDots() {
+  const c = document.getElementById('navdots');
+  c.innerHTML = '';
+  PREGUNTAS.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'ndot' + (i===idx?' act':'');
+    d.textContent = i+1;
+    d.id = 'dot-'+i;
+    c.appendChild(d);
+  });
+}
+
+function renderPregunta() {
+  respondida = false;
+  const p = PREGUNTAS[idx];
+  document.getElementById('btn-next').classList.remove('visible');
+  document.getElementById('prog-fill').style.width = (idx/PREGUNTAS.length*100)+'%';
+  document.getElementById('prog-num').textContent = idx+' / '+PREGUNTAS.length;
+  document.getElementById('pts-live').textContent = puntaje.toFixed(2)+' pts';
+
+  document.getElementById('qcontenedor').innerHTML = `
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qnum">Pregunta ${idx+1} de ${PREGUNTAS.length}</span>
+        <div class="qpills">
+          <span class="qpill">Genocidio · Ruanda</span>
+          <span class="qpill pts">1.00 pt</span>
+        </div>
+      </div>
+      <span class="col-a-label">📌 Columna A — Término</span>
+      <div class="col-a-term">${p.termino}</div>
+      <div class="qtxt">${p.enunciado}</div>
+      <div class="qsub">Selecciona la definición correcta de la Columna B:</div>
+      <div class="ops-grid" id="ops">
+        ${p.ops.map((o,i)=>`<div class="op" data-l="${LETRAS[i]}" data-i="${i}" onclick="elegir(${i})">${o}</div>`).join('')}
+      </div>
+      <div id="feedback"></div>
+    </div>`;
+}
+
+function elegir(i) {
+  if (respondida) return;
+  respondida = true;
+  const p = PREGUNTAS[idx];
+  const ops = document.querySelectorAll('.op');
+  ops.forEach(o => o.classList.add('disabled'));
+
+  const correcto = (i === p.ok);
+  ops[i].classList.add(correcto ? 'correcto' : 'incorrecto');
+  if (!correcto) ops[p.ok].classList.add('correcto');
+
+  if (correcto) puntaje += 1;
+  respuestas.push({idx, elegida:i, correcta:p.ok, bien:correcto});
+
+  const dot = document.getElementById('dot-'+idx);
+  dot.classList.remove('act');
+  dot.classList.add(correcto ? 'ok' : 'mal');
+
+  document.getElementById('feedback').innerHTML = `
+    <div class="fb-box ${correcto?'ok':'mal'}">
+      <span class="fb-ico">${correcto?'✅':'❌'}</span>
+      <span class="fb-txt">${correcto?'<strong>¡Correcto!</strong> ':'<strong>Incorrecto.</strong> '}${p.fb}</span>
+    </div>`;
+
+  document.getElementById('pts-live').textContent = puntaje.toFixed(2)+' pts';
+  document.getElementById('btn-next').textContent = idx < PREGUNTAS.length-1 ? 'Siguiente →' : 'Ver Resultados →';
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+function siguiente() {
+  idx++;
+  if (idx >= PREGUNTAS.length) { mostrarResultado(); return; }
+  document.getElementById('dot-'+idx).classList.add('act');
+  document.getElementById('prog-fill').style.width = (idx/PREGUNTAS.length*100)+'%';
+  document.getElementById('prog-num').textContent = idx+' / '+PREGUNTAS.length;
+  renderPregunta();
+}
+
+function mostrarResultado() {
+  document.getElementById('sc-quiz').classList.remove('active');
+  document.getElementById('sc-resultado').classList.add('active');
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('prog-num').textContent = PREGUNTAS.length+' / '+PREGUNTAS.length;
+
+  const correctas = respuestas.filter(r=>r.bien).length;
+  const incorrectas = PREGUNTAS.length - correctas;
+  const pct = Math.round(puntaje/TOTAL_PTS*100);
+  const aprobado = puntaje >= 7;
+
+  const revHTML = respuestas.map((r,i) => {
+    const p = PREGUNTAS[r.idx];
+    return `<div class="rev-item ${r.bien?'ok-r':'mal-r'}">
+      <div class="rev-q">Pregunta ${i+1}</div>
+      <div class="rev-term">📌 ${p.termino}</div>
+      <div class="rev-row">
+        <span class="rev-tag ${r.bien?'ok-t':'mal-t'}">${r.bien?'✓ Correcto':'✗ Incorrecto'}</span>
+        <span class="rev-pts">1.00 pt</span>
+      </div>
+      ${!r.bien?`<div class="rev-r" style="margin-bottom:4px;">Tu respuesta: "${p.ops[r.elegida]}"</div>
+      <div class="rev-r" style="color:rgba(127,207,181,.8);margin-bottom:5px;">Correcta: "${p.ops[r.correcta]}"</div>`:''}
+      <div class="rev-fb">${p.fb}</div>
+    </div>`;
+  }).join('');
+
+  const barColor = aprobado
+    ? 'linear-gradient(90deg,var(--verde-c),var(--dorado))'
+    : 'linear-gradient(90deg,#c0392b,#e74c3c)';
+
+  document.getElementById('rcontenido').innerHTML = `
+    <div class="res-header">
+      <div class="res-badge">Resultado Final · Genocidio en Ruanda</div>
+      <div class="res-pts">${puntaje.toFixed(2)}</div>
+      <div class="res-total">de ${TOTAL_PTS.toFixed(2)} puntos totales</div>
+      <div class="res-estado ${aprobado?'aprobado':'reprobado'}">${aprobado?'✔ APROBADO':'✖ REPROBADO'}</div>
+      <div class="res-bar-wrap"><div class="res-bar-fill" style="width:${pct}%;background:${barColor};"></div></div>
+    </div>
+    <div class="res-stats">
+      <div class="rs-box"><div class="rs-n">${correctas}</div><div class="rs-l">Correctas</div></div>
+      <div class="rs-box"><div class="rs-n">${incorrectas}</div><div class="rs-l">Incorrectas</div></div>
+      <div class="rs-box"><div class="rs-n">${pct}%</div><div class="rs-l">Efectividad</div></div>
+    </div>
+    <div class="revisiones">${revHTML}</div>
+    <div class="btns-res">
+      <button class="btn-reintentar" onclick="reintentar()">↺ &nbsp;Reintentar</button>
+      ${aprobado?`<button class="btn-cert" onclick="verCert()">🏅 Ver Certificado</button>`:''}
+    </div>`;
+}
+
+function reintentar() {
+  idx=0; puntaje=0; respuestas=[];
+  document.getElementById('sc-resultado').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('prog-fill').style.width='0%';
+  renderDots();
+  renderPregunta();
+}
+
+function verCert() {
+  const fecha = new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});
+  const correctas = respuestas.filter(r=>r.bien).length;
+  const pct = Math.round(puntaje/TOTAL_PTS*100);
+  document.getElementById('cert-box').innerHTML = `
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+    <div class="cert-seal">📜</div>
+    <div class="cert-title">Certificado de Evaluación</div>
+    <div class="cert-line"></div>
+    <div class="cert-inst">Instituto Superior de Derechos Humanos</div>
+    <div class="cert-sub">Certifica haber completado satisfactoriamente</div>
+    <div class="cert-mod">Test — Módulo 4 · Genocidio en Ruanda</div>
+    <div class="cert-desc">Relación de Conceptos · Delitos de Lesa Humanidad</div>
+    <div class="cert-line"></div>
+    <span class="cert-pts">${puntaje.toFixed(2)} / ${TOTAL_PTS}.00 pts</span>
+    <div class="cert-det">${correctas} de ${PREGUNTAS.length} respuestas correctas · ${pct}% de efectividad</div>
+    <div class="cert-footer">
+      <p>Fecha de emisión: ${fecha}</p>
+      <p style="margin-top:3px">Certificación Internacional · Manejo y Defensa de los Derechos Humanos</p>
+    </div>`;
+  document.getElementById('cert-overlay').classList.add('show');
+}
+
+function cerrarCert() {
+  document.getElementById('cert-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

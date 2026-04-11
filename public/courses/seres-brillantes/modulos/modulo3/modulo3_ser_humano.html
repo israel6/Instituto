@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 MÓDULO 3: SER HUMANO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --dorado: #FBBF24;
+      --naranja: #F97316;
+      --rojo: #EF4444;
+      --naranja2: #EA580C;
+      --dorado2: #D97706;
+      --coral: #FB7185;
+      --verde: #10B981;
+      --azul: #2563EB;
+      --morado: #8B5CF6;
+      --bg: #FFFBEB;
+      --texto: #1E293B;
+      --gris: #64748B;
+      --blanco: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--texto);
+      overflow-x: hidden
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 1.4rem;
+      animation: floatUp linear infinite;
+      opacity: 0.35
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: .35
+      }
+
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0
+      }
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #7C2D12 0%, #EA580C 30%, #D97706 60%, #B45309 85%, #92400E 100%);
+      padding: 60px 20px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");
+      animation: bgM 25s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bgM {
+      from {
+        background-position: 0 0
+      }
+
+      to {
+        background-position: 200px 200px
+      }
+    }
+
+    .hfloat {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: hf 6s ease-in-out infinite
+    }
+
+    @keyframes hf {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg)
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(5deg)
+      }
+    }
+
+    .mod-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50px;
+      padding: 8px 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: white;
+      margin-bottom: 20px;
+      text-transform: uppercase
+    }
+
+    .hero-emoji {
+      font-size: 7rem;
+      display: block;
+      margin: 10px auto;
+      animation: sb 2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3))
+    }
+
+    @keyframes sb {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-25px) scale(1.1)
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: white;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 10px
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 600px;
+      margin: 0 auto 25px;
+      font-weight: 700;
+      line-height: 1.5
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      padding: 9px 18px;
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(8px)
+    }
+
+    .progress-wrap {
+      max-width: 500px;
+      margin: 22px auto 0
+    }
+
+    .progress-label {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .progress-track {
+      height: 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #FCD34D, #FB7185);
+      width: 0%;
+      transition: width 1s ease
+    }
+
+    .wave {
+      width: 100%;
+      height: 60px;
+      margin-top: -2px
+    }
+
+    /* NAV */
+    .nav-wrap {
+      background: white;
+      padding: 15px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 200
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: 50px;
+      border: 2px solid #E2E8F0;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .nav-tab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1)
+    }
+
+    .nav-tab.active {
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #EA580C, #D97706)
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1
+    }
+
+    .section {
+      display: none;
+      animation: rv 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)
+    }
+
+    .section.active {
+      display: block
+    }
+
+    @keyframes rv {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 8px
+    }
+
+    .sec-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15)
+    }
+
+    .sec-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.9rem;
+      color: var(--texto)
+    }
+
+    .sec-desc {
+      color: var(--gris);
+      font-size: 15px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      line-height: 1.5
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+      border: 2px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.11)
+    }
+
+    .hbox {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 15px 0;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start
+    }
+
+    .hbox-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1
+    }
+
+    .hbox-text {
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600
+    }
+
+    .hbox.gold {
+      background: #FFFBEB;
+      border-left: 5px solid #FBBF24
+    }
+
+    .hbox.orange {
+      background: #FFF7ED;
+      border-left: 5px solid #F97316
+    }
+
+    .hbox.red {
+      background: #FEF2F2;
+      border-left: 5px solid #EF4444
+    }
+
+    .hbox.green {
+      background: #ECFDF5;
+      border-left: 5px solid #10B981
+    }
+
+    .hbox.blue {
+      background: #EFF6FF;
+      border-left: 5px solid #2563EB
+    }
+
+    .hbox.purple {
+      background: #F5F3FF;
+      border-left: 5px solid #8B5CF6
+    }
+
+    /* VALORES GALAXIA */
+    .galaxy-wrap {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0
+    }
+
+    .galaxy-center {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EA580C, #FBBF24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 15px rgba(234, 88, 12, 0.1), 0 0 0 30px rgba(234, 88, 12, 0.05);
+      animation: pulse 3s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 15px rgba(234, 88, 12, 0.1), 0 0 0 30px rgba(234, 88, 12, 0.05)
+      }
+
+      50% {
+        box-shadow: 0 0 0 20px rgba(234, 88, 12, 0.15), 0 0 0 40px rgba(234, 88, 12, 0.07)
+      }
+    }
+
+    .galaxy-orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(234, 88, 12, 0.2);
+      animation: spin linear infinite
+    }
+
+    .galaxy-node {
+      position: absolute;
+      border-radius: 50%;
+      width: 75px;
+      height: 75px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      font-size: 0;
+    }
+
+    .galaxy-node:hover {
+      transform: scale(1.15) !important
+    }
+
+    .galaxy-node span {
+      font-size: 1.6rem;
+      display: block
+    }
+
+    .galaxy-node small {
+      font-family: 'Fredoka One', cursive;
+      font-size: 9px;
+      color: white;
+      text-align: center;
+      margin-top: 3px;
+      line-height: 1.1
+    }
+
+    .value-detail {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 15px;
+      border: 3px solid;
+      animation: rv 0.3s ease
+    }
+
+    .value-detail.show {
+      display: flex;
+      gap: 15px
+    }
+
+    .vd-icon {
+      font-size: 3rem;
+      flex-shrink: 0
+    }
+
+    .vd-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 6px
+    }
+
+    .vd-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--gris)
+    }
+
+    /* PAZ NIVELES */
+    .paz-levels {
+      display: grid;
+      gap: 15px;
+      margin: 20px 0
+    }
+
+    .paz-card {
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paz-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 50%, rgba(255, 255, 255, 0.15), transparent 60%)
+    }
+
+    .paz-card:hover {
+      transform: translateX(8px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15)
+    }
+
+    .paz-num {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: white;
+      flex-shrink: 0
+    }
+
+    .paz-content h4 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: white;
+      margin-bottom: 5px
+    }
+
+    .paz-content p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6
+    }
+
+    .paz-expand {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.7;
+      animation: rv 0.3s ease
+    }
+
+    .paz-expand.show {
+      display: block
+    }
+
+    .paz-activity {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: white
+    }
+
+    /* DIFERENCIAS */
+    .personas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin: 20px 0
+    }
+
+    .persona-btn {
+      border-radius: 20px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+      border: 3px solid #E2E8F0;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+    }
+
+    .persona-btn:hover {
+      transform: scale(1.07) rotate(-2deg)
+    }
+
+    .persona-btn.selected {
+      transform: scale(1.1);
+      border-color: var(--naranja)
+    }
+
+    .persona-emoji {
+      font-size: 2.8rem;
+      display: block;
+      animation: sb 3.5s ease-in-out infinite
+    }
+
+    .persona-name {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--texto)
+    }
+
+    .persona-detail {
+      display: none;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 15px;
+      animation: rv 0.3s ease;
+      text-align: center;
+      border: 3px solid;
+    }
+
+    .persona-detail.show {
+      display: block
+    }
+
+    .pd-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: sb 2s ease-in-out infinite
+    }
+
+    .pd-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      margin-bottom: 8px
+    }
+
+    .pd-text {
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 600
+    }
+
+    .pd-gift {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    /* AGENTES DE CAMBIO */
+    .change-timeline {
+      display: grid;
+      gap: 15px;
+      margin: 20px 0
+    }
+
+    .ct-item {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+      border-left: 5px solid;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .ct-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12)
+    }
+
+    .ct-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .ct-content h4 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      margin-bottom: 5px
+    }
+
+    .ct-content p {
+      font-size: 13px;
+      color: var(--gris);
+      line-height: 1.6
+    }
+
+    .ct-badge {
+      display: inline-block;
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: white;
+      margin-top: 8px
+    }
+
+    .mission-box {
+      border-radius: 22px;
+      padding: 28px;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #7C2D12, #EA580C, #D97706);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-box::before {
+      content: '🌟 💡 🌍 🌟 💡 🌍 🌟 💡 🌍';
+      position: absolute;
+      top: 10px;
+      font-size: 1.2rem;
+      letter-spacing: 10px;
+      opacity: 0.15;
+      animation: sc 15s linear infinite
+    }
+
+    @keyframes sc {
+      from {
+        transform: translateX(-200px)
+      }
+
+      to {
+        transform: translateX(200px)
+      }
+    }
+
+    .mission-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1
+    }
+
+    .mission-text {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 15px
+    }
+
+    .mission-in {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      outline: none;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+      transition: border-color 0.3s;
+    }
+
+    .mission-in::placeholder {
+      color: rgba(255, 255, 255, 0.5)
+    }
+
+    .mission-in:focus {
+      border-color: white
+    }
+
+    .mission-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05)
+    }
+
+    #misionList {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px
+    }
+
+    .m-item {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 7px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: rv 0.3s ease;
+      color: white
+    }
+
+    .m-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      font-size: 13px
+    }
+
+    .m-check.done {
+      background: white;
+      color: #EA580C
+    }
+
+    /* PROMESA */
+    .promesa-wrap {
+      background: linear-gradient(135deg, #7C2D12, #9A3412, #B45309, #D97706);
+      border-radius: 24px;
+      padding: 35px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(124, 45, 18, 0.3);
+    }
+
+    .promesa-wrap::before {
+      content: '⭐ 🌍 🕊️ 💛 ⭐ 🌍 🕊️ 💛 ⭐ 🌍 🕊️ 💛';
+      position: absolute;
+      top: 10px;
+      font-size: 1.2rem;
+      letter-spacing: 15px;
+      opacity: 0.2;
+      animation: sc 20s linear infinite
+    }
+
+    .promesa-emoji {
+      font-size: 5rem;
+      display: block;
+      margin: 10px auto;
+      animation: sb 2s ease-in-out infinite;
+      position: relative;
+      z-index: 1
+    }
+
+    .promesa-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1
+    }
+
+    .promesa-text {
+      font-size: 15px;
+      line-height: 1.8;
+      opacity: 0.92;
+      max-width: 550px;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1
+    }
+
+    .promesa-in {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      outline: none;
+      text-align: center;
+      font-weight: 700;
+      display: block;
+      margin: 0 auto 15px;
+      transition: border-color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .promesa-in::placeholder {
+      color: rgba(255, 255, 255, 0.5)
+    }
+
+    .promesa-in:focus {
+      border-color: white
+    }
+
+    .promesa-btn {
+      background: linear-gradient(135deg, #FBBF24, #F97316);
+      color: #7C2D12;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .promesa-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3)
+    }
+
+    .promesa-result {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 15px;
+      animation: rv 0.5s ease;
+      position: relative;
+      z-index: 1
+    }
+
+    .promesa-result.show {
+      display: block
+    }
+
+    .pr-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: #FCD34D
+    }
+
+    /* DERECHOS-RESPONSABILIDADES */
+    .dr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 20px 0
+    }
+
+    @media(max-width:500px) {
+      .dr-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .dr-side {
+      border-radius: 20px;
+      padding: 22px
+    }
+
+    .dr-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: white;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .dr-item {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: white;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start
+    }
+
+    .dr-icon {
+      flex-shrink: 0;
+      font-size: 1.1rem
+    }
+
+    /* QUIZ */
+    .quiz-wrap {
+      background: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1)
+    }
+
+    .q-header {
+      text-align: center;
+      margin-bottom: 25px
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gris);
+      margin-bottom: 10px
+    }
+
+    .q-track {
+      height: 14px;
+      border-radius: 50px;
+      background: #F1F5F9;
+      overflow: hidden
+    }
+
+    .q-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #F97316, #D97706);
+      transition: width 0.6s ease
+    }
+
+    .q-emoji {
+      font-size: 4rem;
+      display: block;
+      text-align: center;
+      margin: 15px 0;
+      animation: sb 2s ease-in-out infinite
+    }
+
+    .q-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--texto);
+      text-align: center;
+      margin: 15px 0;
+      line-height: 1.3
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0
+    }
+
+    .opt {
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2.5px solid #E2E8F0;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: #F97316;
+      background: #FFF7ED;
+      transform: translateX(6px)
+    }
+
+    .opt.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46
+    }
+
+    .opt.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B
+    }
+
+    .opt-let {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 0.3s
+    }
+
+    .opt.correct .opt-let {
+      background: #10B981;
+      color: white
+    }
+
+    .opt.wrong .opt-let {
+      background: #EF4444;
+      color: white
+    }
+
+    .q-fb {
+      display: none;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin: 12px 0;
+      animation: rv 0.3s ease
+    }
+
+    .q-fb.show {
+      display: block
+    }
+
+    .q-fb.c {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 2px solid #10B981
+    }
+
+    .q-fb.w {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 2px solid #EF4444
+    }
+
+    .q-next {
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #F97316, #D97706);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: none;
+      margin-top: 10px
+    }
+
+    .q-next.show {
+      display: block
+    }
+
+    .q-next:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4)
+    }
+
+    .q-result {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      animation: rv 0.5s ease
+    }
+
+    .q-result.show {
+      display: block
+    }
+
+    .r-emoji {
+      font-size: 6rem;
+      display: block;
+      margin: 15px 0;
+      animation: sb 1s ease-in-out infinite
+    }
+
+    .r-score {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.5rem;
+      color: var(--naranja)
+    }
+
+    .r-stars {
+      font-size: 2.5rem;
+      margin: 10px 0
+    }
+
+    .r-msg {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gris);
+      margin: 8px 0 25px
+    }
+
+    .r-retry {
+      background: linear-gradient(135deg, #F97316, #D97706);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3)
+    }
+
+    .r-retry:hover {
+      transform: scale(1.05)
+    }
+
+    /* FINAL CELEBRATION */
+    .final-card {
+      background: linear-gradient(135deg, #7C2D12, #EA580C, #D97706, #B45309);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      color: white;
+      margin: 25px 0;
+      box-shadow: 0 20px 60px rgba(124, 45, 18, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: '🌍 ⭐ 🕊️ 💛 🌟 🌍 ⭐ 🕊️ 💛 🌟';
+      position: absolute;
+      top: 10px;
+      font-size: 1.2rem;
+      letter-spacing: 12px;
+      opacity: 0.15;
+      animation: sc 20s linear infinite
+    }
+
+    .sources {
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 2px dashed #CBD5E1
+    }
+
+    .sources h4 {
+      color: var(--gris);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      font-weight: 800
+    }
+
+    .src {
+      font-size: 12px;
+      color: var(--gris);
+      margin: 5px 0;
+      line-height: 1.5
+    }
+
+    .src::before {
+      content: "📚 "
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: cf linear forwards;
+      z-index: 9999;
+      pointer-events: none
+    }
+
+    @keyframes cf {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    .bg-gold {
+      background: linear-gradient(135deg, #B45309, #D97706)
+    }
+
+    .bg-orange {
+      background: linear-gradient(135deg, #EA580C, #F97316)
+    }
+
+    .bg-red {
+      background: linear-gradient(135deg, #991B1B, #EF4444)
+    }
+
+    .bg-green {
+      background: linear-gradient(135deg, #065F46, #10B981)
+    }
+
+    .bg-blue {
+      background: linear-gradient(135deg, #1E40AF, #2563EB)
+    }
+
+    .bg-purple {
+      background: linear-gradient(135deg, #6D28D9, #8B5CF6)
+    }
+
+    .bg-teal {
+      background: linear-gradient(135deg, #0E7490, #06B6D4)
+    }
+
+    .bg-coral {
+      background: linear-gradient(135deg, #BE123C, #FB7185)
+    }
+
+    .bg-amber {
+      background: linear-gradient(135deg, #92400E, #FBBF24)
+    }
+
+    @media(max-width:500px) {
+      .card {
+        padding: 18px
+      }
+
+      .galaxy-wrap {
+        min-height: 280px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="particles"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <span class="hfloat" style="left:5%;top:15%;animation-delay:0s">🌍</span>
+      <span class="hfloat" style="left:88%;top:20%;animation-delay:1s">💛</span>
+      <span class="hfloat" style="left:12%;top:65%;animation-delay:2s">🕊️</span>
+      <span class="hfloat" style="left:80%;top:60%;animation-delay:1.5s">🌟</span>
+      <span class="hfloat" style="left:45%;top:10%;animation-delay:0.5s">💪</span>
+      <span class="hfloat" style="left:70%;top:80%;animation-delay:2.5s">🌈</span>
+      <span class="hfloat" style="left:25%;top:80%;animation-delay:3s">✨</span>
+      <span class="hfloat" style="left:60%;top:30%;animation-delay:1.8s">🦋</span>
+    </div>
+
+    <div class="mod-pill">🌍 MÓDULO 3 DE 12</div>
+    <span class="hero-emoji">🌍</span>
+    <h1>¡SER HUMANO!</h1>
+    <p class="hero-sub">Descubre tus valores universales, construye paz y conviértete en un agente de cambio para el
+      mundo 🦋</p>
+    <br>
+    <a href="../dashboard/dashboard.html"
+      style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️
+      Volver al Dashboard</a>
+    <div class="hero-stats">
+      <div class="stat-pill">💛 Valores Universales</div>
+      <div class="stat-pill">🕊️ Educación para la Paz</div>
+      <div class="stat-pill">🌈 Somos Diferentes</div>
+      <div class="stat-pill">🦋 Agentes de Cambio</div>
+      <div class="stat-pill">🎮 Quiz Final</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">Tu avance en el módulo final: <span id="pct">0%</span></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="pBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FFFBEB" />
+  </svg>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-sec="s31" onclick="show('s31',this)">💛 3.1 Valores</button>
+      <button class="nav-tab" data-sec="s32" onclick="show('s32',this)">🕊️ 3.2 Paz</button>
+      <button class="nav-tab" data-sec="s33" onclick="show('s33',this)">🌈 3.3 Diferencias</button>
+      <button class="nav-tab" data-sec="s34" onclick="show('s34',this)">🦋 3.4 Cambio</button>
+      <button class="nav-tab" data-sec="s35" onclick="show('s35',this)">🌟 3.5 Mi Promesa</button>
+      <button class="nav-tab" data-sec="quiz" onclick="show('quiz',this)">🎮 Quiz Final</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 3.1 VALORES UNIVERSALES -->
+    <div class="section active" id="s31">
+      <div class="sec-head">
+        <div class="sec-icon bg-gold">💛</div>
+        <div>
+          <div class="sec-title">3.1 Valores Universales</div>
+        </div>
+      </div>
+      <div class="sec-desc">Los valores son la brújula que guía cómo vivimos y tratamos a los demás. ¡Toca cada valor
+        para descubrirlo! 🧭</div>
+
+      <div class="card">
+        <div class="hbox gold">
+          <div class="hbox-icon">💛</div>
+          <div class="hbox-text">Los <strong>valores universales</strong> son principios que todas las personas y
+            culturas del mundo comparten, sin importar el idioma, la religión o el país. Son el fundamento de lo que nos
+            hace <strong>seres humanos</strong>.</div>
+        </div>
+
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin:20px 0 10px;text-align:center">🌌 La
+          Galaxia de los Valores — ¡Toca cada estrella!</h3>
+        <p style="font-size:13px;color:var(--gris);text-align:center;margin-bottom:10px">Cada valor es una estrella que
+          te guía. Toca para aprender más:</p>
+
+        <div class="galaxy-wrap" id="galaxyWrap">
+          <div class="galaxy-center" onclick="showValue('v0')">🌟</div>
+          <div class="galaxy-node bg-gold" style="top:10%;left:50%;transform:translateX(-50%)"
+            onclick="showValue('v1')"><span>💛</span><small>Dignidad</small></div>
+          <div class="galaxy-node bg-orange" style="top:25%;right:5%" onclick="showValue('v2')">
+            <span>🤝</span><small>Respeto</small></div>
+          <div class="galaxy-node bg-red" style="top:60%;right:5%" onclick="showValue('v3')">
+            <span>⚖️</span><small>Justicia</small></div>
+          <div class="galaxy-node bg-green" style="bottom:5%;left:50%;transform:translateX(-50%)"
+            onclick="showValue('v4')"><span>🌱</span><small>Responsabilidad</small></div>
+          <div class="galaxy-node bg-blue" style="top:60%;left:5%" onclick="showValue('v5')">
+            <span>💚</span><small>Solidaridad</small></div>
+          <div class="galaxy-node bg-purple" style="top:25%;left:5%" onclick="showValue('v6')">
+            <span>🕊️</span><small>Paz</small></div>
+        </div>
+
+        <div class="value-detail" id="v0" style="border-color:#FBBF24;background:#FFFBEB">
+          <div class="vd-icon">🌟</div>
+          <div>
+            <div class="vd-title" style="color:#B45309">¡Los Valores te hacen Humano!</div>
+            <div class="vd-text">Los valores no son reglas — son la esencia de quién eliges ser cada día. Toca cada
+              valor para descubrir cómo cambia el mundo cuando lo practicas.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v1" style="border-color:#FBBF24;background:#FFFBEB">
+          <div class="vd-icon">💛</div>
+          <div>
+            <div class="vd-title" style="color:#B45309">Dignidad</div>
+            <div class="vd-text">Toda persona merece ser tratada con respeto por el simple hecho de existir. La dignidad
+              no se gana — ¡naces con ella! Es el valor más fundamental de todos los derechos humanos.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v2" style="border-color:#F97316;background:#FFF7ED">
+          <div class="vd-icon">🤝</div>
+          <div>
+            <div class="vd-title" style="color:#EA580C">Respeto</div>
+            <div class="vd-text">Reconocer el valor de los demás aunque piensen diferente a ti. El respeto no significa
+              estar de acuerdo con todo — significa escuchar y tratar a todos con amabilidad.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v3" style="border-color:#EF4444;background:#FEF2F2">
+          <div class="vd-icon">⚖️</div>
+          <div>
+            <div class="vd-title" style="color:#DC2626">Justicia</div>
+            <div class="vd-text">Dar a cada persona lo que necesita y merece de manera equitativa. La justicia no es que
+              todos reciban lo mismo — es que todos reciban lo que necesitan para estar bien.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v4" style="border-color:#10B981;background:#ECFDF5">
+          <div class="vd-icon">🌱</div>
+          <div>
+            <div class="vd-title" style="color:#065F46">Responsabilidad</div>
+            <div class="vd-text">Reconocer que tus acciones tienen consecuencias y hacerte cargo de ellas. Un ser humano
+              responsable cuida el planeta, a las personas a su alrededor y sus propias palabras.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v5" style="border-color:#2563EB;background:#EFF6FF">
+          <div class="vd-icon">💚</div>
+          <div>
+            <div class="vd-title" style="color:#1E40AF">Solidaridad</div>
+            <div class="vd-text">Estar del lado de quien lo necesita, compartir lo que tienes y apoyar a los demás sin
+              esperar nada a cambio. La solidaridad es la empatía convertida en acción.</div>
+          </div>
+        </div>
+        <div class="value-detail" id="v6" style="border-color:#8B5CF6;background:#F5F3FF">
+          <div class="vd-icon">🕊️</div>
+          <div>
+            <div class="vd-title" style="color:#6D28D9">Paz</div>
+            <div class="vd-text">Más que la ausencia de guerra — la paz es elegir el diálogo, el respeto y la
+              colaboración en la vida diaria. La paz comienza contigo mismo y se expande a todo lo que te rodea.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card"
+        style="background:linear-gradient(135deg,#7C2D12,#EA580C,#D97706);color:white;text-align:center">
+        <div style="font-size:3rem;margin-bottom:12px;position:relative;z-index:1">🧭</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:10px">"Los valores no son lo que
+          dices — son lo que haces cuando nadie está mirando."</div>
+        <div style="font-size:12px;opacity:0.8">— Principio de Educación en Valores, UNESCO</div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">UNESCO (2015). Declaración de Incheon: Educación 2030. Foro Mundial de Educación.</div>
+        <div class="src">ONU (1948). Declaración Universal de los Derechos Humanos. Artículos 1 y 2. un.org</div>
+        <div class="src">Kohlberg, L. (1981). Essays on Moral Development. Harper & Row. (Desarrollo moral)</div>
+        <div class="src">Nussbaum, M. (2011). Creating Capabilities. Harvard University Press. (Enfoque de capacidades)
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2 EDUCACIÓN PARA LA PAZ -->
+    <div class="section" id="s32">
+      <div class="sec-head">
+        <div class="sec-icon bg-orange">🕊️</div>
+        <div>
+          <div class="sec-title">3.2 Educación para la Paz</div>
+        </div>
+      </div>
+      <div class="sec-desc">La paz no es solo un sueño — es una habilidad que se aprende y se practica. ¡Descubre sus
+        tres niveles! 🕊️</div>
+
+      <div class="card">
+        <div class="hbox orange">
+          <div class="hbox-icon">🕊️</div>
+          <div class="hbox-text">La <strong>educación para la paz</strong> enseña que la paz es posible en tres niveles:
+            dentro de ti mismo, con las personas que te rodean, y en el mundo. <strong>¡Todo empieza desde
+              adentro!</strong></div>
+        </div>
+
+        <div class="paz-levels">
+          <div class="paz-card bg-gold" onclick="togglePaz('p1',this)" style="cursor:pointer">
+            <div class="paz-num">1</div>
+            <div class="paz-content">
+              <h4>🧘 Paz Interior — Contigo mismo</h4>
+              <p>La paz comienza en tu interior. Es conocerte, aceptarte y tratarte con amabilidad. Toca para saber más
+                ↓</p>
+              <div class="paz-expand" id="p1">
+                Cuando tienes paz interior, puedes controlar tus emociones, tomar buenas decisiones y tratar bien a los
+                demás. Es imposible dar lo que no tienes.
+                <div class="paz-activity">🎯 ACTIVIDAD: Esta semana, escribe 3 cosas que te gustan de ti mismo cada
+                  noche antes de dormir.</div>
+              </div>
+            </div>
+          </div>
+          <div class="paz-card bg-orange" onclick="togglePaz('p2',this)">
+            <div class="paz-num">2</div>
+            <div class="paz-content">
+              <h4>🤝 Paz Interpersonal — Con los demás</h4>
+              <p>Practicar el diálogo, el respeto y la empatía en tus relaciones diarias. Toca para saber más ↓</p>
+              <div class="paz-expand" id="p2">
+                Cada conversación que tienes es una oportunidad de construir paz. Elegir escuchar en vez de responder,
+                comprender en vez de juzgar, y dialogar en vez de pelear — eso es paz interpersonal.
+                <div class="paz-activity">🎯 ACTIVIDAD: La próxima vez que tengas un desacuerdo, usa la técnica: Escucha
+                  → Repite lo que entendiste → Responde con calma.</div>
+              </div>
+            </div>
+          </div>
+          <div class="paz-card bg-red" onclick="togglePaz('p3',this)">
+            <div class="paz-num">3</div>
+            <div class="paz-content">
+              <h4>🌍 Paz Social y Global — Con el mundo</h4>
+              <p>Entender que tus acciones afectan a la comunidad, el medio ambiente y el planeta. Toca para saber más ↓
+              </p>
+              <div class="paz-expand" id="p3">
+                Reciclar, respetar el espacio de todos, cuidar el medio ambiente, defender los derechos de quienes no
+                pueden — todo eso es construir paz a nivel global. La paz mundial empieza con tus acciones de hoy.
+                <div class="paz-activity">🎯 ACTIVIDAD: Identifica una acción pequeña que puedes hacer esta semana para
+                  cuidar el mundo. ¡Escríbela y cúmplela!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:15px">
+          <div class="sec-icon bg-amber">🌿</div>
+          <div>
+            <div class="sec-title" style="font-size:1.3rem">Cultura de Paz en tu Escuela</div>
+          </div>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div class="hbox gold">
+            <div class="hbox-icon">👂</div>
+            <div class="hbox-text"><strong>Escucha activa:</strong> pon el celular abajo, mira a los ojos, y demuestra
+              que estás presente. Escuchar de verdad es un regalo.</div>
+          </div>
+          <div class="hbox orange">
+            <div class="hbox-icon">🗣️</div>
+            <div class="hbox-text"><strong>Diálogo:</strong> hablar y escuchar en igualdad de condiciones. Sin
+              interrupciones, sin burlas, con respeto genuino.</div>
+          </div>
+          <div class="hbox green">
+            <div class="hbox-icon">🤝</div>
+            <div class="hbox-text"><strong>Colaboración:</strong> trabajar juntos hacia metas comunes. La cooperación
+              siempre llega más lejos que la competencia destructiva.</div>
+          </div>
+          <div class="hbox blue">
+            <div class="hbox-icon">🔍</div>
+            <div class="hbox-text"><strong>Pensamiento crítico:</strong> cuestionar, investigar y no creer todo sin
+              verificar. Un ciudadano crítico construye una sociedad más justa.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">UNESCO (1995). Declaración y Programa de Acción sobre una Cultura de Paz. Resolución
+          A/RES/53/243.</div>
+        <div class="src">ONU (1999). Cultura de Paz. Asamblea General, Resolución 53/243. un.org/peaceday</div>
+        <div class="src">Harris, I. & Morrison, M. (2003). Peace Education. McFarland & Company Publishers.</div>
+        <div class="src">Boulding, E. (2000). Cultures of Peace. Syracuse University Press.</div>
+      </div>
+    </div>
+
+    <!-- 3.3 SOMOS DIFERENTES -->
+    <div class="section" id="s33">
+      <div class="sec-head">
+        <div class="sec-icon bg-red">🌈</div>
+        <div>
+          <div class="sec-title">3.3 Somos Diferentes y eso nos Enriquece</div>
+        </div>
+      </div>
+      <div class="sec-desc">¡La diversidad es la riqueza del mundo! Toca cada persona para descubrir su historia y el
+        regalo que trae 🌈</div>
+
+      <div class="card">
+        <div class="hbox orange">
+          <div class="hbox-icon">🌈</div>
+          <div class="hbox-text">Un <strong>arcoíris</strong> es hermoso precisamente porque tiene muchos colores
+            diferentes. Si todos fuéramos iguales, el mundo sería muy aburrido. <strong>Las diferencias no nos separan —
+              nos completan.</strong></div>
+        </div>
+
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin:20px 0 10px">👥 Conócelos — ¡Toca a cada
+          persona!</h3>
+        <div class="personas-grid">
+          <div class="persona-btn" onclick="showPersona('per1',this)">
+            <span class="persona-emoji">👧🏿</span>
+            <div class="persona-name">Amara</div>
+          </div>
+          <div class="persona-btn" onclick="showPersona('per2',this)">
+            <span class="persona-emoji">👦🏻</span>
+            <div class="persona-name">Tomás</div>
+          </div>
+          <div class="persona-btn" onclick="showPersona('per3',this)">
+            <span class="persona-emoji">🧕🏽</span>
+            <div class="persona-name">Yasmine</div>
+          </div>
+          <div class="persona-btn" onclick="showPersona('per4',this)">
+            <span class="persona-emoji">🧒🏽</span>
+            <div class="persona-name">Santiago</div>
+          </div>
+          <div class="persona-btn" onclick="showPersona('per5',this)">
+            <span class="persona-emoji">👩‍🦽</span>
+            <div class="persona-name">Valeria</div>
+          </div>
+          <div class="persona-btn" onclick="showPersona('per6',this)">
+            <span class="persona-emoji">👴🏻</span>
+            <div class="persona-name">Abuelo Li</div>
+          </div>
+        </div>
+
+        <div class="persona-detail" id="per1" style="border-color:#8B5CF6;background:#F5F3FF">
+          <span class="pd-emoji">👧🏿</span>
+          <div class="pd-title" style="color:#6D28D9">Amara, 11 años — de Senegal</div>
+          <div class="pd-text">Amara llegó a tu escuela hace tres meses. Habla wolof y francés, y está aprendiendo
+            español. A veces las palabras le fallan, pero sus dibujos son increíbles y llenos de color.</div>
+          <div class="pd-gift" style="background:#EDE9FE;color:#5B21B6">🎁 Su regalo al grupo: enseña palabras en wolof
+            y comparte recetas de su país.</div>
+        </div>
+        <div class="persona-detail" id="per2" style="border-color:#2563EB;background:#EFF6FF">
+          <span class="pd-emoji">👦🏻</span>
+          <div class="pd-title" style="color:#1E40AF">Tomás, 10 años — con dislexia</div>
+          <div class="pd-text">A Tomás le cuesta leer en voz alta y a veces se confunde con las letras. Pero tiene una
+            memoria prodigiosa para los números y puede resolver problemas de matemáticas de forma completamente
+            original.</div>
+          <div class="pd-gift" style="background:#DBEAFE;color:#1E40AF">🎁 Su regalo: nos enseña que hay muchas formas
+            de ser inteligente y de aprender.</div>
+        </div>
+        <div class="persona-detail" id="per3" style="border-color:#F97316;background:#FFF7ED">
+          <span class="pd-emoji">🧕🏽</span>
+          <div class="pd-title" style="color:#EA580C">Yasmine, 12 años — con hiyab</div>
+          <div class="pd-text">Yasmine practica el islam y usa hiyab. Le encanta la física y quiere ser astronauta. Le
+            molesta que la gente asuma cosas sobre ella por cómo se viste — lo que le importa es lo que piensa y siente.
+          </div>
+          <div class="pd-gift" style="background:#FED7AA;color:#B45309">🎁 Su regalo: nos recuerda que las apariencias
+            nunca cuentan toda la historia de una persona.</div>
+        </div>
+        <div class="persona-detail" id="per4" style="border-color:#10B981;background:#ECFDF5">
+          <span class="pd-emoji">🧒🏽</span>
+          <div class="pd-title" style="color:#065F46">Santiago, 9 años — con dos papás</div>
+          <div class="pd-text">Santiago tiene dos papás que lo adoran y lo llevan a jugar fútbol cada fin de semana. Lo
+            que más le importa es que su familia lo quiere. Quiere ser veterinario cuando sea grande.</div>
+          <div class="pd-gift" style="background:#D1FAE5;color:#065F46">🎁 Su regalo: nos recuerda que el amor no tiene
+            una sola forma — existen muchos tipos de familias.</div>
+        </div>
+        <div class="persona-detail" id="per5" style="border-color:#EF4444;background:#FEF2F2">
+          <span class="pd-emoji">👩‍🦽</span>
+          <div class="pd-title" style="color:#DC2626">Valeria, 13 años — usuaria de silla de ruedas</div>
+          <div class="pd-text">Valeria nació con espina bífida y usa silla de ruedas. Es la mejor jugadora de baloncesto
+            adaptado de su ciudad y ganó una medalla regional. Su mayor frustración son las escaleras sin rampa.</div>
+          <div class="pd-gift" style="background:#FEE2E2;color:#991B1B">🎁 Su regalo: nos enseña que la discapacidad es
+            una barrera que el mundo pone — no una limitación de la persona.</div>
+        </div>
+        <div class="persona-detail" id="per6" style="border-color:#FBBF24;background:#FFFBEB">
+          <span class="pd-emoji">👴🏻</span>
+          <div class="pd-title" style="color:#B45309">Abuelo Li, 72 años — migrante de China</div>
+          <div class="pd-text">El abuelo Li llegó a Latinoamérica a los 30 años sin hablar el idioma. Hoy tiene una
+            librería y habla cuatro idiomas. Dice que su mayor riqueza no es el dinero — son las personas que ha
+            conocido.</div>
+          <div class="pd-gift" style="background:#FEF9C3;color:#B45309">🎁 Su regalo: nos enseña que la edad y las
+            experiencias son sabiduría viva que debemos escuchar.</div>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid #FBBF24">
+        <div class="hbox gold">
+          <div class="hbox-icon">🔍</div>
+          <div class="hbox-text">Los <strong>estereotipos</strong> son ideas simplificadas y generalizadas sobre grupos
+            de personas. Son peligrosos porque hacen que juzguemos antes de conocer. El antídoto es simple:
+            <strong>conoce → escucha → luego opina.</strong></div>
+        </div>
+        <div class="hbox orange">
+          <div class="hbox-icon">✅</div>
+          <div class="hbox-text">La <strong>inclusión</strong> no es tolerar las diferencias — es <strong>valorarlas
+              activamente</strong>. Significa crear espacios donde todos puedan participar, aportar y sentirse
+            pertenecientes.</div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">Gardner, H. (1983). Frames of Mind: The Theory of Multiple Intelligences. Basic Books.</div>
+        <div class="src">UNESCO (2009). Directrices sobre políticas de inclusión en la educación. unesdoc.unesco.org
+        </div>
+        <div class="src">Allport, G. (1954). The Nature of Prejudice. Addison-Wesley. (Teoría del contacto intergrupal)
+        </div>
+        <div class="src">UNICEF (2021). Diversidad e Inclusión: Principios de educación inclusiva. unicef.org</div>
+      </div>
+    </div>
+
+    <!-- 3.4 AGENTES DE CAMBIO -->
+    <div class="section" id="s34">
+      <div class="sec-head">
+        <div class="sec-icon bg-amber">🦋</div>
+        <div>
+          <div class="sec-title">3.4 Agentes de Cambio</div>
+        </div>
+      </div>
+      <div class="sec-desc">No tienes que esperar a ser adulto para cambiar el mundo. ¡Actúa HOY! 🦋</div>
+
+      <div class="card">
+        <div class="hbox gold">
+          <div class="hbox-icon">🦋</div>
+          <div class="hbox-text">Un <strong>agente de cambio</strong> es una persona que toma acción para hacer el mundo
+            más justo, más solidario y más pacífico. No importa tu edad — lo que importa es tu decisión de actuar.</div>
+        </div>
+
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin:20px 0 12px">🌟 Jóvenes que cambiaron el
+          mundo</h3>
+        <div class="change-timeline">
+          <div class="ct-item" style="border-color:#FBBF24"
+            onclick="this.querySelector('.ct-expand') && this.querySelector('.ct-expand').classList.toggle('show')">
+            <div class="ct-icon bg-gold">🎓</div>
+            <div class="ct-content">
+              <h4>Malala Yousafzai — 15 años cuando comenzó</h4>
+              <p>Luchó por el derecho a la educación de las niñas en Pakistán, arriesgando su vida. A los 17 años fue la
+                persona más joven en ganar el Premio Nobel de la Paz.</p>
+              <div class="ct-badge bg-gold">🏅 Nobel de la Paz 2014</div>
+            </div>
+          </div>
+          <div class="ct-item" style="border-color:#10B981">
+            <div class="ct-icon bg-green">🌿</div>
+            <div class="ct-content">
+              <h4>Greta Thunberg — 15 años cuando comenzó</h4>
+              <p>Inició una protesta de un solo estudiante frente al parlamento sueco por el cambio climático. Se
+                convirtió en el movimiento ambiental juvenil más grande de la historia.</p>
+              <div class="ct-badge bg-green">🌍 +4 millones de activistas jóvenes</div>
+            </div>
+          </div>
+          <div class="ct-item" style="border-color:#2563EB">
+            <div class="ct-icon bg-blue">📚</div>
+            <div class="ct-content">
+              <h4>Ryan Hreljac — 6 años cuando comenzó</h4>
+              <p>A los 6 años descubrió que muchos niños no tenían agua limpia. Comenzó haciendo tareas extra para
+                juntar dinero. Hoy su fundación ha construido más de 1,000 pozos de agua en países en vía de desarrollo.
+              </p>
+              <div class="ct-badge bg-blue">💧 +1,000 pozos de agua construidos</div>
+            </div>
+          </div>
+          <div class="ct-item" style="border-color:#8B5CF6">
+            <div class="ct-icon bg-purple">🤝</div>
+            <div class="ct-content">
+              <h4>Jazz Jennings — 11 años cuando comenzó</h4>
+              <p>Comenzó a defender los derechos de los jóvenes transgénero a los 11 años, escribiendo libros infantiles
+                y apareciendo en documentales para educar sobre inclusión y diversidad.</p>
+              <div class="ct-badge bg-purple">🌈 Embajadora de inclusión</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-box">
+        <div class="mission-title" style="position:relative;z-index:1">🚀 Mi Misión de Cambio</div>
+        <div class="mission-text">¿Qué cambio quieres ver en tu escuela, tu barrio o el mundo? Escribe acciones
+          concretas que puedes hacer HOY:</div>
+        <input class="mission-in" id="mIn" placeholder="Ej: Incluir a quien está solo en el recreo" />
+        <button class="mission-btn" onclick="addMision()">✨ ¡Agregar a mi Misión!</button>
+        <div id="misionList"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px">⚡ Acciones de Cambio —
+          ¡Empezar hoy!</h3>
+        <div style="display:grid;gap:10px">
+          <div class="hbox gold">
+            <div class="hbox-icon">👋</div>
+            <div class="hbox-text"><strong>En tu escuela:</strong> saluda a quien está solo, defiende a quien es tratado
+              injustamente, sé el primero en tender la mano.</div>
+          </div>
+          <div class="hbox orange">
+            <div class="hbox-icon">🏡</div>
+            <div class="hbox-text"><strong>En tu casa:</strong> practica la gratitud, ayuda sin que te lo pidan, escucha
+              a tus abuelos — llevan sabiduría que no se aprende en libros.</div>
+          </div>
+          <div class="hbox green">
+            <div class="hbox-icon">🌍</div>
+            <div class="hbox-text"><strong>En el planeta:</strong> recicla, cuida el agua, aprende sobre el cambio
+              climático y comparte lo que aprendes con quienes te rodean.</div>
+          </div>
+          <div class="hbox blue">
+            <div class="hbox-icon">📲</div>
+            <div class="hbox-text"><strong>En las redes:</strong> no compartas desinformación, defiende con palabras a
+              quien es atacado online, usa tu voz para construir — no para destruir.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Fuentes</h4>
+        <div class="src">UNICEF (2021). Voces jóvenes: participación de niños, niñas y adolescentes en el cambio social.
+          unicef.org</div>
+        <div class="src">Bandura, A. (1977). Social Learning Theory. Prentice Hall. (Aprendizaje por modelos)</div>
+        <div class="src">ONU (2015). Objetivos de Desarrollo Sostenible. Agenda 2030. un.org/sustainabledevelopment
+        </div>
+        <div class="src">Freire, P. (1970). Pedagogía del Oprimido. Editorial Tierra Nueva. (Educación transformadora)
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.5 MI PROMESA -->
+    <div class="section" id="s35">
+      <div class="sec-head">
+        <div class="sec-icon bg-orange">🌟</div>
+        <div>
+          <div class="sec-title">3.5 Mi Promesa por la Paz</div>
+        </div>
+      </div>
+      <div class="sec-desc">Este es tu momento final. ¡Haz tu promesa y firma como el ser brillante que eres! 🌟</div>
+
+      <div class="card">
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:15px">⚖️ Mis Derechos y Mis
+          Responsabilidades</h3>
+        <p style="font-size:14px;color:var(--gris);margin-bottom:15px">Los derechos y las responsabilidades van siempre
+          de la mano — dos caras de la misma moneda:</p>
+
+        <div class="dr-grid">
+          <div class="dr-side bg-gold">
+            <div class="dr-title">📜 Mis Derechos</div>
+            <div class="dr-item">
+              <div class="dr-icon">🎓</div>Tengo derecho a la educación de calidad
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">🛡️</div>Tengo derecho a vivir sin violencia ni abuso
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">🗣️</div>Tengo derecho a expresarme y ser escuchado
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">🌱</div>Tengo derecho a crecer en un ambiente sano
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">🤝</div>Tengo derecho a ser tratado con dignidad
+            </div>
+          </div>
+          <div class="dr-side bg-orange">
+            <div class="dr-title">💪 Mis Responsabilidades</div>
+            <div class="dr-item">
+              <div class="dr-icon">📚</div>Debo esforzarme y aprovechar mi educación
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">✌️</div>Debo rechazar la violencia y elegir el diálogo
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">👂</div>Debo escuchar y respetar la opinión de otros
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">♻️</div>Debo cuidar el planeta y el medio ambiente
+            </div>
+            <div class="dr-item">
+              <div class="dr-icon">💚</div>Debo tratar a todos con respeto y empatía
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="promesa-wrap">
+        <span class="promesa-emoji">🌍</span>
+        <div class="promesa-title">¡Mi Promesa como Ser Brillante!</div>
+        <div class="promesa-text">
+          "Yo me comprometo a conocer y defender mis derechos y los derechos de los demás. A practicar la empatía,
+          resolver conflictos con paz y usar mis palabras para construir. A celebrar las diferencias, ser agente de
+          cambio y recordar siempre que SOY BRILLANTE."
+        </div>
+        <p style="font-size:13px;opacity:0.8;margin-bottom:15px;position:relative;z-index:1">Escribe tu nombre para
+          firmar tu promesa:</p>
+        <input class="promesa-in" id="promesaNombre" placeholder="✍️ Escribe tu nombre aquí..." />
+        <button class="promesa-btn" onclick="firmarPromesa()">🌟 ¡FIRMAR MI PROMESA!</button>
+
+        <div class="promesa-result" id="promesaResult">
+          <div style="font-size:3rem;margin-bottom:8px">🎉</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:5px">¡CERTIFICADO OFICIAL!</div>
+          <div class="pr-name" id="promesaNameDisplay"></div>
+          <div style="font-size:14px;margin:10px 0;color:rgba(255,255,255,0.9)">ha prometido ser un SER BRILLANTE</div>
+          <div style="font-size:3rem;margin:10px 0">⭐⭐⭐</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6)">Programa SER BRILLANTE · Módulo 3 Completado</div>
+        </div>
+      </div>
+
+      <div class="final-card">
+        <div style="font-size:5rem;position:relative;z-index:1;animation:sb 2s ease-in-out infinite">🏆</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:2.2rem;margin:15px 0;position:relative;z-index:1">¡HAS
+          COMPLETADO LOS 3 MÓDULOS!</div>
+        <div
+          style="font-size:15px;opacity:0.92;line-height:1.8;max-width:500px;margin:0 auto 20px;position:relative;z-index:1">
+          🎓 <strong>SER ESTUDIANTE:</strong> Conoces tus derechos y cuidas tu cerebro.<br>
+          🤝 <strong>SER COMPAÑERO:</strong> Practicas la empatía y construyes paz.<br>
+          🌍 <strong>SER HUMANO:</strong> Eres un agente de cambio en el mundo.
+        </div>
+        <div style="font-size:3rem;position:relative;z-index:1">🌟 ⭐ 🌟 ⭐ 🌟</div>
+        <div
+          style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin-top:15px;position:relative;z-index:1;color:#FCD34D">
+          ¡ERES OFICIALMENTE UN SER BRILLANTE!</div>
+      </div>
+    </div>
+
+    <!-- QUIZ FINAL -->
+    <div class="section" id="quiz">
+      <div class="sec-head">
+        <div class="sec-icon bg-orange">🎮</div>
+        <div>
+          <div class="sec-title">Quiz Final — Módulo 3</div>
+        </div>
+      </div>
+      <div class="sec-desc">5 preguntas del módulo SER HUMANO — ¡El quiz más importante! ¿Estás listo para brillar? ⭐
+      </div>
+
+      <div class="quiz-wrap">
+        <div id="qBody">
+          <div class="q-header">
+            <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+            <div class="q-track">
+              <div class="q-fill" id="qFill" style="width:20%"></div>
+            </div>
+          </div>
+          <span class="q-emoji" id="qEmoji"></span>
+          <div class="q-text" id="qText"></div>
+          <div class="opts" id="qOpts"></div>
+          <div class="q-fb" id="qFb"></div>
+          <button class="q-next" id="qNext" onclick="nextQ()">Siguiente →</button>
+        </div>
+        <div class="q-result" id="qRes">
+          <span class="r-emoji" id="rEmoji">🏆</span>
+          <div class="r-score" id="rScore"></div>
+          <div class="r-stars" id="rStars"></div>
+          <div class="r-msg" id="rMsg"></div>
+          <button class="r-retry" onclick="retryQ()">🔄 ¡Intentar de nuevo!</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="../dashboard/dashboard.html"
+        style="padding:12px 25px; border-radius:50px; border:2px solid #E2E8F0; background:white; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; cursor:pointer; transition:all 0.3s; color:#1E293B; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">⬅️
+        Volver al Dashboard</a>
+    </div>
+  </div><!-- /container -->
+
+  <script>
+    // PARTÍCULAS
+    const ems = ['🌍', '💛', '🕊️', '🌟', '🦋', '⭐', '🌈', '✨', '💪', '🔥'];
+    const pw = document.getElementById('particles');
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div'); p.className = 'particle';
+      p.textContent = ems[Math.floor(Math.random() * ems.length)];
+      p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 10}s;animation-delay:${Math.random() * 8}s`;
+      pw.appendChild(p);
+    }
+
+    // PROGRESO
+    const MOD = 'module3';
+    const secs = ['s31', 's32', 's33', 's34', 's35', 'quiz'];
+    let visited = new Set(['s31']);
+
+    function saveProgress() {
+      const p = Math.round(visited.size / secs.length * 100);
+      localStorage.setItem(MOD + '_progress', p);
+      localStorage.setItem(MOD + '_visited', JSON.stringify([...visited]));
+      document.getElementById('pBar').style.width = p + '%';
+      document.getElementById('pct').textContent = p + '%';
+    }
+    function show(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      visited.add(id);
+      saveProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // VALORES GALAXIA
+    function showValue(id) {
+      document.querySelectorAll('.value-detail').forEach(d => d.classList.remove('show'));
+      document.getElementById(id).classList.add('show');
+    }
+
+    // PAZ NIVELES
+    function togglePaz(id, card) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+    }
+
+    // PERSONAS
+    function showPersona(id, btn) {
+      document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.persona-detail').forEach(d => d.classList.remove('show'));
+      btn.classList.add('selected');
+      document.getElementById(id).classList.add('show');
+    }
+
+    // MISIÓN
+    const misiones = [];
+    function addMision() {
+      const v = document.getElementById('mIn').value.trim();
+      if (!v) return;
+      misiones.push({ t: v, done: false });
+      renderMisiones();
+      document.getElementById('mIn').value = '';
+    }
+    function renderMisiones() {
+      document.getElementById('misionList').innerHTML = misiones.map((m, i) => `
+    <div class="m-item">
+      <div class="m-check ${m.done ? 'done' : ''}" onclick="toggleM(${i})">${m.done ? '✓' : ''}</div>
+      <div style="flex:1;font-weight:700;font-size:14px;${m.done ? 'text-decoration:line-through;opacity:0.6' : ''}">${m.t}</div>
+    </div>
+  `).join('');
+    }
+    function toggleM(i) { misiones[i].done = !misiones[i].done; renderMisiones() }
+
+    // PROMESA
+    function firmarPromesa() {
+      const nombre = document.getElementById('promesaNombre').value.trim();
+      if (!nombre) return;
+      document.getElementById('promesaNameDisplay').textContent = nombre.toUpperCase();
+      document.getElementById('promesaResult').classList.add('show');
+      launchConfetti(); launchConfetti();
+      setTimeout(launchConfetti, 600);
+    }
+
+    // QUIZ
+    const Qs = [
+      { e: '💛', q: '¿Qué son los valores universales?', opts: ['Reglas que solo existen en algunos países', 'Principios que todas las personas del mundo comparten', 'Solo las leyes escritas en los países', 'Normas que cambian según la cultura'], c: 1, ok: '¡Exacto! Los valores universales son principios compartidos por todas las personas y culturas del mundo. Son el fundamento de nuestra humanidad. 🌍', no: 'Los valores universales son principios que todas las personas del mundo comparten, como la dignidad, el respeto y la justicia.' },
+      { e: '🕊️', q: '¿En cuántos niveles se practica la paz según la educación para la paz?', opts: ['Solo 1 — la paz mundial', '2 — personal y social', '3 — interior, interpersonal y global', '4 — familiar, escolar, comunitario y global'], c: 2, ok: '¡Perfecto! Paz interior (contigo mismo), paz interpersonal (con los demás) y paz global (con el mundo). ¡Todo empieza desde adentro! 🕊️', no: 'Son 3 niveles: paz interior (contigo mismo), interpersonal (con los demás) y global (con el mundo).' },
+      { e: '🌈', q: '¿Qué significa la INCLUSIÓN?', opts: ['Tolerar las diferencias aunque nos molesten', 'Solo incluir a quienes son similares a nosotros', 'Valorar activamente las diferencias y crear espacios para todos', 'Ignorar las diferencias y tratarlos todos igual'], c: 2, ok: '¡Brillante! Inclusión = valorar activamente las diferencias y crear espacios donde TODOS puedan participar y sentirse pertenecientes. 🌈', no: 'Inclusión = valorar activamente las diferencias y crear espacios donde todos puedan participar y sentirse pertenecientes. No es solo tolerarlas.' },
+      { e: '🦋', q: '¿Qué es un AGENTE DE CAMBIO?', opts: ['Solo líderes políticos adultos', 'Una persona que espera a ser mayor para actuar', 'Una persona que toma acción para hacer el mundo más justo', 'Solo los que tienen mucho dinero o poder'], c: 2, ok: '¡Correcto! Un agente de cambio es cualquier persona — de cualquier edad — que toma acción para mejorar el mundo. ¡TÚ puedes serlo HOY! 🦋', no: 'Un agente de cambio es cualquier persona que toma acción para hacer el mundo más justo — sin importar la edad ni el dinero.' },
+      { e: '🌟', q: 'Los derechos y las responsabilidades...', opts: ['Los derechos son más importantes que las responsabilidades', 'Las responsabilidades son más importantes que los derechos', 'Van siempre separados en documentos diferentes', 'Van siempre de la mano — son dos caras de la misma moneda'], c: 3, ok: '¡Excelente! Derechos y responsabilidades son inseparables. Por cada derecho que tienes, existe una responsabilidad hacia los demás. ¡Eso nos hace seres humanos brillantes! 🌟', no: 'Derechos y responsabilidades siempre van juntos — son dos caras de la misma moneda. Los derechos sin responsabilidades no funcionan.' },
+    ];
+    let qIdx = 0, qScore = 0, qAns = false;
+    function renderQ() {
+      const q = Qs[qIdx];
+      document.getElementById('qNum').textContent = `Pregunta ${qIdx + 1} de 5`;
+      document.getElementById('qFill').style.width = ((qIdx + 1) / 5 * 100) + '%';
+      document.getElementById('qEmoji').textContent = q.e;
+      document.getElementById('qText').textContent = q.q;
+      const lets = ['A', 'B', 'C', 'D'];
+      document.getElementById('qOpts').innerHTML = q.opts.map((o, i) => `<button class="opt" onclick="pickOpt(${i})" id="qo${i}"><div class="opt-let">${lets[i]}</div>${o}</button>`).join('');
+      document.getElementById('qFb').className = 'q-fb'; document.getElementById('qFb').textContent = '';
+      document.getElementById('qNext').className = 'q-next'; qAns = false;
+    }
+    function pickOpt(i) {
+      if (qAns) return; qAns = true;
+      const q = Qs[qIdx];
+      document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+      if (i === q.c) { qScore++; document.getElementById('qo' + i).classList.add('correct'); document.getElementById('qFb').textContent = '✅ ' + q.ok; document.getElementById('qFb').className = 'q-fb show c'; launchConfetti() }
+      else { document.getElementById('qo' + i).classList.add('wrong'); document.getElementById('qo' + q.c).classList.add('correct'); document.getElementById('qFb').textContent = '❌ ' + q.no; document.getElementById('qFb').className = 'q-fb show w' }
+      document.getElementById('qNext').textContent = qIdx < 4 ? 'Siguiente pregunta →' : '¡Ver mi resultado final! 🏆'; document.getElementById('qNext').className = 'q-next show';
+    }
+    function nextQ() { qIdx++; if (qIdx >= 5) showResult(); else renderQ() }
+    function showResult() {
+      document.getElementById('qBody').style.display = 'none';
+      document.getElementById('qRes').classList.add('show');
+      const em = ['😢', '🤔', '😊', '🌟', '🏆', '🏆'];
+      const msg = ['¡Repasa el módulo y vuelve!', '¡Vas bien! Un poco más.', '¡Buen trabajo!', '¡Casi perfecto!', '¡PERFECTO! ¡Eres un SER BRILLANTE COMPLETO! 🌍'];
+      const st = ['☆', '⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'];
+      document.getElementById('rEmoji').textContent = em[qScore];
+      document.getElementById('rScore').textContent = `${qScore}/5`;
+      document.getElementById('rStars').textContent = st[qScore];
+      document.getElementById('rMsg').textContent = msg[Math.min(qScore, 4)];
+      if (qScore >= 4) {
+        launchConfetti();
+        setTimeout(launchConfetti, 400);
+        setTimeout(launchConfetti, 800);
+        localStorage.setItem(MOD + '_quiz_done', 'true');
+      }
+      visited.add('quiz');
+      saveProgress();
+    }
+    function retryQ() { qIdx = 0; qScore = 0; document.getElementById('qBody').style.display = 'block'; document.getElementById('qRes').className = 'q-result'; renderQ() }
+
+    function launchConfetti() {
+      const cols = ['#FBBF24', '#F97316', '#EF4444', '#10B981', '#8B5CF6', '#FB7185', '#D97706'];
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement('div'); c.className = 'confetti-piece';
+        c.style.cssText = `left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${1 + Math.random() * 2}s;animation-delay:${Math.random() * 0.6}s;border-radius:${Math.random() > .5 ? '50%' : '2px'}`;
+        document.body.appendChild(c); setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    const savedVisited = JSON.parse(localStorage.getItem(MOD + '_visited') || '[]');
+    if (savedVisited.length > 0) visited = new Set(savedVisited);
+    saveProgress();
+    renderQ();
+  </script>
+</body>
+
+</html>

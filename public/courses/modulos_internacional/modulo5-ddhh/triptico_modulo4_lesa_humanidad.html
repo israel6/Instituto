@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Módulo 4 · Delitos de Lesa Humanidad y Responsabilidad Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a; --verde-m:#1e6b50; --verde-c:#2a8a66;
+  --crema:#f5f0e4; --naranja:#f5f0e4; --dorado:#c9a84c;
+  --negro:#111111; --texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* ── HEADER ── */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.5);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.hbadge{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.4);text-transform:uppercase;flex-shrink:0;}
+
+/* ── TABS ── */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:120px;padding:13px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* ── SECTIONS ── */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ── PANELS ── */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:8rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+
+.pv {background:var(--verde);  color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc {background:var(--crema);  color:var(--texto);}
+.pn {background:var(--naranja);color:#1e2d10;}
+.pd {background:#0f2d1e;       color:var(--crema);}
+.pk {background:var(--negro);  color:var(--crema);}
+
+.pv  .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc  .lbl{color:var(--verde-m);}
+.pn  .lbl{color:rgba(255,255,255,.75);}
+
+.pv  h2,.pv  h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc  h2,.pc  h3{color:var(--verde);}
+.pn  h2,.pn  h3{color:#fff;}
+
+.pv  p,.pv  li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc  p,.pc  li{color:#333;}
+.pn  p,.pn  li{color:rgba(255,255,255,.92);}
+
+.pv  li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc  li::before{color:var(--naranja);}
+.pn  li::before{color:rgba(255,255,255,.55);}
+
+.pv  .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc  .div{background:var(--naranja);}
+.pn  .div{background:rgba(255,255,255,.55);}
+
+/* ── TIPO ── */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:8px;}
+.div{width:40px;height:3px;margin:12px 0 16px;}
+.panel p{font-size:.86rem;line-height:1.82;margin-bottom:12px;}
+.panel p:last-child{margin-bottom:0;}
+.panel ul{list-style:none;margin:8px 0;}
+.panel ul li{font-size:.84rem;line-height:1.75;padding-left:18px;position:relative;margin-bottom:7px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.72rem;top:3px;}
+.panel ul li strong{font-weight:700;}
+
+/* ── TARJETA ── */
+.card{border:1px solid rgba(201,168,76,.22);padding:15px 17px;margin-bottom:13px;position:relative;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pn .card{border-color:rgba(255,255,255,.2);}
+.card-num{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.pc .card-num{color:var(--naranja);}
+.card-titulo{font-family:'Oswald',sans-serif;font-size:.87rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:9px;}
+.pc .card-titulo{color:var(--verde);}
+.pn .card-titulo{color:#fff;}
+.card-row{display:flex;gap:10px;margin-bottom:5px;}
+.card-tag{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;height:fit-content;}
+.tag-obj{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-obj{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-apl{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-apl{background:rgba(90,110,42,.15);color:var(--naranja);border-color:rgba(168,184,112,.25);}
+.card-txt{font-size:.81rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+
+/* ── CITA ── */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:15px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.84rem;color:rgba(245,240,228,.75);line-height:1.75;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pn .cita{border-left-color:#fff;background:rgba(255,255,255,.1);}
+.pn .cita p{color:rgba(255,255,255,.88);}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0;}
+.stat{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:13px 8px;text-align:center;}
+.pc .stat{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.2);}
+.stat .sn{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.pc .stat .sn{color:var(--verde-m);}
+.stat .sl{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.42);margin-top:3px;display:block;}
+.pc .stat .sl{color:rgba(0,0,0,.38);}
+
+/* ── CONCLUSIÓN STRIP ── */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:28px 36px;display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.82rem;color:rgba(245,240,228,.5);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;}
+.cs-right p{font-size:.87rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p + p{margin-top:10px;}
+
+/* ── FOOTER ── */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:13px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.35);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Módulo 4 · CIDDHH</div>
+    <h1>Delitos de Lesa Humanidad y la Responsabilidad Internacional</h1>
+    <p>Certificación Internacional · Manejo y Defensa de los Derechos Humanos</p>
+  </div>
+  <div class="hbadge">⚖️ CPI · CIDH · OEA</div>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 Definición y Características</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">🏛️ Cortes Internacionales</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🌎 Responsabilidad Estatal</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">📋 Conclusión</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CARA A — DEFINICIÓN Y CARACTERÍSTICAS             -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo: definición -->
+    <div class="panel pv">
+      <div class="pbg">DLH</div>
+      <div class="lbl">Módulo 4 · Concepto Central</div>
+      <h2>Delitos de Lesa Humanidad</h2>
+      <div class="div"></div>
+      <p>Los <strong>delitos de lesa humanidad</strong> son crímenes extremadamente graves que afectan a <strong>la humanidad en su conjunto</strong>. Su persecución y sanción son responsabilidades de toda la <strong>comunidad internacional</strong>, independientemente de la soberanía de los Estados donde se cometan.</p>
+      <p>Según el <strong>Derecho Internacional Penal</strong>, incluyen asesinatos masivos, tortura, esclavitud, desapariciones forzadas y genocidio.</p>
+
+      <div class="stats">
+        <div class="stat"><span class="sn">5</span><span class="sl">Características clave</span></div>
+        <div class="stat"><span class="sn">∞</span><span class="sl">No prescriben</span></div>
+        <div class="stat"><span class="sn">1998</span><span class="sl">Estatuto de Roma</span></div>
+        <div class="stat"><span class="sn">6+</span><span class="sl">Tipos de crímenes</span></div>
+      </div>
+
+      <div class="cita">
+        <p>"Estos crímenes son tan atroces que su sanción es responsabilidad de toda la comunidad internacional, sin importar la soberanía del Estado donde ocurran."</p>
+      </div>
+    </div>
+
+    <!-- Panel derecho: características + ejemplos -->
+    <div class="panel pc">
+      <div class="lbl">5 Características Principales</div>
+      <h2>¿Qué los define?</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-num">Característica 01</div>
+        <div class="card-titulo">Ataque sistemático o generalizado</div>
+        <div class="card-row"><span class="card-tag tag-obj">Definición</span><span class="card-txt">No son actos aislados; son parte de un ataque <strong>sistemático y generalizado</strong> contra un grupo de personas por su identidad étnica, religiosa, racial o política. La planificación y organización del ataque son elementos fundamentales.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Característica 02</div>
+        <div class="card-titulo">Intencionalidad específica</div>
+        <div class="card-row"><span class="card-tag tag-obj">Definición</span><span class="card-txt">La comisión se realiza con una <strong>intención específica</strong> de causar sufrimiento, exterminio o daño a un grupo determinado de personas.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Característica 03</div>
+        <div class="card-titulo">Gravedad extrema</div>
+        <div class="card-row"><span class="card-tag tag-apl">Impacto</span><span class="card-txt">Afectan no solo a las víctimas directas, sino a la <strong>comunidad internacional</strong> en su conjunto, por su impacto en los derechos fundamentales.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Característica 04</div>
+        <div class="card-titulo">No prescripción</div>
+        <div class="card-row"><span class="card-tag tag-apl">Alcance</span><span class="card-txt">Los responsables pueden ser <strong>perseguidos judicialmente en cualquier momento</strong>, sin importar cuánto tiempo haya transcurrido desde que ocurrieron.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Característica 05</div>
+        <div class="card-titulo">Implicación del Estado</div>
+        <div class="card-row"><span class="card-tag tag-obj">Responsabilidad</span><span class="card-txt">A menudo son cometidos <strong>por agentes del Estado</strong> o con la complicidad del gobierno, extendiendo la responsabilidad a los <strong>actores estatales</strong>.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Franja de ejemplos comunes -->
+  <div class="panel pvm">
+    <div class="lbl">Ejemplos Comunes de Delitos de Lesa Humanidad</div>
+    <h2>Tipología de Crímenes</h2>
+    <div class="div"></div>
+    <div class="g3" style="gap:16px;margin-top:4px;">
+      <ul>
+        <li><strong>Genocidio:</strong> Intento sistemático de destruir un grupo étnico, racial, religioso o nacional (ej. genocidio en Ruanda).</li>
+        <li><strong>Desapariciones forzadas:</strong> Secuestro y desaparición de personas sin dejar rastro.</li>
+      </ul>
+      <ul>
+        <li><strong>Tortura y tratos crueles:</strong> Infligir sufrimiento físico o psicológico de manera intencional.</li>
+        <li><strong>Esclavitud:</strong> Trabajo forzoso o comercialización de personas como propiedad.</li>
+      </ul>
+      <ul>
+        <li><strong>Asesinato masivo:</strong> Matar a miles de personas de una población civil, como ocurrió en la <strong>Masacre de Srebrenica</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CARA B — CORTES INTERNACIONALES                   -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g3">
+
+    <!-- Columna 1: CPI -->
+    <div class="panel pv">
+      <div class="pbg">CPI</div>
+      <div class="lbl">Tribunal 01 · Global</div>
+      <h2>Corte Penal Internacional (CPI)</h2>
+      <div class="div"></div>
+      <p>Establecida por el <strong>Estatuto de Roma</strong> en 1998, tiene la responsabilidad de juzgar a individuos acusados de crímenes internacionales graves, incluyendo los delitos de lesa humanidad, genocidio y crímenes de guerra.</p>
+
+      <div class="lbl" style="margin-top:16px;">Función y Competencia</div>
+      <ul>
+        <li><strong>Jurisdicción global:</strong> Competencia universal para procesar crímenes cometidos en cualquier lugar del mundo, siempre que el Estado sea parte del Estatuto de Roma o el Consejo de Seguridad remita el caso.</li>
+        <li><strong>Prevención de impunidad:</strong> Busca que los responsables de crímenes de lesa humanidad enfrenten <strong>juicios justos</strong>, sin importar su cargo o poder.</li>
+        <li><strong>Juzgamiento individual:</strong> Juzga a individuos, no a Estados. Sus decisiones buscan la <strong>rendición de cuentas</strong> de los responsables.</li>
+      </ul>
+    </div>
+
+    <!-- Columna 2: Casos representativos -->
+    <div class="panel pc">
+      <div class="lbl">CPI · Casos Representativos</div>
+      <h2>Jurisprudencia Internacional</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-num">Caso 01 · Uganda</div>
+        <div class="card-titulo">Joseph Kony — Ejército de Resistencia del Señor</div>
+        <div class="card-row"><span class="card-tag tag-obj">Crímenes</span><span class="card-txt">Juzgado por la CPI por la comisión de crímenes de lesa humanidad, incluyendo desapariciones forzadas y tortura en Uganda.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Caso 02 · Sudán</div>
+        <div class="card-titulo">Omar al-Bashir — Darfur</div>
+        <div class="card-row"><span class="card-tag tag-apl">Imputación</span><span class="card-txt">Acusación contra el expresidente de Sudán por cargos de genocidio y crímenes de lesa humanidad cometidos en la región de Darfur.</span></div>
+      </div>
+
+      <div class="cita">
+        <p>"Ningún cargo oficial exime de responsabilidad penal internacional. La justicia se aplica independientemente del rango del acusado."</p>
+      </div>
+
+      <div class="lbl" style="margin-top:14px;">Principio rector</div>
+      <ul>
+        <li>Complementariedad: la CPI actúa sólo cuando los tribunales nacionales son incapaces o carecen de voluntad de juzgar.</li>
+        <li>Imprescriptibilidad de los crímenes de lesa humanidad.</li>
+      </ul>
+    </div>
+
+    <!-- Columna 3: CIDH -->
+    <div class="panel pvm">
+      <div class="pbg">CIDH</div>
+      <div class="lbl">Tribunal 02 · Américas</div>
+      <h2>Corte Interamericana de Derechos Humanos (CIDH)</h2>
+      <div class="div"></div>
+      <p>Como parte del sistema interamericano de derechos humanos, supervisa la <strong>protección de los derechos humanos</strong> de los países miembros de la <strong>Organización de Estados Americanos (OEA)</strong>.</p>
+      <p>Aunque la CIDH no tiene la misma competencia que la CPI para juzgar crímenes de lesa humanidad a nivel individual, juega un rol esencial en la <strong>protección de derechos humanos</strong> en el continente americano.</p>
+
+      <div class="lbl" style="margin-top:14px;">3 Funciones Principales</div>
+      <ul>
+        <li><strong>Supervisión:</strong> Monitorea la aplicación de los derechos humanos en todos los países de América.</li>
+        <li><strong>Sentencias vinculantes:</strong> Emite fallos obligatorios en casos de violaciones graves cometidas por Estados miembros de la OEA.</li>
+        <li><strong>Medidas cautelares:</strong> Puede intervenir para prevenir situaciones de emergencia que amenacen gravemente los derechos humanos.</li>
+      </ul>
+
+      <div class="cita" style="margin-top:14px;">
+        <p><strong>Ejemplo en acción:</strong> La CIDH intervino en el caso de la dictadura en Argentina, ordenando al Estado la reparación a las víctimas de desapariciones forzadas y el cumplimiento de los compromisos internacionales.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CARA C — RESPONSABILIDAD ESTATAL                  -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g2">
+
+    <!-- Panel izquierdo: responsabilidad estatal -->
+    <div class="panel pd">
+      <div class="pbg">RE</div>
+      <div class="lbl">Obligación primaria del Estado</div>
+      <h2>Responsabilidad Estatal en la Prevención</h2>
+      <div class="div"></div>
+      <p>Los <strong>Estados</strong> tienen una <strong>responsabilidad primaria</strong> para proteger los derechos humanos de sus ciudadanos y evitar que se cometan crímenes de lesa humanidad dentro de sus fronteras.</p>
+
+      <div class="lbl" style="margin-top:18px;">3 Obligaciones Fundamentales</div>
+
+      <div class="card">
+        <div class="card-num">Obligación 01</div>
+        <div class="card-titulo">Implementar políticas de prevención</div>
+        <div class="card-row"><span class="card-tag tag-apl">Acción</span><span class="card-txt">Implementar políticas activas de prevención para evitar que los crímenes de lesa humanidad ocurran dentro del territorio nacional.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Obligación 02</div>
+        <div class="card-titulo">Garantizar justicia y reparación</div>
+        <div class="card-row"><span class="card-tag tag-apl">Acción</span><span class="card-txt">Proveer justicia a las víctimas y establecer mecanismos de reparación integral que incluyan compensación económica y garantías de no repetición.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Obligación 03</div>
+        <div class="card-titulo">Cooperar con tribunales internacionales</div>
+        <div class="card-row"><span class="card-tag tag-apl">Acción</span><span class="card-txt">Colaborar con cortes internacionales como la CPI en el juzgamiento de los responsables de crímenes internacionales graves.</span></div>
+      </div>
+    </div>
+
+    <!-- Panel derecho: actores estatales -->
+    <div class="panel pc">
+      <div class="lbl">Responsabilidad Individual dentro del Estado</div>
+      <h2>Actores Estatales y Responsabilidad Penal</h2>
+      <div class="div"></div>
+      <p>Los actores individuales dentro del Estado — líderes políticos, militares y funcionarios — pueden ser responsables de crímenes de lesa humanidad, ya sea por <strong>acción directa u omisión</strong>.</p>
+
+      <div class="card">
+        <div class="card-num">Principio 01</div>
+        <div class="card-titulo">Responsabilidad penal individual</div>
+        <div class="card-row"><span class="card-tag tag-obj">Alcance</span><span class="card-txt">Incluso si los crímenes son cometidos bajo órdenes del gobierno, los <strong>individuos responsables deben ser procesados y juzgados</strong>. Ninguna orden superior exime de responsabilidad penal.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Principio 02</div>
+        <div class="card-titulo">Responsabilidad del superior jerárquico</div>
+        <div class="card-row"><span class="card-tag tag-apl">Aplicación</span><span class="card-txt">Los superiores militares o civiles que conocían — o debían conocer — los crímenes cometidos por sus subordinados y no los impidieron, pueden ser igualmente responsables.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Principio 03</div>
+        <div class="card-titulo">Imprescriptibilidad y persecución universal</div>
+        <div class="card-row"><span class="card-tag tag-obj">Garantía</span><span class="card-txt">Los crímenes de lesa humanidad no prescriben. Los responsables pueden ser perseguidos en cualquier jurisdicción del mundo, bajo el principio de <strong>jurisdicción universal</strong>.</span></div>
+      </div>
+
+      <div class="cita">
+        <p>"La responsabilidad penal individual garantiza que, sin importar el cargo o el poder del acusado, nadie queda por encima de la justicia internacional."</p>
+      </div>
+
+      <div class="lbl" style="margin-top:14px;">Mecanismos de rendición de cuentas</div>
+      <ul>
+        <li>Corte Penal Internacional (CPI) — juzgamiento individual global.</li>
+        <li>Corte Interamericana de DDHH (CIDH) — sentencias vinculantes en las Américas.</li>
+        <li>Tribunales penales internacionales ad hoc (ex Yugoslavia, Ruanda).</li>
+        <li>Jurisdicción universal en tribunales nacionales.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CARA D — CONCLUSIÓN                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>Conclusión</h2>
+      <div class="div"></div>
+      <p>Módulo 4 · CIDDHH</p>
+    </div>
+    <div class="cs-right">
+      <p>Los <strong>delitos de lesa humanidad</strong> son crímenes de extrema gravedad que afectan a la humanidad en su conjunto, y su <strong>prevención y sanción es una responsabilidad global</strong>. Las cortes internacionales como la <strong>CPI y la CIDH</strong> juegan un papel clave en la justicia global, garantizando que los responsables enfrenten consecuencias y que las víctimas reciban justicia.</p>
+      <p>Los <strong>Estados</strong> también tienen la obligación de prevenir estos crímenes y colaborar con los mecanismos internacionales para <strong>proteger los derechos humanos</strong> y evitar la impunidad.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Resumen: Delitos y características -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Síntesis · Bloque 1</div>
+      <h2>Delitos de Lesa Humanidad</h2>
+      <div class="div"></div>
+      <ul>
+        <li>Crímenes de <strong>extrema gravedad</strong> que afectan a la humanidad en su conjunto.</li>
+        <li><strong>5 características:</strong> sistemáticos, intencionales, graves, imprescriptibles e implican al Estado.</li>
+        <li>Incluyen genocidio, tortura, esclavitud, desapariciones forzadas y asesinato masivo.</li>
+        <li>Su persecución es responsabilidad de toda la <strong>comunidad internacional</strong>.</li>
+        <li>Regulados por el <strong>Estatuto de Roma (1998)</strong> y el Derecho Internacional Penal.</li>
+      </ul>
+      <div class="cita" style="margin-top:14px;">
+        <p>No prescriben: los responsables pueden ser juzgados en cualquier momento, sin importar el tiempo transcurrido.</p>
+      </div>
+    </div>
+
+    <!-- Resumen: CPI y CIDH -->
+    <div class="panel pvm">
+      <div class="pbg">II</div>
+      <div class="lbl">Síntesis · Bloque 2</div>
+      <h2>CPI y CIDH · Justicia Global</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-num">Tribunal 01</div>
+        <div class="card-titulo">Corte Penal Internacional (CPI)</div>
+        <div class="card-row"><span class="card-tag tag-obj">Alcance</span><span class="card-txt">Jurisdicción universal · Estatuto de Roma 1998 · Juzga individuos · Previene la impunidad · Casos: Kony, Al-Bashir.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Tribunal 02</div>
+        <div class="card-titulo">Corte Interamericana de DDHH (CIDH)</div>
+        <div class="card-row"><span class="card-tag tag-apl">Alcance</span><span class="card-txt">Sistemas interamericano OEA · Sentencias vinculantes · Medidas cautelares · Caso Argentina (dictadura).</span></div>
+      </div>
+
+      <div class="lbl" style="margin-top:16px;">Diferencia clave</div>
+      <ul>
+        <li>La <strong>CPI</strong> juzga individuos penalmente a nivel global.</li>
+        <li>La <strong>CIDH</strong> supervisa el cumplimiento de DDHH por los Estados miembros de la OEA y emite sentencias vinculantes contra los Estados.</li>
+      </ul>
+    </div>
+
+    <!-- Resumen: Responsabilidad estatal -->
+    <div class="panel pc">
+      <div class="lbl">Síntesis · Bloque 3</div>
+      <h2>Responsabilidad Estatal</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-num">Nivel 01</div>
+        <div class="card-titulo">Responsabilidad del Estado</div>
+        <div class="card-row"><span class="card-tag tag-obj">Deber</span><span class="card-txt">Prevenir crímenes, garantizar justicia a víctimas y cooperar con la CPI y demás mecanismos internacionales.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Nivel 02</div>
+        <div class="card-titulo">Responsabilidad de los actores estatales</div>
+        <div class="card-row"><span class="card-tag tag-apl">Deber</span><span class="card-txt">Líderes políticos, militares y funcionarios pueden ser procesados individualmente, incluso si actuaron bajo órdenes del gobierno.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">Nivel 03</div>
+        <div class="card-titulo">Jurisdicción universal</div>
+        <div class="card-row"><span class="card-tag tag-obj">Garantía</span><span class="card-txt">Los responsables pueden ser perseguidos en cualquier país del mundo. Los crímenes de lesa humanidad no tienen fronteras jurídicas.</span></div>
+      </div>
+
+      <div class="cita">
+        <p>La lucha contra la impunidad exige la colaboración activa de los Estados con los mecanismos internacionales de justicia.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <span class="ft">Módulo 4 · CIDDHH</span>
+  <span class="ft">Delitos de Lesa Humanidad y Responsabilidad Internacional</span>
+  <span class="ft">CPI · CIDH · OEA · Estatuto de Roma 1998</span>
+</div>
+
+<script>
+function mostrar(id, btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

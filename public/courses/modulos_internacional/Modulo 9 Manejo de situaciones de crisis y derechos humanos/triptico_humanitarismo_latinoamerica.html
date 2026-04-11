@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humanitarismo en Latinoamérica: Pasado y Presente · Gómez & Lucatello · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5); color:#c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 130px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.9); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: #c9a84c; }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: #c9a84c; white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🤝</div>
+  <div class="header-text">
+    <h1>Humanitarismo en Latinoamérica: Pasado y Presente</h1>
+    <p>CIDDHH · Lectura 1 · Oscar A. Gómez & Simone Lucatello · Rev. Internacional de Cooperación y Desarrollo · 2020</p>
+  </div>
+  <div class="header-badge">Lectura 1</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Sesgo Colonial</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Ausencia en el Canon</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Capacidades Regionales</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Retos y Conclusión</button>
+</div>
+
+<!-- ═══════════════════ 1 · PORTADA ═══════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 1 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Humanitarismo en Latinoamérica: Pasado y Presente
+        <em>Oscar A. Gómez (Ritsumeikan APU) · Simone Lucatello (Instituto Mora-CONACYT) · Rev. Internacional de Cooperación y Desarrollo, Vol. 7 Nº 1, 2020</em>
+      </div>
+      <p class="portada-desc">
+        El humanitarismo global nació con un sesgo colonial: las crisis ocurren en el Sur y el Norte viene al rescate.
+        Latinoamérica ha sido largamente excluida del canon humanitario, a pesar de haber vivido dictaduras,
+        conflictos armados y desastres de magnitud comparable a los hitos africanos y asiáticos que sí son reconocidos.
+        Este dossier examina por qué la región fue invisible en ese relato, cómo construyó sus propias capacidades
+        de respuesta, y cuáles son los nuevos retos humanitarios que enfrenta en el presente, desde la violencia
+        y el desplazamiento hasta las migraciones masivas y la pandemia de COVID-19.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Humanitarismo</span>
+        <span class="chip">Sesgo Colonial</span>
+        <span class="chip">Cooperación Sur-Sur</span>
+        <span class="chip">Desastres Naturales</span>
+        <span class="chip">Derechos Humanos</span>
+        <span class="chip">Misiones de Paz</span>
+        <span class="chip">Migración</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 1</span></div>
+      <div class="panel-bgnum">1</div>
+      <div class="panel-label">Estructura del dossier</div>
+      <h2>¿Qué propone este Dossier?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body"><strong>Mirada histórica:</strong> el papel de la región en el humanitarismo temprano y por qué fue ignorado en los relatos clásicos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Tres razones de la ausencia:</strong> Doctrina Monroe, capacidad propia y el marco de los derechos humanos como alternativa regional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏗️</span>
+        <p class="tl-body"><strong>Capacidades actuales:</strong> 22 sistemas nacionales de protección civil, instituciones regionales y la cooperación Sur-Sur.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Nuevos retos:</strong> violencia, desplazamiento, migraciones y la pandemia como fenómenos que desafían los marcos humanitarios clásicos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Localización:</strong> el debate de la Agenda de la Humanidad (2016) sobre dar mayor peso a las respuestas locales frente a la ayuda externa.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 1 · Portada · Humanitarismo Latinoamérica</span>
+    <span><span class="pie-dot"></span>Gómez & Lucatello · ELACID · Cooperación Sur-Sur · Desastres · Migración</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 2 · SESGO COLONIAL ═══════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">El sistema humanitario global</div>
+      <h2>Del Origen Colonial al Sistema Multilateral</h2>
+      <div class="divider"></div>
+      <p>El humanitarismo moderno tiene raíces en la <strong>abolición de la esclavitud y la creación de la Cruz Roja</strong> en el siglo XIX. Desde sus inicios incorporó una lógica asimétrica: el Norte civilizado acude en ayuda del Sur en crisis. Este sesgo estructural se profundizó con la institucionalización del sistema humanitario en el seno de la ONU tras el fin de la Guerra Fría.</p>
+      <p>La ayuda humanitaria se transformó en tres etapas históricas: primero como <strong>justificación de la ayuda postbélica</strong> (socorro, reconstrucción y ayuda médica tras la Segunda Guerra Mundial); luego como <strong>misión del multilateralismo y las ONG</strong> bajo principios universales; y finalmente como <strong>componente del manejo de crisis</strong>, incluyendo la consolidación de procesos de paz y la reconstrucción posconflicto.</p>
+
+      <div class="highlight-box">
+        <p><strong>La paradoja fundacional:</strong> el humanitarismo nació proclamando la igualdad de todas las víctimas sin importar fronteras, pero estructuró su funcionamiento con una lógica Norte-Sur que reproducía relaciones de dependencia y poder colonial.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>El humanitarismo como "rescoldo imperial"</h4>
+        <p>Desde la periferia latinoamericana, la acción humanitaria fue percibida con sospecha: como justificación para intervenciones con intereses geopolíticos particulares, no como solidaridad desinteresada. Esta desconfianza explica la resistencia regional a incorporar el marco humanitario occidental.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">La región en el canon global</div>
+      <h2>Latinoamérica: Invisible en la Historia Humanitaria</h2>
+      <div class="divider"></div>
+      <p>Los relatos históricos sobre el humanitarismo global hacen <strong>escasa o nula referencia a América Latina</strong>. Los hitos reconocidos del humanitarismo posguerra se sitúan en África —la guerra de Biafra, la hambruna de Etiopía— y Asia —hambrunas en Bangladesh, el genocidio en Camboya, la crisis de refugiados de Indochina—.</p>
+      <p>Sin embargo, <strong>eventos de magnitud comparable</strong> ocurrieron en Latinoamérica: las guerras civiles y dictaduras de los años setenta, ochenta y noventa dejaron rastros profundos de inestabilidad institucional, violaciones masivas de derechos humanos y millones de víctimas. Estos no fueron incorporados al canon humanitario.</p>
+
+      <div class="quote-block">
+        <p>"El papel de Latinoamérica en la historia temprana del humanitarismo no ha recibido mayor atención en la literatura y es, de hecho, enigmático."</p>
+        <p class="quote-attr">— Gómez y Lucatello, 2020</p>
+      </div>
+
+      <h3>La excepción: zonas de operaciones de paz de la ONU</h3>
+      <p>zonas de operaciones de paz de la ONU es el <strong>único país de la región</strong> en el que la presencia humanitaria internacional es plenamente reconocida. Su caso se ha convertido en ejemplo paradigmático —aunque también problemático— de cómo opera la ayuda humanitaria en el continente: marcado por la condescendencia, el paternalismo y la dependencia que generan los actores externos, incluso cuando actúan con las mejores intenciones.</p>
+
+      <div class="card-item">
+        <h4>El caso Brasil en zonas de operaciones de paz de la ONU</h4>
+        <p>El liderazgo de Brasil en la misión de paz las Misiones de la ONU mostró que incluso los nuevos actores del Sur, con mejores intenciones que las potencias tradicionales, no escapan a las dinámicas inadecuadas del paternalismo humanitario que termina perjudicando a las poblaciones que dice querer ayudar.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Visiones alternativas del Sur</div>
+      <h2>Resistencia y Construcción de Alternativas Humanitarias</h2>
+      <div class="divider"></div>
+      <p>Frente al humanitarismo de intervención, Latinoamérica desarrolló sus <strong>propias visiones sobre qué constituye una crisis</strong>, qué acción es necesaria para enfrentarla y qué tipos de cooperación son aceptables. Esta resistencia no fue pasiva: generó marcos normativos e institucionales alternativos.</p>
+
+      <h3>La teología de la liberación como marco alternativo</h3>
+      <p>El caso del conflicto en El Salvador es ilustrativo: las ONG humanitarias internacionales que intentaron operar en el país debieron <strong>adaptarse al uso local de los derechos humanos y la teología de la liberación</strong>, marcos ya plenamente desarrollados y socialmente aceptados en la región, que resultaban más relevantes y legítimos para las comunidades afectadas que el discurso humanitario occidental.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">⛪</span>
+        <p class="tl-body"><strong>Iglesia católica:</strong> jugó y sigue jugando un papel central en resistir la opresión y auxiliar a las víctimas, pero enmarcando su acción en derechos humanos y no en el lenguaje humanitario clásico.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤲</span>
+        <p class="tl-body"><strong>Asilo y refugio:</strong> la región desarrolló una tradición propia de reconocimiento del asilo político, anterior y paralela al sistema humanitario internacional.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>La "nueva normalidad" global:</strong> la coexistencia de crisis y capacidades de respuesta que caracteriza a Latinoamérica es hoy la condición del resto del planeta. La región ofrece así un modelo para re-crear instituciones humanitarias más incluyentes y relevantes.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 1 · Tema I · Sesgo Colonial y Alternativas Regionales</span>
+    <span><span class="pie-dot"></span>Norte-Sur · Cruz Roja · ONU · zonas de operaciones de paz de la ONU · Teología Liberación · Asilo</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 3 · AUSENCIA EN EL CANON ═══════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Primera razón</div>
+      <h2>Razón 1: La Doctrina Monroe y la Influencia Estadounidense</h2>
+      <div class="divider"></div>
+      <p>La <strong>Doctrina Monroe</strong> y la hegemonía política de Estados Unidos sobre América Latina mantuvieron a raya las intervenciones humanitarias europeas en la región durante décadas. Al mismo tiempo, las relaciones entre Washington y América Latina <strong>no se articularon en términos humanitarios</strong>, sino geopolíticos.</p>
+      <p>La cooperación internacional de EE.UU. hacia la región tuvo una larga historia, pero nunca fue presentada bajo un marco humanitario. Por el contrario, la intervención directa o indirecta estadounidense fue justificada por intereses de seguridad nacional, anticomunismo y protección de inversiones, no por la protección de víctimas. Esto contaminó la percepción de toda acción humanitaria externa.</p>
+
+      <div class="card-item">
+        <h4>La intervención justificada por lo contrario</h4>
+        <p>A diferencia de otras regiones donde la ayuda humanitaria sirvió de justificación para la presencia exterior, en América Latina la intervención estadounidense fue defendida precisamente por servir intereses propios —no humanitarios—, lo que produjo una resistencia estructural al marco humanitario de origen externo.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Consecuencia directa:</strong> el humanitarismo internacional quedó estigmatizado en la región como potencial instrumento de injerencia, dificultando su aceptación incluso cuando las crisis lo ameritaban.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Segunda y tercera razón</div>
+      <h2>Razones 2 y 3: Capacidad Propia y Marco de DDHH</h2>
+      <div class="divider"></div>
+
+      <h3>② Capacidad acumulada para gestionar crisis</h3>
+      <p>Desde temprano en su historia, y especialmente en las últimas dos décadas, los gobiernos de América Latina y el Caribe desarrollaron <strong>importantes capacidades nacionales de respuesta a emergencias</strong>. Al ser una región altamente propensa a riesgos naturales —terremotos, ciclones, inundaciones, sequías, epidemias— acumuló experiencia operacional que la sitúa entre las más avanzadas del mundo en gestión de riesgos de desastre.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">22</span>
+          <span class="sl">Sistemas nacionales de protección civil</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">+200</span>
+          <span class="sl">ONG locales en el sistema regional</span>
+        </div>
+      </div>
+
+      <h3>③ Los derechos humanos como marco alternativo</h3>
+      <p>Latinoamérica desarrolló a través de los <strong>derechos humanos su propia institucionalidad</strong> para confrontar las consecuencias humanitarias de sus emergencias. La importancia regional en la historia de los DDHH es reconocida globalmente. Sin embargo, la interacción entre el enfoque de derechos y el enfoque humanitario clásico no ha sido suficientemente analizada.</p>
+
+      <div class="gold-box">
+        <p><strong>Resultado combinado:</strong> la conjunción de capacidad operacional propia y un marco normativo de DDHH sólido redujo el espacio para el humanitarismo internacional de intervención, haciendo a la región menos "dependiente" del sistema humanitario norte-céntrico.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La región ha desarrollado capacidades operacionales y normativas para confrontar sus problemas, reduciendo el espacio del humanitarismo internacional."</p>
+        <p class="quote-attr">— Gómez y Lucatello, 2020</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Misiones de paz y proyección</div>
+      <h2>Las Misiones de Paz como Puerta de Entrada al Humanitarismo</h2>
+      <div class="divider"></div>
+      <p>Tras el fin de la Guerra Fría, la acción humanitaria se incorporó al trabajo multilateral, y la ONU expandió considerablemente sus operaciones de paz. Para los países latinoamericanos con interés en <strong>proyectarse internacionalmente</strong>, pero sin incentivos para hacerlo a través de agencias de la ONU, las <strong>misiones de paz fueron una oportunidad estratégica</strong>.</p>
+      <p>La relativa calma interna en varios países de la región permitió que las <strong>fuerzas militares latinoamericanas se involucren activamente en el apoyo humanitario</strong> en el exterior, adquiriendo experiencia internacional y posicionamiento diplomático.</p>
+
+      <h3>Valoraciones encontradas</h3>
+      <div class="tl-item">
+        <span class="tl-icon">✅</span>
+        <p class="tl-body"><strong>Perspectiva positiva (Rodríguez):</strong> las misiones de paz son una oportunidad real de presencia internacional y contribución humanitaria para ejércitos latinoamericanos sin conflictos activos que gestionar.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Perspectiva crítica (Zille):</strong> incluso los nuevos actores con las mejores intenciones reproducen dinámicas de condescendencia y paternalismo que terminan perjudicando a las poblaciones receptoras.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">❌</span>
+        <p class="tl-body"><strong>Crítica radical (Zabaleta & Franco):</strong> la ayuda humanitaria internacional —incluyendo la de actores latinoamericanos— contribuye al rezago y dependencia de países como zonas de operaciones de paz de la ONU en lugar de fortalecer sus capacidades propias.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 1 · Tema II · Tres Razones de la Ausencia Regional</span>
+    <span><span class="pie-dot"></span>Doctrina Monroe · Capacidad Nacional · DDHH · Misiones de Paz · las Misiones de la ONU</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 4 · CAPACIDADES REGIONALES ═══════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Arquitectura institucional</div>
+      <h2>El Sistema Regional de Gestión de Crisis</h2>
+      <div class="divider"></div>
+      <p>Latinoamérica ha construido a lo largo de décadas una <strong>arquitectura institucional compleja y dinámica</strong> para la gestión de emergencias. Esta arquitectura combina organismos subregionales, sistemas nacionales y redes de actores privados y de la sociedad civil.</p>
+
+      <h3>Organismos subregionales clave</h3>
+      <div class="card-item">
+        <h4>CEPREDENAC — Centroamérica (desde 1987)</h4>
+        <p>Centro de Coordinación para la Prevención de los Desastres Naturales en América Central, por mandato de la Secretaría General del SICA. Es el organismo más antiguo de coordinación regional de riesgos en la región.</p>
+      </div>
+      <div class="card-item">
+        <h4>CDEMA — Caribe</h4>
+        <p>La Agencia de Gestión de Emergencias de Desastres del Caribe apoya a los Estados miembros de CARICOM en la preparación, respuesta y recuperación ante desastres naturales y antrópicos.</p>
+      </div>
+      <div class="card-item">
+        <h4>CEPAL y organizaciones nacionales</h4>
+        <p>La Comisión Económica para América Latina y el Caribe monitorea el aumento sostenido de emergencias regionales, atribuido a la combinación de desastres naturales, cambio climático, urbanización caótica y violencia.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Reconocimiento global:</strong> la CEPAL y otras organizaciones internacionales reconocen a Latinoamérica como un <em>precursor</em> en el manejo de riesgos de desastres, con marcos legales modernizados y sólidos sistemas de gestión nacionales y regionales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Gobernanza humanitaria regional</div>
+      <h2>Los Mecanismos de Asistencia Humanitaria Internacional (MIAH)</h2>
+      <div class="divider"></div>
+      <p>Desde 2007, la región ha institucionalizado espacios de gobernanza de la ayuda humanitaria a través de los <strong>Mecanismos de Asistencia Humanitaria Internacional (MIAH)</strong>. Su objetivo es fortalecer alianzas entre actores humanitarios y promover una agenda contextualizada y diferenciada.</p>
+
+      <div class="step-item">
+        <span class="step-num">9</span>
+        <span class="step-body">Reuniones MIAH realizadas desde 2007, con participación de gobiernos, agencias ONU, ONG y sociedad civil regional.</span>
+      </div>
+
+      <h3>Temas de la agenda MIAH</h3>
+      <ul>
+        <li><strong>Rendición de cuentas</strong> de los actores humanitarios</li>
+        <li><strong>Financiación</strong> contextualizada y diversificada</li>
+        <li><strong>Cooperación regional</strong> Sur-Sur en emergencias</li>
+        <li><strong>Coordinación</strong> entre actores estatales y no estatales</li>
+        <li><strong>Innovación</strong> en los mecanismos de ayuda</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Límite estructural:</strong> a pesar de todos los esfuerzos multilaterales e institucionales, la <strong>ayuda bilateral</strong> sigue siendo el principal canal a través del cual los países de la región se apoyan mutuamente ante emergencias. El multilateralismo regional aún no reemplaza la lógica bilateral.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La experiencia latinoamericana ofrece un ejemplo de re-creación de las instituciones humanitarias, haciéndolas más incluyentes y relevantes."</p>
+        <p class="quote-attr">— Gómez y Lucatello, 2020</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Actores del sistema regional</div>
+      <h2>El Ecosistema de Actores Humanitarios Latinoamericanos</h2>
+      <div class="divider"></div>
+      <p>La gestión de crisis en América Latina ya no descansa exclusivamente en organismos internacionales. Se ha construido un <strong>ecosistema diverso de actores</strong> que opera en múltiples niveles simultáneamente.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>22 sistemas nacionales de protección civil</strong> en toda la región, con estructuras legales, financieras y operacionales propias (ej. Sistema Nacional de Protección Civil de escenarios con crimen organizado).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎖️</span>
+        <p class="tl-body"><strong>Fuerzas militares nacionales</strong> con creciente rol en el apoyo humanitario interno y en misiones de paz internacionales, aportando logística, ingeniería y capacidad operativa.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body"><strong>Cruz Roja internacional y nacional</strong> con presencia histórica en la región, operando como nexo entre el sistema humanitario global y las capacidades locales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Más de 200 ONG locales y nacionales</strong> integradas al sistema regional, con conocimiento del contexto y capacidad de llegar a comunidades donde los actores internacionales no pueden operar.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">+10</span>
+          <span class="sl">Instituciones regionales de gestión de riesgos</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">2016</span>
+          <span class="sl">Cumbre Mundial Humanitaria · Agenda Localización</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 1 · Tema III · Arquitectura Institucional y Actores Regionales</span>
+    <span><span class="pie-dot"></span>CEPREDENAC · CDEMA · MIAH · Cruz Roja · Protección Civil · Cooperación Sur-Sur</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 5 · RETOS Y CONCLUSIÓN ═══════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.1</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Nuevas crisis</div>
+      <h2>Los Nuevos Retos Humanitarios de la Región</h2>
+      <div class="divider"></div>
+      <p>Aunque las capacidades nacionales y regionales reflejan la resiliencia de América Latina ante crisis tradicionales, <strong>nuevos retos con consecuencias humanitarias</strong> requieren marcos de respuesta que el sistema existente aún no domina plenamente.</p>
+
+      <h3>La violencia como desafío humanitario emergente</h3>
+      <p>A pesar de la relativa paz y la democratización, la región continúa experimentando una <strong>violencia endémica</strong> que genera desplazamientos masivos anuales. Las pandillas, el crimen organizado transnacional y la violencia estructural —particularmente en el Triángulo Norte de Centroamérica— producen crisis humanitarias que no encajan en los marcos clásicos de conflicto armado.</p>
+
+      <div class="card-item">
+        <h4>Triángulo Norte: El Salvador, Guatemala, Honduras</h4>
+        <p>Concentra las tasas más altas de desplazamiento por violencia criminal de la región. Sus habitantes huyen de pandillas y crimen organizado, pero sus situaciones son tratadas como migración económica, no como desplazamiento humanitario, lo que les niega protección internacional específica.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Urbanización y desigualdad como multiplicadores de riesgo</h4>
+        <p>La urbanización caótica, la desigualdad estructural, la vulnerabilidad de las comunidades indígenas y el acelerado crecimiento demográfico actúan como amplificadores del riesgo humanitario, creando escenarios multidimensionales que desafían las estrategias sectoriales tradicionales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Migración y COVID-19</div>
+      <h2>Migraciones Masivas: Entre lo Humanitario y lo Político</h2>
+      <div class="divider"></div>
+      <p>Las migraciones masivas en Centroamérica representan uno de los casos más complejos del nuevo humanitarismo latinoamericano: son fenómenos <strong>multidimensionales que no pueden ser comprendidos con una sola perspectiva</strong>, ni tratados exclusivamente como emergencias humanitarias que requieren solo ayuda básica.</p>
+
+      <h3>La estrategia de la "ambigüedad productiva"</h3>
+      <p>Países como países con alta inseguridad y contextos de postconflicto han optado por <strong>no presentar oficialmente los movimientos de población masiva como situaciones de refugio</strong>, evitando las obligaciones del derecho internacional de refugiados. Sin embargo, mantienen una ambigüedad que permite otorgar condiciones de protección y oportunidades de integración sin asumir formalmente ese estatus.</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Tensiones en las sociedades receptoras:</strong> deben gestionar los impactos reales y percibidos de la presencia migrante, equilibrando solidaridad y capacidad de absorción.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Vulnerabilidad de los migrantes:</strong> se enfrentan a situaciones dinámicas y cambiantes, incluyendo nuevas amenazas como la pandemia de COVID-19 que reveló la fragilidad de su situación.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>El rol humanitario:</strong> contribuye a mantener un mínimo de solidaridad y a presionar a los gobiernos para ser más tolerantes con estas poblaciones, sin resolver las causas estructurales.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>COVID-19 como revelador:</strong> la pandemia expuso la fragilidad extrema de los migrantes en situación irregular, mostrando que los nuevos retos humanitarios requieren aproximaciones que vayan más allá de la ayuda de emergencia clásica.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.3 · Conclusión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Localización y síntesis</div>
+      <h2>La "Localización" Humanitaria y el Legado del Dossier</h2>
+      <div class="divider"></div>
+      <p>La <strong>Agenda de la Humanidad</strong>, resultado de la Cumbre Mundial Humanitaria de 2016, colocó en el centro del debate la necesidad de dar mayor relevancia a las respuestas a emergencias desde lo local. Esta agenda de "localización" humanitaria resuena profundamente con la experiencia latinoamericana.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body"><strong>Latinoamérica como modelo:</strong> la coexistencia de crisis y capacidades propias de respuesta que caracteriza a la región anticipa lo que hoy se reconoce como la "nueva normalidad" global del humanitarismo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔗</span>
+        <p class="tl-body"><strong>Nexo humanitario-derechos-desarrollo:</strong> los artículos del dossier aportan reflexiones sobre las complejas vinculaciones entre el DIH, los derechos humanos y el desarrollo sostenible en contextos latinoamericanos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📍</span>
+        <p class="tl-body"><strong>El racismo como variable:</strong> el caso dominicano-haitiano estudiado por Captain muestra que las instituciones regionales de DDHH pueden presionar a los gobiernos para cambiar actitudes discriminatorias.</p>
+      </div>
+
+      <h3>Síntesis del dossier</h3>
+      <ul>
+        <li>El humanitarismo global tiene un sesgo colonial Norte-Sur persistente</li>
+        <li>Latinoamérica fue excluida del canon por tres razones estructurales</li>
+        <li>La región construyó su propio sistema de respuesta basado en DDHH</li>
+        <li>Las nuevas crisis —violencia, migración, pandemia— desafían los marcos clásicos</li>
+        <li>La cooperación Sur-Sur y la localización son el futuro del humanitarismo regional</li>
+      </ul>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Barnett, M. (2011). Empire of Humanity: A History of Humanitarianism. Cornell UP.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Hanatani, Gómez & Kawaguchi (2018). Crisis Management Beyond the Humanitarian-Development Nexus. Routledge.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Lucatello, S. (2017). La ayuda humanitaria en Latinoamérica y el Caribe. Foreign Affairs: Latinoamérica, 17(3).
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Gómez, O. & Lucatello, S. (2020). Humanitarismo en Latinoamérica. Rev. Internacional de Cooperación y Desarrollo, 7(1), 6-11.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 1 · Tema IV · Retos, Migración y Conclusión</span>
+    <span><span class="pie-dot"></span>Violencia · COVID-19 · Localización · Cumbre Humanitaria 2016 · Sur-Sur</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

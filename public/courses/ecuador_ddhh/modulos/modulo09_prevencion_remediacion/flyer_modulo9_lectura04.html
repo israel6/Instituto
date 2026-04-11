@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reparaciones: Estándares Internacionales — Lectura 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+  :root {--azul:#0a0e2e;--azul-m:#141836;--azul-c:#1e2548;--dorado:#c9a84c;--dorado-c:#f0d080;--crema:#f5f0e4;--blanco:#ffffff;--texto:#e8e4d4;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--azul);font-family:'Lora',serif;min-height:100vh;}
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+  .header{background:linear-gradient(135deg,#0a0e2e 0%,#1a1f45 50%,#0d1133 100%);border-bottom:3px solid var(--dorado);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kuerZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb897+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ67YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC') repeat;opacity:0.04;background-size:300px;}
+  .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--dorado),transparent);}
+  .header>*{position:relative;z-index:2;}
+  .header-icon{width:54px;height:54px;background:linear-gradient(135deg,var(--dorado),#f0d080);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 20px rgba(201,168,76,0.5);}
+  .header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(0.9rem,2.5vw,1.4rem);font-weight:700;color:var(--dorado);text-shadow:0 1px 8px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+  .header-text p{color:rgba(245,240,228,0.9);font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+  .header-badge{margin-left:auto;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.6);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;}
+  .progress-bar{height:4px;background:rgba(255,255,255,0.05);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#1e2548,var(--dorado));transition:width 0.4s ease;}
+  .nav-tabs{background:rgba(5,7,20,0.8);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,0.15);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{flex:1;min-width:130px;padding:13px 16px;background:transparent;border:none;color:rgba(255,255,255,0.35);font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+  .nav-tab:hover{color:var(--dorado);background:rgba(201,168,76,0.04);}
+  .nav-tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,0.06);font-weight:600;}
+  .seccion{display:none;animation:fadeIn 0.35s ease;}
+  .seccion.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .triptico{display:grid;min-height:580px;}
+  .t-3col{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+  .panel{padding:40px 38px;position:relative;overflow:hidden;}
+  .sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;}
+  .sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:600;}
+  .panel.has-sidebar{padding-left:60px;}
+  .panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8rem;font-weight:700;right:8px;top:-8px;opacity:0.05;color:#fff;line-height:1;pointer-events:none;}
+  .p-azul{background:var(--azul-m);color:var(--texto);}
+  .p-azul h2,.p-azul h3{color:var(--dorado);}
+  .p-azul .divider{background:var(--dorado);}
+  .p-azul strong{color:var(--dorado-c);}
+  .p-azul-c{background:var(--azul-c);color:var(--texto);}
+  .p-azul-c h2,.p-azul-c h3{color:var(--dorado);}
+  .p-azul-c .divider{background:var(--dorado);}
+  .p-azul-c strong{color:#fff;}
+  .p-dorado{background:linear-gradient(135deg,#1a1506 0%,#2a2010 100%);border-left:4px solid var(--dorado);color:var(--crema);}
+  .p-dorado h2,.p-dorado h3{color:var(--dorado);}
+  .p-dorado .divider{background:var(--dorado);}
+  .p-dorado strong{color:var(--dorado-c);}
+  .p-crema{background:var(--crema);color:#1a1a2e;}
+  .p-crema .sidebar-label span{color:#0a0e2e;}
+  .p-crema h2,.p-crema h3{color:#0a0e2e;}
+  .p-crema p,.p-crema li{color:#2a2a3e;}
+  .p-crema .divider{background:#0a0e2e;}
+  .p-crema strong{color:#0a0e2e;}
+  .p-crema .panel-bgnum{color:#0a0e2e;opacity:0.05;}
+  .panel-label{font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:400;color:rgba(201,168,76,0.7);}
+  .p-crema .panel-label{color:rgba(10,14,46,0.6);}
+  .divider{height:2px;margin:12px 0 16px;opacity:0.5;}
+  h2{font-family:'Oswald',sans-serif;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+  h3{font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;}
+  h4{font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+  p{font-size:0.84rem;line-height:1.68;margin-bottom:10px;}
+  ul{padding-left:16px;}
+  li{font-size:0.83rem;line-height:1.65;margin-bottom:5px;}
+  .tl-item{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+  .tl-icon{font-size:1.1rem;flex-shrink:0;line-height:1.4;}
+  .tl-body{font-size:0.83rem;line-height:1.65;}
+  .card-item{background:rgba(201,168,76,0.08);border-left:3px solid var(--dorado);padding:10px 14px;margin-bottom:10px;}
+  .p-crema .card-item{background:rgba(10,14,46,0.07);border-left-color:#0a0e2e;}
+  .card-item h4{margin-bottom:4px;font-size:0.75rem;}
+  .card-item p{font-size:0.8rem;margin:0;line-height:1.55;}
+  .paso-item{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+  .paso-num{width:26px;height:26px;background:var(--dorado);color:#0a0e2e;font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .paso-txt{font-size:0.83rem;line-height:1.6;}
+  .cita-box{background:rgba(201,168,76,0.08);border-left:4px solid var(--dorado);padding:14px 16px;margin:10px 0;}
+  .cita-txt{font-style:italic;font-size:0.87rem;line-height:1.7;margin-bottom:6px!important;}
+  .cita-autor{font-family:'Oswald',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);opacity:0.8;}
+  .highlight-box{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);padding:12px 16px;margin:12px 0;font-size:0.84rem;line-height:1.65;}
+  .stats-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;}
+  .stat-b{flex:1;min-width:80px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);padding:10px 8px;text-align:center;}
+  .stat-n{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+  .stat-l{font-family:'Oswald',sans-serif;font-size:0.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-top:3px;display:block;}
+  .ref-item{border-left:3px solid rgba(201,168,76,0.3);padding:6px 12px;margin-bottom:8px;}
+  .ref-num{font-family:'Oswald',sans-serif;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-bottom:3px;}
+  .footer-panel{padding:10px 40px;background:rgba(0,0,0,0.25);border-top:1px solid rgba(201,168,76,0.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .footer-panel span{font-family:'Oswald',sans-serif;font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,0.4);}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">🔄</div>
+  <div class="header-text">
+    <h1>Módulo 9 · Reparaciones: Estándares Internacionales</h1>
+    <p>Lectura 4 — Restitución · Indemnización · Satisfacción · No repetición</p>
+  </div>
+  <div class="header-badge">MOD 9 · CCFFAA ECUADOR</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+<div class="triptico t-3col">
+
+    <div class="panel p-azul has-sidebar">
+      <div class="sidebar-label"><span>Reparaciones</span></div>
+      <div class="panel-bgnum">4</div>
+      <div class="panel-label">El derecho a la reparación</div>
+      <h2>El Derecho a la Reparación Integral</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">💙</span><p class="tl-body">La <strong>reparación integral</strong> es el derecho de las víctimas de violaciones de DDHH a ser restituidas en sus derechos, compensadas económicamente y a que el Estado tome medidas para que no vuelva a ocurrir.</p></div><div class="tl-item"><span class="tl-icon">📜</span><p class="tl-body">Los principios básicos sobre reparación (ONU, 2005) establecen el estándar internacional: reparación proporcional a la gravedad de la violación.</p></div><div class="stats-row"><div class="stat-b"><span class="stat-n">ONU 2005</span><span class="stat-l">Principios sobre reparación</span></div><div class="stat-b"><span class="stat-n">5</span><span class="stat-l">Formas de reparación</span></div><div class="stat-b"><span class="stat-n">Individual</span><span class="stat-l">Y colectiva</span></div></div>
+    </div>
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>5 formas</span></div>
+      <div class="panel-bgnum">4</div>
+      <div class="panel-label">Las 5 formas de reparación</div>
+      <h2>Las 5 Formas de Reparación</h2>
+      <div class="divider"></div>
+      <div class="card-item"><h4>1. Restitución</h4><p>Devolver a la víctima a la situación anterior: libertad, territorio, bienes, empleo. Si es imposible, otras formas.</p></div><div class="card-item"><h4>2. Indemnización</h4><p>Compensación económica por daños materiales (emergente, lucro cesante) y daño moral.</p></div><div class="card-item"><h4>3. Rehabilitación</h4><p>Atención médica, psicológica, social y jurídica para la víctima y su familia.</p></div><div class="card-item"><h4>4. Satisfacción</h4><p>Reconocimiento público, disculpas oficiales, búsqueda de desaparecidos, actos de memoria.</p></div><div class="card-item"><h4>5. No repetición</h4><p>Reformas institucionales, formación (este programa), cambios legales, depuración de responsables.</p></div><div class="highlight-box"><p><strong>Las 5 formas son acumulativas:</strong> La reparación debe ser lo más completa posible en cada caso.</p></div>
+    </div>
+    <div class="panel p-azul-c has-sidebar">
+      <div class="sidebar-label"><span>Reparaciones Ecuador</span></div>
+      <div class="panel-bgnum">4</div>
+      <div class="panel-label">Las reparaciones en Ecuador</div>
+      <h2>Ecuador: Reparaciones Ordenadas</h2>
+      <div class="divider"></div>
+      <div class="paso-item"><div class="paso-num">1</div><p class="paso-txt"><strong>Caso Suárez Rosero (1997):</strong> Ecuador debió indemnizar y publicar la sentencia en el Registro Oficial.</p></div><div class="paso-item"><div class="paso-num">2</div><p class="paso-txt"><strong>Caso Tibi (2004):</strong> Ecuador pagó US$ 151.000 en reparaciones a Daniel Tibi.</p></div><div class="paso-item"><div class="paso-num">3</div><p class="paso-txt"><strong>Caso Sarayaku (2012):</strong> US$ 1,4 millones al pueblo Kichwa + retiro de explosivos.</p></div><div class="paso-item"><div class="paso-num">4</div><p class="paso-txt"><strong>Caso Pavez Fierro (2022):</strong> Ecuador debió indemnizar y reformar las normas discriminatorias.</p></div><div class="paso-item"><div class="paso-num">5</div><p class="paso-txt"><strong>Este programa:</strong> Medida de no repetición ordenada en múltiples sentencias contra Ecuador.</p></div><div class="cita-box"><p class="cita-txt">Ecuador ha aprendido de sus condenas internacionales. Cada reparación cumplida fortalece el estado de derecho.</p><div class="cita-autor">MIDENA Ecuador · Balance SIDH 2023</div></div>
+    </div>
+</div>
+<div class="footer-panel">
+  <span>Certificación Internacional · Manejo y Defensa de los DDHH</span>
+  <span>CCFFAA Ecuador · Inteligencia Educa International</span>
+  <span>Módulo 9 · Lectura 4 / 10</span>
+</div>
+</body>
+</html>

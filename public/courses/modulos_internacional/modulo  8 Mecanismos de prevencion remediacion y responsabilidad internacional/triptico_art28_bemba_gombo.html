@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Omisión en el Art. 28(a) del Estatuto de Roma · Caso Bemba Gombo · CPI</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+  .p-naranja .card-item { background: rgba(0,0,0,0.15); border-left-color: rgba(255,255,255,0.6); }
+  .p-naranja .card-item h4 { color: #fff; }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+  .p-verde .highlight-box strong { color: #ffb085; }
+  .p-negro .highlight-box strong { color: #ffb085; }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .caso-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); padding: 12px 14px; margin-bottom: 10px; }
+  .caso-box .caso-titulo { font-family: 'Oswald', sans-serif; font-size: 0.73rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dorado); margin-bottom: 4px; }
+  .caso-box p { font-size: 0.78rem; margin: 0; line-height: 1.6; }
+  .p-crema .caso-box { background: rgba(15,61,42,0.06); border-color: rgba(15,61,42,0.2); }
+  .p-crema .caso-box .caso-titulo { color: var(--verde-oscuro); }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚔️</div>
+  <div class="header-text">
+    <h1>La Omisión en el Art. 28(a) del Estatuto de Roma · Caso Bemba Gombo</h1>
+    <p>Corte Penal Internacional · Responsabilidad del Superior Jerárquico · Derecho Penal Internacional</p>
+  </div>
+  <div class="header-badge">CPI · Lectura 7</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · El Art. 28(a) y el caso</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Requisitos objetivos</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Subjetivo y nexo causal</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Conclusiones</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1 · PORTADA                            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CPI · Lectura 7 · Derecho Penal Internacional · Responsabilidad del Mando</div>
+      <div class="portada-titulo">
+        La Omisión en el Artículo 28(a) del Estatuto de Roma
+        <em>Un análisis a propósito del caso Jean-Pierre Bemba Gombo ante la Corte Penal Internacional</em>
+      </div>
+      <p class="portada-desc">
+        El caso Bemba Gombo constituye la primera y hasta ahora única jurisprudencia de la Corte Penal Internacional sobre la responsabilidad del superior por omisión. Su recorrido —condena en primera instancia y absolución en apelación— ha dejado cuestiones fundamentales sin resolver sobre cuándo un comandante responde por los crímenes de sus subordinados que no previno ni reprimió, y qué medidas era razonable exigirle tomar.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Art. 28(a) ER</span>
+        <span class="chip">Comisión por Omisión</span>
+        <span class="chip">Responsabilidad del Mando</span>
+        <span class="chip">Control Efectivo</span>
+        <span class="chip">Imputación Objetiva</span>
+        <span class="chip">DIH · Convenios de Ginebra</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 7</span></div>
+      <div class="panel-bgnum">7</div>
+      <div class="panel-label">Estructura del análisis</div>
+      <h2>¿Qué aborda esta lectura?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Naturaleza del art. 28(a):</strong> ¿omisión pura, comisión por omisión o causal sui generis? El debate doctrinal y la postura de la Corte.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body"><strong>Los hechos del caso:</strong> las tropas del MLC en la República Centroafricana (2002-2003) y el papel de Bemba como comandante en remoto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Requisitos objetivos:</strong> medidas necesarias y razonables, posición de garante, control efectivo y capacidad de evitar el resultado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🧠</span>
+        <p class="tl-body"><strong>Elemento subjetivo:</strong> el estándar "hubiere sabido o debido saber", los niveles de conocimiento y el error de hecho o de derecho.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔗</span>
+        <p class="tl-body"><strong>El nexo causal:</strong> imputación objetiva, criterios de causalidad hipotética y el debate entre conditio sine qua non y disminución del riesgo.</p>
+      </div>
+
+      <div class="card-item" style="margin-top:14px;">
+        <h4>Autora</h4>
+        <p>M. Alejandra Pastrana Sánchez · Investigadora posdoctoral Margarita Salas · Universidad de Cádiz / Universidad Carlos III de Madrid (España). Revista de Estudios Jurídicos y Criminológicos, N.º 6, 2022, pp. 53–84.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 7 · Portada</span>
+    <span><span class="pie-dot"></span>Art. 28(a) ER · Bemba Gombo · CPI · República Centroafricana · MLC</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2 · ARTÍCULO 28(A) Y EL CASO          -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">El texto y su naturaleza</div>
+      <h2>El Artículo 28(a) del Estatuto de Roma: Texto y Naturaleza Jurídica</h2>
+      <div class="divider"></div>
+      <p>El art. 28(a) establece que el jefe militar o quien actúe efectivamente como tal será <strong>penalmente responsable por los crímenes cometidos por fuerzas bajo su mando y control efectivo</strong> cuando: (i) hubiere sabido o debido saber que las fuerzas estaban cometiendo esos crímenes o se proponían cometerlos; y (ii) no hubiere adoptado <strong>todas las medidas necesarias y razonables</strong> a su alcance para prevenir o reprimir su comisión o para ponerlo en conocimiento de las autoridades competentes.</p>
+
+      <h3>Tres posiciones sobre su naturaleza</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Omisión pura de garante:</strong> la responsabilidad surgiría por la mera infracción del mandato de control, sin necesidad de imputar los resultados al superior. Postura minoritaria, apoyada inicialmente por Amnistía Internacional.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Comisión por omisión:</strong> el superior respondería por los crímenes de sus subordinados porque su no actuar equivale funcionalmente a haberlos causado. Requiere imputación objetiva del resultado a la omisión.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Causal sui generis:</strong> postura adoptada por la Sala de Primera Instancia III en el caso Bemba. Un modo de responsabilidad autónomo que exige un nexo entre la omisión del superior y los delitos de los subordinados, pero con estándares propios de la CPI.</span>
+      </div>
+
+      <div class="quote-block">
+        <p>"El artículo 28 recoge un causal de responsabilidad sui generis a través del cual se exige responsabilidad criminal a un superior jerárquico por los crímenes cometidos por sus subordinados dentro del ámbito de jurisdicción de la Corte."</p>
+        <p class="quote-attr">— Sala de Primera Instancia III · Caso Bemba · CPI (2016)</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema I.2 · Hechos</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Los hechos del caso</div>
+      <h2>Jean-Pierre Bemba Gombo y la República Centroafricana (2002–2003)</h2>
+      <div class="divider"></div>
+      <p>En octubre de 2002, el presidente Patassé de la República Centroafricana solicitó la ayuda del Movimiento de Liberación del Congo (MLC) ante un golpe de Estado en curso. Bemba, presidente del MLC y comandante en jefe, envió sus tropas desde la RDC. Durante cuatro meses y medio (octubre 2002 - marzo 2003), los soldados del MLC cometieron crímenes sistemáticos contra la población civil.</p>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🔴 Crímenes cometidos por las tropas del MLC</div>
+        <p>Asesinatos de civiles, violaciones masivas —incluyendo a menores desde los 10 años—, y pillaje generalizado. Las víctimas sufrieron secuelas físicas, psicológicas y sociales: contagio de VIH, estrés postraumático, estigmatización y exclusión social como "esposas de los soldados".</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">📡 Bemba como comandante en remoto</div>
+        <p>Desde fuera del territorio, Bemba mantuvo comunicaciones regulares: 126 llamadas telefónicas entre febrero y marzo de 2003, acceso a informes de inteligencia civil (BSI) sobre los crímenes, y al menos una visita en noviembre de 2002 donde reconoció expresamente "el mal comportamiento, los robos y la brutalidad" de sus tropas.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🔎 Las medidas tomadas por Bemba</div>
+        <p>Creó comisiones de investigación (Mondonga, Gbadolite, Zongo), pero estas fueron consideradas limitadas: no investigaron delitos sexuales ni responsabilidad de comandantes. Solo siete soldados fueron juzgados, por pillaje de escaso valor. Los medios internacionales y locales cubrieron los crímenes y la respuesta de Bemba.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">2008</span>
+          <span class="sl">Arresto<br>de Bemba en Bélgica</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">2018</span>
+          <span class="sl">Absolución<br>en Apelación CPI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema I.3 · Cronología</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Decisiones judiciales</div>
+      <h2>El Itinerario Judicial del Caso Bemba en la CPI</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>2009 · Decisión de Confirmación de Cargos:</strong> la Sala de Cuestiones Preliminares II confirmó cargos por crímenes de lesa humanidad (asesinato y violación) y crímenes de guerra (asesinato, violación y pillaje). Primera vez que la CPI abordó el art. 28.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>2016 · Sentencia de Primera Instancia:</strong> la Sala III condenó a Bemba, estableciendo que no ejerció el control apropiado sobre sus tropas. Las medidas tomadas fueron consideradas "extremadamente inadecuadas" dada la magnitud y consistencia de los crímenes reportados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>2018 · Sentencia de Apelación:</strong> la Sala absolvió a Bemba, argumentando que hubo mala interpretación de la prueba. Redujo drásticamente el volumen de crímenes probados (a una muerte, 20 violaciones y 5 actos de pillaje) y consideró las medidas tomadas como suficientes respecto a ese reducido número de delitos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🗝️</span>
+        <p class="tl-body"><strong>Causa real de la absolución:</strong> no fue la interpretación del art. 28, sino que gran parte de los delitos probados en primera instancia no figuraban en la Decisión de Confirmación de Cargos, violando el principio acusatorio del art. 74.2 del ER.</p>
+      </div>
+
+      <div class="gold-box" style="margin-top:12px;">
+        <p><strong>Relevancia histórica:</strong> los pronunciamientos del caso Bemba —Decisión de Cargos (2009), Sentencia de 2016 y Sentencia de Apelación de 2018— son hasta ahora los únicos de la CPI sobre el art. 28. Los votos particulares suman más de 500 páginas, reflejo de la profunda controversia doctrinal.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 7 · Tema I · Naturaleza del Art. 28(a) y Hechos del Caso</span>
+    <span><span class="pie-dot"></span>MLC · República Centroafricana · Sui Generis · CPI 2009–2018</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3 · REQUISITOS OBJETIVOS               -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Medidas debidas</div>
+      <h2>Medidas Necesarias y Razonables: Las Acciones Debidas del Superior</h2>
+      <div class="divider"></div>
+      <p>El núcleo de la responsabilidad omisiva del superior reside en determinar qué medidas debía haber tomado y no tomó. La Sala de Primera Instancia aclaró que el contenido concreto de las medidas <strong>debe establecerse caso por caso</strong>, tomándolas en consideración in concreto. Las <strong>necesarias</strong> son las apropiadas para descargar al superior de su obligación; las <strong>razonables</strong> son aquellas que pueden tomarse racionalmente dentro de las competencias del superior dado su poder material.</p>
+
+      <h3>Catálogo de medidas exigibles al comandante</h3>
+      <ul>
+        <li>Asegurar entrenamiento adecuado en Derecho Internacional Humanitario (DIH)</li>
+        <li>Consultar informes sobre si las operaciones se desarrollan conforme al DIH</li>
+        <li>Emitir órdenes específicas para prevenir crímenes (no solo órdenes rutinarias)</li>
+        <li>Tomar medidas disciplinarias que prevengan la comisión de atrocidades</li>
+        <li>Reprender conductas criminales y abrir investigaciones completas y genuinas</li>
+        <li>Suspender, excluir o retirar a subordinados violentos</li>
+        <li>Modificar el despliegue de tropas minimizando el contacto con civiles</li>
+        <li>Compartir información relevante con las autoridades locales</li>
+        <li>Como último recurso: retirar las tropas del campo de batalla</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Límite de la Apelación:</strong> las medidas exigibles no pueden determinarse con el "beneficio de la retrospectiva", sino desde lo que era posible realizar por el acusado en el momento de los hechos y teniendo en cuenta las realidades operativas sobre el terreno.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema II.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Posición de garante y control</div>
+      <h2>Posición de Garante y Control Efectivo sobre las Tropas</h2>
+      <div class="divider"></div>
+      <p>La situación típica que activa la responsabilidad del superior es la comisión de crímenes competencia de la CPI por subordinados bajo su mando, como consecuencia de que el superior no tomó medidas para controlar la fuente de peligro que representaban esas tropas. La <strong>posición de garante</strong> emana del dominio sobre esa fuente de peligro, con base en los arts. 86 y 87 del Protocolo Adicional I a los Convenios de Ginebra.</p>
+
+      <h3>Indicadores del control efectivo</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Posición oficial en la estructura militar y tareas efectivamente desempeñadas.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Poder de emitir órdenes vinculantes y capacidad de asegurar su cumplimiento.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Capacidad de ascender, degradar, despedir, arrestar y poner en libertad a miembros de las fuerzas.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">Poder para enviar y retirar fuerzas de localizaciones donde se desarrollan hostilidades.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body">Control sobre financiación, comunicaciones y armamento de las tropas.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Nota clave:</strong> la posición legal o formal de superior jerárquico no es ni necesaria ni suficiente por sí misma para acreditar control efectivo —funciona solo como indicio. Lo que importa es la <strong>capacidad material real</strong> de prevenir o reprimir los crímenes.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Comandante en remoto:</strong> el estar físicamente alejado del campo de batalla no exime en principio de responsabilidad, siempre que se mantengan canales de comunicación eficaces y se ejerza control efectivo. El caso Bemba evidenció la complejidad de este supuesto, con posiciones divergentes entre las dos Salas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema II.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Capacidad de evitar el resultado</div>
+      <h2>Capacidad de Evitar el Resultado y los Tres Niveles del Superior</h2>
+      <div class="divider"></div>
+      <p>No basta con que el superior tuviera la capacidad de realizar la acción omitida: también debe haber tenido la <strong>capacidad de evitar el resultado</strong>. Esto presenta una dificultad añadida en el art. 28, pues los crímenes son cometidos por terceros libres en su actuar, lo que dificulta predecir qué habría ocurrido con otras medidas.</p>
+
+      <h3>Tres niveles de deberes según Garrocho Salcedo</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🎓</span>
+        <p class="tl-body"><strong>Nivel 1 — Formación:</strong> entrenar a los subordinados en el DIH antes y durante las operaciones. Garantizar que conocen sus obligaciones bajo los Convenios de Ginebra.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Nivel 2 — Aseguramiento:</strong> garantizar que las operaciones militares se mantienen dentro del umbral del riesgo permitido por el DIH. Evaluar los planes de operación antes de ejecutarlos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👁️</span>
+        <p class="tl-body"><strong>Nivel 3 — Supervisión:</strong> establecer sistemas adecuados de control, vigilancia y supervisión que permitan conocer en tiempo real lo que ocurre en el campo.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Las funciones del superior no se agotan en dictar determinadas órdenes; perviven deberes secundarios de diligencia: supervisar y vigilar que lo ordenado se cumple con los estándares marcados."</p>
+        <p class="quote-attr">— Pastrana Sánchez · Lectura 7 · 2022</p>
+      </div>
+
+      <div class="ref-item" style="margin-top:10px;">
+        <span class="ref-num">DIH</span>
+        Arts. 86 y 87 del Protocolo Adicional I a los Convenios de Ginebra de 1977 — fuente de los deberes de los superiores militares.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">ER</span>
+        Art. 28(a)(ii) — no adoptar todas las medidas necesarias y razonables para prevenir, reprimir o poner en conocimiento de las autoridades.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 7 · Tema II · Requisitos Objetivos de la Responsabilidad por Omisión</span>
+    <span><span class="pie-dot"></span>Medidas Razonables · Posición de Garante · Control Efectivo · DIH · PAI Arts. 86–87</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4 · SUBJETIVO Y NEXO CAUSAL            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El elemento subjetivo</div>
+      <h2>El Elemento Subjetivo: "Hubiere Sabido o Debido Saber"</h2>
+      <div class="divider"></div>
+      <p>El art. 28(a)(i) establece una fórmula alternativa: el superior responde tanto si <strong>sabía</strong> que sus fuerzas estaban cometiendo crímenes, como si en razón de las circunstancias <strong>hubiere debido saber</strong>. Esta segunda modalidad permite imputar la responsabilidad también al superior que no adquirió el conocimiento por <strong>falta de diligencia</strong> en recabar información sobre las actividades de sus tropas.</p>
+
+      <h3>Tres niveles de conocimiento exigidos</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Conocimiento de la <strong>situación típica:</strong> que los subordinados estaban cometiendo o se proponían cometer crímenes competencia de la Corte. Su ausencia puede dar lugar a error de hecho vencible (responde por imprudencia) o invencible (exención de responsabilidad).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Conocimiento de la <strong>posición de garante:</strong> que el superior tenía el deber y la capacidad de actuar. Su ausencia puede configurar un error de prohibición (art. 32(2) ER), que reduce la condena según el art. 145 del Reglamento.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Conocimiento de que las <strong>medidas tomadas eran insuficientes:</strong> si el superior creyó que sus medidas eran adecuadas, podría aplicarse el error de hecho del art. 32(1) ER. Si ese error era vencible, aún responde por imprudencia; si era invencible, se excluye la responsabilidad penal.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Prueba del conocimiento:</strong> puede acreditarse mediante prueba directa o indirecta, pero nunca debe presumirse. Cuando proviene de indicios, la inferencia debe ser la única conclusión razonable que pueda obtenerse. Debe inferirse directamente del acusado, no del conocimiento público general.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema III.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El nexo causal</div>
+      <h2>El Nexo: Imputación Objetiva entre Omisión y Resultado</h2>
+      <div class="divider"></div>
+      <p>El art. 28 exige que los crímenes hayan sido resultado del fallo del superior en ejercer control apropiado. Por la naturaleza de la omisión (la nada nada puede causar — <em>ex nihilo nihil fit</em>), no existe una causalidad naturalística estricta. La Corte debe establecer el nexo mediante criterios normativos de <strong>imputación objetiva</strong>.</p>
+
+      <h3>Tres posturas sobre el estándar del nexo</h3>
+      <div class="card-item">
+        <h4>🔴 Conditio sine qua non</h4>
+        <p>Postura más exigente: la omisión es punible solo si la acción debida habría evitado el resultado con certeza o casi certeza. Apoyada por Ambos, Aboueldahab, Weigend y el Magistrado Ozaki. Riesgo: dejaría la mayoría de casos de omisión sin condena.</p>
+      </div>
+      <div class="card-item">
+        <h4>🟡 Disminución del riesgo</h4>
+        <p>Postura más permisiva: basta con que la acción omitida hubiera reducido el riesgo de producción del resultado. Adoptada por la Decisión de Confirmación de Cargos. Crítica: transforma los delitos omisivos en delitos de peligro y puede vulnerar el in dubio pro reo.</p>
+      </div>
+      <div class="card-item">
+        <h4>🟢 Imputación objetiva (propuesta de la autora)</h4>
+        <p>Solución intermedia: se imputa el resultado si ex ante la omisión creó o elevó un riesgo no permitido por la norma, y ese mismo riesgo es el que ex post se concretó en el resultado. Equipara el nivel de exigencia entre comportamientos activos y omisivos.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La Sala de Primera Instancia se limitó a mencionar que no era necesario un estándar de but for causation, pero sin fijar claramente cuál era el nivel requerido —perdiendo así la oportunidad de establecer un criterio definitivo."</p>
+        <p class="quote-attr">— Pastrana Sánchez · Lectura 7 · 2022</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema III.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Aplicación en el caso Bemba</div>
+      <h2>La Discrepancia entre las Dos Salas en el Caso Bemba</h2>
+      <div class="divider"></div>
+      <p>El mismo expediente produjo conclusiones diametralmente opuestas sobre si las medidas de Bemba eran suficientes. La diferencia radicó principalmente en el <strong>volumen de crímenes considerados probados</strong>: la Sala de Apelaciones redujo drásticamente ese número, haciendo que las mismas medidas que en primera instancia eran "extremadamente inadecuadas" pasaran a ser "suficientes".</p>
+
+      <h3>Sala de Primera Instancia (2016): CONDENA</h3>
+      <div class="tl-item">
+        <span class="tl-icon">❌</span>
+        <p class="tl-body">Las comisiones creadas por Bemba tenían como único objetivo <strong>rehabilitar la imagen de las tropas</strong>, no investigar genuinamente. No investigaron delitos sexuales ni la responsabilidad de los comandantes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">❌</span>
+        <p class="tl-body">Las declaraciones a las tropas se limitaron a <strong>advertencias generales</strong>, sin órdenes específicas ni medidas disciplinarias reales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">❌</span>
+        <p class="tl-body">Bemba fracasó en corregir las <strong>deficiencias de entrenamiento</strong> antes del despliegue y como respuesta a los informes de los crímenes en curso.</p>
+      </div>
+
+      <h3>Sala de Apelaciones (2018): ABSOLUCIÓN</h3>
+      <div class="tl-item">
+        <span class="tl-icon">✔️</span>
+        <p class="tl-body">Las medidas no se vincularon suficientemente con <strong>crímenes específicos</strong>. La Corte de instancia las comparó con una "lista hipotética" en lugar de con lo posible en el momento.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">✔️</span>
+        <p class="tl-body">No se prestó suficiente atención a que Bemba era un <strong>comandante en remoto</strong> operando en un país extranjero, con las dificultades que ello conlleva.</p>
+      </div>
+
+      <div class="gold-box" style="margin-top:10px;">
+        <p><strong>El art. 28 NO es responsabilidad objetiva:</strong> los comandantes pueden hacer un análisis costo/beneficio al decidir qué medidas tomar, eligiendo la menos perturbadora siempre que razonablemente pueda esperarse que prevendrá los crímenes.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 7 · Tema III · Elemento Subjetivo y Nexo Causal</span>
+    <span><span class="pie-dot"></span>Hubiere Sabido · Imputación Objetiva · Conditio S.Q.N. · Disminución del Riesgo · Ex Ante/Ex Post</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 5 · CONCLUSIONES                       -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusiones</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Lo resuelto y lo pendiente</div>
+      <h2>Qué Resolvió y Qué Dejó Abierto el Caso Bemba</h2>
+      <div class="divider"></div>
+      <p>La absolución de Bemba no derivó de la interpretación del art. 28, sino de cuestiones <strong>procesales sobre el principio acusatorio</strong>: la Sala de Apelaciones excluyó gran parte de los crímenes porque no figuraban en la Decisión de Confirmación de Cargos, sino en documentos adjuntos o posteriores. Esa reducción del volumen de delitos fue la que convirtió las medidas de Bemba en "suficientes".</p>
+
+      <h3>Lo que la CPI sí aclaró</h3>
+      <ul>
+        <li>El art. 28 es una causal de responsabilidad <strong>sui generis</strong> a título de autor, no mera participación</li>
+        <li>Se aplica solo cuando no puede sustentarse la autoría directa del art. 25(3)(a)</li>
+        <li>Exige un <strong>nexo</strong> entre la omisión del superior y los crímenes de los subordinados</li>
+        <li>Las omisiones de reprimir y castigar también "causan" crímenes futuros al crear cultura de impunidad</li>
+        <li>El art. 28 <strong>no implica responsabilidad objetiva</strong>: los comandantes pueden elegir la medida menos perturbadora si es razonablemente eficaz</li>
+        <li>La razonabilidad de las medidas se valora desde los crímenes efectivamente probados, no desde el total denunciado</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Lo que quedó sin resolver:</strong> el estándar exacto del nexo causal entre omisión y resultado (¿conditio sine qua non, disminución del riesgo, o imputación objetiva?). La CPI deberá pronunciarse en futuros casos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Propuesta doctrinal</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">La solución de la imputación objetiva</div>
+      <h2>La Propuesta: Comisión por Omisión e Imputación Objetiva</h2>
+      <div class="divider"></div>
+      <p>La autora propone trasladar al art. 28(a) la doctrina continental de la <strong>comisión por omisión</strong>, aplicando los criterios de la imputación objetiva para determinar el nexo. Esta solución supera las limitaciones del causalismo y equipara el nivel de exigencia entre comportamientos activos y omisivos.</p>
+
+      <h3>Los dos criterios de la imputación objetiva aplicados al art. 28</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Ex ante — creación o elevación del riesgo:</strong> la omisión del superior ¿creó o elevó por encima del umbral permitido el riesgo de que sus tropas cometieran crímenes? Si el riesgo existía pero se mantuvo dentro de lo permitido gracias a otras medidas, no hay imputación.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Ex post — realización del riesgo en el resultado:</strong> ¿fue ese riesgo concreto —y no otro— el que dio lugar a los crímenes específicos cometidos? Si los crímenes derivan de un riesgo diferente al creado por la omisión, no puede imputarse el resultado al superior.</span>
+      </div>
+
+      <div class="card-item">
+        <h4>Error de hecho aplicado al art. 28</h4>
+        <p>Si el comandante entendió que sus medidas eran adecuadas (error de tipo sobre las acciones debidas) podría aplicarse el art. 32(1) ER. Si el error era vencible (cualquier comandante diligente lo habría advertido), aún responde por imprudencia. Si era invencible, se excluye la responsabilidad penal.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Ventaja del enfoque:</strong> delimita el ámbito del art. 28 con las mismas garantías penales que se exigen para los delitos activos, evitando tanto la impunidad por estándares imposibles como la condena sin garantías debidas por estándares excesivamente laxos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Síntesis final</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Relevancia práctica</div>
+      <h2>Relevancia del Caso para el Derecho Penal Internacional</h2>
+      <div class="divider"></div>
+      <p>A pesar de la absolución, el caso Bemba estableció pautas procesales y sustantivas que guiarán futuras condenas bajo el art. 28. La CPI deberá ser más precisa en la Decisión de Confirmación de Cargos, individualizando cada crimen subyacente y vinculando explícitamente cada omisión con los crímenes específicos de los subordinados.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Para la Fiscalía:</strong> debe probar la irracionalidad de las medidas tomadas, vincular las omisiones con crímenes específicos descritos en la Decisión de Cargos, y acreditar el conocimiento del acusado mediante prueba directa o indicios inequívocos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Para la Defensa:</strong> puede argumentar que las medidas tomadas eran razonables dadas las circunstancias, invocar errores de hecho o de derecho (art. 32 ER), o cuestionar el nexo entre omisiones específicas y crímenes concretos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚔️</span>
+        <p class="tl-body"><strong>Para los comandantes militares:</strong> el caso Bemba reafirma que los deberes del DIH no son opcionales. La formación en DIH, la supervisión activa de las tropas y la respuesta genuina ante infracciones no son lujos sino obligaciones legales internacionales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Para el DIH y los derechos humanos:</strong> la responsabilidad del mando es uno de los pilares de la lucha contra la impunidad en conflictos armados. Un estándar demasiado laxo crea zonas grises que favorecen la perpetuación de crímenes de guerra y de lesa humanidad.</p>
+      </div>
+
+      <div class="ref-item" style="margin-top:12px;">
+        <span class="ref-num">REF 01</span>
+        Estatuto de Roma · Art. 28(a): Responsabilidad de los jefes y otros superiores.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        CPI · Sentencia de Primera Instancia III · Prosecutor v. Bemba · 21 de marzo de 2016.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        CPI · Sentencia de Apelación · Prosecutor v. Bemba · 8 de junio de 2018.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        PAI · Arts. 86 y 87 · Protocolo Adicional I a los Convenios de Ginebra (1977).
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 7 · Tema V · Conclusiones y Relevancia Práctica</span>
+    <span><span class="pie-dot"></span>Sui Generis · Imputación Objetiva · Fiscalía · DIH · Impunidad · Garantías Penales</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

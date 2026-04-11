@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 2 · Módulo 6 · Taller de Casos Prácticos y Simulaciones</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ve:#1e2d10;--vm:#3a4e20;--cr:#f5f0e4;--cd:#ede8d8;--do:#c9a84c;--ne:#0a0a0a;--tx:#1a1a1a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cd);font-family:'Lora',serif;min-height:100vh;}
+.header{background:var(--ve);border-bottom:4px solid var(--do);padding:18px 36px;display:flex;align-items:center;gap:16px;}
+.header-icon{width:46px;height:46px;background:var(--do);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.3rem);font-weight:700;color:var(--do);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+.header-text p{color:rgba(245,240,228,.8);font-size:.67rem;letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Oswald',sans-serif;}
+.header-badge{margin-left:auto;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.5);color:var(--do);font-family:'Oswald',sans-serif;font-size:.64rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;}
+.screen{display:none;}
+.screen.active{display:block;animation:fIn .3s ease;}
+@keyframes fIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.inicio{max-width:700px;margin:0 auto;padding:48px 24px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.75rem;font-weight:700;color:var(--ve);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:var(--tx);opacity:.65;font-size:.86rem;line-height:1.8;margin-bottom:22px;}
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px;}
+.ibox{background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.65rem;font-weight:700;color:var(--ve);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.52rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.btn-start{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px 46px;cursor:pointer;transition:all .2s;border-right:4px solid var(--do);}
+.btn-start:hover{background:var(--vm);transform:translateY(-2px);}
+.quiz-wrap{max-width:880px;margin:0 auto;padding:28px 22px;}
+.prog-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:10px 0;border-bottom:1px solid rgba(30,45,16,.1);}
+.prog-bar{flex:1;height:4px;background:rgba(30,45,16,.1);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--vm),var(--do));border-radius:2px;transition:width .5s ease;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.74rem;font-weight:600;color:var(--ve);white-space:nowrap;}
+.nav-dots{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.ndot{width:32px;height:32px;border-radius:50%;background:rgba(30,45,16,.08);border:1px solid rgba(30,45,16,.15);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;color:rgba(30,45,16,.35);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--ve);color:var(--ve);background:rgba(30,45,16,.12);}
+.ndot.ok{background:rgba(30,45,16,.35);border-color:var(--ve);color:#fff;}
+.ndot.mal{background:rgba(180,40,40,.25);border-color:#c0392b;color:#fff;}
+.qcard{background:var(--cr);border-left:5px solid var(--do);padding:26px 30px;margin-bottom:16px;animation:fIn .3s ease;}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.61rem;letter-spacing:3px;text-transform:uppercase;color:var(--do);}
+.qtxt{font-family:'Lora',serif;font-size:.96rem;line-height:1.82;color:var(--ve);font-weight:600;}
+.ops-grid{display:grid;gap:9px;margin-top:18px;}
+.op{background:rgba(30,45,16,.05);border:1px solid rgba(30,45,16,.15);padding:12px 16px 12px 50px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.86rem;line-height:1.6;color:var(--tx);}
+.op::before{content:attr(data-l);position:absolute;left:13px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:1px;color:var(--do);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);width:23px;height:23px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4);transform:translateX(3px);}
+.op.correcto{background:rgba(30,45,16,.18);border-color:var(--ve);color:var(--ve);}
+.op.incorrecto{background:rgba(180,40,40,.12);border-color:#c0392b;color:#c0392b;}
+.op.disabled{cursor:default;}
+.fb-box{padding:13px 17px;margin-top:12px;border-left:4px solid;display:flex;gap:11px;align-items:flex-start;animation:fIn .25s ease;}
+.fb-box.ok{background:rgba(30,45,16,.1);border-color:var(--ve);}
+.fb-box.mal{background:rgba(180,40,40,.08);border-color:#c0392b;}
+.fb-ico{font-size:1.15rem;flex-shrink:0;}
+.fb-txt{font-size:.83rem;line-height:1.72;color:var(--tx);}
+.btn-next{display:none;background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:11px 34px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--do);}
+.btn-next:hover{background:var(--vm);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+.result-wrap{max-width:740px;margin:0 auto;padding:36px 24px;}
+.score-box{background:var(--cr);border:2px solid var(--do);padding:36px 28px;text-align:center;margin-bottom:26px;}
+.score-num{font-family:'Oswald',sans-serif;font-size:4.5rem;font-weight:700;color:var(--ve);line-height:1;display:block;}
+.score-denom{font-family:'Oswald',sans-serif;font-size:1.35rem;color:rgba(30,45,16,.4);}
+.score-pct{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:600;color:rgba(30,45,16,.5);margin-top:8px;letter-spacing:2px;}
+.score-titulo{font-family:'Oswald',sans-serif;font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.4);margin-bottom:10px;}
+.score-estado{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:3px;margin-top:14px;padding:7px 18px;display:inline-block;}
+.aprobado{background:rgba(30,45,16,.12);border:1px solid var(--ve);color:var(--ve);}
+.reprobado{background:rgba(180,40,40,.1);border:1px solid #c0392b;color:#c0392b;}
+.score-bar-wrap{height:5px;background:rgba(30,45,16,.1);margin-top:14px;border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;}
+.stat{background:var(--cr);border:1px solid rgba(30,45,16,.15);padding:16px 10px;text-align:center;}
+.sn{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--ve);display:block;}
+.sl{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:rgba(30,45,16,.45);margin-top:4px;display:block;}
+.rev-titulo{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:rgba(30,45,16,.38);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid rgba(201,168,76,.2);}
+.rev-item{background:var(--cr);border:1px solid rgba(30,45,16,.12);padding:16px 18px;margin-bottom:12px;}
+.ok-r{border-left:4px solid var(--ve);}
+.mal-r{border-left:4px solid #c0392b;}
+.rev-q{font-size:.86rem;line-height:1.7;margin-bottom:8px;color:var(--tx);}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;padding:2px 9px;letter-spacing:1px;}
+.ok-t{background:rgba(30,45,16,.1);color:var(--ve);border:1px solid var(--ve);}
+.mal-t{background:rgba(180,40,40,.1);color:#c0392b;border:1px solid #c0392b;}
+.rev-r{font-size:.78rem;color:rgba(30,45,16,.5);margin-top:7px;}
+.rev-c{font-size:.78rem;color:var(--ve);margin-top:4px;font-weight:600;}
+.rev-fb{font-size:.8rem;line-height:1.7;color:var(--ts,#3a3a3a);margin-top:7px;padding-top:7px;border-top:1px solid rgba(30,45,16,.09);}
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+.btn-reintentar{background:var(--ve);color:var(--cr);border:none;font-family:'Oswald',sans-serif;font-size:.83rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 30px;cursor:pointer;border-right:4px solid var(--do);transition:all .2s;}
+.btn-reintentar:hover{background:var(--vm);}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">📋</div>
+  <div class="header-text">
+    <h1>Evaluación 2 · Taller de Casos Prácticos y Simulaciones</h1>
+    <p>Evaluación 2 · Debriefing · Aprendizaje experiencial · Integración</p>
+  </div>
+  <div class="header-badge">Módulo 6</div>
+</div>
+<div id="s-inicio" class="screen active">
+  <div class="inicio">
+    <h2>Test de Evaluación 2</h2>
+    <p class="sub">Taller de Casos Prácticos y Simulaciones</p>
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">4</span><span class="il">Opciones</span></div>
+      <div class="ibox"><span class="in">70%</span><span class="il">Aprobación</span></div>
+      <div class="ibox"><span class="in">∞</span><span class="il">Intentos</span></div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">INICIAR EVALUACIÓN</button>
+  </div>
+</div>
+<div id="s-quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-num" id="prog-num">1 / 10</span>
+      <div class="prog-bar"><div class="prog-fill" id="quiz-prog"></div></div>
+    </div>
+    <div class="nav-dots" id="dots"></div>
+    <div id="qzone"></div>
+  </div>
+</div>
+<div id="s-result" class="screen">
+  <div class="result-wrap">
+    <div class="score-box">
+      <div class="score-titulo">Resultado Final</div>
+      <span class="score-num" id="r-num">0</span>
+      <span class="score-denom">/ 10</span>
+      <div class="score-pct" id="r-pct">0%</div>
+      <div id="r-estado" class="score-estado">—</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="r-bar"></div></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="sn" id="r-ok">0</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn" id="r-mal">0</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn" id="r-pct2">0%</span><span class="sl">Porcentaje</span></div>
+    </div>
+    <div class="rev-titulo">Revisión detallada</div>
+    <div id="revision"></div>
+    <div class="btns-res"><button class="btn-reintentar" onclick="reiniciar()">REINTENTAR</button></div>
+  </div>
+</div>
+<script>
+const preguntas=[{"txt":"¿Cuál es el propósito del 'briefing' al inicio de cada caso del taller?","ops":["Proporcionar toda la información disponible del caso para que el participante pueda preparar el dictamen completo","Presentar al grupo la información mínima del caso, similar a como llega en la práctica real, para que el equipo decida cómo abordarlo","Mostrar el dictamen ideal del caso para que los participantes lo copien y adapten","Presentar la sentencia final del caso real para contextualizar la simulación"],"cor":1,"fb":"El briefing presenta la información mínima del caso, replicando las condiciones reales de la práctica pericial, donde el perito rara vez tiene toda la información desde el inicio. Esto obliga al equipo a tomar decisiones sobre qué información falta, cómo obtenerla y cómo estructurar el proceso. Es el primer desafío real de la simulación."},
+{"txt":"¿Qué hace el participante que actúa como 'abogado de la defensa' en la simulación?","ops":["Ayuda al perito a mejorar su dictamen señalando los puntos débiles de forma amigable","Intenta debilitar el dictamen usando las estrategias más comunes de impugnación pericial: cuestionar metodología, atacar formación, señalar inconsistencias y provocar defensividad","Solo escucha el dictamen y al final lo aprueba o lo desaprueba","Actúa como juez neutral que evalúa la calidad del dictamen"],"cor":1,"fb":"El participante que actúa como 'abogado de la defensa' replica las estrategias reales del contrainterrogatorio: cuestiona la metodología, ataca la formación del perito, señala inconsistencias internas del dictamen y provoca respuestas emocionales defensivas. Este rol es fundamental para preparar al perito para la presión real del estrado."},
+{"txt":"¿Cuál fue la enseñanza del caso de la masacre de Las Dos Erres para el taller de simulaciones?","ops":["Que los peritajes históricos tienen menor valor probatorio que los realizados inmediatamente después del hecho","Que el peritaje forense puede establecer la verdad incluso 20 años después del crimen, si se aplica la metodología correcta con disciplina y rigor","Que solo el ADN puede identificar a las víctimas de masacres, sin necesidad de otras metodologías","Que los tribunales internacionales no aceptan peritajes realizados más de 10 años después de los hechos"],"cor":1,"fb":"El caso de la masacre de Las Dos Erres (EAAF, Guatemala, 2009) enseña que el peritaje forense riguroso puede establecer la verdad décadas después del crimen. La arqueología forense y el análisis de ADN recuperaron e identificaron a 251 víctimas 20+ años después. Esto demuestra el poder del método sobre las limitaciones del tiempo."},
+{"txt":"¿Por qué el debriefing Neuroimpact include preguntas sobre las emociones del participante?","ops":["Solo como práctica terapéutica para manejar el estrés de la simulación","Porque las emociones son parte del aprendizaje: el cerebro forma memorias más duraderas cuando la experiencia está cargada emocionalmente, y reconocer las propias emociones es parte de la inteligencia emocional del perito","Porque la ley exige que los peritos sean evaluados psicológicamente durante su formación","Para identificar a los participantes que no son aptos emocionalmente para el peritaje"],"cor":1,"fb":"El Neuroimpact System incluye las emociones en el debriefing porque el cerebro forma memorias más duraderas cuando la experiencia está cargada emocionalmente (la amígdala activa la consolidación del hipocampo). Además, reconocer y regular las propias emociones (inteligencia emocional) es una competencia profesional crítica del perito que trabaja con víctimas de trauma."},
+{"txt":"¿Cuál es la diferencia entre el aprendizaje del módulo 6 y el de los módulos 1-5?","ops":["No hay diferencia: todos los módulos combinan teoría y práctica en igual proporción","Los módulos 1-5 construyen el conocimiento teórico y metodológico; el módulo 6 convierte ese conocimiento en competencia práctica a través de la acción","El módulo 6 introduce contenidos teóricos nuevos que no estaban en los módulos anteriores","Los módulos 1-5 son prácticos; el módulo 6 es puramente teórico y evaluativo"],"cor":1,"fb":"Los módulos 1-5 construyen el conocimiento teórico y metodológico (marco normativo, Neuroimpact, género, grupos vulnerables, herramientas). El módulo 6 convierte ese conocimiento en competencia práctica: el participante no solo sabe las cosas, sino que puede aplicarlas en situaciones reales bajo presión. Esta es la distinción entre conocimiento y competencia."},
+{"txt":"¿Cómo se protege la identidad de las personas en los casos reales usados en el módulo 6?","ops":["Solo se protege el nombre; el resto de los datos se presentan tal cual","Se anonimiza toda información identificable (nombres, lugares específicos, fechas exactas) siguiendo los protocolos de confidencialidad del peritaje profesional","Los participantes firman un acuerdo de confidencialidad pero los casos se presentan completos","Solo los casos de menores tienen protección de identidad; los adultos pueden ser identificados"],"cor":1,"fb":"La protección de identidad en los casos del módulo 6 sigue los protocolos de confidencialidad del peritaje profesional: se anonimiza toda información identificable (nombres, lugares específicos, fechas exactas, datos que permitan identificar a la víctima, al agresor o a la institución). Los hechos, contextos y dilemas se mantienen para garantizar el valor formativo del caso."},
+{"txt":"¿Qué competencia de la inteligencia emocional fortalece especialmente la simulación de contrainterrogatorio?","ops":["Solo la motivación intrínseca","La autorregulación: la capacidad de manejar las propias emociones bajo presión sin que afecten la calidad de las respuestas","La empatía hacia el abogado que realiza el contrainterrogatorio","Las habilidades sociales para relacionarse con el juez"],"cor":1,"fb":"La simulación de contrainterrogatorio fortalece especialmente la autorregulación (uno de los cinco componentes de la inteligencia emocional de Goleman): la capacidad de gestionar las propias emociones de miedo, defensividad e irritación que el contrainterrogatorio agresivo provoca, sin que estas afecten la calidad y precisión de las respuestas del perito."},
+{"txt":"¿Por qué el módulo 6 trabaja con equipos interdisciplinarios en lugar de peritos individuales?","ops":["Para reducir la carga de trabajo de cada participante","Porque la Ley Orgánica de Garantías Jurisdiccionales obliga al peritaje en equipo","Porque el trabajo en equipo replica la práctica real del peritaje de alta complejidad en DDHH, y produce dictámenes más robustos por la convergencia de múltiples perspectivas","Solo por razones logísticas: hay más participantes que casos disponibles"],"cor":2,"fb":"El trabajo en equipo interdisciplinario replica la práctica real del peritaje de alta complejidad en DDHH, donde equipos de especialistas (como el EAAF, el GIEI o los equipos forenses de la CPI) producen dictámenes más robustos por la convergencia de múltiples perspectivas. Ningún contraperito puede derrumbar un dictamen convergente de tres especialistas desde una sola perspectiva."},
+{"txt":"¿Cuál es la primera acción que debe tomar el perito cuando recibe en el estrado una pregunta confusa con una suposición falsa?","ops":["Responder lo más rápido posible para demostrar seguridad","Pausar, identificar la suposición falsa en la pregunta, y rechazarla explícitamente antes de responder al resto de la pregunta","Pedir al juez que le traduzca la pregunta a términos más simples","Responder solo la parte de la pregunta que considera válida, ignorando la suposición falsa"],"cor":1,"fb":"Ante una pregunta con suposición falsa, el perito debe: 1) pausar (la pausa activa el neocórtex y reduce la activación de la amígdala), 2) identificar la suposición falsa embebida en la pregunta, 3) rechazarla explícitamente ('Esa premisa no corresponde a los hechos del caso'), y 4) responder el resto de la pregunta. Ignorar la suposición falsa equivale a validarla implícitamente."},
+{"txt":"¿Cuál es el principal resultado de aprendizaje del módulo 6 según el perfil de egreso del diplomado?","ops":["Haber memorizado todos los protocolos de peritaje DDHH en América Latina","Haber desarrollado la capacidad de aplicar todos los conocimientos del diplomado en situaciones reales bajo presión, con regulación emocional, rigor metodológico y perspectiva humanista","Haber completado un informe pericial de 50 páginas con todos los protocolos","Haber aprobado el examen oral ante un tribunal simulado con nota mínima de 8/10"],"cor":1,"fb":"El resultado de aprendizaje principal del módulo 6 es haber desarrollado la competencia de aplicar todos los conocimientos del diplomado en situaciones reales bajo presión: con regulación emocional (Neuroimpact), rigor metodológico (módulo 5), perspectiva de género (módulo 3), visión de grupos vulnerables (módulo 4) y comunicación estratégica (módulo 2). Es la integración de todas las competencias."}];
+const letras=['A','B','C','D'];
+let idx=0,respuestas=[];
+function mostrar(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');}
+function iniciar(){idx=0;respuestas=[];mostrar('quiz');renderDots();renderQ();}
+function reiniciar(){iniciar();}
+function renderDots(){
+  const d=document.getElementById('dots');d.innerHTML='';
+  preguntas.forEach((_,i)=>{const s=document.createElement('div');s.className='ndot'+(i===idx?' act':'');s.textContent=i+1;d.appendChild(s);});
+}
+function renderQ(){
+  const q=preguntas[idx];
+  const pct=Math.round((idx+1)/preguntas.length*100);
+  document.getElementById('prog-num').textContent=(idx+1)+' / '+preguntas.length;
+  document.getElementById('quiz-prog').style.width=pct+'%';
+  let ops='';
+  q.ops.forEach((o,i)=>{ops+=`<div class="op" data-l="${letras[i]}" onclick="responder(${i})">${o}</div>`;});
+  document.getElementById('qzone').innerHTML=`<div class="qcard"><div class="qhead"><span class="qnum">PREGUNTA ${idx+1} / ${preguntas.length}</span></div><div class="qtxt">${q.txt}</div><div class="ops-grid">${ops}</div><div id="fb"></div></div><button class="btn-next" id="btn-sig" onclick="siguiente()">SIGUIENTE →</button>`;
+  renderDots();
+}
+function responder(i){
+  const q=preguntas[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const ok=(i===q.cor);
+  respuestas.push({idx:idx,resp:i,ok:ok});
+  ops[i].classList.add(ok?'correcto':'incorrecto');
+  if(!ok)ops[q.cor].classList.add('correcto');
+  const d=document.querySelectorAll('.ndot')[idx];
+  d.classList.remove('act');d.classList.add(ok?'ok':'mal');
+  document.getElementById('fb').innerHTML=`<div class="fb-box ${ok?'ok':'mal'}"><span class="fb-ico">${ok?'✅':'❌'}</span><p class="fb-txt">${q.fb}</p></div>`;
+  document.getElementById('btn-sig').classList.add('visible');
+}
+function siguiente(){idx++;if(idx<preguntas.length){renderQ();}else{mostrarResultado();}}
+function mostrarResultado(){
+  const ok=respuestas.filter(r=>r.ok).length;
+  const pct=Math.round(ok/preguntas.length*100);
+  document.getElementById('r-num').textContent=ok;
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-pct2').textContent=pct+'%';
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-mal').textContent=preguntas.length-ok;
+  const aprobado=pct>=70;
+  const est=document.getElementById('r-estado');
+  est.textContent=aprobado?'✅ APROBADO':'❌ REFUERZO NECESARIO';
+  est.className='score-estado '+(aprobado?'aprobado':'reprobado');
+  const bar=document.getElementById('r-bar');
+  bar.style.background=aprobado?'var(--ve)':'#c0392b';
+  setTimeout(()=>bar.style.width=pct+'%',100);
+  let rev='';
+  respuestas.forEach(r=>{
+    const q=preguntas[r.idx];
+    rev+=`<div class="rev-item ${r.ok?'ok-r':'mal-r'}"><div class="rev-q">${q.txt}</div><span class="rev-tag ${r.ok?'ok-t':'mal-t'}">${r.ok?'CORRECTA':'INCORRECTA'}</span>${!r.ok?`<div class="rev-r">Tu respuesta: ${q.ops[r.resp]}</div><div class="rev-c">Respuesta correcta: ${q.ops[q.cor]}</div>`:''}{<div class="rev-fb">${q.fb}</div>}</div>`;
+  });
+  document.getElementById('revision').innerHTML=rev;
+  mostrar('result');
+}
+</script>
+</body>
+</html>

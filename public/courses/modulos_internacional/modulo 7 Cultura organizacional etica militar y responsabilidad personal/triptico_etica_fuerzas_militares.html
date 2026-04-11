@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Más Allá del Deber: La Ética como Sustento Fundamental en las Fuerzas Militares</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+    letter-spacing: 2px; text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 140px; padding: 13px 16px;
+    background: transparent; border: none;
+    color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 400; cursor: pointer; transition: all 0.25s;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem; font-weight: 700;
+    right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-oscuro); opacity: 0.6; }
+  .p-crema .sidebar-label { background: rgba(15,61,42,0.12); }
+  .p-crema .sidebar-label span { color: var(--verde-oscuro); }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .panel-bgnum { color: var(--verde-oscuro); opacity: 0.06; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--naranja); opacity: 0.8; }
+  .p-negro .sidebar-label { background: rgba(255,255,255,0.05); }
+  .p-negro .sidebar-label span { color: var(--naranja); }
+  .p-negro h2, .p-negro h3 { color: var(--naranja); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.8); }
+  .p-negro .divider { background: var(--naranja); }
+  .p-negro strong { color: var(--naranja); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.65); }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.15); }
+  .p-naranja .sidebar-label span { color: #fff; }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .panel-bgnum { color: #000; opacity: 0.08; }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.67rem;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-weight: 400;
+  }
+  h2 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 8px;
+  }
+  h4 {
+    font-family: 'Oswald', sans-serif; font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
+  }
+  p { font-size: 0.84rem; line-height: 1.65; margin-bottom: 10px; }
+  ul { padding-left: 16px; }
+  li { font-size: 0.82rem; line-height: 1.6; margin-bottom: 5px; }
+
+  .divider { height: 3px; width: 44px; margin: 10px 0 18px; border-radius: 2px; }
+
+  .highlight-box {
+    margin-top: 16px; padding: 14px 16px;
+    border-left: 3px solid var(--dorado);
+    background: rgba(201,168,76,0.08); border-radius: 0 4px 4px 0;
+  }
+  .p-crema .highlight-box { border-left-color: var(--verde-oscuro); background: rgba(15,61,42,0.07); }
+  .p-negro .highlight-box { border-left-color: var(--naranja); background: rgba(232,96,42,0.09); }
+  .p-naranja .highlight-box { border-left-color: rgba(255,255,255,0.6); background: rgba(0,0,0,0.1); }
+
+  .card-item {
+    padding: 12px 14px; margin-bottom: 10px;
+    border-radius: 4px; background: rgba(0,0,0,0.12);
+  }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); }
+  .p-negro .card-item { background: rgba(255,255,255,0.04); }
+  .p-naranja .card-item { background: rgba(0,0,0,0.1); }
+
+  .tl-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 13px; }
+  .tl-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+  .tl-body { font-size: 0.82rem; line-height: 1.6; margin: 0; }
+
+  .ref-item {
+    padding: 9px 0 9px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.79rem; line-height: 1.55; color: rgba(245,240,228,0.8);
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-num {
+    display: inline-block; font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem; letter-spacing: 2px; color: var(--dorado);
+    background: rgba(201,168,76,0.12); padding: 2px 7px;
+    margin-bottom: 4px; font-weight: 600; text-transform: uppercase;
+  }
+  .p-crema .ref-item { border-bottom-color: rgba(15,61,42,0.18); color: #2a2a2a; }
+  .p-crema .ref-num { color: var(--verde-oscuro); background: rgba(15,61,42,0.1); }
+
+  .stat-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+  .stat-box {
+    flex: 1; min-width: 80px; padding: 12px 10px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+    text-align: center; border-radius: 3px;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,0.07); border-color: rgba(15,61,42,0.2); }
+  .p-negro .stat-box { background: rgba(232,96,42,0.09); border-color: rgba(232,96,42,0.25); }
+  .p-naranja .stat-box { background: rgba(0,0,0,0.12); border-color: rgba(255,255,255,0.3); }
+  .stat-num {
+    font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--dorado); line-height: 1; display: block;
+  }
+  .p-crema .stat-num { color: var(--verde-oscuro); }
+  .p-negro .stat-num { color: var(--naranja); }
+  .p-naranja .stat-num { color: #fff; }
+  .stat-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; display: block; opacity: 0.7;
+  }
+
+  .principio-badge {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; background: rgba(201,168,76,0.1);
+    border-left: 3px solid var(--dorado); margin-bottom: 9px;
+    border-radius: 0 3px 3px 0;
+  }
+  .p-crema .principio-badge { background: rgba(15,61,42,0.08); border-left-color: var(--verde-oscuro); }
+  .p-negro .principio-badge { background: rgba(232,96,42,0.1); border-left-color: var(--naranja); }
+  .principio-badge .pb-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .principio-badge .pb-text { font-size: 0.8rem; line-height: 1.5; margin: 0; }
+  .principio-badge strong {
+    font-family: 'Oswald', sans-serif; font-size: 0.72rem;
+    letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 2px;
+  }
+
+  .cita-box {
+    margin: 16px 0; padding: 16px 18px;
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+    border-top: 3px solid var(--dorado); position: relative;
+  }
+  .p-crema .cita-box { background: rgba(15,61,42,0.06); border-color: rgba(15,61,42,0.2); border-top-color: var(--verde-oscuro); }
+  .p-negro .cita-box { background: rgba(232,96,42,0.07); border-color: rgba(232,96,42,0.22); border-top-color: var(--naranja); }
+  .cita-box::before {
+    content: '"'; position: absolute; top: -12px; left: 14px;
+    font-family: 'Lora', serif; font-size: 2.5rem; line-height: 1;
+    color: var(--dorado); background: var(--verde-oscuro); padding: 0 4px;
+  }
+  .p-crema .cita-box::before { background: var(--crema); color: var(--verde-oscuro); }
+  .p-negro .cita-box::before { background: var(--negro); color: var(--naranja); }
+  .cita-txt { font-style: italic; font-size: 0.83rem; line-height: 1.7; margin: 0 0 6px; }
+  .cita-autor { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+
+  .pie {
+    background: var(--negro); border-top: 2px solid rgba(201,168,76,0.2);
+    padding: 12px 40px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif; font-size: 0.65rem;
+    letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35);
+  }
+  .pie-dot {
+    display: inline-block; width: 5px; height: 5px;
+    background: var(--dorado); border-radius: 50%;
+    margin-right: 8px; vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚔️</div>
+  <div class="header-text">
+    <h1>Más Allá del Deber: La Ética como Sustento Fundamental</h1>
+    <p>En las Fuerzas Militares · Lectura 5 · Certificación Internacional en Derechos Humanos</p>
+  </div>
+  <div class="header-badge">Ética Militar · 5 Módulos</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Fundamentos Éticos</button>
+  <button class="nav-tab" onclick="ir(2,this)">II · Corrientes y Virtudes</button>
+  <button class="nav-tab" onclick="ir(3,this)">III · Valores del Militar</button>
+  <button class="nav-tab" onclick="ir(4,this)">IV · Dilemas y Desafíos</button>
+  <button class="nav-tab" onclick="ir(5,this)">V · Liderazgo y Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 1 · FUNDAMENTOS ÉTICOS                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">¿Qué es la ética militar?</div>
+      <h2>La Ética como Ética Profesional Aplicada</h2>
+      <div class="divider"></div>
+      <p>La ética militar es una <strong>ética profesional aplicada</strong>: no es solo reflexión teórica, sino un conjunto de exigencias prácticas que orientan lo que los miembros de las fuerzas armadas pueden y deben —o no pueden y no deben— hacer.</p>
+      <p>Se diferencia de la moral cotidiana porque opera en contextos de extrema complejidad: los militares son los profesionales a quienes el Estado delega el <strong>uso legítimo de la fuerza</strong>, una función que produce destrucción y muerte, y que por ello exige la más sólida convicción ética.</p>
+      <p>La ética militar va <strong>más allá del deber</strong> formal. No basta con cumplir órdenes o no infringir la ley. Exige interiorizar valores, desarrollar juicio moral autónomo y actuar bien incluso cuando nadie observa.</p>
+      <div class="highlight-box">
+        <p><strong>Rey E. (2021):</strong> la ética militar es fundamental para desarrollar la capacidad de juicio necesaria al ejercer la violencia legal, asegurando que las decisiones se fundamenten en razones éticas y se ajusten a los derechos humanos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Contexto</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Por qué es necesaria hoy</div>
+      <h2>La Urgencia de la Ética en los Conflictos Modernos</h2>
+      <div class="divider"></div>
+      <p>Los conflictos del siglo XXI —asimétricos, urbanos, híbridos— plantean dilemas éticos de una complejidad sin precedentes. La línea entre combatiente y civil se difumina; los medios tecnológicos permiten daños a distancia sin responsable visible; y la opinión pública global escrutina cada acción militar en tiempo real.</p>
+
+      <div class="card-item">
+        <h4>Escándalos que erosionan la legitimidad</h4>
+        <p>Casos como Abu Ghraib (Irak, 2004) o las acusaciones de crímenes de guerra en Afganistán demostraron que la ausencia de ética operativa no solo destruye vidas: destruye la legitimidad institucional y la confianza pública en las fuerzas armadas.</p>
+      </div>
+      <div class="card-item">
+        <h4>Corrupción y abuso de poder</h4>
+        <p>Transparencia Internacional (2021) documenta que la corrupción y los abusos de poder siguen siendo problemas persistentes en instituciones militares de todo el mundo, sometiendo a las fuerzas armadas a un escrutinio creciente.</p>
+      </div>
+      <div class="card-item">
+        <h4>Nuevas tecnologías, viejos dilemas</h4>
+        <p>Los drones, la inteligencia artificial en decisiones de combate y los sistemas de armas autónomas plantean preguntas éticas que el derecho y la doctrina tradicionales no previeron. La ética debe ir por delante de la tecnología.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Victoria Camps:</strong> lo que los filósofos hacen cuando se preguntan por el bien, el deber o la virtud es ética — y en el ámbito militar esta reflexión no puede ser postergada.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Legitimidad</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Legalidad y legitimidad</div>
+      <h2>No Basta con ser Legal: Hay que ser Legítimo</h2>
+      <div class="divider"></div>
+      <p>El uso de la fuerza militar debe cumplir con una doble exigencia que va más allá de las normas escritas:</p>
+
+      <div class="principio-badge">
+        <span class="pb-icon">📜</span>
+        <p class="pb-text"><strong>Legalidad</strong>Cumplir estrictamente el derecho nacional e internacional asumido por el Estado. Ninguna orden ilegal puede justificarse por razones de eficacia operativa.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">⚖️</span>
+        <p class="pb-text"><strong>Legitimidad de origen (ius ad bellum)</strong>Ejercer la fuerza en defensa de una causa justa. La guerra debe tener una justificación moral, no solo política o estratégica.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">🛡️</span>
+        <p class="pb-text"><strong>Legitimidad de ejercicio (ius in bello)</strong>Utilizar la fuerza de forma respetuosa con las normas morales y jurídicas de la guerra: distinción, proporcionalidad y precaución.</p>
+      </div>
+
+      <div class="cita-box">
+        <p class="cita-txt">Los ejércitos no pueden funcionar según una ética de mínimos, porque nadie se puede jugar algo tan grande y concreto por un mínimo ético.</p>
+        <span class="cita-autor">Adela Cortina Aracil · Revista Atenea, 2012</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio clave:</strong> la ética militar no es un añadido decorativo al reglamento. Es el fundamento sin el cual toda la estructura normativa pierde sentido y autoridad moral.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Fundamentos y Urgencia de la Ética Militar</span>
+    <span><span class="pie-dot"></span>Ética Aplicada · Legitimidad · Legalidad · Conflictos Modernos</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 2 · CORRIENTES Y VIRTUDES                 -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Tres paradigmas éticos</div>
+      <h2>Las Corrientes que Fundamentan la Ética Militar</h2>
+      <div class="divider"></div>
+      <p>La ética militar no se sustenta en una sola corriente filosófica. Es una ética <strong>comprehensiva y plural</strong> que articula tres grandes paradigmas de manera coherente:</p>
+
+      <div class="principio-badge">
+        <span class="pb-icon">🏺</span>
+        <p class="pb-text"><strong>Ética de la virtud (Aristóteles)</strong>El carácter del militar se construye mediante la práctica habitual de virtudes: valor, prudencia, justicia, templanza. La virtud no se decreta — se cultiva como hábito hasta volverse segunda naturaleza.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">📐</span>
+        <p class="pb-text"><strong>Ética deontológica (Kant)</strong>Existen deberes absolutos que deben cumplirse independientemente de las consecuencias: no torturar, no atacar civiles, no mentir a los superiores. El deber firme y con recta intención es lo moralmente correcto.</p>
+      </div>
+      <div class="principio-badge">
+        <span class="pb-icon">⚖️</span>
+        <p class="pb-text"><strong>Ética utilitarista (Stuart Mill / Bentham)</strong>Las consecuencias de las acciones militares tienen enorme trascendencia. A veces es moralmente necesario asumir el uso de la fuerza como mal menor cuando es la única forma de evitar males mayores.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Síntesis necesaria:</strong> ninguna de las tres corrientes por sí sola es suficiente para guiar al militar en los complejos dilemas del combate. Su articulación coherente es la que define el ethos militar genuino.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Ethos militar</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">El carácter del soldado</div>
+      <h2>El Ethos Militar: Más que un Código de Conducta</h2>
+      <div class="divider"></div>
+      <p>El <strong>ethos militar</strong> es el conjunto de principios, valores y virtudes que configuran el carácter del militar profesional. No es un documento: es una forma de ser que se interioriza a través de la formación, la experiencia y la reflexión ética constante.</p>
+
+      <h3>Virtudes cardinales del soldado</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🦁</span>
+        <p class="tl-body"><strong>Valor:</strong> no la ausencia de miedo, sino la capacidad de actuar correctamente a pesar de él. El valor sin ética es temeridad; la ética sin valor es inoperante.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🧭</span>
+        <p class="tl-body"><strong>Prudencia:</strong> la virtud del juicio correcto. Saber cuándo actuar, cómo hacerlo y cuándo abstenerse. Es la virtud que guía la aplicación de todas las demás.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Justicia:</strong> dar a cada quien lo que le corresponde. En el combate: proteger al inocente, respetar al prisionero y no exceder el mandato recibido.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔒</span>
+        <p class="tl-body"><strong>Templanza:</strong> autocontrol ante el estrés extremo, la ira, el miedo o la euforia del combate. La templanza evita los excesos que generan crímenes de guerra.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎖️</span>
+        <p class="tl-body"><strong>Honor:</strong> el compromiso de actuar con integridad incluso cuando nadie observa y cuando el costo personal es alto. Es la virtud que sostiene al militar cuando las reglas no alcanzan a cubrir cada situación.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Guerra Justa</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Marco teórico histórico</div>
+      <h2>La Teoría de la Guerra Justa: Raíces Éticas del Combate</h2>
+      <div class="divider"></div>
+      <p>La Teoría de la Guerra Justa es uno de los marcos éticos más antiguos y vigentes del pensamiento militar. Define las condiciones morales bajo las cuales el uso de la fuerza puede ser éticamente justificado.</p>
+
+      <h3>Condiciones para la guerra justa (ius ad bellum)</h3>
+      <ul>
+        <li><strong>Causa justa:</strong> defensa frente a una agresión real, protección de inocentes o restauración de derechos violados.</li>
+        <li><strong>Autoridad legítima:</strong> declaración por la autoridad competente, no por actores privados o facciones.</li>
+        <li><strong>Recta intención:</strong> buscar la paz, no la conquista, la venganza o el beneficio económico.</li>
+        <li><strong>Último recurso:</strong> haber agotado los medios pacíficos disponibles.</li>
+        <li><strong>Proporcionalidad:</strong> el bien esperado debe superar los males que se causarán.</li>
+        <li><strong>Probabilidad de éxito:</strong> no emprender acciones militares que solo aumenten el sufrimiento sin posibilidad real de lograr sus objetivos.</li>
+      </ul>
+
+      <div class="cita-box">
+        <p class="cita-txt">La guerra nuclear no puede nunca ser considerada una guerra justa: no satisface las condiciones de buena intención, proporcionalidad ni uso correcto de los medios.</p>
+        <span class="cita-autor">Ética Militar · Wikipedia / Doctrina Internacional</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Corrientes Filosóficas, Virtudes y Guerra Justa</span>
+    <span><span class="pie-dot"></span>Aristóteles · Kant · Utilitarismo · Ethos · Ius ad Bellum</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 3 · VALORES DEL MILITAR                   -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Valores institucionales</div>
+      <h2>Los Valores que Sostienen la Institución Militar</h2>
+      <div class="divider"></div>
+      <p>Los valores militares no son decorativos ni meramente retóricos. Son el sustrato moral sobre el que descansa la capacidad operativa, la cohesión interna y la legitimidad ante la sociedad.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🏳️</span>
+        <p class="tl-body"><strong>Sentido del deber:</strong> interiorización de la responsabilidad asignada. No se cumple porque obligan las normas, sino porque se reconoce el valor de lo que se protege. El deber interiorizado se convierte en virtud.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤲</span>
+        <p class="tl-body"><strong>Espíritu de servicio:</strong> disposición permanente de disponibilidad y compromiso con la comunidad, sin esperar reconocimiento personal. La recompensa es la satisfacción del deber cumplido.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔗</span>
+        <p class="tl-body"><strong>Compañerismo y cohesión:</strong> vínculo que une a los miembros de la institución en una comunidad de vida, intereses y valores. Sin cohesión, no hay unidad operativa ni respaldo mutuo en situaciones extremas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📏</span>
+        <p class="tl-body"><strong>Disciplina consciente:</strong> no la obediencia ciega, sino la aceptación racional de las reglas porque se comprende su finalidad. Obliga también a quien manda: a hacerlo con firmeza, responsabilidad y cuidado de sus subordinados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌟</span>
+        <p class="tl-body"><strong>Ejemplaridad:</strong> el militar representa a su institución en todo momento. Su conducta pública y privada refleja los valores de la organización. El uniforme es responsabilidad permanente, no solo en servicio.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>La utilidad de la ética:</strong> no hay oposición entre ética y utilidad. A largo plazo, lo ético es también lo más eficaz. La falta de ética es extremadamente costosa en términos de dolor, pérdida de credibilidad y deterioro institucional.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Marco normativo</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Del valor al código</div>
+      <h2>Códigos de Conducta y Marco Normativo Ético</h2>
+      <div class="divider"></div>
+      <p>Los valores éticos del militar deben materializarse en instrumentos normativos concretos que los hagan exigibles y transmisibles. La ética no puede limitarse a documentos declarativos: requiere sistemas de capacitación eficaces que permitan su conocimiento e interiorización.</p>
+
+      <h3>Instrumentos normativos clave</h3>
+      <div class="card-item">
+        <h4>Ordenanzas y Reglamentos Militares</h4>
+        <p>Códigos de conducta que definen los valores fundamentales de la institución y orientan el comportamiento en todo tiempo y circunstancia. En España, las Reales Ordenanzas para las Fuerzas Armadas son el referente central.</p>
+      </div>
+      <div class="card-item">
+        <h4>Derecho Internacional Humanitario (DIH)</h4>
+        <p>Todo militar tiene la obligación de conocer, difundir y aplicar los convenios internacionales en cualquier conflicto armado. Su desconocimiento no exime de responsabilidad. Las infracciones graves pueden constituir crímenes de guerra juzgables ante la CPI.</p>
+      </div>
+      <div class="card-item">
+        <h4>Código de Ética Institucional</h4>
+        <p>Instrumento que define los principios éticos de la organización en todos sus niveles, incluyendo la gestión de recursos, las relaciones con civiles y la toma de decisiones en operaciones.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">1949</span><span class="stat-label">Convenios de Ginebra</span></div>
+        <div class="stat-box"><span class="stat-num">1998</span><span class="stat-label">Estatuto de Roma CPI</span></div>
+        <div class="stat-box"><span class="stat-num">Art. 8</span><span class="stat-label">Crímenes de guerra CPI</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Valores, Disciplina y Marco Normativo</span>
+    <span><span class="pie-dot"></span>Deber · Servicio · Disciplina · DIH · Códigos Éticos</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 4 · DILEMAS Y DESAFÍOS                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Dilemas en el combate</div>
+      <h2>Cuando la Ética y la Efectividad Colisionan</h2>
+      <div class="divider"></div>
+      <p>El militar en zona de operaciones enfrenta situaciones donde las exigencias éticas y las necesidades operativas parecen contradictorias. Estos dilemas no tienen respuestas fáciles — requieren juicio moral cultivado.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>Objetivo legítimo vs. daño colateral:</strong> un ataque puede ser legal y militarmente necesario pero causar bajas civiles. El principio de proporcionalidad exige que el daño previsto no sea excesivo respecto a la ventaja militar esperada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body"><strong>Urgencia vs. deliberación:</strong> en el combate hay que decidir en segundos lo que los tribunales analizarán durante meses. El entrenamiento ético previo es la única garantía de que la decisión rápida sea también la correcta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body"><strong>Lealtad al camarada vs. denuncia de la injusticia:</strong> callar ante la conducta ilegal de un compañero por lealtad grupal es en sí mismo una falta ética. El verdadero compañerismo exige el coraje de denunciar el error.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤖</span>
+        <p class="tl-body"><strong>Autonomía de sistemas de armas:</strong> cuando la IA toma decisiones letales, ¿quién es moralmente responsable? La ética militar debe adelantarse a la tecnología para evitar zonas grises de responsabilidad.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio de responsabilidad:</strong> da igual el empleo militar que se ostente. Da igual las circunstancias del momento. La responsabilidad ética no desaparece bajo presión — se vuelve más exigente.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Presiones</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Factores que erosionan la ética</div>
+      <h2>Qué Debilita la Conducta Ética en las Fuerzas Armadas</h2>
+      <div class="divider"></div>
+      <p>La ética no se pierde de golpe. Se erosiona gradualmente ante factores estructurales, situacionales y culturales que los sistemas de formación y control deben identificar y contrarrestar.</p>
+
+      <div class="card-item">
+        <h4>La obediencia debida mal entendida</h4>
+        <p>Cuando el militar confunde la disciplina con la obediencia ciega, se vuelve vulnerable a ejecutar órdenes ilegales. La orden manifiestamente ilegal no solo puede sino que debe ser desobedecida. Nuremberg estableció este principio de forma definitiva.</p>
+      </div>
+      <div class="card-item">
+        <h4>Desensibilización gradual</h4>
+        <p>La exposición prolongada a la violencia y el estrés del combate puede generar una reducción de la empatía y un distanciamiento emocional que facilita conductas violatorias. La supervisión del bienestar psicológico es también responsabilidad ética del mando.</p>
+      </div>
+      <div class="card-item">
+        <h4>Cultura de impunidad</h4>
+        <p>Cuando las violaciones no son sancionadas — o son encubiertas — se envía el mensaje de que las normas son opcionales. La impunidad es el mayor factor de riesgo para la repetición de conductas antiéticas y crímenes de guerra.</p>
+      </div>
+      <div class="card-item">
+        <h4>Presión del grupo</h4>
+        <p>La solidaridad grupal puede convertirse en un obstáculo para la denuncia. La lealtad mal entendida prioriza la cohesión interna sobre el cumplimiento ético, protegiendo conductas que deberían reportarse.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Responsabilidad</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Mando y rendición de cuentas</div>
+      <h2>La Responsabilidad Ética del Mando Militar</h2>
+      <div class="divider"></div>
+      <p>El mando militar conlleva una responsabilidad ética que supera al militar individual: el comandante responde no solo de sus propias acciones, sino también de las de sus subordinados cuando tenía capacidad de prevenir o sancionar sus conductas.</p>
+
+      <h3>Responsabilidad del superior jerárquico</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Obligación de prevención:</strong> el comandante debe adoptar todas las medidas razonables para evitar que sus subordinados cometan violaciones del DIH y los derechos humanos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Obligación de investigación:</strong> ante denuncias o indicios de conducta ilegal, el mando tiene la obligación de iniciar investigaciones sin demora y sin cobertura corporativa.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Obligación de sanción:</strong> conocer y no actuar equivale a consentir. La complicidad por omisión es también una violación ética y jurídica, reconocida por el derecho internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌟</span>
+        <p class="tl-body"><strong>Modelo de conducta:</strong> el comandante es ejemplo para su unidad. Más grave aún cuando es el propio jefe quien infringe los principios éticos: corrompe la cultura de la unidad entera.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Doctrina Yamashita:</strong> el principio de responsabilidad del mando, establecido tras la Segunda Guerra Mundial, reconoce que los comandantes son responsables de los crímenes que sus subordinados cometen bajo su control efectivo.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Dilemas Éticos, Factores de Riesgo y Responsabilidad del Mando</span>
+    <span><span class="pie-dot"></span>Guerra Justa · Impunidad · Obediencia · Responsabilidad · CPI</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 5 · LIDERAZGO Y CONCLUSIONES              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Liderazgo ético</div>
+      <h2>El Liderazgo Ético como Competencia Operativa</h2>
+      <div class="divider"></div>
+      <p>El liderazgo ético no es un ideal moral separado de la efectividad militar. Es una <strong>competencia operativa central</strong>: las unidades con líderes éticamente sólidos toman mejores decisiones bajo presión, generan mayor cohesión y producen menos errores con consecuencias irreparables.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🔥</span>
+        <p class="tl-body"><strong>Decisión bajo presión:</strong> el líder ético ha cultivado su juicio moral antes de llegar al campo de batalla. La ética no se improvisa en el momento del dilema: se construye en el proceso formativo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👁️</span>
+        <p class="tl-body"><strong>Coherencia pública y privada:</strong> el líder actúa de la misma manera cuando es observado que cuando no lo es. Esta coherencia es la base de la credibilidad y la autoridad moral.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🗣️</span>
+        <p class="tl-body"><strong>Coraje moral:</strong> la disposición a decir la verdad al superior, a denunciar lo incorrecto y a asumir las consecuencias de hacerlo. El coraje moral es tan necesario como el coraje físico.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📚</span>
+        <p class="tl-body"><strong>Formación continua:</strong> la ética militar debe estudiarse y meditarse de forma permanente, no solo en la academia. El militar del siglo XXI debe seguir siendo un reflexivo moral a lo largo de toda su carrera.</p>
+      </div>
+
+      <div class="cita-box">
+        <p class="cita-txt">Ya no discutas más qué es un hombre bueno. Sé uno.</p>
+        <span class="cita-autor">Marco Aurelio · Meditaciones</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Síntesis</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Ideas fuerza del módulo</div>
+      <h2>Más Allá del Deber: Ideas que Perduran</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">⚔️</span>
+        <p class="tl-body">La ética militar es una <strong>ética aplicada, plural y comprehensiva</strong> que articula virtud, deber y consecuencias. No puede reducirse a un solo paradigma filosófico.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body">El uso de la fuerza debe ser <strong>legal y legítimo</strong>. La legalidad sin legitimidad moral vacía de sentido la acción militar y destruye su autoridad ante la sociedad.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🧠</span>
+        <p class="tl-body">La ética no puede limitarse a documentos declarativos. Exige <strong>sistemas de capacitación eficaces</strong> que permitan la interiorización real de valores y el desarrollo del juicio moral.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body">La <strong>impunidad es el mayor riesgo</strong> institucional. Toda violación no sancionada normaliza la conducta antiética y corroe la legitimidad de toda la institución.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body">En el siglo XXI, la ética militar debe <strong>adelantarse a la tecnología</strong>: los sistemas autónomos, la IA y las guerras híbridas plantean dilemas que las doctrinas tradicionales no contemplan.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎖️</span>
+        <p class="tl-body">La ética no debilita la efectividad militar — la <strong>fortalece</strong>. Una fuerza armada éticamente sólida es más confiable, más cohesionada y más legítima ante la sociedad a la que sirve.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Marco bibliográfico</div>
+      <h2>Fuentes y Referencias Clave</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">Rey E. · 2021</span>
+        La ética militar como herramienta para el desarrollo del juicio necesario al ejercer la violencia legal, con ajuste a los derechos humanos. Revista Ad Majorem Patriae Gloriam, ESFAP.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Cortina Aracil · 2012</span>
+        Ética de mínimos. Tecnos. Y reflexión sobre la ética militar en Revista Atenea: los ejércitos no pueden funcionar según una ética de mínimos.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Camps, V. · 2013</span>
+        Breve historia de la ética. RBA. Distinción entre ética y moral como categorías filosóficas con implicaciones en la conducta profesional.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Ortega, J. · 2015</span>
+        La ética en las operaciones del siglo XXI. Atenea. Defiende la existencia de una ética castrense específica y analiza sus implicaciones operativas contemporáneas.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Moliner, J.A. · 2020</span>
+        Cuestiones sobre ética militar. EMAD / Centro Conjunto de Desarrollo de Conceptos. Documento de trabajo que aborda la ética del combatiente, el DIH y la responsabilidad individual.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Transparencia Int. · 2021</span>
+        Informe sobre corrupción y abusos de poder en instituciones militares a nivel global. Evidencia empírica sobre la necesidad de sistemas efectivos de rendición de cuentas.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Convenios de Ginebra · 1949</span>
+        y Protocolos Adicionales (1977). Fundamento jurídico internacional del DIH, de aplicación obligatoria en todo conflicto armado para todos los combatientes.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Liderazgo Ético, Síntesis y Referencias</span>
+    <span><span class="pie-dot"></span>Liderazgo · Formación · Marco Bibliográfico · Lectura 5</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {1:'20%', 2:'40%', 3:'60%', 4:'80%', 5:'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

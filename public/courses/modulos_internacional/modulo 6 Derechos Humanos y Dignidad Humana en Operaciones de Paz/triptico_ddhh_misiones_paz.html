@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derechos Humanos en Misiones de Paz — Tríptico</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,20,5,0.38);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .header > * {
+    position: relative;
+    z-index: 2;
+  }
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700;
+    color: #c9a84c; text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.9);
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5);
+    color: #c9a84c;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── BARRA PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+    width: 16.6%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRID ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel {
+    padding: 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sidebar vertical */
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  /* Número decorativo */
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: 0.055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES DE PANEL ─── */
+  .p-verde {
+    background: var(--verde-oscuro);
+    color: var(--crema);
+  }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m {
+    background: var(--verde-medio);
+    color: var(--crema);
+  }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema {
+    background: var(--crema);
+    color: var(--texto-oscuro);
+  }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja {
+    background: var(--naranja);
+    color: #fff;
+  }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: rgba(255,255,255,0.8); }
+
+  .p-negro {
+    background: var(--negro);
+    color: var(--crema);
+  }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* ─── TIPOGRAFÍA ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+  }
+  p { font-size: 0.86rem; line-height: 1.72; margin-bottom: 11px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 13px; }
+  li {
+    font-size: 0.83rem;
+    line-height: 1.65;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-size: 0.75rem;
+    top: 7px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 3px;
+    margin: 14px 0 20px;
+  }
+
+  /* ─── PORTADA HERO ─── */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+  }
+  .portada-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo em {
+    display: block;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.58em;
+    color: rgba(255,255,255,0.6);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+  .portada-desc {
+    font-size: 0.84rem;
+    line-height: 1.72;
+    color: rgba(255,255,255,0.62);
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+  .portada-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .chip {
+    background: rgba(201,168,76,0.14);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--dorado);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  /* ─── CARD ESPECIAL ─── */
+  .card-item {
+    background: rgba(0,0,0,0.2);
+    padding: 13px 16px;
+    margin-bottom: 11px;
+    border-left: 3px solid var(--dorado);
+  }
+  .card-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 5px;
+  }
+  .card-item p { font-size: 0.8rem; margin: 0; line-height: 1.62; }
+
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* ─── ALERTA / HIGHLIGHT ─── */
+  .highlight-box {
+    background: rgba(232,96,42,0.12);
+    border: 1px solid rgba(232,96,42,0.32);
+    padding: 13px 17px;
+    margin: 14px 0;
+  }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+
+  .p-crema .highlight-box { background: rgba(232,96,42,0.08); }
+
+  /* ─── TIMELINE ─── */
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon {
+    font-size: 1.2rem;
+    min-width: 32px;
+    padding-top: 2px;
+    text-align: center;
+  }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* ─── STAT BOXES ─── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: rgba(0,0,0,0.2);
+    padding: 14px 10px;
+    text-align: center;
+    border-top: 2px solid var(--dorado);
+  }
+  .stat-box .sn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--dorado);
+    display: block;
+    line-height: 1;
+  }
+  .stat-box .sl {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.4;
+  }
+
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* ─── REF ITEMS ─── */
+  .ref-item {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    gap: 12px;
+  }
+  .p-verde .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    white-space: nowrap;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🕊️</div>
+  <div class="header-text">
+    <h1>Derechos Humanos en Misiones de Paz</h1>
+    <p>Carta ONU · DIH · Prevención · Género · Nuevas Amenazas</p>
+  </div>
+  <div class="header-badge">ONU · DDHH · DIH</div>
+</div>
+
+<!-- PROGRESO -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(0,this)">Introducción</button>
+  <button class="nav-tab" onclick="ir(1,this)">Violaciones</button>
+  <button class="nav-tab" onclick="ir(2,this)">Consecuencias</button>
+  <button class="nav-tab" onclick="ir(3,this)">Prevención</button>
+  <button class="nav-tab" onclick="ir(4,this)">Género y Amenazas</button>
+  <button class="nav-tab" onclick="ir(5,this)">Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 0 · PORTADA / INTRODUCCIÓN               -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion active" id="s0">
+  <div class="triptico t-2col">
+
+    <div class="portada-hero">
+      <div class="portada-eyebrow">Certificación Internacional · Derechos Humanos</div>
+      <div class="portada-titulo">
+        Derechos Humanos<br>en Misiones de Paz
+        <em>La protección del ser humano en contextos de conflicto armado</em>
+      </div>
+      <p class="portada-desc">
+        Las misiones de paz de la ONU buscan garantizar la seguridad y los derechos humanos en territorios con conflictos armados. Su legitimidad depende del respeto irrestricto a los principios humanitarios por parte de quienes las integran.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Carta ONU</span>
+        <span class="chip">Cascos Azules</span>
+        <span class="chip">DIH</span>
+        <span class="chip">Rendición de Cuentas</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Módulo I · Fundamentos</div>
+      <h2>La Importancia de los DDHH en Misiones de Paz</h2>
+      <div class="divider"></div>
+
+      <p>Las misiones de paz se despliegan en cumplimiento del mandato de la Carta de las Naciones Unidas para garantizar la paz en territorios donde conflictos armados afectan la legitimidad del Estado, los derechos humanos y la democracia.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Misión central:</strong> promover la paz y seguridad global a través de los derechos humanos, que son inherentes al individuo: derecho a la vida, libertad, expresión y dignidad.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Poblaciones objetivo:</strong> proteger a comunidades vulnerables en situaciones de anormalidad derivadas de conflictos armados internacionales y no internacionales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Principios rectores:</strong> neutralidad, imparcialidad y uso de la fuerza solo en legítima defensa. El uso de la fuerza es la <em>ultima ratio</em>, no el punto de partida.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎖️</span>
+        <p class="tl-body"><strong>Enfoque diferencial:</strong> los soldados en misiones de paz tienen una función especial: proteger los derechos humanos, a diferencia del entrenamiento convencional orientado al combate.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Derechos Humanos en Misiones de Paz</span>
+    <span><span class="pie-dot"></span>Módulo I · Introducción y Fundamentos</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 1 · VIOLACIONES DE DDHH                  -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Violaciones documentadas</div>
+      <h2>Abusos por Integrantes de Misiones</h2>
+      <div class="divider"></div>
+      <p>Se han documentado violaciones de derechos humanos cometidas por integrantes de misiones de paz de la ONU, incluyendo <strong>abusos sexuales</strong>, explotación y violencia contra civiles.</p>
+
+      <div class="highlight-box">
+        <p><strong>Caso documentado:</strong> Un informe señaló casos de miembros del ejército de India, participantes en operaciones de paz de la ONU, que habían sido señalados en violaciones de derechos humanos en su propio país antes de ser desplegados.</p>
+      </div>
+
+      <h3>Causas estructurales</h3>
+      <ul>
+        <li>Vacíos normativos en la regulación de conducta extraterritorial</li>
+        <li>Falta de mecanismos efectivos de rendición de cuentas</li>
+        <li>Ausencia de liderazgo y supervisión adecuada en campo</li>
+        <li>Falta de capacitación en derechos humanos y DIH</li>
+        <li>Complejidad para determinar la norma penal aplicable en territorio extranjero</li>
+      </ul>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Magnitud del problema</div>
+      <h2>Por qué Genera Alta Preocupación</h2>
+      <div class="divider"></div>
+      <p>Estas violaciones generan alta preocupación porque <strong>afectan la legitimidad de la misión</strong> y cuestionan la función de la ONU como garante de la paz.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">↓</span>
+          <span class="sl">Legitimidad<br>de la misión</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">↓</span>
+          <span class="sl">Confianza<br>pública ONU</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">↑</span>
+          <span class="sl">Vulnerabilidad<br>de civiles</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">↑</span>
+          <span class="sl">Escalada del<br>conflicto</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.81rem; opacity:0.8;">Los soldados que cometen abusos pueden ser percibidos como enemigos, perdiendo su condición de neutralidad y poniendo en riesgo la propia vida de sus compañeros y la seguridad de toda la operación.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Paradoja central</div>
+      <h2>Cuando el Protector Viola Derechos</h2>
+      <div class="divider"></div>
+      <p>Violar los derechos humanos va en contra de la naturaleza y la lógica misma de una misión de paz cuyo objetivo es <strong>proteger a la población civil</strong>.</p>
+
+      <div class="card-item">
+        <h4>Deslegitimación del mandato</h4>
+        <p>Cuando un integrante de la misión comete abusos, se deslegitima el mandato superior de protección al ser humano que justifica toda la operación.</p>
+      </div>
+      <div class="card-item">
+        <h4>Acceso a la justicia bloqueado</h4>
+        <p>En muchos países donde operan estas misiones no existen mecanismos de justicia funcionales, ni democracia consolidada. Las víctimas enfrentan temor, represalias y falta de acceso a denunciar los abusos.</p>
+      </div>
+      <div class="card-item">
+        <h4>Victimarios en posición de autoridad</h4>
+        <p>La revelación de que posibles violadores de derechos humanos han participado en operaciones de paz agrava la crisis de credibilidad institucional de la ONU.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Violaciones de DDHH</span>
+    <span><span class="pie-dot"></span>Causas · Magnitud · Paradoja institucional</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 2 · CONSECUENCIAS                        -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Impacto institucional</div>
+      <h2>Consecuencias de las Violaciones</h2>
+      <div class="divider"></div>
+      <p>Las violaciones de derechos humanos por integrantes de misiones de paz generan consecuencias complejas que van desde el daño reputacional hasta la erosión de la seguridad sobre el terreno.</p>
+
+      <h3>Consecuencias directas</h3>
+      <ul>
+        <li><strong>Imagen reputacional:</strong> afectación severa a la imagen de la ONU y de los países que aportan contingentes</li>
+        <li><strong>Efectividad operativa:</strong> impacto negativo directo en la capacidad de la misión para cumplir su mandato</li>
+        <li><strong>Deslegitimación:</strong> el mandato superior de protección al ser humano pierde credibilidad ante la población local</li>
+        <li><strong>Silenciamiento de víctimas:</strong> las dificultades para denunciar abusos se agravan por el temor, las represalias y la ausencia de sistemas de justicia</li>
+        <li><strong>Pérdida de confianza pública:</strong> deterioro profundo y duradero de la imagen institucional</li>
+        <li><strong>Relaciones con comunidades:</strong> deterioro de los vínculos entre la ONU y las comunidades afectadas, obstaculizando la cooperación</li>
+      </ul>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Ciclo de daño</div>
+      <h2>Mayor Vulnerabilidad y Escalada</h2>
+      <div class="divider"></div>
+      <p>Las violaciones no generan un daño puntual: desencadenan un <strong>ciclo de deterioro</strong> que afecta tanto a las poblaciones locales como a la seguridad del propio personal de la misión.</p>
+
+      <div class="card-item">
+        <h4>Mayor vulnerabilidad local</h4>
+        <p>Las poblaciones locales quedan más expuestas cuando los agentes que deberían protegerlas se convierten en una amenaza adicional, generando desconfianza y abandono de los mecanismos de apoyo.</p>
+      </div>
+      <div class="card-item">
+        <h4>Posibilidad de escalada del conflicto</h4>
+        <p>Los abusos pueden exacerbar tensiones existentes, alimentar narrativas de ocupación o agresión y motivar represalias que escalen la violencia en el territorio.</p>
+      </div>
+      <div class="card-item">
+        <h4>Soldados como enemigos</h4>
+        <p>Los integrantes de la misión pierden su condición de neutralidad ante la población, convirtiéndose en posibles objetivos y poniendo en riesgo su propia vida y la de sus compañeros.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Consecuencias</span>
+    <span><span class="pie-dot"></span>Impacto institucional · Ciclo de daño</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 3 · PREVENCIÓN Y MEJORES PRÁCTICAS       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Marco preventivo</div>
+      <h2>Fortalecer las Misiones de Paz</h2>
+      <div class="divider"></div>
+      <p>Es necesario fortalecer los mecanismos de supervisión y transparencia para prevenir futuros abusos. <strong>Portar el uniforme es un honor</strong>, y mancharlo afecta a toda la misión.</p>
+      <p>Se debe denunciar cualquier violación de derechos humanos. El silencio cómplice es tan dañino como la violación directa.</p>
+
+      <div class="card-item">
+        <h4>Supervisión estricta</h4>
+        <p>Acompañamiento permanente con protocolos de conducta claros. Existen normas de comportamiento enfocadas en evitar cualquier vulneración de derechos y en proteger a la población civil.</p>
+      </div>
+      <div class="card-item">
+        <h4>Colaboración con actores locales</h4>
+        <p>Generar mecanismos de trabajo conjunto con organizaciones locales para entender la complejidad cultural y social de cada situación, garantizando el respeto por los derechos humanos en contexto.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Mejores prácticas</div>
+      <h2>Herramientas para la Prevención</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">📚</span>
+        <p class="tl-body"><strong>Capacitación en Derecho y DIH:</strong> formación sólida en derecho internacional humanitario antes y durante el despliegue, adaptada a los contextos específicos de cada misión.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📏</span>
+        <p class="tl-body"><strong>Conocimiento de normas y sanciones:</strong> claridad sobre los límites de actuación y las consecuencias disciplinarias y penales del incumplimiento de los estándares de conducta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Protocolos de conducta:</strong> normas de comportamiento enfocadas en evitar vulneraciones de derechos humanos y en proteger a la población civil en todas las circunstancias.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Redes de colaboración local:</strong> articulación con organizaciones comunitarias e instituciones locales para comprender la complejidad del terreno y garantizar el respeto por los derechos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Rendición de cuentas</div>
+      <h2>Mecanismos de Control y Denuncia</h2>
+      <div class="divider"></div>
+      <p>La capacitación permanente de los soldados en derechos humanos contribuye significativamente a reducir la presencia de denuncias. Pero la formación no es suficiente sin mecanismos robustos de control.</p>
+
+      <h3>Pilares del sistema de rendición de cuentas</h3>
+      <ul>
+        <li>Mecanismos de denuncia con enfoque diferencial: idioma, cultura, analfabetismo</li>
+        <li>Canales seguros y confidenciales para reportar abusos internamente</li>
+        <li>Investigación independiente y oportuna de todas las denuncias</li>
+        <li>Sanciones efectivas que disuadan conductas contrarias al DIH</li>
+        <li>Transparencia hacia las comunidades afectadas y los Estados miembros</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Principio fundamental:</strong> debe existir un compromiso continuo para proteger los derechos humanos. Las poblaciones ya sufren la tragedia del conflicto; los abusos de la misión desnaturalizan cualquier posibilidad de apoyo civil.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Prevención y Mejores Prácticas</span>
+    <span><span class="pie-dot"></span>Supervisión · Capacitación · Rendición de Cuentas</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 4 · GÉNERO Y NUEVAS AMENAZAS             -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-2col">
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Perspectiva de género</div>
+      <h2>La Mujer en las Misiones de Paz</h2>
+      <div class="divider"></div>
+      <p>La mujer ocupa cada vez más espacios en las fuerzas armadas a nivel global y puede tener un papel fundamental en la disminución de denuncias y del problema de violación de derechos humanos.</p>
+
+      <div class="card-item">
+        <h4>Aporte diferencial</h4>
+        <p>La mujer puede aportar mayor empatía y beneficios relacionales a las misiones de paz. Una mayor participación en los contingentes puede ayudar a reducir los índices de criminalidad y a sensibilizar en zonas de conflicto sobre temas de género.</p>
+      </div>
+      <div class="card-item">
+        <h4>Avances institucionales</h4>
+        <p>Se han logrado grandes avances para incluir la perspectiva de género en misiones de paz: capacitación especializada, perspectiva de derechos humanos con enfoque de género y protección especial para las mujeres.</p>
+      </div>
+      <div class="card-item">
+        <h4>Desafíos pendientes</h4>
+        <p>Los retos incluyen la implementación efectiva de políticas de género en el campo y la posible presencia de sesgos estructurales derivados del género, los cuales deben ser identificados y minimizados.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Nuevas amenazas</div>
+      <h2>Operaciones en el Siglo XXI</h2>
+      <div class="divider"></div>
+      <p>Es necesario estar preparado para nuevas amenazas que transforman la naturaleza de los conflictos y complejizan la protección de los derechos humanos en campo.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🤖</span>
+        <p class="tl-body"><strong>Guerras híbridas e IA:</strong> la inteligencia artificial y los métodos asimétricos generan entornos de conflicto donde los límites entre combatientes y civiles se difuminan, exigiendo marcos normativos actualizados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body"><strong>Guerras de sexta generación:</strong> los ejércitos deben adaptarse a un enfoque multidimensional que incluya terreno, tiempo, población, cultura, política y tecnología de forma integrada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏴</span>
+        <p class="tl-body"><strong>Grupos armados irregulares:</strong> su presencia genera conflictos asimétricos donde los estándares convencionales del DIH resultan insuficientes y requieren revisión y adaptación continua.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📡</span>
+        <p class="tl-body"><strong>Transparencia tecnológica:</strong> se deben generar canales digitales para que la población pueda comunicarse directamente con los comandantes e informar situaciones que pongan en riesgo la operación de paz.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulos IV-V · Género y Nuevas Amenazas</span>
+    <span><span class="pie-dot"></span>Perspectiva de Género · Guerras Híbridas · Transparencia</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 5 · CONCLUSIONES Y REFERENCIAS           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Reflexión final</div>
+      <h2>Compromiso Continuo con los DDHH</h2>
+      <div class="divider"></div>
+      <p>La protección de los derechos humanos es <strong>fundamental</strong> en las misiones de paz de la ONU para garantizar su legitimidad y efectividad, ya que estas misiones buscan la paz en territorios afectados por conflictos armados protegiendo a poblaciones vulnerables.</p>
+      <p>Sin embargo, se han documentado violaciones de derechos humanos por parte de integrantes de estas misiones, lo cual genera preocupación y deslegitima su función.</p>
+      <p>Para prevenir estos abusos y fortalecer las misiones, es crucial <strong>capacitar a los soldados</strong> en derechos humanos y DIH, implementar mecanismos de supervisión y rendición de cuentas, y fomentar la colaboración con organizaciones locales.</p>
+      <p>En definitiva, la vulneración de los derechos humanos por parte de las misiones de paz <strong>socava el apoyo de la población civil</strong>, esencial para el logro de la paz.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Reflexiones</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Módulo VI · Reflexiones finales</div>
+      <h2>Lecciones Clave del Módulo</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body">El <strong>enfoque humanitario</strong> es indispensable para garantizar la legitimidad de las operaciones de mantenimiento de la paz.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📖</span>
+        <p class="tl-body">La <strong>capacitación permanente</strong> en derechos humanos reduce significativamente la presencia de denuncias y fortalece la conducta en campo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body">Los <strong>mecanismos de rendición de cuentas</strong> deben fortalecerse con enfoques diferenciales que consideren idioma, cultura y nivel de alfabetización.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">♀️</span>
+        <p class="tl-body">La <strong>inclusión de la perspectiva de género</strong> y la adaptación a nuevas amenazas son aspectos importantes para el éxito de las operaciones de paz.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌍</span>
+        <p class="tl-body">Debe existir un <strong>compromiso continuo</strong> para proteger los derechos humanos en zonas de conflicto. Las poblaciones ya sufren la tragedia del conflicto; los abusos de las misiones desnaturalizan cualquier posibilidad de apoyo civil.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Fuentes normativas</div>
+      <h2>Marco Jurídico de Referencia</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Carta de las Naciones Unidas (1945) — Capítulos VI, VII y VIII sobre mantenimiento de la paz y seguridad internacional.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Convenios de Ginebra I-IV (1949) y Protocolos Adicionales I y II (1977) — Derecho Internacional Humanitario aplicable a conflictos armados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Resolución AG 3314 (XXIX) 1974 — Definición de agresión y marco de responsabilidad de los Estados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Declaración Universal de Derechos Humanos (1948) — Base de los estándares aplicables a toda operación de la ONU.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Resolución CS 1820 (2008) — Mujeres, paz y seguridad. Protección frente a la violencia sexual en conflictos armados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 06</span>
+        Boletín del Secretario General ST/SGB/2003/13 — Normas de conducta aplicables al personal militar de la ONU en operaciones de paz.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 07</span>
+        CICR — Normas consuetudinarias del DIH (Henckaerts & Doswald-Beck, 2005) — Aplicables tanto a fuerzas regulares como a contingentes de la ONU.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo VI · Conclusiones y Referencias</span>
+    <span><span class="pie-dot"></span>Reflexiones · Lecciones · Marco Jurídico</span>
+  </div>
+</div>
+
+<script>
+  const progresos = ['16%','33%','50%','66%','83%','100%'];
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

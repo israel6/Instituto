@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 MÓDULO 4: SER LÍDER</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dorado:#F59E0B;--dorado2:#D97706;--cafe:#92400E;
+  --verde:#10B981;--azul:#2563EB;--morado:#8B5CF6;
+  --rojo:#EF4444;--rosa:#EC4899;--naranja:#F97316;
+  --bg:#FFFBEB;--texto:#1E293B;--gris:#64748B;--blanco:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--texto);overflow-x:hidden}
+.particle{position:fixed;pointer-events:none;z-index:0;font-size:1.4rem;animation:floatUp linear infinite;opacity:0.35}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:.35}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.hero{background:linear-gradient(135deg,#78350F 0%,#B45309 30%,#D97706 60%,#F59E0B 85%,#FCD34D 100%);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='3' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");
+  animation: bgM 25s linear infinite;
+  pointer-events: none;
+}
+@keyframes bgM{from{background-position:0 0}to{background-position:200px 200px}}
+.hfloat{position:absolute;font-size:2.5rem;animation:hf 6s ease-in-out infinite}
+@keyframes hf{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.mod-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.35);border-radius:50px;padding:8px 22px;font-size:13px;font-weight:800;letter-spacing:2px;color:white;margin-bottom:20px;text-transform:uppercase}
+.hero-emoji{font-size:7rem;display:block;margin:10px auto;animation:sb 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.3))}
+@keyframes sb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.1)}}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,7vw,5.5rem);color:white;text-shadow:0 4px 30px rgba(0,0,0,0.4);margin-bottom:10px}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.92);max-width:600px;margin:0 auto 25px;font-weight:700;line-height:1.5}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.stat-pill{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50px;padding:9px 18px;color:white;font-weight:800;font-size:12px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+.progress-wrap{max-width:500px;margin:22px auto 0}
+.progress-label{color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;margin-bottom:8px}
+.progress-track{height:18px;border-radius:50px;background:rgba(255,255,255,0.2);overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#FCD34D,#F97316);width:0%;transition:width 1s ease}
+.wave{width:100%;height:60px;margin-top:-2px}
+.nav-wrap{background:white;padding:15px;box-shadow:0 4px 30px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200}
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto}
+.nav-tab{padding:9px 16px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:5px}
+.nav-tab:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.nav-tab.active{color:white;border-color:transparent;transform:translateY(-3px);background:linear-gradient(135deg,#B45309,#F59E0B)}
+.container{max-width:900px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.section{display:none;animation:rv 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.section.active{display:block}
+@keyframes rv{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sec-head{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+.sec-icon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--texto)}
+.sec-desc{color:var(--gris);font-size:15px;margin-bottom:30px;font-weight:600;line-height:1.5}
+.card{background:white;border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 30px rgba(0,0,0,0.07);border:2px solid rgba(0,0,0,0.04);transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.11)}
+.hbox{border-radius:16px;padding:18px 20px;margin:15px 0;display:flex;gap:15px;align-items:flex-start}
+.hbox-icon{font-size:2rem;flex-shrink:0;line-height:1}
+.hbox-text{font-size:14px;line-height:1.7;font-weight:600}
+.hbox.gold{background:#FFFBEB;border-left:5px solid #F59E0B}
+.hbox.orange{background:#FFF7ED;border-left:5px solid #F97316}
+.hbox.green{background:#ECFDF5;border-left:5px solid #10B981}
+.hbox.blue{background:#EFF6FF;border-left:5px solid #2563EB}
+.hbox.purple{background:#F5F3FF;border-left:5px solid #8B5CF6}
+.hbox.red{background:#FEF2F2;border-left:5px solid #EF4444}
+/* LIDERAZGO GRID */
+.leadership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:20px 0}
+.leader-card{border-radius:20px;padding:25px 20px;text-align:center;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.leader-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 15px 40px rgba(0,0,0,0.18)}
+.leader-emoji{font-size:3rem;display:block;margin-bottom:12px;animation:sb 3s ease-in-out infinite}
+.leader-name{font-family:'Fredoka One',cursive;font-size:1.1rem;color:white;margin-bottom:6px}
+.leader-desc{font-size:12px;color:rgba(255,255,255,0.9);line-height:1.5}
+/* ESTILOS DE LIDERAZGO */
+.style-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.style-tab{padding:10px 18px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.3s}
+.style-tab.active{background:linear-gradient(135deg,#B45309,#F59E0B);color:white;border-color:transparent}
+.style-content{display:none;animation:rv 0.3s ease}
+.style-content.active{display:block}
+/* DILEMA MORAL */
+.dilema-card{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-radius:20px;padding:25px;margin:15px 0}
+.dilema-q{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#78350F;margin-bottom:15px}
+.dilema-opts{display:grid;gap:10px}
+.dilema-btn{padding:14px 18px;border-radius:14px;border:2px solid rgba(120,53,15,0.2);background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.3s;text-align:left}
+.dilema-btn:hover{transform:translateX(5px);background:#FFFBEB;border-color:#F59E0B}
+.dilema-btn.chosen{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.dilema-feedback{display:none;margin-top:15px;padding:15px;border-radius:14px;background:white;border-left:4px solid #10B981;font-size:14px;line-height:1.6;font-weight:600}
+.dilema-feedback.show{display:block;animation:rv 0.3s ease}
+/* MAPA FORTALEZAS */
+.strengths-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.strength-item{border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;transition:all 0.3s;opacity:0.5;border:3px solid transparent}
+.strength-item:hover{opacity:1;transform:scale(1.05)}
+.strength-item.selected{opacity:1;border-color:rgba(0,0,0,0.3);transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+.str-emoji{font-size:2.5rem;display:block;margin-bottom:8px}
+.str-name{font-size:12px;font-weight:800;color:white}
+.strengths-result{display:none;padding:20px;border-radius:16px;background:#ECFDF5;border:2px solid #10B981;margin-top:15px;animation:rv 0.3s ease}
+.strengths-result.show{display:block}
+/* QUIZ */
+.q-wrap{background:white;border-radius:24px;padding:35px;box-shadow:0 8px 30px rgba(0,0,0,0.07)}
+.q-progress{height:10px;border-radius:50px;background:#F1F5F9;margin-bottom:25px;overflow:hidden}
+.q-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#B45309,#F59E0B);transition:width 0.5s ease}
+.q-num{font-size:12px;font-weight:800;color:var(--gris);margin-bottom:10px}
+.q-emoji-big{font-size:4rem;text-align:center;display:block;margin-bottom:15px;animation:sb 2s ease-in-out infinite}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;color:var(--texto);margin-bottom:25px;line-height:1.3}
+.q-opts{display:grid;gap:10px}
+.opt{padding:15px 20px;border-radius:14px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:12px;text-align:left}
+.opt:hover{transform:translateX(5px);background:#F8FAFC;border-color:#CBD5E1}
+.opt.correct{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+.opt-let{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;background:#F1F5F9}
+.q-fb{display:none;margin-top:15px;padding:15px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.q-fb.show{display:block;animation:rv 0.3s ease}
+.q-fb.c{background:#ECFDF5;color:#065F46}
+.q-fb.w{background:#FEF2F2;color:#991B1B}
+.q-next{display:none;margin-top:15px;width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#B45309,#F59E0B);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.3s}
+.q-next:hover{transform:scale(1.03);box-shadow:0 8px 25px rgba(180,83,9,0.35)}
+.q-next.show{display:block;animation:rv 0.3s ease}
+.q-result{display:none;text-align:center;animation:rv 0.5s ease}
+.q-result.show{display:block}
+.r-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.r-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#B45309}
+.r-stars{font-size:2.5rem;display:block;margin:10px 0}
+.r-msg{font-size:16px;font-weight:700;color:var(--gris);margin:10px 0 25px}
+.retry-btn{padding:14px 35px;border-radius:50px;border:none;background:linear-gradient(135deg,#B45309,#F59E0B);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.3s}
+.retry-btn:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(180,83,9,0.3)}
+/* BTN NAV */
+.btn-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn-back{padding:12px 25px;border-radius:50px;border:2px solid #E2E8F0;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;color:var(--texto);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{background:#F8FAFC;transform:translateY(-2px)}
+.btn-next{padding:12px 25px;border-radius:50px;border:none;background:linear-gradient(135deg,#B45309,#F59E0B);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(180,83,9,0.3)}
+.img-card{border-radius:16px;overflow:hidden;margin:15px 0;box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.img-card img{width:100%;height:200px;object-fit:cover;display:block}
+.img-caption{background:#FFFBEB;padding:10px 15px;font-size:12px;color:var(--gris);font-weight:600;font-style:italic}
+.confetti-piece{position:fixed;width:10px;height:10px;top:-20px;z-index:9999;animation:fall 2.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.biblio{background:#F8FAFC;border-radius:16px;padding:20px;margin-top:20px;border-left:4px solid #B45309}
+.biblio h4{font-family:'Fredoka One',cursive;font-size:1rem;color:#B45309;margin-bottom:10px}
+.biblio p{font-size:12px;color:var(--gris);line-height:1.7;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-floats">
+    <span class="hfloat" style="top:10%;left:5%;animation-delay:0s">👑</span>
+    <span class="hfloat" style="top:20%;right:8%;animation-delay:1s">⭐</span>
+    <span class="hfloat" style="bottom:20%;left:10%;animation-delay:2s">🏆</span>
+    <span class="hfloat" style="top:40%;right:5%;animation-delay:0.5s">💡</span>
+    <span class="hfloat" style="bottom:10%;right:15%;animation-delay:1.5s">🌟</span>
+  </div>
+  <div class="mod-pill">📚 SERES BRILLANTES · MÓDULO 4 DE 12</div>
+  <span class="hero-emoji">👑</span>
+  <h1>SER LÍDER</h1>
+  <p class="hero-sub">Descubre tu potencial de liderazgo, toma decisiones con responsabilidad y guía a otros con el ejemplo</p>
+<br>
+  <a href="../dashboard/dashboard.html" style="background:#2563EB;color:white;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:bold;display:inline-block;position:relative;z-index:10;">⬅️ Volver al Dashboard</a>
+  <div class="hero-stats">
+    <div class="stat-pill">⏱️ 2 horas</div>
+    <div class="stat-pill">📖 6 secciones</div>
+    <div class="stat-pill">🎮 Actividades interactivas</div>
+    <div class="stat-pill">🏆 Quiz final</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">Tu progreso en este módulo</div>
+    <div class="progress-track"><div class="progress-fill" id="heroProgress" style="width:0%"></div></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FFFBEB"/></svg>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-sec="s41" onclick="showSec('s41',this)">👑 ¿Qué es Liderar?</button>
+    <button class="nav-tab" data-sec="s42" onclick="showSec('s42',this)">🧭 Estilos</button>
+    <button class="nav-tab" data-sec="s43" onclick="showSec('s43',this)">💪 Mis Fortalezas</button>
+    <button class="nav-tab" data-sec="s44" onclick="showSec('s44',this)">🤔 Dilemas</button>
+    <button class="nav-tab" data-sec="s45" onclick="showSec('s45',this)">🌍 Líderes del Mundo</button>
+    <button class="nav-tab" data-sec="s46" onclick="showSec('s46',this)">🚀 Mi Plan</button>
+    <button class="nav-tab" data-sec="quiz" onclick="showSec('quiz',this)">🏆 Quiz</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECCIÓN 1: ¿Qué es Liderar? -->
+<div class="section active" id="s41">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">👑</div>
+    <div>
+      <div class="sec-title">¿Qué es ser Líder?</div>
+    </div>
+  </div>
+  <p class="sec-desc">El liderazgo no es mandar a otros — es inspirar, servir y marcar el camino con tu ejemplo. ¡Cualquiera puede aprender a liderar!</p>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:#B45309;margin-bottom:15px">🌟 El Liderazgo en la Historia</h3>
+    <p style="color:var(--gris);font-size:14px;line-height:1.7;margin-bottom:15px">A lo largo de la historia humana, los grandes líderes no han sido aquellos que imponían miedo, sino quienes inspiraban con sus acciones, sus palabras y sus valores. Desde niños y jóvenes que cambiaron el mundo.</p>
+    <div class="img-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Children_playing_on_see-saw_in_Tochigi.jpg/640px-Children_playing_on_see-saw_in_Tochigi.jpg" alt="Niños trabajando en equipo" onerror="this.style.display='none'">
+      <div class="img-caption">📸 Dominio Público — El trabajo en equipo es la base del liderazgo</div>
+    </div>
+    <div class="hbox gold">
+      <div class="hbox-icon">👑</div>
+      <div class="hbox-text"><strong>Definición Internacional:</strong> Según la ONU y UNICEF, el liderazgo juvenil es la capacidad de los jóvenes de influir positivamente en su comunidad, tomando decisiones responsables y promoviendo el bienestar colectivo. (UNICEF, 2021)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#B45309;margin-bottom:15px">⚡ Cualidades de un Líder Brillante</h3>
+    <div class="leadership-grid">
+      <div class="leader-card" style="background:linear-gradient(135deg,#1E40AF,#7C3AED)">
+        <span class="leader-emoji">🧠</span>
+        <div class="leader-name">Pensamiento Crítico</div>
+        <div class="leader-desc">Analiza situaciones antes de actuar y toma decisiones informadas</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#065F46,#10B981)">
+        <span class="leader-emoji">❤️</span>
+        <div class="leader-name">Empatía</div>
+        <div class="leader-desc">Comprende las necesidades y sentimientos de los demás</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#EA580C,#F59E0B)">
+        <span class="leader-emoji">💬</span>
+        <div class="leader-name">Comunicación</div>
+        <div class="leader-desc">Expresa ideas con claridad y escucha activamente</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+        <span class="leader-emoji">🎯</span>
+        <div class="leader-name">Visión</div>
+        <div class="leader-desc">Tiene metas claras y motiva a otros a alcanzarlas juntos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#B45309;margin-bottom:15px">🚫 Mitos del Liderazgo</h3>
+    <div class="hbox red"><div class="hbox-icon">❌</div><div class="hbox-text"><strong>MITO:</strong> "Solo los adultos pueden ser líderes"<br><strong>VERDAD:</strong> Malala Yousafzai ganó el Nobel de Paz a los 17 años. Greta Thunberg inició un movimiento global a los 15. ¡Los jóvenes cambian el mundo!</div></div>
+    <div class="hbox red"><div class="hbox-icon">❌</div><div class="hbox-text"><strong>MITO:</strong> "Un líder no puede equivocarse"<br><strong>VERDAD:</strong> Los mejores líderes aprenden de sus errores. Nelson Mandela dijo: "No pierdo nunca. O gano o aprendo."</div></div>
+    <div class="hbox green"><div class="hbox-icon">✅</div><div class="hbox-text"><strong>VERDAD:</strong> El liderazgo es una habilidad que se aprende y mejora con práctica, reflexión y experiencia. ¡Tú puedes desarrollarla!</div></div>
+  </div>
+
+  <div class="btn-nav">
+    <a href="../dashboard/dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+    <button class="btn-next" onclick="showSec('s42',document.querySelector('[data-sec=s42]'))">Estilos de Liderazgo ➡️</button>
+  </div>
+  <div class="biblio"><h4>📚 Bibliografía</h4><p>• UNICEF (2021). <em>Youth Leadership and Participation</em>. Nueva York: Fondo de las Naciones Unidas para la Infancia.</p><p>• Burns, J.M. (1978). <em>Leadership</em>. Nueva York: Harper & Row.</p><p>• Goleman, D. (2002). <em>Primal Leadership</em>. Harvard Business School Press.</p></div>
+</div>
+
+<!-- SECCIÓN 2: Estilos de Liderazgo -->
+<div class="section" id="s42">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🧭</div>
+    <div><div class="sec-title">Estilos de Liderazgo</div></div>
+  </div>
+  <p class="sec-desc">Existen diferentes formas de liderar. Los mejores líderes conocen los distintos estilos y saben cuándo usar cada uno.</p>
+
+  <div class="card">
+    <div class="style-tabs">
+      <button class="style-tab active" onclick="showStyle('transformacional',this)">🔥 Transformacional</button>
+      <button class="style-tab" onclick="showStyle('democratico',this)">🤝 Democrático</button>
+      <button class="style-tab" onclick="showStyle('servant',this)">🙏 Servidor</button>
+      <button class="style-tab" onclick="showStyle('situacional',this)">🎭 Situacional</button>
+    </div>
+    <div class="style-content active" id="style-transformacional">
+      <div class="hbox gold"><div class="hbox-icon">🔥</div><div class="hbox-text"><strong>Liderazgo Transformacional:</strong> Inspira y motiva a través de una visión poderosa. El líder transformacional enciende la pasión en su equipo y los ayuda a ver un futuro mejor. <br><em>Ejemplo: Martin Luther King Jr., quien inspiró un movimiento con su sueño.</em></div></div>
+      <p style="font-size:14px;color:var(--gris);line-height:1.7">Bass (1985) definió este estilo como aquel donde el líder provoca cambios positivos en seguidores y organizaciones, elevando su nivel de motivación y compromiso moral.</p>
+    </div>
+    <div class="style-content" id="style-democratico">
+      <div class="hbox blue"><div class="hbox-icon">🤝</div><div class="hbox-text"><strong>Liderazgo Democrático:</strong> Involucra al equipo en la toma de decisiones. Escucha, debate y decide juntos. Genera mayor compromiso y creatividad.<br><em>Ejemplo: Un presidente de clase que vota con sus compañeros antes de decidir.</em></div></div>
+      <p style="font-size:14px;color:var(--gris);line-height:1.7">Lewin, Lippitt & White (1939) demostraron que los grupos con liderazgo democrático producen más y tienen mayor satisfacción que con otros estilos.</p>
+    </div>
+    <div class="style-content" id="style-servant">
+      <div class="hbox green"><div class="hbox-icon">🙏</div><div class="hbox-text"><strong>Liderazgo Servidor:</strong> El líder pone las necesidades del grupo por encima de las propias. Sirve, apoya y elimina obstáculos para que otros brillen.<br><em>Ejemplo: Un maestro que da tiempo extra para ayudar a cada estudiante.</em></div></div>
+      <p style="font-size:14px;color:var(--gris);line-height:1.7">Robert Greenleaf (1970) acuñó este término: "El gran líder es visto principalmente como servidor."</p>
+    </div>
+    <div class="style-content" id="style-situacional">
+      <div class="hbox purple"><div class="hbox-icon">🎭</div><div class="hbox-text"><strong>Liderazgo Situacional:</strong> Adapta el estilo según la situación y las personas. A veces dirige, a veces apoya, a veces delega. La flexibilidad es su mayor fortaleza.<br><em>Ejemplo: Un capitán deportivo que entrena a los nuevos pero delega en los veteranos.</em></div></div>
+      <p style="font-size:14px;color:var(--gris);line-height:1.7">Hersey & Blanchard (1969) desarrollaron este modelo: el liderazgo efectivo depende del nivel de madurez del seguidor y la tarea.</p>
+    </div>
+  </div>
+
+  <div class="btn-nav">
+    <button class="btn-back" onclick="showSec('s41',document.querySelector('[data-sec=s41]'))">⬅️ Anterior</button>
+    <button class="btn-next" onclick="showSec('s43',document.querySelector('[data-sec=s43]'))">Mis Fortalezas ➡️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: Mis Fortalezas -->
+<div class="section" id="s43">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">💪</div>
+    <div><div class="sec-title">Mis Fortalezas de Liderazgo</div></div>
+  </div>
+  <p class="sec-desc">Selecciona las fortalezas que sientes que tienes. ¡Todos tenemos dones únicos para liderar!</p>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#B45309;margin-bottom:15px">🌟 ¿Cuáles son tus fortalezas? (Selecciona las que te describen)</h3>
+    <div class="strengths-grid">
+      <div class="strength-item" style="background:linear-gradient(135deg,#1E40AF,#7C3AED)" onclick="selectStrength(this,'Pensador Creativo')"><span class="str-emoji">💡</span><div class="str-name">Creativo</div></div>
+      <div class="strength-item" style="background:linear-gradient(135deg,#065F46,#10B981)" onclick="selectStrength(this,'Empático')"><span class="str-emoji">❤️</span><div class="str-name">Empático</div></div>
+      <div class="strength-item" style="background:linear-gradient(135deg,#EA580C,#F59E0B)" onclick="selectStrength(this,'Comunicador')"><span class="str-emoji">🎤</span><div class="str-name">Comunicador</div></div>
+      <div class="strength-item" style="background:linear-gradient(135deg,#7C3AED,#EC4899)" onclick="selectStrength(this,'Organizador')"><span class="str-emoji">📋</span><div class="str-name">Organizador</div></div>
+      <div class="strength-item" style="background:linear-gradient(135deg,#0F766E,#06B6D4)" onclick="selectStrength(this,'Resolutivo')"><span class="str-emoji">🎯</span><div class="str-name">Resolutivo</div></div>
+      <div class="strength-item" style="background:linear-gradient(135deg,#B45309,#F59E0B)" onclick="selectStrength(this,'Inspirador')"><span class="str-emoji">🌟</span><div class="str-name">Inspirador</div></div>
+    </div>
+    <div class="strengths-result" id="strengthsResult"></div>
+    <button onclick="analyzeStrengths()" style="width:100%;margin-top:15px;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#B45309,#F59E0B);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer">🔍 Analizar mis fortalezas</button>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#B45309;margin-bottom:15px">📊 El Modelo VIA de Fortalezas</h3>
+    <p style="font-size:14px;color:var(--gris);line-height:1.7;margin-bottom:15px">Martin Seligman y Christopher Peterson (2004) identificaron 24 fortalezas del carácter clasificadas en 6 virtudes: Sabiduría, Valor, Humanidad, Justicia, Templanza y Trascendencia. Cada persona tiene fortalezas únicas que puede desarrollar.</p>
+    <div class="hbox gold"><div class="hbox-icon">🌟</div><div class="hbox-text">Los líderes más efectivos no intentan cambiar quiénes son — potencian sus fortalezas naturales mientras trabajan en sus áreas de mejora. (Rath & Conchie, 2008, <em>Strengths Based Leadership</em>)</div></div>
+  </div>
+
+  <div class="btn-nav">
+    <button class="btn-back" onclick="showSec('s42',document.querySelector('[data-sec=s42]'))">⬅️ Anterior</button>
+    <button class="btn-next" onclick="showSec('s44',document.querySelector('[data-sec=s44]'))">Dilemas Morales ➡️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: Dilemas Morales -->
+<div class="section" id="s44">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🤔</div>
+    <div><div class="sec-title">Dilemas de un Líder</div></div>
+  </div>
+  <p class="sec-desc">Los líderes enfrentan situaciones difíciles. Practica tu toma de decisiones con estos dilemas reales.</p>
+
+  <div class="dilema-card" id="dilema1">
+    <div class="dilema-q">🏫 Situación 1: Tu grupo de estudio descubrió que un compañero copió en el examen. Como líder del grupo, ¿qué haces?</div>
+    <div class="dilema-opts">
+      <button class="dilema-btn" onclick="chooseDilema(1,'a')">A) Ignorarlo para no crear conflicto</button>
+      <button class="dilema-btn" onclick="chooseDilema(1,'b')">B) Hablar con él en privado sobre las consecuencias</button>
+      <button class="dilema-btn" onclick="chooseDilema(1,'c')">C) Reportarlo inmediatamente al profesor</button>
+    </div>
+    <div class="dilema-feedback" id="df1"></div>
+  </div>
+
+  <div class="dilema-card" id="dilema2">
+    <div class="dilema-q">⚽ Situación 2: Tu equipo perdió un partido importante. Varios miembros están desanimados y quieren rendirse. ¿Cómo reaccionas?</div>
+    <div class="dilema-opts">
+      <button class="dilema-btn" onclick="chooseDilema(2,'a')">A) Reconoces los errores y propones aprender de ellos juntos</button>
+      <button class="dilema-btn" onclick="chooseDilema(2,'b')">B) Les dices que no importa y cambias el tema</button>
+      <button class="dilema-btn" onclick="chooseDilema(2,'c')">C) Culpas a los que jugaron peor</button>
+    </div>
+    <div class="dilema-feedback" id="df2"></div>
+  </div>
+
+  <div class="dilema-card" id="dilema3">
+    <div class="dilema-q">🌱 Situación 3: Quieres organizar un proyecto ambiental en tu escuela, pero tus amigos no están interesados. ¿Qué haces?</div>
+    <div class="dilema-opts">
+      <button class="dilema-btn" onclick="chooseDilema(3,'a')">A) Abandonas el proyecto porque nadie te apoya</button>
+      <button class="dilema-btn" onclick="chooseDilema(3,'b')">B) Buscas a otras personas que compartan tu visión y empiezas pequeño</button>
+      <button class="dilema-btn" onclick="chooseDilema(3,'c')">C) Obligas a tus amigos a participar</button>
+    </div>
+    <div class="dilema-feedback" id="df3"></div>
+  </div>
+
+  <div class="btn-nav">
+    <button class="btn-back" onclick="showSec('s43',document.querySelector('[data-sec=s43]'))">⬅️ Anterior</button>
+    <button class="btn-next" onclick="showSec('s45',document.querySelector('[data-sec=s45]'))">Líderes del Mundo ➡️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 5: Líderes del Mundo -->
+<div class="section" id="s45">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🌍</div>
+    <div><div class="sec-title">Jóvenes Líderes que Cambiaron el Mundo</div></div>
+  </div>
+  <p class="sec-desc">Estos jóvenes demostraron que la edad no es un límite para liderar cambios históricos.</p>
+
+  <div class="card">
+    <div class="leadership-grid">
+      <div class="leader-card" style="background:linear-gradient(135deg,#1E40AF,#7C3AED)">
+        <span class="leader-emoji">📚</span>
+        <div class="leader-name">Malala Yousafzai</div>
+        <div class="leader-desc">Pakistán · 17 años · Premio Nobel de Paz 2014 · Luchó por la educación de las niñas</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#065F46,#06B6D4)">
+        <span class="leader-emoji">🌱</span>
+        <div class="leader-name">Greta Thunberg</div>
+        <div class="leader-desc">Suecia · 15 años · Inició "Fridays for Future" · Movilizó millones por el clima</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#EA580C,#F59E0B)">
+        <span class="leader-emoji">✊</span>
+        <div class="leader-name">Emma González</div>
+        <div class="leader-desc">EE.UU. · 18 años · Lideró el movimiento "Never Again" · Activismo contra la violencia</div>
+      </div>
+      <div class="leader-card" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+        <span class="leader-emoji">🏔️</span>
+        <div class="leader-name">Sabriye Tenberken</div>
+        <div class="leader-desc">Alemania · Ciega desde los 12 años · Creó el sistema Braille tibetano y una escuela en Nepal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#B45309;margin-bottom:15px">🗺️ Liderazgo en América Latina</h3>
+    <div class="hbox gold"><div class="hbox-icon">🇱🇦</div><div class="hbox-text"><strong>Líderes Juveniles Latinoamericanos:</strong> América Latina tiene una rica tradición de liderazgo juvenil. Desde los movimientos estudiantiles de México 1968 hasta las líderes ambientales amazónicas de hoy, los jóvenes latinoamericanos han sido agentes de cambio histórico.</div></div>
+    <div class="hbox green"><div class="hbox-icon">🌳</div><div class="hbox-text"><strong>Nemonte Nenquimo</strong> (Ecuador): Líder waorani que a los 30 años ganó el caso legal más importante de la historia amazónica, protegiendo 500,000 hectáreas de selva. TIME Magazine la nombró una de las 100 personas más influyentes de 2020.</div></div>
+  </div>
+
+  <div class="btn-nav">
+    <button class="btn-back" onclick="showSec('s44',document.querySelector('[data-sec=s44]'))">⬅️ Anterior</button>
+    <button class="btn-next" onclick="showSec('s46',document.querySelector('[data-sec=s46]'))">Mi Plan de Liderazgo ➡️</button>
+  </div>
+</div>
+
+<!-- SECCIÓN 6: Mi Plan -->
+<div class="section" id="s46">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🚀</div>
+    <div><div class="sec-title">Mi Plan de Liderazgo</div></div>
+  </div>
+  <p class="sec-desc">Crea tu plan personal para desarrollar tu liderazgo. ¡Los grandes cambios empiezan con un primer paso!</p>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#B45309;margin-bottom:15px">📝 Mi Proyecto de Liderazgo</h3>
+    <div style="display:grid;gap:12px">
+      <div>
+        <label style="font-size:13px;font-weight:800;color:#B45309;display:block;margin-bottom:6px">🎯 Mi reto de liderazgo (¿qué quiero mejorar en mi escuela/comunidad?)</label>
+        <textarea id="leaderChallenge" placeholder="Ej: Organizar un grupo de reciclaje en mi escuela..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;resize:none;height:80px;outline:none"></textarea>
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:800;color:#B45309;display:block;margin-bottom:6px">👥 ¿A quién necesito en mi equipo?</label>
+        <input id="leaderTeam" placeholder="Ej: Compañeros creativos, maestros aliados..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;outline:none">
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:800;color:#B45309;display:block;margin-bottom:6px">📅 Mi primer paso esta semana:</label>
+        <input id="leaderStep" placeholder="Ej: Hablar con 3 amigos sobre la idea..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #E2E8F0;font-family:'Nunito',sans-serif;font-size:14px;outline:none">
+      </div>
+      <button onclick="saveLeaderPlan()" style="width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,#B45309,#F59E0B);color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer">💾 Guardar mi Plan de Liderazgo</button>
+    </div>
+    <div id="leaderPlanResult" style="display:none;margin-top:15px;padding:15px;border-radius:14px;background:#ECFDF5;border:2px solid #10B981;font-weight:700;font-size:14px;text-align:center"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#B45309;margin-bottom:15px">🔑 Las 5 Prácticas del Liderazgo Ejemplar</h3>
+    <p style="font-size:13px;color:var(--gris);margin-bottom:15px">Kouzes & Posner (2017) en su investigación con miles de líderes identificaron 5 prácticas universales:</p>
+    <div style="display:grid;gap:10px">
+      <div class="hbox gold"><div class="hbox-icon">1️⃣</div><div class="hbox-text"><strong>Modelar el camino:</strong> Actúa según tus valores. Sé el ejemplo que quieres ver en otros.</div></div>
+      <div class="hbox orange"><div class="hbox-icon">2️⃣</div><div class="hbox-text"><strong>Inspirar una visión compartida:</strong> Ayuda a otros a ver un futuro emocionante y posible.</div></div>
+      <div class="hbox green"><div class="hbox-icon">3️⃣</div><div class="hbox-text"><strong>Cuestionar el proceso:</strong> Busca nuevas formas de hacer las cosas. Innova y experimenta.</div></div>
+      <div class="hbox blue"><div class="hbox-icon">4️⃣</div><div class="hbox-text"><strong>Habilitar a otros:</strong> Comparte el poder y la información. Fomenta la colaboración.</div></div>
+      <div class="hbox purple"><div class="hbox-icon">5️⃣</div><div class="hbox-text"><strong>Alentar el corazón:</strong> Reconoce los logros y celebra los éxitos del equipo.</div></div>
+    </div>
+    <div class="biblio"><h4>📚 Bibliografía</h4>
+      <p>• Kouzes, J. & Posner, B. (2017). <em>The Leadership Challenge</em>, 6th ed. San Francisco: Wiley.</p>
+      <p>• Bass, B.M. (1985). <em>Leadership and Performance Beyond Expectations</em>. Nueva York: Free Press.</p>
+      <p>• Seligman, M. & Peterson, C. (2004). <em>Character Strengths and Virtues</em>. Oxford University Press.</p>
+      <p>• Rath, T. & Conchie, B. (2008). <em>Strengths Based Leadership</em>. Gallup Press.</p>
+      <p>• Hersey, P. & Blanchard, K. (1969). <em>Life Cycle Theory of Leadership</em>. Training & Development Journal.</p>
+    </div>
+  </div>
+
+  <div class="btn-nav">
+    <button class="btn-back" onclick="showSec('s45',document.querySelector('[data-sec=s45]'))">⬅️ Anterior</button>
+    <button class="btn-next" onclick="showSec('quiz',document.querySelector('[data-sec=quiz]'))">🏆 ¡Al Quiz Final! ➡️</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🏆</div>
+    <div><div class="sec-title">Quiz: ¿Eres un Líder Brillante?</div></div>
+  </div>
+  <p class="sec-desc">Demuestra lo que aprendiste sobre liderazgo. ¡5 preguntas para brillar!</p>
+
+  <div class="q-wrap" id="qBody">
+    <div class="q-num" id="qNum">Pregunta 1 de 5</div>
+    <div class="q-progress"><div class="q-fill" id="qFill" style="width:20%"></div></div>
+    <span class="q-emoji-big" id="qEmoji"></span>
+    <div class="q-text" id="qText"></div>
+    <div class="q-opts" id="qOpts"></div>
+    <div class="q-fb" id="qFb"></div>
+    <button class="q-next" id="qNext" onclick="nextQ()"></button>
+  </div>
+  <div class="q-result" id="qRes">
+    <span class="r-emoji" id="rEmoji"></span>
+    <div class="r-score" id="rScore"></div>
+    <span class="r-stars" id="rStars"></span>
+    <div class="r-msg" id="rMsg"></div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Intentar de nuevo</button>
+    <br><br>
+    <a href="../dashboard/dashboard.html" style="display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(135deg,#1E40AF,#7C3AED);color:white;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800">⬅️ Volver al Dashboard</a>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// PARTÍCULAS
+const emojis=['👑','⭐','🏆','💡','🌟','🎯','💪','🔥'];
+const pWrap=document.getElementById('particles');
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  pWrap.appendChild(p);
+}
+
+// NAVEGACIÓN
+let visitedSections=new Set(['s41']);
+function showSec(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  visitedSections.add(id);
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProgress(){
+  const total=7;const pct=Math.round(visitedSections.size/total*100);
+  document.getElementById('heroProgress').style.width=pct+'%';
+  localStorage.setItem('module4_progress',pct);
+}
+
+// ESTILOS LIDERAZGO
+function showStyle(name,btn){
+  document.querySelectorAll('.style-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.style-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('style-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// FORTALEZAS
+let selectedStrengths=[];
+function selectStrength(el,name){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')){selectedStrengths.push(name)}
+  else{selectedStrengths=selectedStrengths.filter(s=>s!==name)}
+}
+function analyzeStrengths(){
+  const res=document.getElementById('strengthsResult');
+  if(selectedStrengths.length===0){res.innerHTML='<p style="color:#B45309;font-weight:700">¡Selecciona al menos una fortaleza! 😊</p>';res.classList.add('show');return;}
+  res.innerHTML=`<p style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#065F46;margin-bottom:8px">🌟 ¡Tu perfil de liderazgo!</p><p style="font-size:14px;color:var(--gris);line-height:1.6">Has identificado <strong>${selectedStrengths.length}</strong> fortaleza(s): <strong>${selectedStrengths.join(', ')}</strong>.<br>Estos dones te hacen único como líder. ¡Potenciarlos te permitirá generar un impacto poderoso en tu entorno! 💪</p>`;
+  res.classList.add('show');
+  launchConfetti();
+}
+
+// DILEMAS
+const dilemasData={
+  1:{a:'⚠️ Ignorar la situación también nos hace parte del problema. Como líder, tienes responsabilidad de actuar con integridad.',b:'✅ ¡Excelente decisión! Hablar en privado respeta la dignidad del compañero y abre un diálogo honesto. Eso es liderazgo con empatía.',c:'⚠️ Reportar directamente puede funcionar, pero primero hablar con la persona suele ser más efectivo y respetuoso.'},
+  2:{a:'✅ ¡Perfecto! Un líder reconoce los errores sin culpar y convierte las derrotas en aprendizaje. ¡Eso une al equipo!',b:'⚠️ Evadir el problema no lo resuelve. Los equipos necesitan procesar lo que pasó para crecer juntos.',c:'❌ Culpar a otros destruye la confianza del equipo. Un líder asume la responsabilidad colectiva.'},
+  3:{a:'⚠️ Los grandes líderes no se rinden cuando encuentran resistencia. Buscan nuevas formas de avanzar.',b:'✅ ¡Brillante! Empezar pequeño con personas comprometidas es como empezaron todos los grandes movimientos.',c:'❌ La obligación nunca genera compromiso genuino. Los mejores líderes inspiran, no imponen.'}
+};
+function chooseDilema(num,opt){
+  const fb=document.getElementById('df'+num);
+  const data=dilemasData[num];
+  fb.textContent=data[opt];
+  fb.className='dilema-feedback show';
+  document.querySelectorAll(`#dilema${num} .dilema-btn`).forEach(b=>b.classList.remove('chosen'));
+  event.target.classList.add('chosen');
+  if(opt==='b'||(num===2&&opt==='a')||(num===3&&opt==='b'))launchConfetti();
+}
+
+// PLAN
+function saveLeaderPlan(){
+  const ch=document.getElementById('leaderChallenge').value.trim();
+  const te=document.getElementById('leaderTeam').value.trim();
+  const st=document.getElementById('leaderStep').value.trim();
+  const res=document.getElementById('leaderPlanResult');
+  if(!ch){res.style.display='block';res.style.background='#FEF2F2';res.style.borderColor='#EF4444';res.innerHTML='⚠️ ¡Escribe tu reto de liderazgo!';return;}
+  res.style.display='block';res.style.background='#ECFDF5';res.style.borderColor='#10B981';
+  res.innerHTML='✅ ¡Plan de Liderazgo guardado! 🌟 Tienes todo lo necesario para ser un líder brillante. ¡El mundo te espera!';
+  launchConfetti();
+  visitedSections.add('plan_done');updateProgress();
+}
+
+// QUIZ
+const Qs=[
+  {e:'👑',q:'Según Kouzes & Posner, ¿cuántas prácticas tiene el Liderazgo Ejemplar?',opts:['3 prácticas','5 prácticas','7 prácticas','10 prácticas'],c:1,ok:'¡Correcto! Las 5 prácticas son: Modelar, Inspirar, Cuestionar, Habilitar y Alentar. ¡Son la base del gran liderazgo!',no:'Son 5 prácticas según Kouzes & Posner (2017): Modelar, Inspirar, Cuestionar, Habilitar y Alentar el corazón.'},
+  {e:'🏆',q:'¿A qué edad ganó Malala Yousafzai el Premio Nobel de Paz?',opts:['15 años','17 años','19 años','21 años'],c:1,ok:'¡Exacto! Malala tiene 17 años cuando ganó el Nobel en 2014. ¡Demostró que la edad no es límite!',no:'Malala tenía 17 años cuando ganó el Nobel de Paz en 2014, siendo la persona más joven en recibirlo.'},
+  {e:'🧭',q:'¿Qué estilo de liderazgo adapta su enfoque según la situación y el equipo?',opts:['Transformacional','Autocrático','Situacional','Burocrático'],c:2,ok:'¡Muy bien! El Liderazgo Situacional (Hersey & Blanchard) se adapta al nivel de madurez del equipo y la tarea.',no:'El Liderazgo Situacional, desarrollado por Hersey & Blanchard (1969), adapta el estilo al contexto.'},
+  {e:'❤️',q:'¿Qué característica distingue al Liderazgo Servidor?',opts:['Imponer decisiones','Poner las necesidades del grupo por encima de las propias','Buscar reconocimiento personal','Trabajar solo'],c:1,ok:'¡Perfecto! Robert Greenleaf (1970) definió al líder servidor como aquel que sirve primero. ¡Es el liderazgo más poderoso!',no:'El Liderazgo Servidor (Greenleaf, 1970) pone las necesidades del equipo primero. "El gran líder es principalmente un servidor."'},
+  {e:'🌱',q:'Nemonte Nenquimo, líder waorani de Ecuador, protegió a través de medios legales:',opts:['50,000 hectáreas de selva','200,000 hectáreas','500,000 hectáreas','1 millón de hectáreas'],c:2,ok:'¡Correcto! Nemonte Nenquimo ganó un histórico caso legal protegiendo 500,000 hectáreas de la Amazonía ecuatoriana.',no:'Nemonte Nenquimo protegió 500,000 hectáreas de selva amazónica, un hito histórico de liderazgo indígena.'},
+];
+let qIdx=0,qScore=0,qAnswered=false;
+function renderQ(){
+  const q=Qs[qIdx];
+  document.getElementById('qNum').textContent=`Pregunta ${qIdx+1} de 5`;
+  document.getElementById('qFill').style.width=((qIdx+1)/5*100)+'%';
+  document.getElementById('qEmoji').textContent=q.e;
+  document.getElementById('qText').textContent=q.q;
+  const lets=['A','B','C','D'];
+  document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="pickOpt(${i})" id="opt${i}"><div class="opt-let">${lets[i]}</div>${o}</button>`).join('');
+  document.getElementById('qFb').className='q-fb';
+  document.getElementById('qFb').textContent='';
+  document.getElementById('qNext').className='q-next';
+  qAnswered=false;
+}
+function pickOpt(i){
+  if(qAnswered)return;qAnswered=true;
+  const q=Qs[qIdx];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qFb');const next=document.getElementById('qNext');
+  if(i===q.c){qScore++;document.getElementById('opt'+i).classList.add('correct');fb.textContent='✅ '+q.ok;fb.className='q-fb show c';launchConfetti();}
+  else{document.getElementById('opt'+i).classList.add('wrong');document.getElementById('opt'+q.c).classList.add('correct');fb.textContent='❌ '+q.no;fb.className='q-fb show w';}
+  next.textContent=qIdx<4?'Siguiente pregunta →':'¡Ver mi resultado! 🏆';next.className='q-next show';
+}
+function nextQ(){qIdx++;if(qIdx>=5)showResult();else renderQ();}
+function showResult(){
+  document.getElementById('qBody').style.display='none';
+  const res=document.getElementById('qRes');res.classList.add('show');
+  const em=['😢','🤔','😊','🌟','🏆','🏆'];const msg=['¡No te rindas!','¡Vas bien! Repasa y vuelve.','¡Buen trabajo!','¡Excelente!','¡PERFECTO! ¡Eres un LÍDER BRILLANTE! 👑'];
+  const stars=['☆','⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐','⭐⭐⭐⭐⭐'];
+  document.getElementById('rEmoji').textContent=em[qScore];document.getElementById('rScore').textContent=`${qScore}/5`;document.getElementById('rStars').textContent=stars[qScore];document.getElementById('rMsg').textContent=msg[Math.min(qScore,4)];
+  if(qScore>=4){launchConfetti();localStorage.setItem('module4_quiz_done','true');}
+  localStorage.setItem('module4_progress','100');
+}
+function retryQ(){qIdx=0;qScore=0;document.getElementById('qBody').style.display='block';document.getElementById('qRes').className='q-result';renderQ();}
+function launchConfetti(){
+  const colors=['#F59E0B','#10B981','#2563EB','#EC4899','#8B5CF6','#F97316'];
+  for(let i=0;i<25;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}
+}
+renderQ();
+const prog=parseInt(localStorage.getItem('module4_progress')||0);
+document.getElementById('heroProgress').style.width=prog+'%';
+</script>
+</body>
+</html>

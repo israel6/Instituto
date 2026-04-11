@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsabilidad Internacional del Estado por Actos de Particulares · SIDH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+
+  /* TABS */
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  /* PANELS */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* PANEL VARIANTS */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: #1a1a1a; }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* TYPOGRAPHY */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* PORTADA HERO */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  /* CARD */
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+  .p-naranja .highlight-box { background: rgba(0,0,0,0.15); border-color: rgba(255,255,255,0.3); }
+  .p-naranja .highlight-box strong { color: #fff; }
+
+  /* GOLD BOX */
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  /* TIMELINE */
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* STEPS */
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* STAT BOXES */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* QUOTE */
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* REF ITEMS */
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* CASO BOX */
+  .caso-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); border-radius: 0; padding: 12px 14px; margin-bottom: 10px; }
+  .caso-box .caso-titulo { font-family: 'Oswald', sans-serif; font-size: 0.73rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dorado); margin-bottom: 4px; }
+  .caso-box p { font-size: 0.78rem; margin: 0; line-height: 1.6; }
+  .p-crema .caso-box { background: rgba(15,61,42,0.06); border-color: rgba(15,61,42,0.2); }
+  .p-crema .caso-box .caso-titulo { color: var(--verde-oscuro); }
+  .p-naranja .caso-box { background: rgba(0,0,0,0.15); border-color: rgba(255,255,255,0.25); }
+  .p-naranja .caso-box .caso-titulo { color: #fff; }
+
+  /* PIE */
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Responsabilidad Internacional del Estado por Actos de Particulares</h1>
+    <p>Sistema Interamericano de Derechos Humanos · Análisis Jurisprudencial · Corte IDH</p>
+  </div>
+  <div class="header-badge">SIDH · Lectura 5</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · Fundamentos</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Tolerancia y Complicidad</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Debida Diligencia</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Servicios Delegados</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1 · PORTADA                            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">SIDH · Análisis Jurisprudencial · Corte Interamericana de Derechos Humanos</div>
+      <div class="portada-titulo">
+        Responsabilidad Internacional del Estado por Actos de Particulares
+        <em>Análisis jurisprudencial del Sistema Interamericano de Derechos Humanos</em>
+      </div>
+      <p class="portada-desc">
+        Un Estado no es responsable por toda violación cometida entre particulares dentro de su territorio, pero sí puede serlo cuando tolera, encubre o no previene con la debida diligencia esos actos. La Corte IDH ha consolidado reglas fundamentales que determinan cuándo y cómo surge esta responsabilidad indirecta, ampliando la protección efectiva de los derechos humanos más allá de la relación clásica Estado-ciudadano.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Responsabilidad Indirecta</span>
+        <span class="chip">Drittwirkung</span>
+        <span class="chip">Erga Omnes</span>
+        <span class="chip">Debida Diligencia</span>
+        <span class="chip">Corte IDH</span>
+        <span class="chip">CADH Arts. 1.1 y 2</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 5</span></div>
+      <div class="panel-bgnum">5</div>
+      <div class="panel-label">Estructura del análisis</div>
+      <h2>¿Qué aborda esta lectura?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Fundamentos:</strong> obligaciones generales del Estado conforme a los artículos 1.1 y 2 de la CADH y el carácter erga omnes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🤝</span>
+        <p class="tl-body"><strong>Tolerancia y complicidad:</strong> cuándo los agentes estatales facilitan o encubren violaciones cometidas por terceros.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Debida diligencia:</strong> obligación de prevenir violaciones ante un riesgo real, cierto e inmediato para personas identificables.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏥</span>
+        <p class="tl-body"><strong>Servicios delegados:</strong> responsabilidad del Estado cuando privatiza servicios públicos sin fiscalizar su prestación.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Conclusiones prácticas:</strong> herramientas para caracterizar violaciones en peticiones ante la Comisión Interamericana.</p>
+      </div>
+
+      <div class="highlight-box" style="margin-top:14px;">
+        <p><strong>Autor:</strong> Felipe Medina Ardila · Profesional en Derecho y Ciencia Política, Universidad de los Andes · Ministerio de Relaciones Exteriores de contextos de conflicto armado.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 5 · Portada</span>
+    <span><span class="pie-dot"></span>Responsabilidad Indirecta · Drittwirkung · Erga Omnes · Corte IDH · SIDH</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2 · FUNDAMENTOS                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Bases del Sistema Interamericano</div>
+      <h2>Obligaciones Generales del Estado: Arts. 1.1 y 2 de la CADH</h2>
+      <div class="divider"></div>
+      <p>La responsabilidad internacional del Estado surge en el momento de la ocurrencia de un hecho ilícito internacional atribuible a este, en violación de sus obligaciones adquiridas en virtud de un tratado de derechos humanos. Los artículos 1.1 y 2 de la Convención Americana constituyen la <strong>lex specialis</strong> en materia de responsabilidad estatal.</p>
+
+      <h3>Dos obligaciones nucleares del art. 1.1</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Respetar:</strong> el ejercicio del poder público tiene límites derivados de la dignidad humana. El Estado no puede penetrar en las esferas individuales protegidas ni menoscabar los derechos por acción de sus agentes.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Garantizar:</strong> el Estado debe organizar todo el aparato gubernamental para asegurar el libre ejercicio de los DDHH, prevenir, investigar, juzgar y sancionar violaciones, y reparar los daños producidos.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Principio fundamental:</strong> todo menoscabo de derechos humanos atribuible, según las reglas del Derecho Internacional, a la acción u omisión de cualquier autoridad pública, independientemente de su jerarquía, compromete la responsabilidad internacional del Estado.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Los tratados de derechos humanos son instrumentos vivos, cuya interpretación tiene que acompañar la evolución de los tiempos y las condiciones de vida actuales."</p>
+        <p class="quote-attr">— Corte IDH · Caso Comunidad Indígena Yakye Axa vs. Paraguay (2005)</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema I.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Efecto vertical y horizontal</div>
+      <h2>El Efecto Erga Omnes y el Drittwirkung</h2>
+      <div class="divider"></div>
+      <p>Las obligaciones erga omnes de protección operan en dos dimensiones que se complementan entre sí:</p>
+
+      <div class="card-item">
+        <h4>Dimensión horizontal</h4>
+        <p>Las obligaciones atañen a la protección de los seres humanos debidas a la comunidad internacional como un todo. Vinculan a todos los Estados Partes en tratados de DDHH (erga omnes partes) y, en el ámbito del Derecho Internacional general, a todos los Estados de la comunidad organizada (erga omnes lato sensu).</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Dimensión vertical (Drittwirkung)</h4>
+        <p>Las obligaciones erga omnes vinculan tanto a los órganos del poder público estatal como a los simples particulares en sus relaciones interindividuales. La obligación del art. 1.1 de la CADH genera efectos que alcanzan las relaciones entre el individuo y el Estado, pero también las relaciones entre particulares.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Consecuencia directa:</strong> el Estado adquiere la obligación positiva de adoptar medidas necesarias para asegurar la efectiva protección de los DDHH en las relaciones interindividuales, reconociendo los efectos de la CADH vis-à-vis de terceros. Sin el Drittwirkung, las obligaciones convencionales de protección se reducirían a letra muerta.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1.1</span>
+          <span class="sl">Art. CADH<br>Respetar y Garantizar</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">Art. 2</span>
+          <span class="sl">CADH<br>Adoptar medidas internas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema I.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Límites y responsabilidad indirecta</div>
+      <h2>¿Cuándo el Estado Responde por Actos de Particulares?</h2>
+      <div class="divider"></div>
+      <p>Un Estado <strong>no puede ser responsable por cualquier violación</strong> de derechos humanos cometida entre particulares dentro de su jurisdicción. El carácter erga omnes de las obligaciones convencionales no implica una responsabilidad ilimitada frente a cualquier acto privado.</p>
+
+      <h3>Responsabilidad directa vs. indirecta</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Directa:</strong> el hecho ilícito violatorio es imputable directamente a agentes del Estado por sus acciones u omisiones en ejercicio de funciones públicas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👥</span>
+        <p class="tl-body"><strong>Indirecta:</strong> el acto ilícito es cometido por particulares, pero el Estado incumple su deber de prevención, protección o garantía, generando responsabilidad por omisión o complicidad.</p>
+      </div>
+
+      <h3>Los dos escenarios establecidos por la Corte IDH</h3>
+      <ul>
+        <li><strong>Tolerancia o complicidad</strong> del Estado con particulares que violan DDHH</li>
+        <li><strong>Falta de debida diligencia</strong> para prevenir actos de particulares violatorios de DDHH</li>
+      </ul>
+
+      <div class="quote-block">
+        <p>"Un hecho ilícito que no resulte imputable directamente a un Estado por ser obra de un particular puede acarrear la responsabilidad internacional del Estado, no por ese hecho en sí mismo, sino por falta de la debida diligencia para prevenir la violación."</p>
+        <p class="quote-attr">— Corte IDH · Caso Velásquez Rodríguez vs. Honduras (1988)</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 5 · Tema I · Fundamentos de la Responsabilidad</span>
+    <span><span class="pie-dot"></span>CADH Arts. 1.1 y 2 · Erga Omnes · Drittwirkung · Responsabilidad Directa e Indirecta</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3 · TOLERANCIA Y COMPLICIDAD           -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Primer escenario</div>
+      <h2>Responsabilidad por Tolerancia o Complicidad con Particulares</h2>
+      <div class="divider"></div>
+      <p>El primer escenario en que la Corte IDH configura responsabilidad estatal por actos de particulares ocurre cuando agentes del Estado <strong>toleran, son cómplices o prestan aquiescencia</strong> a particulares que crean, mantienen o favorecen situaciones discriminatorias y violatorias de derechos humanos.</p>
+      <p>En este supuesto, las acciones de los particulares son la <strong>base de la conducta indebida del Estado</strong>: el Estado viola una obligación internacional a través de las acciones de los particulares, de las cuales sus agentes fueron cómplices. Los actos privados no pueden caracterizarse como hechos en esfera privada porque están vinculados con conductas activas y omisivas de agentes estatales.</p>
+
+      <div class="highlight-box">
+        <p><strong>Clave jurídica:</strong> la tolerancia o complicidad de los agentes estatales —ya sea por acción o por omisión— configura la responsabilidad internacional, pues implica el incumplimiento de las obligaciones convencionales erga omnes de asegurar, como garante, la efectividad de los DDHH en las relaciones interindividuales.</p>
+      </div>
+
+      <h3>Elementos que deben probarse</h3>
+      <ul>
+        <li>Existencia de un nexo entre agentes estatales y los particulares</li>
+        <li>Delegación de funciones, actividades conjuntas o relaciones de dependencia</li>
+        <li>Aquiescencia, apoyo o encubrimiento por parte del Estado</li>
+        <li>Impunidad promovida desde las estructuras estatales</li>
+      </ul>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Jurisprudencia II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Casos representativos</div>
+      <h2>Casos Paradigmáticos ante la Corte IDH</h2>
+      <div class="divider"></div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🏔️ Blake vs. Guatemala (1998)</div>
+        <p>Las "patrullas civiles" responsables de ejecuciones sumarias y desapariciones forzadas actuaban efectivamente como agentes del Estado: tenían relación institucional con el Ejército, recibían recursos, armamento y órdenes directas, y operaban bajo supervisión militar. La aquiescencia del Estado en sus actividades hizo que fueran consideradas agentes estatales.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🇨🇴 19 Comerciantes vs. contextos de postconflicto (2004)</div>
+        <p>contextos de postconflicto fue declarada internacionalmente responsable porque el Estado creó los grupos de "autodefensas" que luego derivaron en organizaciones paramilitares, y porque quedó demostrada la aquiescencia y apoyo de miembros de la fuerza pública con el grupo responsable de los hechos.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🇨🇴 Masacre de Mapiripán vs. contextos de postconflicto (2005)</div>
+        <p>La masacre perpetrada por grupos paramilitares entre el 15 y 20 de julio de 1997 no habría podido ejecutarse sin la colaboración, aquiescencia y tolerancia de miembros de las Fuerzas Armadas, incluyendo altos funcionarios. El Estado fue responsable porque tanto sus propios agentes como los paramilitares actuaron en zonas bajo control estatal.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🇨🇴 Masacre de La Rochela vs. contextos de postconflicto (2007)</div>
+        <p>El Estado permitió la colaboración de particulares en funciones de patrullaje militar, inteligencia y uso de armas de uso privativo de las FF.AA. Al delegar funciones exclusivamente estatales a particulares no sometidos al escrutinio de los funcionarios públicos, contextos de postconflicto adquirió responsabilidad directa tanto por acción como por omisión.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema II · Defensa</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Carga probatoria y defensa</div>
+      <h2>Implicaciones Prácticas para la Defensa del Estado</h2>
+      <div class="divider"></div>
+      <p>Ante una petición por tolerancia o complicidad, la <strong>carga de la prueba recae en los peticionarios</strong> (demandantes). Sin embargo, el Estado tiene el deber de desvirtuar cualquier nexo entre sus agentes y los particulares responsables.</p>
+
+      <h3>Aspectos que el Estado debe desvirtuar</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Que existió delegación de funciones de agentes estatales a los particulares involucrados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Que se desarrollaron actividades conjuntas, relaciones de dependencia o de mando entre unos y otros.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Que el Estado suspendió sus acciones de garantía del orden interno en zonas con presencia de particulares armados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">Que el Estado actuó con aquiescencia o apoyo directo en relación con los particulares.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body">Que el Estado no realizó acciones para identificar, juzgar y condenar a los responsables, o que encubrió hechos para procurar impunidad.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Nota procesal:</strong> el término correcto es <em>desvirtuar</em> y no <em>probar</em>, pues la carga de la prueba corresponde a los peticionarios. El Estado colabora con la consecución de pruebas pero no asume la carga inicial de demostrar su inocencia.</p>
+      </div>
+
+      <div class="ref-item" style="margin-top:12px;">
+        <span class="ref-num">REF</span>
+        Art. 47.b CADH — Requisito de admisibilidad: los hechos deben caracterizar una presunta violación de la Convención.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 5 · Tema II · Tolerancia y Complicidad</span>
+    <span><span class="pie-dot"></span>Aquiescencia · Paramilitares · Blake · Mapiripán · La Rochela · contextos de postconflicto</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4 · DEBIDA DILIGENCIA                  -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Segundo escenario</div>
+      <h2>Falta de Diligencia para Prevenir Actos de Particulares</h2>
+      <div class="divider"></div>
+      <p>El segundo escenario de responsabilidad estatal por actos de terceros ocurre cuando el Estado <strong>no previene con la debida diligencia</strong> una violación de DDHH cometida por particulares. Este supuesto es diferente al de la complicidad porque <strong>puede configurarse aún en ausencia de nexo</strong> entre agentes estatales y los particulares.</p>
+      <p>La falta de prevención implica el incumplimiento de las obligaciones erga omnes de asegurar la efectividad de los DDHH en las relaciones interindividuales. Sin embargo, la responsabilidad por omisión no es ilimitada: está condicionada al <strong>conocimiento previo de un riesgo real e inmediato</strong> y a la posibilidad razonable de evitarlo.</p>
+
+      <h3>Estándar del riesgo conocido (Osman vs. Reino Unido)</h3>
+      <p>La Corte IDH adopta el criterio de la Corte Europea de DDHH: para que surja la obligación positiva de prevención, debe establecerse que las autoridades <strong>sabían o debían haber sabido</strong> de la existencia de un riesgo real e inmediato para la vida de individuos identificados, y que no tomaron medidas razonablemente esperables para evitar ese riesgo.</p>
+
+      <div class="highlight-box">
+        <p><strong>Límite esencial:</strong> no todo alegado riesgo a la vida impone la obligación de tomar medidas operativas. La obligación positiva debe interpretarse de forma que no imponga a las autoridades una carga imposible o desproporcionada, considerando la impredictibilidad de la conducta humana y los recursos disponibles.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Jurisprudencia III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Casos y estándares</div>
+      <h2>Jurisprudencia sobre Debida Diligencia Preventiva</h2>
+      <div class="divider"></div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🇨🇴 19 Comerciantes vs. contextos de postconflicto (2004)</div>
+        <p>contextos de postconflicto fue declarada responsable por no haber tomado las medidas necesarias para prohibir, prevenir y castigar adecuadamente las actividades delincuenciales de los grupos de autodefensas, a pesar de la notoriedad pública de dichas actividades, que era de conocimiento general y de las autoridades estatales.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">🇨🇴 Masacre de Pueblo Bello vs. contextos de postconflicto (2006)</div>
+        <p>La masacre de enero de 1990, organizada y perpetrada por paramilitares, no habría podido ejecutarse si hubiera existido protección efectiva de la población civil ante un riesgo razonablemente previsible. Sin existir nexo directo entre el Ejército y los paramilitares, el Estado fue responsable porque no adoptó diligentemente medidas de protección frente a circunstancias que eran conocibles.</p>
+      </div>
+
+      <h3>Condiciones para que surja la obligación</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Las autoridades <strong>sabían o debían haber sabido</strong> de la existencia de un riesgo real e inmediato para individuos o grupos identificados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">El riesgo provenía de <strong>actos criminales de terceros</strong> y no era meramente hipotético o genérico.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Las autoridades <strong>no tomaron medidas</strong> dentro del alcance de sus poderes que, juzgadas razonablemente, podían esperarse para evitar el riesgo.</span>
+      </div>
+
+      <div class="quote-block">
+        <p>"La responsabilidad internacional por omisión se configura cuando, a pesar del conocimiento de un riesgo cierto y determinable, el Estado faltó a su deber de respeto, prevención y protección de los DDHH."</p>
+        <p class="quote-attr">— Corte IDH · Caso Pueblo Bello vs. contextos de postconflicto (2006)</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema III · Defensa</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Estrategia de defensa estatal</div>
+      <h2>Defensa del Estado ante la Falta de Prevención</h2>
+      <div class="divider"></div>
+      <p>Cuando una petición alega falta de debida diligencia para prevenir actos de particulares, el Estado debe enfocar su defensa en <strong>desvirtuar que no fue suficientemente diligente</strong>, demostrando que cumplió sus obligaciones de garantía o que el riesgo era imposible de conocer con antelación.</p>
+
+      <h3>Argumentos defensivos centrales</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Garantía permanente:</strong> el Estado cumplió su obligación erga omnes mediante vigilancia y fiscalización de las actividades de los particulares en la zona y tiempo relevantes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔒</span>
+        <p class="tl-body"><strong>Riesgo imprevisible:</strong> le fue imposible tener conocimiento previo de la existencia de un riesgo cierto, inmediato y determinable. Los actos de los particulares fueron totalmente imprevistos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Carga desproporcionada:</strong> las medidas que se le exigen habrían impuesto a las autoridades una carga imposible o desproporcionada, considerando las prioridades y recursos disponibles al momento de los hechos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📑</span>
+        <p class="tl-body"><strong>Riesgo no real ni inmediato:</strong> el riesgo alegado no reunía los requisitos de ser real, cierto e inmediato para individuos o grupos de individuos determinados y no meras categorías generales.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Principio rector:</strong> un Estado no puede ser responsable por cualquier violación cometida entre particulares dentro de su jurisdicción. El deber de prevención no es una garantía de resultado sino una obligación de medios razonables según las circunstancias y recursos del Estado.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 5 · Tema III · Debida Diligencia Preventiva</span>
+    <span><span class="pie-dot"></span>Riesgo Real e Inmediato · Pueblo Bello · Osman vs. UK · Responsabilidad por Omisión</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 5 · SERVICIOS DELEGADOS                -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Tercerización y responsabilidad</div>
+      <h2>Responsabilidad del Estado cuando Delega Servicios Públicos</h2>
+      <div class="divider"></div>
+      <p>Cuando el Estado cede, subroga o delega a una entidad privada la prestación de algún servicio público —mediante la llamada tercerización—, <strong>no se libera de su responsabilidad internacional de garante</strong> en la prestación de dicho servicio. La delegación a la iniciativa privada exige como elemento fundamental la <strong>responsabilidad de los Estados en fiscalizar su ejecución</strong>.</p>
+      <p>A diferencia de la falta de prevención ante riesgo conocido, en este supuesto es <strong>irrelevante si el Estado conocía o no previamente un riesgo concreto</strong>, pues posee una obligación positiva constante y permanente de actuar mediante vigilancia y regulación de la prestación de los servicios públicos delegados.</p>
+
+      <div class="card-item">
+        <h4>Fundamento normativo</h4>
+        <p>La Comisión de Derecho Internacional de la ONU estableció que la conducta de una persona o entidad autorizada por la legislación del Estado para ejercer atribuciones de autoridad gubernamental debe ser considerada un acto del Estado, siempre y cuando esté actuando en dicha capacidad. (CDI, 2001)</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Caso paradigmático: Ximenes Lopes vs. Brasil (2006)</h4>
+        <p>Damião Ximenes Lopes, persona con discapacidad mental, falleció en la Casa de Reposo Guararapes —centro psiquiátrico privado que operaba dentro del Sistema Único de Salud— tras tres días de internación en condiciones inhumanas y degradantes. Brasil fue declarado responsable por violación de los derechos a la vida, integridad personal y garantías judiciales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema IV.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Obligaciones específicas del Estado</div>
+      <h2>Deberes Estatales ante la Prestación Privada de Servicios Públicos</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH estableció en el caso Ximenes Lopes un catálogo preciso de obligaciones para los Estados que deleguen servicios públicos a entidades privadas:</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Regular y fiscalizar permanentemente</strong> la prestación de los servicios. Incluye el deber de cuidado a las personas bajo tratamiento, adoptando medidas disponibles para impedir el deterioro de su condición.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Ejecutar programas nacionales</strong> de calidad en la prestación de servicios de salud pública, que disuadan amenazas al derecho a la vida e integridad física de los pacientes.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Crear mecanismos de inspección</strong> adecuados para instituciones privadas prestadoras de servicios de salud y otros servicios públicos delegados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><strong>Presentar, investigar y resolver quejas</strong> de los usuarios de servicios prestados por particulares en nombre del Estado.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body"><strong>Establecer procedimientos disciplinarios y judiciales</strong> apropiados para casos de conducta profesional indebida o violación de derechos de los pacientes.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Principio del garante permanente:</strong> cuando el Estado resuelve trasladar a otras manos la prestación de un servicio que le corresponde por su naturaleza social, no queda desvinculado de la atención que se brinda. El tratante privado es "el brazo del Estado" y el Estado conserva íntegra responsabilidad. — Voto razonado del Juez Sergio García Ramírez.</p>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Conclusiones</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Síntesis y reflexión final</div>
+      <h2>Conclusiones: Hacia una Protección Efectiva en el SIDH</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH ha desempeñado un papel activo y destacado en el desarrollo de la noción de responsabilidad internacional de los Estados por actos de particulares, contribuyendo tanto a la protección de derechos en el continente como al desarrollo del Derecho Internacional de los DDHH.</p>
+
+      <div class="highlight-box">
+        <p><strong>Tres escenarios consolidados:</strong> (1) tolerancia o complicidad con particulares; (2) falta de prevención ante riesgo real e inmediato conocido; (3) falta de fiscalización de servicios públicos delegados a privados.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Análisis caso a caso:</strong> la atribución de responsabilidad a un Estado por actos de particulares debe determinarse atendiendo a las particularidades y circunstancias específicas de cada caso.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body"><strong>Relevancia para admisibilidad:</strong> los hechos violatorios perpetrados por particulares deben comprometer la responsabilidad internacional del Estado; de no hacerlo, la petición ante la CIDH debe declararse inadmisible.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌎</span>
+        <p class="tl-body"><strong>Protección subsidiaria:</strong> la protección que otorga la Corte IDH es de naturaleza coadyuvante o complementaria de la que ofrece el derecho interno. El SIDH actúa cuando el Estado falla en el cumplimiento de sus obligaciones erga omnes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔓</span>
+        <p class="tl-body"><strong>Análisis abierto:</strong> en futuro pueden presentarse nuevos escenarios de responsabilidad no abordados aún. Las hipótesis de imputabilidad no pueden definirse de forma taxativa dada la diversidad de situaciones posibles.</p>
+      </div>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Corte IDH · Caso Velásquez Rodríguez vs. Honduras · 1988 · Serie C No. 4.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Corte IDH · Caso Masacre de Mapiripán vs. Colombia · 2005 · Serie C No. 134.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Corte IDH · Caso Ximenes Lopes vs. Brasil · 2006 · Serie C No. 149.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Corte IDH · Caso Masacre de Pueblo Bello vs. Colombia · 2006 · Serie C No. 140.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 5 · Tema IV & V · Servicios Delegados · Conclusiones</span>
+    <span><span class="pie-dot"></span>Ximenes Lopes · Tercerización · Fiscalización · Garante Permanente · SIDH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>
