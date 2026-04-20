@@ -1,4 +1,5 @@
 import { X, Shield, BookOpen, Eye } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   isOpen: boolean;
@@ -6,6 +7,8 @@ interface Props {
 }
 
 export default function QuienesSomosModal({ isOpen, onClose }: Props) {
+  const { t } = useTranslation();
+
   if (!isOpen) return null;
 
   return (
@@ -31,7 +34,7 @@ export default function QuienesSomosModal({ isOpen, onClose }: Props) {
             <div className="flex items-center gap-3">
               <Shield size={24} style={{ color: '#c8a94a' }} />
               <h2 className="text-xl font-bold tracking-widest uppercase" style={{ color: '#e6c96a' }}>
-                Quienes Somos
+                {t('about.title')}
               </h2>
             </div>
             <br></br>
@@ -50,15 +53,12 @@ export default function QuienesSomosModal({ isOpen, onClose }: Props) {
             <div className="flex items-center gap-3 mb-4">
               <BookOpen size={20} style={{ color: '#c8a94a' }} />
               <h3 className="text-lg font-bold tracking-widest uppercase" style={{ color: '#c8a94a' }}>
-                Mision
+                {t('about.m_title')}
               </h3>
             </div>
             <br></br>
             <p className="text-stone-300 leading-relaxed text-sm">
-              La formacion militar en Derechos Humanos (DDHH) es crucial para garantizar que el uso de la fuerza sea
-              legitimo, legal y respetuoso de la dignidad humana. Capacita a las fuerzas armadas en DDHH, Derecho
-              Internacional Humanitario (DIH), uso de armas no letales y equidad de genero, integrandolos en sus
-              operaciones y entrenamiento tecnico.
+              {t('about.m_desc')}
             </p>
           </section>
 
@@ -67,16 +67,16 @@ export default function QuienesSomosModal({ isOpen, onClose }: Props) {
             <div className="flex items-center gap-3 mb-4">
               <Shield size={20} style={{ color: '#c8a94a' }} />
               <h3 className="text-lg font-bold tracking-widest uppercase" style={{ color: '#c8a94a' }}>
-                Aspectos Clave de la Formacion
+                {t('about.key_aspects')}
               </h3>
             </div>
             <br></br>
             <ul className="space-y-3">
               {[
-                { title: 'Marco Legal', desc: 'Capacitacion en la Constitucion y normativas internacionales.' },
-                { title: 'Uso Legitimo de la Fuerza', desc: 'Talleres sobre el uso de armas menos letales y protocolos de actuacion.' },
-                { title: 'Derecho Internacional Humanitario (DIH)', desc: 'Normas aplicables en conflictos armados.' },
-                { title: 'Genero e Interculturalidad', desc: 'Sensibilizacion sobre el acoso y respeto a la diversidad en operaciones.' },
+                { title: t('about.a1_t'), desc: t('about.a1_d') },
+                { title: t('about.a2_t'), desc: t('about.a2_d') },
+                { title: t('about.a3_t'), desc: t('about.a3_d') },
+                { title: t('about.a4_t'), desc: t('about.a4_d') },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3" style={{ marginBottom: '5px' }}>
                   <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full" style={{ background: '#c8a94a' }} />
@@ -91,15 +91,15 @@ export default function QuienesSomosModal({ isOpen, onClose }: Props) {
           <br></br>
           <section>
             <h3 className="text-base font-bold tracking-widest uppercase mb-3" style={{ color: '#c8a94a' }}>
-              Componentes y Metodologia
+              {t('about.method_title')}
             </h3>
             <br></br>
             <ul className="space-y-3">
               {[
-                { title: 'Escuelas Militares', desc: 'Integracion de valores como liderazgo y responsabilidad.' },
-                { title: 'Seminarios y Cursos', desc: 'Seminarios sobre derechos, igualdad y control fisico.' },
-                { title: 'Actualizacion Continua', desc: 'Actualizacion de conocimientos sobre DDHH y DIH.' },
-                { title: 'Entornos Virtuales', desc: 'Capacitacion en entornos virtuales y modalidades hibridas.' },
+                { title: t('about.me1_t'), desc: t('about.me1_d') },
+                { title: t('about.me2_t'), desc: t('about.me2_d') },
+                { title: t('about.me3_t'), desc: t('about.me3_d') },
+                { title: t('about.me4_t'), desc: t('about.me4_d') },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3" style={{ marginBottom: '5px' }}>
                   <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full" style={{ background: '#c8a94a' }} />
@@ -118,27 +118,25 @@ export default function QuienesSomosModal({ isOpen, onClose }: Props) {
             <div className="flex items-center gap-3 mb-4">
               <Eye size={20} style={{ color: '#c8a94a' }} />
               <h3 className="text-lg font-bold tracking-widest uppercase" style={{ color: '#c8a94a' }}>
-                Inteligencia
+                {t('about.intel_title')}
               </h3>
 
             </div>
             <br></br>
             <p className="text-stone-300 leading-relaxed text-sm mb-5">
-              Capacitar al personal en recoleccion, analisis y contrainteligencia para la toma de decisiones
-              estrategicas. Estas formaciones abarcan niveles tacticos y operativos, incluyendo ciberinteligencia,
-              inteligencia tecnica y aerea.
+              {t('about.intel_desc')}
             </p>
             <br></br>
             <h4 className="text-base font-bold tracking-wider uppercase mb-3" style={{ color: '#c8a94a' }}>
-              Principales Opciones y Tematicas de Cursos
+              {t('about.intel_options')}
             </h4>
             <br></br>
             <ul className="space-y-3">
               {[
-                { title: 'Fundamentos Basicos', desc: 'Entrenamiento en inteligencia y contrainteligencia para operaciones terrestres y seguridad.' },
-                { title: 'Ciberinteligencia y Tecnologia', desc: 'Cursos especializados sobre ciberdefensa, ciberseguridad y TIC aplicadas a la inteligencia.' },
-                { title: 'Inteligencia Tecnica', desc: 'Formacion sobre el uso de recursos tecnologicos aplicados a operaciones de inteligencia militar.' },
-                { title: 'Inteligencia Aerea', desc: 'Capacitacion internacional para la soberania aerea y operaciones aeroespaciales.' },
+                { title: t('about.in1_t'), desc: t('about.in1_d') },
+                { title: t('about.in2_t'), desc: t('about.in2_d') },
+                { title: t('about.in3_t'), desc: t('about.in3_d') },
+                { title: t('about.in4_t'), desc: t('about.in4_d') },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3" style={{ marginBottom: '5px' }}>
                   <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full" style={{ background: '#c8a94a' }} />

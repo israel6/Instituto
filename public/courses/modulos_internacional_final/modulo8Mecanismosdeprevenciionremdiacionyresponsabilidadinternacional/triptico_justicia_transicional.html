@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justicia Transicional — Obligación de Investigar, Juzgar y Sancionar · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  /* TABS */
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 130px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  /* PANELS */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* PANEL VARIANTS */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: rgba(245,240,228,0.9); }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* TYPOGRAPHY */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* PORTADA HERO */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  /* CARD */
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  /* GOLD BOX */
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  /* TIMELINE */
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* STEPS */
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* STAT BOXES */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* QUOTE */
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* REF ITEMS */
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* PIE */
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Obligación de Investigar, Juzgar y Sancionar — Justicia Transicional</h1>
+    <p>CIDDHH · Derechos Humanos · Corte IDH · América Latina · Amnistías e Impunidad</p>
+  </div>
+  <div class="header-badge">Lectura 2</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Justicia Transicional</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Obligación de Investigar</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Amnistías y Corte IDH</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Caso contextos de postconflicto</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1 · PORTADA                            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 2 · Material de Estudio</div>
+      <div class="portada-titulo">
+        La Obligación Internacional de Investigar, Juzgar y Sancionar
+        <em>Graves violaciones a los DDHH en contextos de justicia transicional · Luis Miguel Gutiérrez Ramírez</em>
+      </div>
+      <p class="portada-desc">
+        Las sociedades que emergen de conflictos armados o dictaduras se enfrentan a un dilema central:
+        ¿cómo equilibrar las exigencias de justicia para las víctimas con las condiciones que demandan
+        los actores armados para deponer las armas? Este material analiza cómo la Corte Interamericana
+        de Derechos Humanos ha construido estándares normativos para enfrentar la impunidad, evaluar
+        las comisiones de la verdad y delimitar la legalidad de las leyes de amnistía en contextos
+        de transición de la guerra a la paz en América Latina.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Justicia Transicional</span>
+        <span class="chip">Corte IDH</span>
+        <span class="chip">Impunidad</span>
+        <span class="chip">Leyes de Amnistía</span>
+        <span class="chip">Derecho a la Verdad</span>
+        <span class="chip">Reparación</span>
+        <span class="chip">Debida Diligencia</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 2</span></div>
+      <div class="panel-bgnum">2</div>
+      <div class="panel-label">Estructura del análisis</div>
+      <h2>¿Qué encontrarás en esta lectura?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">🌎</span>
+        <p class="tl-body"><strong>Contexto latinoamericano:</strong> rasgos comunes de las transiciones en América Latina desde los años ochenta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Obligación general:</strong> cómo la Corte IDH construyó jurisprudencialmente el deber de investigar, juzgar y sancionar.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Comisiones de verdad:</strong> valor y límites de estos mecanismos extrajudiciales frente a los derechos de las víctimas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Leyes de amnistía:</strong> su incompatibilidad con la Convención Americana y los límites en contextos de paz negociada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🇨🇴</span>
+        <p class="tl-body"><strong>Caso colombiano:</strong> estudio de la Ley 975 de 2005 y la posición prudente de la Corte IDH ante la justicia transicional sin transición.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Portada · Justicia Transicional</span>
+    <span><span class="pie-dot"></span>Corte IDH · Amnistías · Impunidad · CADH · Debida Diligencia</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2 · JUSTICIA TRANSICIONAL              -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Concepto y contexto regional</div>
+      <h2>¿Qué es la Justicia Transicional?</h2>
+      <div class="divider"></div>
+      <p>La expresión <strong>justicia transicional</strong> designa los procesos y mecanismos para enfrentar un legado de violaciones masivas a los derechos humanos, ya sea en la transición de regímenes autoritarios hacia la democracia o del conflicto armado hacia la paz. Desde mediados de los noventa, el concepto ganó centralidad en el debate internacional.</p>
+      <p>Aunque no existe una definición unívoca, existe consenso en identificarla con: <strong>a)</strong> la satisfacción de los derechos a la verdad, justicia y reparación de las víctimas en el posconflicto; y <strong>b)</strong> las reformas institucionales para reconstruir el Estado de derecho y garantizar la no repetición.</p>
+
+      <div class="card-item">
+        <h4>Cuatro modelos según la doctrina</h4>
+        <p>① Perdón y olvido · ② Verdad y reconciliación sin justicia penal · ③ Modelo retributivo o punitivo · ④ Modelo de complementación (combina los anteriores).</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>El dilema central:</strong> cumplir con las expectativas legítimas de las víctimas de garantía de sus derechos, <strong>o</strong> ceder ante las exigencias de los victimarios como condición para alcanzar la paz.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Transiciones en América Latina</div>
+      <h2>Tres Rasgos Comunes de la Experiencia Regional</h2>
+      <div class="divider"></div>
+
+      <h3>① Intensidad de las violaciones</h3>
+      <p>Las sociedades latinoamericanas fueron marcadas por dictaduras militares bajo la doctrina de seguridad nacional (Operación Cóndor) y por conflictos armados internos. Masacres, desapariciones forzadas, tortura y violencia sexual fueron el común denominador.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">6</span>
+          <span class="sl">Países bajo Operación Cóndor</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">4</span>
+          <span class="sl">Conflictos armados internos activos</span>
+        </div>
+      </div>
+
+      <h3>② Transiciones pactadas</h3>
+      <p>La mayoría de transiciones fueron negociadas entre élites políticas o actores armados. Los responsables llegaban a la mesa esperando <strong>impunidad como contraprestación</strong> por dejar las armas o el poder.</p>
+
+      <h3>③ Modelo de impunidad</h3>
+      <p>En casi todos los casos de los años 80 y 90 se instaló un modelo basado en la <strong>ausencia de investigación, juzgamiento y sanción</strong>, garantizado jurídicamente por leyes de amnistía y sostenido políticamente en discursos de reconciliación nacional.</p>
+
+      <div class="quote-block">
+        <p>"En un contexto de guerra, ningún actor armado estaría dispuesto a participar en un acuerdo de paz que no representara ningún atractivo para él."</p>
+        <p class="quote-attr">— Rodrigo Uprimny, 2006</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Impunidad y sistema interamericano</div>
+      <h2>El Giro Normativo: Del Pragmatismo al Derecho Internacional</h2>
+      <div class="divider"></div>
+      <p>Durante mucho tiempo, las políticas de transición respondieron al <strong>pragmatismo o realpolitik</strong>, sin que el derecho internacional fuera una condicionante real. La impunidad era presentada como la única vía posible para la transición.</p>
+      <p>Desde mediados de los años 90, los desarrollos de la <strong>justicia penal internacional y del DIDH</strong> revolucionaron los esquemas, posicionando a las víctimas en el centro del debate y fijando límites jurídicos a las fórmulas de impunidad.</p>
+
+      <h3>Rol paradigmático del sistema interamericano</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📨</span>
+        <p class="tl-body"><strong>Peticiones individuales:</strong> las víctimas acudieron a la CIDH para denunciar contextos de impunidad y buscar protección.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📐</span>
+        <p class="tl-body"><strong>Estándares normativos:</strong> la Corte IDH fijó parámetros sobre la adecuación de las políticas de transición con la Convención Americana.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>Competencia temporal:</strong> la obligación de investigar permitió a la Corte IDH conocer crímenes cometidos incluso antes de la ratificación de su competencia.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Clave jurídica:</strong> la impunidad fue definida como la falta de investigación, persecución, captura, enjuiciamiento y condena de los responsables de violaciones a los derechos humanos.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema I · Justicia Transicional en América Latina</span>
+    <span><span class="pie-dot"></span>Impunidad · Amnistías · Operación Cóndor · CADH · Corte IDH</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3 · OBLIGACIÓN DE INVESTIGAR           -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.1</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Construcción jurisprudencial</div>
+      <h2>La Obligación General de Investigar, Juzgar y Sancionar</h2>
+      <div class="divider"></div>
+      <p>Ningún artículo de la Convención Americana establece expresamente la obligación de investigar, juzgar y sancionar. Esta fue construida progresivamente por la Corte IDH desde finales de los años ochenta a partir de una lectura conjunta de los artículos <strong>1.1, 8 y 25</strong> de la CADH.</p>
+      <p>En el caso fundacional <strong>Velásquez Rodríguez vs. Honduras (1988)</strong>, la Corte sostuvo que el deber de garantía obliga a los Estados a prevenir, investigar y sancionar toda violación de los derechos reconocidos por la Convención, y a procurar el restablecimiento del derecho y la reparación del daño.</p>
+
+      <div class="card-item">
+        <h4>La impunidad como violación autónoma</h4>
+        <p>Si el aparato estatal actúa de modo que una violación quede impune y no se restituya a la víctima en la plenitud de sus derechos, el Estado ha incumplido su deber de garantía (art. 1.1 CADH).</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Caso Durand y Ugarte (2000)</h4>
+        <p>La Corte precisó que la obligación de investigar convierte al Estado en garante de un recurso judicial efectivo para las víctimas, vinculando los artículos 8.1 y 25.1 de la CADH.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Debida diligencia</div>
+      <h2>Estándares de Debida Diligencia en la Investigación</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH no solo reconoció la obligación de investigar, sino que estableció con precisión los parámetros para su cumplimiento efectivo, configurando la <strong>doctrina de la debida diligencia</strong>.</p>
+
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">La investigación debe iniciarse <strong>de oficio e inmediatamente</strong> luego de la violación, sin esperar iniciativa de las víctimas.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Debe ser <strong>seria, imparcial y efectiva</strong>, no una simple formalidad condenada a ser infructuosa.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Debe ser <strong>exhaustiva y propositiva</strong>, calificando el hecho según la gravedad de la conducta y el tipo penal correspondiente.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">Debe tener por fin <strong>esclarecer la verdad</strong>, identificar responsables e imponerles sanciones dentro de un plazo razonable.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body">En casos complejos, debe <strong>desentrañar las estructuras</strong> que permitieron las violaciones, no solo sancionar a los perpetradores inmediatos.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑥</span>
+        <span class="step-body">Debe <strong>garantizar la participación</strong> de las víctimas, sus familiares y representantes en todas las etapas del proceso.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Resultado jurídico clave:</strong> la obligación de investigar se convirtió en el fundamento para que la Corte IDH pudiera examinar crímenes cometidos durante dictaduras militares, aun cuando ocurrieron antes de la ratificación de su competencia contenciosa.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Comisiones de la verdad</div>
+      <h2>Las Comisiones de la Verdad y el Derecho a la Verdad</h2>
+      <div class="divider"></div>
+      <p>Las comisiones de la verdad fueron el mecanismo extrajudicial predominante en las primeras transiciones latinoamericanas: Argentina (1983), Chile (1990), El Salvador (1992), zonas de operaciones de paz de la ONU (1995), Guatemala (1997). Todas compartían su carácter oficial, temporal y no judicial.</p>
+
+      <h3>Valoración de la Corte IDH</h3>
+      <div class="tl-item">
+        <span class="tl-icon">✅</span>
+        <p class="tl-body"><strong>Positivo:</strong> la Corte utiliza sus informes como acervo probatorio y los reconoce como un avance significativo y un principio de reparación.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>Insuficiente:</strong> no completan ni sustituyen la obligación del Estado de establecer la verdad a través de procesos judiciales penales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔗</span>
+        <p class="tl-body"><strong>Derecho a la verdad:</strong> la Corte lo vincula al acceso a la justicia (arts. 8 y 25 CADH), sin reconocerle carácter autónomo en el texto convencional.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Límite crítico:</strong> en casi todas las primeras transiciones, los informes de las comisiones fueron publicados en contextos de plena impunidad y sus recomendaciones ignoradas por los gobiernos, revelando su insuficiencia estructural.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El derecho penal no sirve para buscar la verdad, sino para investigar determinados hechos y castigar a los autores de crímenes contra los derechos humanos."</p>
+        <p class="quote-attr">— Galain, 2011</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema II · Obligación de Investigar y Comisiones de Verdad</span>
+    <span><span class="pie-dot"></span>Velásquez Rodríguez · Debida Diligencia · Verdad · Arts. 1.1, 8 y 25 CADH</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4 · AMNISTÍAS Y CORTE IDH              -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.1</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Incompatibilidad con la CADH</div>
+      <h2>Leyes de Amnistía: De la Autoamnistía a la Prohibición General</h2>
+      <div class="divider"></div>
+      <p>Las leyes de amnistía fueron el instrumento jurídico del modelo de impunidad. Eliminan retroactivamente el carácter delictual de una conducta, impidiendo su juzgamiento. Sus orígenes variaron: en Chile y países con jurisprudencia internacional relevante fueron autoamnistías de los regímenes; en Argentina y Uruguay, las adoptaron los nuevos parlamentos democráticos.</p>
+
+      <h3>Hitos jurisprudenciales clave</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Barrios Altos vs. países con jurisprudencia internacional relevante (2001):</strong> primer pronunciamiento de la Corte IDH. Declara inadmisibles las disposiciones de amnistía que impidan investigar y sancionar graves violaciones a los DDHH.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Almonacid Arellano vs. Chile (2006):</strong> la Corte califica el crimen como de lesa humanidad y concluye que estos no pueden ser amnistiados. El momento de adopción de la ley es irrelevante.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Gomes Lund vs. Brasil (2010):</strong> extiende la prohibición a la desaparición forzada en el contexto de la dictadura militar brasileña.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Gelman vs. Uruguay (2011):</strong> ni siquiera la ratificación popular de la amnistía mediante referéndum y plebiscito le concede legitimidad ante el derecho internacional.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Límites y zonas grises</div>
+      <h2>¿Pueden Existir Amnistías en Contextos de Paz Negociada?</h2>
+      <div class="divider"></div>
+      <p>Al analizar el <strong>caso de las masacres de El Mozote vs. El Salvador (2012)</strong>, la Corte IDH marcó un giro sustancial: por primera vez evaluó una ley de amnistía adoptada en el marco de un conflicto armado interno, incorporando el análisis del <strong>Protocolo II de Ginebra</strong> y los acuerdos de paz de 1992.</p>
+
+      <div class="card-item">
+        <h4>Art. 6.5 — Protocolo II Adicional de Ginebra</h4>
+        <p>A la cesación de hostilidades, las autoridades procurarán conceder la amnistía más amplia posible a quienes tomaron parte en el conflicto. Sin embargo, esta disposición no puede aplicarse a crímenes de guerra ni a crímenes de lesa humanidad.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Voto concurrente García-Sayán (El Mozote, 2012)</h4>
+        <p>Reconoce que pueden surgir tensiones entre justicia y paz negociada. Señala que no existe en el derecho internacional norma que proscriba explícitamente todo tipo de amnistía. Admite su posibilidad condicionada, excluyendo los crímenes de guerra y lesa humanidad.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Guatemala: modelo de amnistía condicionada</h4>
+        <p>La Ley de Reconciliación Nacional (1996) excluyó expresamente el genocidio, la tortura y la desaparición forzada del alcance de la amnistía. La Corte IDH no la declaró incompatible con la Convención, pero advirtió que su aplicación a casos graves sí la contravendría.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Conclusión del debate:</strong> las amnistías relacionadas con delitos propios del conflicto (rebelión, sedición, arrestos arbitrarios leves) serían permisibles; los crímenes sistemáticos contra la población civil —torturas, ejecuciones sumarias, desaparición forzada, violencia sexual— jamás.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Soberanía popular y DDHH</div>
+      <h2>Los Límites de la Democracia ante el Derecho Internacional</h2>
+      <div class="divider"></div>
+      <p>El caso Gelman vs. Uruguay planteó la cuestión más incómoda de la justicia transicional: ¿puede una ley de amnistía validada dos veces por el pueblo en referéndum y plebiscito ser igualmente inválida ante el derecho internacional? La Corte IDH respondió que sí.</p>
+
+      <div class="quote-block">
+        <p>"La soberanía popular está sujeta a los límites que le imponen los derechos humanos fundamentales, entre ellos, el derecho a la justicia retributiva penal en casos de graves violaciones. Por lo tanto, no es absoluta."</p>
+        <p class="quote-attr">— De Rincón Covelli, 2012</p>
+      </div>
+
+      <h3>La crítica de Gargarella</h3>
+      <p>El constitucionalista Gargarella cuestionó que la Corte IDH despachara en diez renglones dos plebiscitos con respaldo popular, señalando el riesgo de que la democracia quede subordinada a la interpretación de una élite internacional no electa. La validez de la crítica depende del concepto de democracia que se adopte.</p>
+
+      <div class="gold-box">
+        <p><strong>Posición de la Corte IDH:</strong> la incompatibilidad con la Convención incluye <em>todas</em> las amnistías de graves violaciones, no solo las autoamnistías, pues lo determinante es su ratio legis: dejar impunes graves violaciones al derecho internacional.</p>
+      </div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        CADH — Arts. 1.1, 8.1 y 25.1: base convencional del deber de investigar.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Caso Barrios Altos vs. países con jurisprudencia internacional relevante (2001) · Serie C Nº 75: primera sentencia sobre amnistías.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Caso Gelman vs. Uruguay (2011) · Serie C Nº 221: límites de la soberanía popular.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Protocolo II adicional a los Convenios de Ginebra (1977) — Art. 6.5.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema III · Leyes de Amnistía y Jurisprudencia IDH</span>
+    <span><span class="pie-dot"></span>Barrios Altos · Gelman · El Mozote · García-Sayán · Lesa Humanidad</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 5 · CASO COLOMBIA                      -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.1</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Caso sui generis</div>
+      <h2>contextos de postconflicto: Justicia Transicional sin Transición</h2>
+      <div class="divider"></div>
+      <p>El caso colombiano es catalogado en la doctrina como <strong>sui generis</strong> dentro de la justicia transicional. A diferencia de las experiencias centroamericanas, contextos de postconflicto no vivía una transición completa: el conflicto armado persistía con múltiples actores, y la desmovilización paramilitar (2002-2006) fue solo parcial.</p>
+      <p>En este contexto, la <strong>Ley 975 de 2005</strong> (Justicia y Paz) estableció un procedimiento penal especial: los desmovilizados que confiesen sus crímenes y reparen a sus víctimas acceden a una pena alternativa de 5 a 8 años, en lugar de la pena ordinaria. A diferencia de una amnistía clásica, no extingue la responsabilidad penal, pero reduce drásticamente la sanción.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">7</span>
+          <span class="sl">Casos conocidos por la Corte IDH post-2005</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">5-8</span>
+          <span class="sl">Años: pena alternativa Ley 975</span>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>La tensión estructural:</strong> mientras el conflicto con las FARC continuaba, el Estado aplicaba medidas de justicia transicional a un grupo armado desmovilizado. Ello generó el oxímoron de una "justicia transicional sin transición" que la Corte IDH tuvo que gestionar con extrema prudencia.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Posición de la Corte IDH</div>
+      <h2>La Prudencia del Tribunal Interamericano ante contextos de postconflicto</h2>
+      <div class="divider"></div>
+      <p>Frente a la Ley 975, la Corte IDH optó consistentemente por la <strong>prudencia y el no pronunciamiento definitivo</strong>, prefiriendo fijar principios orientadores en lugar de declarar la inconstitucionalidad del modelo.</p>
+
+      <h3>Evolución caso por caso</h3>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Masacre de Mapiripán (2005):</strong> la Corte solo recuerda que ninguna ley interna puede impedir al Estado cumplir su obligación de investigar y sancionar. No se pronuncia sobre la Ley 975.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Masacres de Ituango (2006):</strong> reconoce las difíciles circunstancias de contextos de conflicto armado, pero precisa que estas no liberan al Estado de sus obligaciones convencionales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Masacre de La Rochela (2007) y Cepeda Vargas (2010):</strong> fija parámetros para la investigación de crímenes de sistema; exige desentrañar estructuras criminales, no solo juzgar ejecutores directos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Operación Génesis (2013):</strong> reconoce que la jurisdicción especial de Justicia y Paz permitió develar información relevante para reconstruir parcialmente la verdad de los hechos.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Interrogante pendiente:</strong> la Corte IDH deberá pronunciarse sobre la compatibilidad de la <strong>pena alternativa</strong> con el principio de proporcionalidad y los estándares internacionales de sanción a graves violaciones de DDHH.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.3 · Conclusión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Ponderación y lineamientos</div>
+      <h2>Ponderación, Contexto y el Rol Futuro de la Corte IDH</h2>
+      <div class="divider"></div>
+      <p>El núcleo del problema en la justicia transicional no es la contradicción absoluta entre justicia y paz, sino la <strong>ponderación de ambas en cada contexto específico</strong>. El método de la ponderación no garantiza una única respuesta correcta, pero sí permite excluir las respuestas manifiestamente incorrectas.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Instituciones nacionales primero:</strong> las cortes constitucionales están mejor situadas para efectuar el test de ponderación, ya que conocen el contexto local y representan la legitimidad democrática.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Control de convencionalidad:</strong> el test nacional debe incorporar los estándares interamericanos mediante el ejercicio del control difuso de convencionalidad.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Límites de la Corte IDH:</strong> su competencia contenciosa solo le permite conocer casos individuales, lo que la hace incapaz de evaluar la efectividad global de un sistema de justicia transicional.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"No hay solución universalmente aplicable a los dilemas de la justicia transicional, pues ella depende de cada contexto, aunque sí hay lineamientos a tener en cuenta."</p>
+        <p class="quote-attr">— Juez García-Sayán, voto concurrente, El Mozote, 2012</p>
+      </div>
+
+      <h3>Conclusión del análisis</h3>
+      <ul>
+        <li>La Corte IDH ha construido estándares sólidos contra la impunidad</li>
+        <li>Las amnistías de graves violaciones son incompatibles con la CADH</li>
+        <li>Las amnistías condicionadas en conflictos armados siguen siendo debatidas</li>
+        <li>El caso colombiano ilustra la prudencia necesaria ante transiciones complejas</li>
+        <li>La ponderación contextual es el método más adecuado para estos dilemas</li>
+        <li>El rol de la Corte IDH debe ser fijar lineamientos, no resolver caso a caso</li>
+      </ul>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Ley 975 de 2005 — contextos de postconflicto: marco legal de Justicia y Paz, pena alternativa.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Caso Masacres de El Mozote vs. El Salvador (2012) · Serie C Nº 252.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Sentencia C-370/06 — Corte Constitucional de contextos de conflicto armado: ponderación de tensiones.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Gutiérrez Ramírez, L.M. (2014). Estudios Socio-Jurídicos, 16(2), 23-60.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema IV · contextos de postconflicto y Conclusión</span>
+    <span><span class="pie-dot"></span>Ley 975 · Justicia y Paz · Ponderación · Pena Alternativa · García-Sayán</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

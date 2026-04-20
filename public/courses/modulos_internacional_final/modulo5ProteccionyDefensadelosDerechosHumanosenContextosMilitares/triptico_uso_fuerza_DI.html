@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uso de la Fuerza Armada — Regulación por el Derecho Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-icon {
+    width: 56px; height: 56px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700;
+    color: var(--dorado);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+
+  .header-text p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--naranja);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── BARRA PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+    width: 14.28%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRID TRÍPTICO ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+
+  @media(max-width: 860px) {
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel {
+    padding: 40px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sidebar vertical */
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  /* Número decorativo */
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: 0.055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES DE PANEL ─── */
+
+  /* Verde oscuro */
+  .p-verde {
+    background: var(--verde-oscuro);
+    color: var(--crema);
+  }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  /* Verde medio */
+  .p-verde-m {
+    background: var(--verde-medio);
+    color: var(--crema);
+  }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  /* Crema */
+  .p-crema {
+    background: var(--crema);
+    color: var(--texto-oscuro);
+  }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.12); }
+  .p-crema .panel-bgnum { color: #000; }
+
+  /* Naranja */
+  .p-naranja {
+    background: var(--naranja);
+    color: #fff;
+  }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+
+  /* Negro */
+  .p-negro {
+    background: var(--negro);
+    color: var(--crema);
+  }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* ─── TIPOGRAFÍA PANELES ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 20px 0 8px;
+  }
+
+  p { font-size: 0.87rem; line-height: 1.7; margin-bottom: 12px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 14px; }
+  li {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-size: 0.75rem;
+    top: 6px;
+  }
+  .p-naranja li::before { color: rgba(255,255,255,0.8); }
+
+  .divider {
+    width: 48px;
+    height: 3px;
+    margin: 14px 0 20px;
+  }
+
+  /* ─── PORTADA ─── */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 60%);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+  }
+  .portada-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+
+  .portada-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo em {
+    display: block;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.6em;
+    color: rgba(255,255,255,0.6);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+
+  .portada-desc {
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+
+  .portada-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .chip {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--dorado);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  /* ─── TAREA ITEMS ─── */
+  .tarea-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tarea-item:last-child { border-bottom: none; }
+  .tarea-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dorado);
+    line-height: 1;
+    min-width: 36px;
+    opacity: 0.8;
+  }
+  .tarea-txt { font-size: 0.84rem; line-height: 1.65; margin: 0; }
+
+  /* ─── PRINCIPIO CARDS (3 col) ─── */
+  .principio-card {
+    border-top: 3px solid var(--dorado);
+    padding-top: 16px;
+    margin-bottom: 22px;
+  }
+  .principio-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 4px;
+  }
+  .principio-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .principio-body { font-size: 0.83rem; line-height: 1.65; margin: 0; }
+
+  /* ─── REF ITEMS ─── */
+  .ref-item {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ref-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    white-space: nowrap;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .tl-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dorado);
+    min-width: 52px;
+    padding-top: 2px;
+  }
+  .tl-body { font-size: 0.82rem; line-height: 1.6; margin: 0; }
+
+  /* ─── EXCEPCION CARD ─── */
+  .excepcion-card {
+    background: rgba(0,0,0,0.2);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--dorado);
+  }
+  .excepcion-card h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 5px;
+  }
+  .excepcion-card p { font-size: 0.8rem; margin: 0; line-height: 1.6; }
+
+  .p-crema .excepcion-card { background: rgba(15,61,42,0.08); border-left-color: var(--verde-oscuro); }
+  .p-crema .excepcion-card h4 { color: var(--verde-oscuro); }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.63rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight-box {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--dorado); }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Uso de la Fuerza Armada</h1>
+    <p>Regulación por el Derecho Internacional · Módulo Académico</p>
+  </div>
+  <div class="header-badge">DI · DIH · ONU</div>
+</div>
+
+<!-- PROGRESO -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(0, this)">Introducción</button>
+  <button class="nav-tab" onclick="ir(1, this)">Prohibición &amp; Excepciones</button>
+  <button class="nav-tab" onclick="ir(2, this)">Legítima Defensa</button>
+  <button class="nav-tab" onclick="ir(3, this)">Principios DIH</button>
+  <button class="nav-tab" onclick="ir(4, this)">Crímenes &amp; Responsabilidad</button>
+  <button class="nav-tab" onclick="ir(5, this)">Casos Prácticos</button>
+  <button class="nav-tab" onclick="ir(6, this)">Referencias</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 0: PORTADA / INTRODUCCIÓN                 -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion active" id="s0">
+  <div class="triptico t-2col">
+
+    <div class="portada-hero">
+      <div class="portada-eyebrow">Certificación Internacional · Derechos Humanos</div>
+      <div class="portada-titulo">
+        Uso de la Fuerza Armada
+        <em>y su Regulación por el Derecho Internacional</em>
+      </div>
+      <p class="portada-desc">
+        El Derecho Internacional (DI) establece el marco normativo que regula cuándo, cómo y bajo qué condiciones los Estados pueden recurrir a la fuerza armada. Este módulo analiza sus fundamentos, excepciones, principios humanitarios y su aplicación en escenarios contemporáneos.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Carta de la ONU</span>
+        <span class="chip">DIH</span>
+        <span class="chip">Consejo de Seguridad</span>
+        <span class="chip">Legítima Defensa</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-bgnum">00</div>
+      <div class="panel-label">Contexto histórico</div>
+      <h2>De la Guerra como Derecho a la Prohibición</h2>
+      <div class="divider"></div>
+
+      <div class="timeline-item">
+        <span class="tl-year">Hasta<br>1919</span>
+        <p class="tl-body">El <em>ius ad bellum</em> clásico reconocía la guerra como instrumento legítimo de política exterior. Los Estados podían recurrir a la fuerza sin restricciones formales de derecho internacional.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tl-year">1928</span>
+        <p class="tl-body"><strong>Pacto Briand-Kellogg:</strong> primer instrumento multilateral que condena la guerra como medio de resolución de controversias. Firmado por 63 naciones, pero carente de mecanismos coercitivos.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tl-year">1945</span>
+        <p class="tl-body"><strong>Carta de las Naciones Unidas:</strong> prohíbe el uso de la fuerza o la amenaza de la misma contra la integridad territorial o independencia política de cualquier Estado (Art. 2.4).</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tl-year">Hoy</span>
+        <p class="tl-body">El principio de prohibición tiene carácter de norma <em>ius cogens</em> — norma imperativa que no admite derogación por ningún tratado bilateral o unilateral.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Uso de la Fuerza Armada · Derecho Internacional</span>
+    <span><span class="pie-dot"></span>Introducción y Contexto Histórico</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 1: PROHIBICIÓN Y EXCEPCIONES              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Norma fundamental</div>
+      <h2>La Prohibición del Uso de la Fuerza</h2>
+      <div class="divider"></div>
+      <p>El artículo 2.4 de la Carta de la ONU establece que todos los miembros deben abstenerse de recurrir a la amenaza o al uso de la fuerza contra la integridad territorial o independencia política de cualquier Estado.</p>
+      <p>Esta prohibición es <strong>erga omnes</strong>: obliga a todos los Estados independientemente de que sean o no miembros de la ONU, según confirma el artículo 2.6 de la propia Carta.</p>
+      <div class="highlight-box">
+        <p><strong>Nota clave:</strong> la prohibición alcanza no solo a la guerra formal, sino a toda forma de violencia armada organizada, incluidas represalias armadas y operaciones encubiertas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Excepciones reconocidas</div>
+      <h2>Cuándo Sí se Permite la Fuerza</h2>
+      <div class="divider"></div>
+      <div class="excepcion-card">
+        <h4>① Autorización del Consejo de Seguridad</h4>
+        <p>Capítulo VII de la Carta (Arts. 39–42). Requiere 9 votos a favor y ningún veto de los 5 miembros permanentes. Autoriza «todos los medios necesarios», incluyendo fuerza armada colectiva.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>② Legítima Defensa</h4>
+        <p>Art. 51 de la Carta. Derecho inherente del Estado ante ataque armado previo. Puede ejercerse individual o colectivamente. Es provisional: cede ante la acción del Consejo de Seguridad.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>③ Libre Determinación de los Pueblos</h4>
+        <p>Res. 1514 (1960) y Res. 2625 (1970). Los movimientos de liberación nacional reconocidos pueden ejercer la lucha armada para descolonización y solicitar apoyo de terceros Estados.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Consejo de Seguridad</div>
+      <h2>El Órgano Autorizador</h2>
+      <div class="divider"></div>
+      <p>Como la ONU carece de fuerzas militares propias, el Consejo delega la acción coercitiva en coaliciones <em>ad hoc</em> o en organizaciones defensivas como la OTAN, conforme al Art. 48 de la Carta.</p>
+      <h3>Casos paradigmáticos</h3>
+      <ul>
+        <li><strong>Res. 678/1990:</strong> autorizó coalición para expulsar a Irak de Kuwait (Guerra del Golfo)</li>
+        <li><strong>Res. 827/1993:</strong> creó el Tribunal Penal Internacional para la ex Yugoslavia</li>
+        <li><strong>Res. 1973/2011:</strong> autorizó zona de exclusión aérea en Libia</li>
+        <li><strong>Res. 2249/2015:</strong> llamó a los Estados a combatir al Estado Islámico en Siria e Irak</li>
+      </ul>
+      <p style="margin-top:10px; font-size:0.8rem; opacity:0.75;">Las Operaciones de Mantenimiento de la Paz (Cascos Azules) no figuran en la Carta, sino que son fruto de un desarrollo consuetudinario posterior.</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Prohibición del Uso de la Fuerza</span>
+    <span><span class="pie-dot"></span>Carta ONU · Excepciones · Consejo de Seguridad</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 2: LEGÍTIMA DEFENSA                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Artículo 51 de la Carta ONU</div>
+      <h2>Legítima Defensa: Requisitos</h2>
+      <div class="divider"></div>
+      <p>La legítima defensa es el único mecanismo descentralizado que el DI reconoce para usar la fuerza sin autorización previa. Solo se activa ante un <strong>ataque armado real y previo</strong>, no ante amenazas abstractas o hipotéticas.</p>
+      <h3>Cuatro condiciones acumulativas</h3>
+
+      <div class="excepcion-card">
+        <h4>Inmediata</h4>
+        <p>La respuesta debe producirse dentro del marco temporal razonable exigido por las circunstancias. En el caso Escudo del Desierto (Kuwait 1990), el despliegue se concretó seis meses después del ataque, lo que fue jurídicamente aceptado dado el volumen operativo.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>Necesaria</h4>
+        <p>La fuerza empleada debe ser la única medida disponible para detener o repeler la agresión. No existe legítima defensa si hay alternativas diplomáticas o jurídicas viables que el Estado agredido no haya intentado.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Artículo 51 · Continuación</div>
+      <h2>Límites y Defensa Colectiva</h2>
+      <div class="divider"></div>
+
+      <div class="excepcion-card">
+        <h4>Provisional</h4>
+        <p>Las medidas defensivas deben comunicarse de inmediato al Consejo de Seguridad. Una vez que este actúa, la legítima defensa cesa. La CIJ lo recordó en el caso Actividades Armadas en el Congo (2005), al reprochar a Uganda no haber notificado su operación.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>Proporcional</h4>
+        <p>La respuesta ha de ser adecuada en medios e intensidad al ataque recibido. Ejemplo: en la guerra Irán-Irak (1980-88), Irán fue más allá de repeler la agresión iraquí al invadir territorio enemigo, configurando una extralimitación contraria al DI.</p>
+      </div>
+
+      <h3>Legítima defensa colectiva</h3>
+      <p>Otros Estados pueden asistir al agredido si este lo solicita expresamente. El Art. 5 del Tratado de Washington (1949) consagra el principio de defensa colectiva de la OTAN; el Art. 42.7 del Tratado de la UE incorpora una cláusula equivalente desde Lisboa (2007).</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · Legítima Defensa</span>
+    <span><span class="pie-dot"></span>Art. 51 ONU · Requisitos · Defensa Colectiva</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 3: PRINCIPIOS DEL DIH                     -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Ius in bello</div>
+      <h2>Derecho Internacional Humanitario</h2>
+      <div class="divider"></div>
+      <p>El DIH regula la <strong>conducta durante el conflicto armado</strong>, independientemente de quién lo inició o de si el uso de la fuerza fue lícito o ilícito. Se aplica a todos los combatientes: fuerzas regulares, irregulares y coaliciones autorizadas por la ONU.</p>
+      <p>Sus fuentes principales son los <strong>Convenios de Ginebra de 1949</strong> (ratificados por casi todos los Estados) y sus <strong>Protocolos Adicionales de 1977</strong>.</p>
+
+      <div class="principio-card">
+        <div class="principio-num">Principio 01</div>
+        <div class="principio-title">Distinción</div>
+        <p class="principio-body">Las partes deben diferenciar en todo momento entre combatientes y población civil, así como entre objetivos militares y bienes civiles. Solo los primeros pueden ser blanco de ataques directos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Principios fundamentales</div>
+      <h2>Reglas de Conducta en el Conflicto</h2>
+      <div class="divider"></div>
+
+      <div class="principio-card">
+        <div class="principio-num">Principio 02</div>
+        <div class="principio-title">Proporcionalidad</div>
+        <p class="principio-body">Está prohibido causar daños civiles que sean excesivos en relación con la ventaja militar concreta y directa esperada del ataque. Requiere un análisis previo caso por caso.</p>
+      </div>
+      <div class="principio-card">
+        <div class="principio-num">Principio 03</div>
+        <div class="principio-title">Precaución</div>
+        <p class="principio-body">Antes de atacar, las partes deben tomar todas las medidas factibles para verificar que el objetivo es militar, elegir medios que minimicen daños civiles y dar aviso previo cuando sea posible.</p>
+      </div>
+      <div class="principio-card">
+        <div class="principio-num">Principio 04</div>
+        <div class="principio-title">Humanidad</div>
+        <p class="principio-body">Queda prohibido causar sufrimientos innecesarios o superfluos. Se prohíben las armas que por su propia naturaleza producen efectos indiscriminados: minas antipersona, armas químicas, biológicas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Protecciones especiales</div>
+      <h2>Quiénes Están Protegidos</h2>
+      <div class="divider"></div>
+      <ul>
+        <li>Combatientes que se rinden o están fuera de combate: derecho a la vida e integridad física</li>
+        <li>Heridos y enfermos: deberán ser recogidos y asistidos por la parte en cuyo poder queden</li>
+        <li>Prisioneros de guerra: derecho a la dignidad, protección contra represalias y comunicación con sus familias</li>
+        <li>Población civil bajo ocupación: protección de vida, dignidad y convicciones personales</li>
+        <li>Personal sanitario, periodistas y personal humanitario: inmunidad de ataque directo</li>
+        <li>Niños soldado: el Protocolo Facultativo de 2002 prohíbe el reclutamiento de menores de 18 años</li>
+      </ul>
+      <p style="margin-top:12px; font-size:0.8rem;">El <strong>CICR</strong> es el guardián del DIH, pero son los propios Estados los obligados a prevenir y sancionar sus infracciones.</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Derecho Internacional Humanitario</span>
+    <span><span class="pie-dot"></span>Principios · Convenios de Ginebra · Protecciones</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 4: CRÍMENES DE GUERRA Y RESPONSABILIDAD   -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Violaciones graves del DIH</div>
+      <h2>Crímenes contra la Humanidad</h2>
+      <div class="divider"></div>
+      <p>Los crímenes más graves son aquellos que atentan contra la vida y la libertad de forma sistemática. Pueden cometerse tanto en tiempo de guerra como de paz.</p>
+      <h3>Principales categorías (Estatuto de Roma, 1998)</h3>
+      <ul>
+        <li><strong>Genocidio:</strong> exterminio sistemático de un grupo nacional, étnico, racial o religioso. Prohibido desde la Convención de 1948. Caso emblemático: masacre de Srebrenica (Bosnia, 1995)</li>
+        <li><strong>Crímenes de lesa humanidad:</strong> actos generalizados como asesinato, esclavitud, tortura, apartheid o desaparición forzada cometidos contra población civil</li>
+        <li><strong>Crímenes de guerra:</strong> infracciones graves a los Convenios de Ginebra — ataques deliberados a civiles, uso de escudos humanos, tortura de prisioneros</li>
+        <li><strong>Agresión:</strong> tipificada en 2010 (Kampala): uso de fuerza armada por un Estado contra otro sin justificación bajo la Carta de la ONU</li>
+      </ul>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Mecanismos de responsabilidad</div>
+      <h2>Rendición de Cuentas Internacional</h2>
+      <div class="divider"></div>
+      <p>La impunidad en el uso ilícito de la fuerza erosiona la arquitectura del DI. Por ello se han creado mecanismos progresivamente más robustos de responsabilidad individual y estatal.</p>
+
+      <div class="excepcion-card">
+        <h4>Corte Penal Internacional (CPI)</h4>
+        <p>Tribunal permanente establecido por el Estatuto de Roma (2002). Juzga a individuos — no a Estados — por genocidio, crímenes de lesa humanidad, crímenes de guerra y agresión. Opera bajo el principio de complementariedad.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>Tribunales ad hoc del Consejo de Seguridad</h4>
+        <p>El TPIY (ex-Yugoslavia, 1993) y el TPIR (Ruanda, 1994) sentaron la jurisprudencia moderna sobre responsabilidad penal internacional individual en contextos de conflicto armado.</p>
+      </div>
+      <div class="excepcion-card">
+        <h4>Responsabilidad de Proteger (R2P)</h4>
+        <p>Doctrina adoptada en la Cumbre Mundial de 2005: cuando un Estado no protege a su población frente a crímenes masivos, la comunidad internacional tiene la responsabilidad de actuar, incluido el uso autorizado de la fuerza.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Crímenes y Responsabilidad</span>
+    <span><span class="pie-dot"></span>Estatuto de Roma · CPI · R2P</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 5: CASOS PRÁCTICOS                        -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Caso A</span></div>
+      <div class="panel-bgnum">A</div>
+      <div class="panel-label">Caso de análisis 1</div>
+      <h2>Ataque Preventivo y Legítima Defensa</h2>
+      <div class="divider"></div>
+      <p><strong>Escenario:</strong> Un Estado obtiene inteligencia creíble de que un Estado vecino está preparando un ataque armado inminente con misiles balísticos. Antes de que el ataque se materialice, lanza bombardeos sobre las bases de lanzamiento.</p>
+      <h3>Preguntas de reflexión</h3>
+      <ul>
+        <li>¿Puede considerarse esta acción legítima defensa según el Art. 51 de la Carta si el ataque aún no se ha producido?</li>
+        <li>¿Qué diferencia existe entre legítima defensa anticipatoria y ataque preventivo unilateral bajo el DI consuetudinario?</li>
+        <li>¿Cómo debería actuar el Estado afectado antes de recurrir a la fuerza?</li>
+      </ul>
+      <p style="margin-top:10px; font-size:0.8rem; opacity:0.75;">Referencia: debate académico generado por la Doctrina Bush (2002) sobre «guerra preventiva» y su cuestionamiento por la Comisión de Alto Nivel de la ONU (2004).</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Caso B</span></div>
+      <div class="panel-bgnum">B</div>
+      <div class="panel-label">Caso de análisis 2</div>
+      <h2>Operación de Paz y Uso de Fuerza Reactiva</h2>
+      <div class="divider"></div>
+      <p><strong>Escenario:</strong> Un contingente de Cascos Azules desplegado bajo mandato de la ONU en zona de conflicto civil es atacado por un grupo armado no estatal. El comandante de la unidad debe decidir si responde con fuego, considerando que hay civiles en la zona.</p>
+      <h3>Dilemas jurídicos presentes</h3>
+      <ul>
+        <li>¿Las fuerzas de la ONU están sujetas a las mismas normas del DIH que los ejércitos nacionales?</li>
+        <li>¿Hasta qué punto es válida la autodefensa para tropas bajo mandato de paz?</li>
+        <li>¿Cómo aplica el principio de distinción en un conflicto donde los combatientes se mezclan con civiles?</li>
+        <li>¿Qué cadena de mando rige: nacional o ONU?</li>
+      </ul>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Caso C</span></div>
+      <div class="panel-bgnum">C</div>
+      <div class="panel-label">Caso de análisis 3</div>
+      <h2>Drones y Ataques en Territorio Soberano</h2>
+      <div class="divider"></div>
+      <p><strong>Escenario:</strong> Un Estado utiliza aeronaves no tripuladas (drones) para eliminar objetivos terroristas ubicados en el territorio de un tercer Estado, sin contar con la autorización de este ni del Consejo de Seguridad, invocando legítima defensa contra actores no estatales.</p>
+      <h3>Puntos de controversia</h3>
+      <ul>
+        <li>¿Puede la legítima defensa del Art. 51 invocarse contra un grupo terrorista no estatal?</li>
+        <li>¿La inacción o incapacidad del Estado anfitrión justifica la violación de su soberanía?</li>
+        <li>¿Los ataques con drones fuera de zonas de combate activo cumplen los principios de distinción y proporcionalidad del DIH?</li>
+        <li>¿Qué responsabilidad penal podría derivarse para los operadores y mandos que ordenan estos ataques?</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Casos Prácticos</span>
+    <span><span class="pie-dot"></span>Ataque Preventivo · Fuerzas ONU · Drones</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 6: REFERENCIAS                            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-label">Instrumentos normativos</div>
+      <h2>Marco Jurídico Internacional</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Carta de las Naciones Unidas (1945) — en especial Arts. 2.4, 2.5, 25, 39–42, 48 y 51.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Convenios de Ginebra I–IV (1949) y Protocolos Adicionales I y II (1977) — Derecho Internacional Humanitario.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Estatuto de Roma de la Corte Penal Internacional (1998, en vigor 2002) — crímenes de guerra, lesa humanidad, genocidio y agresión.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Resolución AG 2625 (XXV) 1970 — Principios de Derecho Internacional sobre Relaciones Amistosas entre los Estados.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 05</span>
+        Tratado de Washington (1949) — Art. 5: cláusula de defensa colectiva OTAN.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 06</span>
+        CIJ, Caso Actividades Militares y Paramilitares en Nicaragua (1986) — sobre legítima defensa y DI consuetudinario.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 07</span>
+        CIJ, Caso Actividades Armadas en el Congo vs. Uganda (2005) — sobre proporcionalidad y notificación al CS.
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-label">Bibliografía académica</div>
+      <h2>Fuentes de Consulta</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">BIB 01</span>
+        Regi Rodríguez, J. (2021). El uso de la fuerza armada y su regulación por el derecho internacional. <em>Estudios en Seguridad y Defensa</em>, 16(31), 75–91.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 02</span>
+        Díez de Velasco, M. (2013). <em>Instituciones de Derecho Internacional Público</em> (18.ª ed.). Tecnos.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 03</span>
+        Bermejo García, R. (1993). <em>El marco jurídico internacional en materia del uso de la fuerza: ambigüedades y límites</em>. Civitas.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 04</span>
+        CICR — Comité Internacional de la Cruz Roja. (2016). <em>El DIH y los desafíos de los conflictos armados contemporáneos</em>. CICR.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 05</span>
+        Ortega Carcelén, M. (2011). Prohibición de la fuerza armada y mantenimiento de la paz. Universidad Complutense de Madrid.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 06</span>
+        Kolb, R. (1997). Origen de la pareja terminológica <em>ius ad bellum / ius in bello</em>. <em>Revista Internacional de la Cruz Roja</em>.
+      </div>
+
+      <p style="margin-top:18px; font-size:0.78rem; color:#555;">Para citar normativa primaria consulte siempre la versión oficial en el portal de la Organización de las Naciones Unidas: <strong>un.org/es</strong></p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Uso de la Fuerza Armada · Derecho Internacional</span>
+    <span><span class="pie-dot"></span>Instrumentos Normativos · Bibliografía</span>
+  </div>
+</div>
+
+<script>
+  const progresos = ['14%','28%','43%','57%','71%','85%','100%'];
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

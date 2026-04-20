@@ -1,21 +1,51 @@
 /**
  * CourseDetail.tsx
  * Página de detalle de un curso.
- * Muestra el hero del curso, módulos de aprendizaje en grid de cards,
- * modal de contenido de lección, y sidebar de compra (solo si no está inscrito).
- * Gestiona el progreso local de lecciones completadas.
  */
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, PlayCircle, Award, CheckCircle, FileText, ChevronRight, X, Clock, Video, Lock } from 'lucide-react';
+import { ArrowRight, BookOpen, Award, CheckCircle, FileText, ChevronRight, X, Clock, Video, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { courseService } from '../services/course.service';
 import ModuleViewer from '../components/ModuleViewer';
 import ExamViewer from '../components/ExamViewer';
 import { useSecurity } from '../hooks/useSecurity';
+import { useTranslation } from 'react-i18next';
 import './CourseDetail.css';
 
+// Función auxiliar para traducción rápida vía Google API
+async function translateText(text: string, targetLang: string): Promise<string> {
+  if (!text || !targetLang || targetLang === 'es') return text;
+  try {
+    const response = await fetch(
+      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`
+    );
+    const data = await response.json();
+    return data[0].map((item: any) => item[0]).join('');
+  } catch (error) {
+    return text;
+  }
+}
+
+// Componente para manejar la traducción individual de los títulos de módulos
+function TranslatedText({ text }: { text: string }) {
+  const { i18n } = useTranslation();
+  const [displayText, setDisplayText] = useState(text);
+
+  useEffect(() => {
+    const targetLang = i18n.language.split('-')[0];
+    if (targetLang === 'es') {
+      setDisplayText(text);
+    } else {
+      translateText(text, targetLang).then(setDisplayText);
+    }
+  }, [i18n.language, text]);
+
+  return <>{displayText}</>;
+}
+
 export default function CourseDetail() {
+  const { t, i18n } = useTranslation();
   const { state, showToast, enroll, selectCourse } = useApp();
   const navigate = useNavigate();
   const { id } = useParams();
@@ -30,6 +60,9 @@ export default function CourseDetail() {
   const [loadingCourse, setLoadingCourse] = useState(true);
   const [loadingModules, setLoadingModules] = useState(false);
 
+  // Estados para traducciones (solo título y descripción)
+  const [translatedInfo, setTranslatedInfo] = useState({ title: '', description: '' });
+
   useSecurity();
 
   useEffect(() => {
@@ -39,9 +72,7 @@ export default function CourseDetail() {
     }
   }, [id, state.selectedCourse, selectCourse, state.courses]);
 
-  // Fetch full course details & overview from API
   useEffect(() => {
-    // Si viene ID de React Router o state
     if (!id) return;
 
     courseService.getCourseById(id)
@@ -63,12 +94,62 @@ export default function CourseDetail() {
       .catch(err => console.error("Error loading modules", err));
   }, [id]);
 
-  const courseBase = state.selectedCourse || state.courses.find(c => c.id === parseInt(id || '1')) || state.courses[0];
-  const course = apiCourseData ? { ...courseBase, ...apiCourseData, description: apiCourseData.description || courseBase?.description } : courseBase;
+  const courseFromState = state.selectedCourse || state.courses.find(c => c.id === parseInt(id || ''));
+  const course = apiCourseData
+    ? { ...courseFromState, ...apiCourseData, description: apiCourseData.description || courseFromState?.description }
+    : courseFromState;
 
   const isEnrolled = state.enrolledCourses.some(e => e.courseId === course?.id);
+
+  // --- Lógica de Traducción solo para Título y Descripción ---
+  useEffect(() => {
+    const targetLang = i18n.language.split('-')[0];
+    if (!course) return;
+
+    if (targetLang === 'es') {
+      setTranslatedInfo({ title: course.title, description: course.description });
+      return;
+    }
+
+    const performTranslation = async () => {
+      const [tTitle, tDesc] = await Promise.all([
+        translateText(course.title, targetLang),
+        translateText(course.description, targetLang)
+      ]);
+      setTranslatedInfo({ title: tTitle, description: tDesc });
+    };
+
+    performTranslation();
+  }, [course?.title, course?.description, i18n.language]);
+
+  async function fetchProgress() {
+    if (!course?.id) return;
+    try {
+      const { data: baseData } = await courseService.getLearningContent(course.id);
+      const baseTree = baseData.data || baseData.modules || baseData;
+      setProgressTree(baseTree);
+
+      if (isEnrolled) {
+        const res = await courseService.getLearningContentWithChecks(course.id);
+        const resData = res.data?.data || res.data;
+        const modules = resData?.modules || (Array.isArray(resData) ? resData : []);
+
+        const newCompleted = new Set(completedLessons);
+        modules.forEach((mod: any) => {
+          if (mod.lessons) {
+            mod.lessons.forEach((l: any) => {
+              if (l.completed) newCompleted.add(String(l.id));
+            });
+          }
+        });
+        setCompletedLessons(newCompleted);
+      }
+    } catch (err) {
+      console.error("Error fetching progress:", err);
+    }
+  }
+
   const orderedModules = useMemo(() => {
-    // Priorizamos progressTree (si tiene progreso) o course?.modules (que trae las relaciones completas) 
     let rawModules = progressTree || course?.modules || apiOverview || [];
     if (!Array.isArray(rawModules) && rawModules.modules) {
       rawModules = rawModules.modules;
@@ -102,45 +183,27 @@ export default function CourseDetail() {
     }
   }, [course?.id, state.user?.id]);
 
-
   const markLessonComplete = async (lessonKey: string) => {
-    console.log("markLessonComplete iniciado. lessonKey:", lessonKey);
-    console.log("course:", course?.id, "user:", state.user?.id);
-    if (!course?.id || !state.user?.id) {
-      console.error("Falta course.id o user.id - abortando");
-      return;
-    }
-
-    // Si no es un curso local, llamar al API de complete
+    if (!course?.id || !state.user?.id) return;
     const isLocalCourse = course.id === 10;
-    console.log("isLocalCourse:", isLocalCourse);
     if (!isLocalCourse) {
       const enrollment = state.enrolledCourses.find(e => e.courseId === course.id);
       const enrollmentId = enrollment ? enrollment.enrollmentId : null;
-      console.log("enrollmentId encontrado:", enrollmentId, "en base a courseId:", course.id);
       if (enrollmentId) {
         try {
-          console.log(`Intentando POST al servidor: completeLesson(enrollmentId: ${enrollmentId}, lessonKey: ${lessonKey})`);
           await courseService.completeLesson(enrollmentId, lessonKey);
-          console.log("POST completado con éxito");
-        } catch (err: any) {
-          console.error("Error devuelto por servidor:", err);
-
-          // Si falla en backend real, abortamos el optimistic update
+        } catch (err) {
+          console.error(err);
           return;
         }
-      } else {
-        console.warn("No se encontró enrollmentId para este curso en enrolledCourses:", state.enrolledCourses);
       }
     }
 
-    // Optimistic update
-    showToast('¡Lección completada! ✓', 'success');
+    showToast(t('cd.toast_lesson_done'), 'success');
     setCompletedLessons(prev => {
       const next = new Set(prev);
       next.add(lessonKey);
       localStorage.setItem(`progress_${course.id}_${state.user!.id}`, JSON.stringify([...next]));
-      console.log("Estado local de completados actualizado:", Array.from(next));
       return next;
     });
   };
@@ -151,50 +214,36 @@ export default function CourseDetail() {
     if (!id) return;
     setLoadingModules(true);
     try {
-      // Reutilizamos fetchProgress que ya carga primero las URLs 
-      // y luego marca los checks sin romper el visor.
       await fetchProgress();
-      showToast('✓ Progreso sincronizado', 'success');
+      showToast(t('cd.toast_sync_success'), 'success');
     } catch (err) {
       console.error(err);
-      showToast('Error al sincronizar', 'error');
+      showToast(t('cd.toast_sync_error'), 'error');
     } finally {
       setLoadingModules(false);
     }
   };
 
-
   if (!course) {
-    return <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>Cargando contenido...</div>;
+    return <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>{t('cd.loading')}</div>;
   }
 
   const handleCompleteMaterial = async (materialId: number) => {
-    console.log("handleCompleteMaterial iniciado. materialId:", materialId);
-    console.log("course:", course?.id, "user:", state.user?.id);
     const isLocalCourse = course?.id === 10;
-    console.log("isLocalCourse:", isLocalCourse);
-
     if (!isLocalCourse) {
       const enrollment = state.enrolledCourses.find(e => e.courseId === course?.id);
       const enrollmentId = enrollment ? enrollment.enrollmentId : null;
-      console.log("enrollmentId encontrado:", enrollmentId);
       if (enrollmentId) {
         try {
-          console.log(`Intentando POST al servidor: completeLesson(enrollmentId: ${enrollmentId}, materialId: ${materialId})`);
           await courseService.completeLesson(enrollmentId, materialId);
-          console.log("POST completado con éxito");
         } catch (err: any) {
-          console.error("Error devuelto por servidor:", err);
-          showToast(err.response?.data?.message || 'Recuerda sincronizar tu progreso', 'warning');
+          showToast(err.response?.data?.message || 'Warning', 'warning');
           return;
         }
-      } else {
-        console.warn("No se encontró enrollmentId en enrolledCourses:", state.enrolledCourses);
       }
     }
 
-    // Optimistic Update Tree Elements
-    showToast('¡Lección completada! ✓', 'success');
+    showToast(t('cd.toast_lesson_done'), 'success');
     if (progressTree) {
       const updated = progressTree.map((mod: any) => ({
         ...mod,
@@ -208,7 +257,6 @@ export default function CourseDetail() {
       setProgressTree(updated);
     }
 
-    // Update local set and cache to persist visually
     setCompletedLessons(prev => {
       const next = new Set(prev);
       next.add(String(materialId));
@@ -223,46 +271,14 @@ export default function CourseDetail() {
     setActiveExam({ examId, title });
   };
 
-  const fetchProgress = async () => {
-    if (!course) return;
-    try {
-      // PASO 1: Cargar SIEMPRE el contenido base (con URLs)
-      const { data: baseData } = await courseService.getLearningContent(course.id);
-      const baseTree = baseData.data || baseData.modules || baseData;
-      setProgressTree(baseTree);
-
-      // PASO 2: Si está inscrito, usar with-checks SOLO para marcar completadas
-      if (isEnrolled) {
-        const res = await courseService.getLearningContentWithChecks(course.id);
-        const resData = res.data?.data || res.data;
-        const modules = resData?.modules || (Array.isArray(resData) ? resData : []);
-
-        const newCompleted = new Set(completedLessons);
-        modules.forEach((mod: any) => {
-          if (mod.lessons) {
-            mod.lessons.forEach((l: any) => {
-              if (l.completed) newCompleted.add(String(l.id));
-            });
-          }
-        });
-        setCompletedLessons(newCompleted);
-      }
-    } catch (err) {
-      console.error("Error al cargar progreso sincronizado", err);
-    }
-  };
-
-
   const handleEnroll = async () => {
-    if (isEnrolled) { showToast('Ya estás inscrito. ¡Aprende mucho! 🚀', 'success'); return; }
-    if (!state.isAuthenticated) { showToast('Inicia sesión para inscribirte', 'warning'); navigate('/login'); return; }
+    if (isEnrolled) { showToast('✓', 'success'); return; }
+    if (!state.isAuthenticated) { showToast('Account?', 'warning'); navigate('/login'); return; }
     if (course.price === 0) {
       try {
         await enroll(course.id);
         navigate('/payment-success');
-      } catch {
-        // Error se maneja en el contexto
-      }
+      } catch { }
       return;
     }
     navigate('/checkout');
@@ -279,8 +295,8 @@ export default function CourseDetail() {
           <div className="container course-hero-content">
             <div className="course-hero-left">
               {course.id !== 1 && <div className="badge" style={{ background: 'rgba(200,169,74,0.1)', color: '#c8a94a', border: '1px solid rgba(200,169,74,0.3)', textTransform: 'uppercase', fontWeight: 900, fontSize: '0.7rem', letterSpacing: '0.1em' }}>{course.category}</div>}
-              <h1 className="course-hero-title font-display">{course.title}</h1>
-              <p className="course-hero-desc">{course.description}</p>
+              <h1 className="course-hero-title font-display">{translatedInfo.title || course.title}</h1>
+              <p className="course-hero-desc">{translatedInfo.description || course.description}</p>
             </div>
           </div>
         </div>
@@ -288,7 +304,6 @@ export default function CourseDetail() {
 
       <div className={course.id === 10 && isEnrolled ? "" : "container course-detail-body"} style={course.id === 10 && isEnrolled ? { padding: 0, margin: 0, width: '100vw' } : {}}>
         <div className={course.id === 10 && isEnrolled ? "" : "course-detail-main"}>
-          {/* Módulos de Aprendizaje */}
           {course.id === 10 ? (
             <div style={{
               width: '100%',
@@ -320,12 +335,12 @@ export default function CourseDetail() {
                   border: '1px solid rgba(255,255,255,0.05)'
                 }}>
                   <div style={{ fontSize: '4rem', marginBottom: '1rem', textShadow: '0 0 20px rgba(99, 102, 241, 0.5)' }}>🔒</div>
-                  <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', fontWeight: 'bold', letterSpacing: '-0.5px' }}>Dashboard Bloqueado</h2>
+                  <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem', fontWeight: 'bold', letterSpacing: '-0.5px' }}>{t('cd.locked_title')}</h2>
                   <p style={{ fontSize: '1.2rem', maxWidth: '600px', marginBottom: '2.5rem', color: '#94a3b8', lineHeight: '1.5' }}>
-                    Inscríbete en este curso interactivo para desbloquear el Sandbox Inmersivo y todo el contenido de Seres Brillantes.
+                    {t('cd.locked_desc')}
                   </p>
                   <button onClick={handleEnroll} className="btn-primary" style={{ padding: '16px 48px', fontSize: '1.2rem', borderRadius: '50px', fontWeight: 'bold', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', border: 'none', color: 'white', cursor: 'pointer', boxShadow: '0 10px 25px -5px rgba(99, 102, 241, 0.5)', transition: 'transform 0.2s ease' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
-                    {course.price === 0 ? 'Desbloquear Gratis' : `Desbloquear Módulo • $${course.price}`}
+                    {course.price === 0 ? t('cd.unlock_free') : `${t('cd.unlock_price')} • $${course.price}`}
                   </button>
                 </div>
               )}
@@ -334,9 +349,9 @@ export default function CourseDetail() {
             <section className="course-section">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '10px' }}>
                 <div>
-                  <h2 className="module-cards-title" style={{ marginBottom: '4px' }}>Módulos de Aprendizaje</h2>
-                  <p className="module-cards-subtitle" style={{ margin: 0 }}>Explora y avanza en tu camino de aprendizaje</p>
-                  <p className="module-cards-subtitle" style={{ margin: 0 }}>Recuerda enviar tus tareas a este correo: superiorinstitutehumanringhts@gmail.com</p>
+                  <h2 className="module-cards-title" style={{ marginBottom: '4px' }}>{t('cd.modules_title')}</h2>
+                  <p className="module-cards-subtitle" style={{ margin: 0 }}>{t('cd.modules_subtitle')}</p>
+                  <p className="module-cards-subtitle" style={{ margin: 0 }}>{t('cd.task_reminder')} superiorinstitutehumanringhts@gmail.com</p>
                 </div>
                 {isEnrolled && (
                   <button
@@ -345,7 +360,7 @@ export default function CourseDetail() {
                     disabled={loadingModules}
                     style={{ borderRadius: '50px', padding: '10px 20px' }}
                   >
-                    {loadingModules ? 'Sincronizando...' : '🔄 Sincronizar progreso'}
+                    {loadingModules ? t('nav.syncing') : `🔄 ${t('cd.sync_progress')}`}
                   </button>
                 )}
               </div>
@@ -377,11 +392,11 @@ export default function CourseDetail() {
                           {isCompleted ? '✓' : hasProgress ? '◷' : ''}
                         </span>
                       </div>
-                      <h3 className="module-card-title">{mod.title}</h3>
+                      <h3 className="module-card-title"><TranslatedText text={mod.title} /></h3>
                       <p className="module-card-desc text-muted text-sm">{mod.description || ''}</p>
                       <div className="module-card-progress">
                         <div className="module-card-progress-header">
-                          <span className="text-sm font-bold">Progreso</span>
+                          <span className="text-sm font-bold">{t('cd.progress')}</span>
                           <span className={`text-sm font-bold ${isCompleted ? 'text-success' : ''}`}>{progress}%</span>
                         </div>
                         <div className="module-card-progress-bar">
@@ -389,9 +404,9 @@ export default function CourseDetail() {
                         </div>
                       </div>
                       <div className="module-card-footer">
-                        <span className="text-sm text-muted">{totalMaterials} lecciones</span>
+                        <span className="text-sm text-muted">{totalMaterials} {t('cd.lessons')}</span>
                         <span className={`module-card-badge ${isCompleted ? 'badge-completed' : hasProgress ? 'badge-progress' : 'badge-pending'}`}>
-                          {isCompleted ? 'Completado' : hasProgress ? 'En Progreso' : 'Pendiente'}
+                          {isCompleted ? t('cd.status_completed') : hasProgress ? t('cd.status_progress') : t('cd.status_pending')}
                         </span>
                       </div>
                     </div>
@@ -399,7 +414,6 @@ export default function CourseDetail() {
                 })}
               </div>
 
-              {/* Modal de módulo */}
               {openModule !== null && orderedModules[openModule] && (() => {
                 const mod = orderedModules[openModule];
                 return (
@@ -407,7 +421,9 @@ export default function CourseDetail() {
                     <div className="module-modal" onClick={e => e.stopPropagation()}>
                       <div className="module-modal-header">
                         <div className="module-card-icon"><BookOpen size={20} /></div>
-                        <h3 className="module-modal-title">{mod.title}</h3>
+                        <h3 className="module-modal-title">
+                          <TranslatedText text={mod.title} />
+                        </h3>
                         <button className="module-modal-close" onClick={() => setOpenModule(null)}>✕</button>
                       </div>
                       <div className="module-modal-body">
@@ -421,30 +437,30 @@ export default function CourseDetail() {
                                     <div key={m.id} className="lesson-item">
                                       <div className="lesson-item-info">
                                         <span className="lesson-dot" style={{ background: m.is_completed ? '#4ade80' : '' }} />
-                                        <span className={`lesson-title ${m.is_locked ? 'text-muted' : ''}`}>{m.title}</span>
+                                        <span className={`lesson-title ${m.is_locked ? 'text-muted' : ''}`}>
+                                          <TranslatedText text={m.title} />
+                                        </span>
                                       </div>
                                       <div style={{ display: 'flex', gap: '8px' }}>
                                         {!m.is_locked && isEnrolled && (
                                           <button
                                             className="btn btn-outline btn-sm module-action"
                                             onClick={() => setActiveMaterial({
-                                              // Fallback al placeholder local si la BD aún no devuelve URLs válidas para cada recurso
                                               url: m.url || m.contentUrl || (m.type === 'VIDEO' ? 'https://www.youtube.com/embed/v_KjU-rO7V8' : 'about:blank'),
                                               title: m.title,
                                               materialId: m.id
                                             })}
                                           >
-                                            {m.type === 'VIDEO' ? 'Ver vídeo' : m.type === 'DOCUMENT' ? 'Leer documento' : 'Ver contenido'}
+                                            {m.type === 'VIDEO' ? t('cd.view_video') : m.type === 'DOCUMENT' ? t('cd.view_doc') : t('cd.view_content')}
                                           </button>
                                         )}
                                         {isEnrolled && (
                                           <button className={`btn btn-sm module-action ${m.is_completed ? 'btn-success' : 'btn-outline'}`} disabled={m.is_locked || m.is_completed} onClick={() => handleCompleteMaterial(m.id)} style={{ minWidth: 100 }}>
-                                            {m.is_completed ? '✓' : (m.is_locked ? '🔒' : 'Completar')}
+                                            {m.is_completed ? '✓' : (m.is_locked ? '🔒' : t('cd.complete_btn'))}
                                           </button>
                                         )}
                                       </div>
                                     </div>
-
                                   ))}
                                   {unit.exams.map((ex: any) => (
                                     <div key={`exam-${ex.id}`} className="lesson-item" style={{ background: 'rgba(59,130,246,0.08)', borderLeft: '3px solid #3b82f6', marginTop: 8 }}>
@@ -453,60 +469,17 @@ export default function CourseDetail() {
                                         <span className={`lesson-title ${ex.is_locked ? 'text-muted' : ''}`} style={{ fontWeight: 600 }}>📝 {ex.title}</span>
                                       </div>
                                       <button className={`btn btn-sm module-action ${ex.is_passed ? 'btn-success' : 'btn-primary'}`} disabled={ex.is_locked || ex.is_passed} onClick={() => handleStartExam(ex.id, ex.title)} style={{ minWidth: 100 }}>
-                                        {ex.is_passed ? '✓ Aprobado' : (ex.is_locked ? '🔒' : 'Hacer')}
+                                        {ex.is_passed ? `✓ ${t('cd.exam_passed')}` : (ex.is_locked ? '🔒' : t('cd.exam_do'))}
                                       </button>
                                     </div>
-
                                   ))}
-
                                 </div>
-
                               </div>
-
                             ))}
-
                           </div>
-
                         ) : (
                           <div className="lesson-list">
-                            {/* Fallback para dummy data local */}
-                            {(!Array.isArray(mod.lessons) && Array.isArray(mod.lessonList)) && mod.lessonList.map((lesson: any, j: number) => (
-                              <div key={lesson.id || j} className="lesson-item">
-                                <div className="lesson-item-info">
-                                  <span className="lesson-dot" style={{ background: completedLessons.has(lesson.id || lesson.title) ? '#4ade80' : '' }} />
-                                  <span className="lesson-title">{lesson.title}</span>
-                                  {lesson.duration && <span className="lesson-duration text-xs text-muted">{lesson.duration}</span>}
-                                </div>
-                                <div style={{ display: 'flex', gap: '8px' }}>
-                                  <button
-                                    className="btn btn-outline btn-sm module-action"
-                                    disabled={!isEnrolled}
-                                    onClick={() => {
-                                      if (!isEnrolled) {
-                                        showToast('Debes comprar el curso para ver esta lección.', 'warning');
-                                        return;
-                                      }
-                                      setActiveMaterial({ url: lesson.contentUrl || 'about:blank', title: lesson.title, materialId: lesson.id });
-                                    }}
-                                  >
-                                    {isEnrolled ? 'Ver lección' : 'Bloqueado'}
-                                  </button>
-                                  {isEnrolled && (
-                                    <button
-                                      className={`btn btn-sm module-action ${completedLessons.has(lesson.id || lesson.title) ? 'btn-success' : 'btn-outline'}`}
-                                      disabled={completedLessons.has(lesson.id || lesson.title)}
-                                      onClick={() => markLessonComplete(lesson.id || lesson.title)}
-                                      style={{ minWidth: 100 }}
-                                    >
-                                      {completedLessons.has(lesson.id || lesson.title) ? '✓' : 'Completar'}
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-
                             {Array.isArray(mod.lessons) && mod.lessons.map((lesson: any, j: number) => {
-                              // Extract URL from resources if available
                               const res = lesson.resources && lesson.resources[0];
                               const lessonUrl = res?.url || lesson.contentUrl || (res?.type === 'VIDEO' ? 'https://www.youtube.com/embed/v_KjU-rO7V8' : 'about:blank');
                               const lessonId = String(lesson.id || j);
@@ -515,7 +488,9 @@ export default function CourseDetail() {
                                 <div key={lessonId} className="lesson-item">
                                   <div className="lesson-item-info">
                                     <span className="lesson-dot" style={{ background: isCompleted ? '#4ade80' : '' }} />
-                                    <span className="lesson-title">{lesson.title || `Lección ${j + 1}`}</span>
+                                    <span className="lesson-title">
+                                      <TranslatedText text={lesson.title || `Lesson ${j + 1}`} />
+                                    </span>
                                     {res?.type === 'VIDEO' && <Video size={14} className="text-muted" />}
                                   </div>
                                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -524,21 +499,16 @@ export default function CourseDetail() {
                                       disabled={!isEnrolled}
                                       onClick={() => {
                                         if (!isEnrolled) {
-                                          showToast('Debes comprar el curso para ver esta lección.', 'warning');
+                                          showToast(t('cd.toast_enroll_msg'), 'warning');
                                           return;
                                         }
-                                        setActiveMaterial({ url: lessonUrl, title: lesson.title || `Lección ${j + 1}`, materialId: lesson.id });
+                                        setActiveMaterial({ url: lessonUrl, title: lesson.title || `Lesson ${j + 1}`, materialId: lesson.id });
                                       }}
                                     >
-                                      {isEnrolled ? (res?.type === 'VIDEO' ? 'Ver vídeo' : 'Ver lección') : 'Bloqueado'}
+                                      {isEnrolled ? (res?.type === 'VIDEO' ? t('cd.view_video') : t('cd.view_lesson')) : t('cd.locked')}
                                     </button>
                                     {isEnrolled && (
-                                      <button
-                                        className={`btn btn-sm module-action ${isCompleted ? 'btn-success' : ''}`}
-                                        disabled={isCompleted}
-
-                                        style={{ minWidth: 100 }}
-                                      >
+                                      <button className={`btn btn-sm module-action ${isCompleted ? 'btn-success' : ''}`} disabled={isCompleted} style={{ minWidth: 100 }}>
                                         {isCompleted ? '✓' : '✖'}
                                       </button>
                                     )}
@@ -550,32 +520,23 @@ export default function CourseDetail() {
                               <div key={ex.id || `eval-${j}`} className="lesson-item" style={{ background: 'rgba(59,130,246,0.08)', borderLeft: '3px solid #3b82f6', marginTop: 8 }}>
                                 <div className="lesson-item-info">
                                   <span className="lesson-dot" style={{ background: ex.is_passed ? '#3b82f6' : '' }} />
-                                  <span className={`lesson-title ${!isEnrolled ? 'text-muted' : ''}`} style={{ fontWeight: 600 }}>📝 {ex.title || 'Evaluación'}</span>
+                                  <span className={`lesson-title ${!isEnrolled ? 'text-muted' : ''}`} style={{ fontWeight: 600 }}>📝 {ex.title}</span>
                                 </div>
                                 <button
                                   className={`btn btn-sm module-action ${ex.is_passed ? 'btn-success' : 'btn-primary'}`}
                                   disabled={!isEnrolled || ex.is_passed}
-                                  onClick={() => isEnrolled ? handleStartExam(ex.id, ex.title) : showToast('Debes comprar el curso.', 'warning')}
+                                  onClick={() => isEnrolled ? handleStartExam(ex.id, ex.title) : showToast(t('cd.toast_enroll_msg'), 'warning')}
                                   style={{ minWidth: 100 }}
                                 >
-                                  {isEnrolled ? (ex.is_passed ? '✓ Aprobado' : 'Hacer') : '🔒'}
+                                  {isEnrolled ? (ex.is_passed ? `✓ ${t('cd.exam_passed')}` : t('cd.exam_do')) : '🔒'}
                                 </button>
                               </div>
                             ))}
-                            {!Array.isArray(mod.lessons) && !Array.isArray(mod.lessonList) && typeof mod.lessons === 'number' && Array.from({ length: mod.lessons }, (_: any, j: number) => (
-                              <div key={j} className="lesson-item">
-                                <div className="lesson-item-info">
-                                  <span className="lesson-dot" />
-                                  <span className="lesson-title">{`Lección ${j + 1}: Tema del módulo`}</span>
-                                </div>
-                                <button className="btn btn-outline btn-sm module-action" disabled>Bloqueado</button>
-                              </div>
-                            ))}
-                            {(!mod.lessons && !mod.lessonList && !mod.evaluations) && (
+                            {(!mod.units && !mod.lessons && !mod.lessonList && !mod.evaluations) && (
                               <div className="lesson-item">
                                 <div className="lesson-item-info">
                                   <span className="lesson-dot" />
-                                  <span className="lesson-title text-muted" style={{ padding: '0.5rem 0' }}>Contenido protegido. Inscríbete para ver el temario.</span>
+                                  <span className="lesson-title text-muted" style={{ padding: '0.5rem 0' }}>{t('cd.protected_msg')}</span>
                                 </div>
                               </div>
                             )}
@@ -590,27 +551,23 @@ export default function CourseDetail() {
           )}
         </div>
 
-        {/* Sidebar - oculto cuando inscrito */}
         {!isEnrolled && (
           <aside className="course-sidebar">
             <div className="sidebar-card card card-body">
               <div className="sidebar-price">
                 {course.price === 0 ? (
-                  <span className="sidebar-price-free">Gratis</span>
+                  <span className="sidebar-price-free">{t('cd.sidebar_free')}</span>
                 ) : (
-                  <>
-                    <span className="sidebar-price-current">${course.price}</span>
-                  </>
+                  <span className="sidebar-price-current">${course.price}</span>
                 )}
               </div>
               <button className="btn btn-lg sidebar-enroll btn-primary" onClick={handleEnroll}>
-                {course.price === 0 ? 'Inscribirse gratis' : `Comprar por $${course.price}`}
+                {course.price === 0 ? t('cd.sidebar_enroll_free') : `${t('cd.sidebar_buy')} $${course.price}`}
                 <ArrowRight size={18} />
               </button>
               <div className="sidebar-features">
-                <div className="sidebar-feature">Certificado incluido</div>
-                <div className="sidebar-feature">Acceso de por vida</div>
-                <div className="sidebar-feature">{course.language}</div>
+                <div className="sidebar-feature">{t('cd.sidebar_cert')}</div>
+                <div className="sidebar-feature">{t('cd.sidebar_lifetime')}</div>
                 <div className="sidebar-feature">{course.level}</div>
               </div>
             </div>
@@ -628,9 +585,8 @@ export default function CourseDetail() {
             }
           }}
           onClose={() => {
-            // Ya no marcamos como completo aquí automáticamente; 
-            // dependemos de que onProgress llegue a 100 con el contador.
             setActiveMaterial(null);
+            syncProgress();
           }}
         />
       )}
@@ -644,7 +600,7 @@ export default function CourseDetail() {
           onSuccess={() => {
             fetchProgress();
             setActiveExam(null);
-            showToast('¡Felicitaciones! Completaste el examen con éxito.', 'success');
+            showToast(t('cd.toast_passed_auto'), 'success');
           }}
         />
       )}

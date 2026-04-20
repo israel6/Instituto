@@ -1,4 +1,5 @@
 import { X, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface LanguageModalProps {
   isOpen: boolean;
@@ -7,6 +8,8 @@ interface LanguageModalProps {
 }
 
 export default function LanguageModal({ isOpen, onClose, onSelectLanguage }: LanguageModalProps) {
+  const { t } = useTranslation();
+
   if (!isOpen) return null;
 
   return (
@@ -25,8 +28,8 @@ export default function LanguageModal({ isOpen, onClose, onSelectLanguage }: Lan
         <div className="p-6 border-b border-amber-500/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Globe className="text-amber-500" size={24} />
-            <h2 className="text-xl font-bold tracking-widest uppercase text-amber-500" style={{ letterSpacing: '0.15em' }}>
-              Seleccionar Idioma
+            <h2 className="text-xl font-bold tracking-widest uppercase" style={{ color: '#e6c96a', letterSpacing: '0.15em' }}>
+              {t('language.title')}
             </h2>
           </div>
           <button onClick={onClose} className="text-stone-400 hover:text-white transition-colors">
@@ -36,7 +39,7 @@ export default function LanguageModal({ isOpen, onClose, onSelectLanguage }: Lan
 
         {/* Contenido */}
         <div className="p-8 grid grid-cols-1 gap-4">
-          <p className="text-stone-400 text-sm uppercase tracking-widest mb-2 text-center">Escoja su idioma de preferencia</p>
+          <p className="text-stone-400 text-sm uppercase tracking-widest mb-2 text-center">{t('language.choose')}</p>
           
           <button
             onClick={() => { onSelectLanguage('es'); onClose(); }}

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Derechos Humanos y su Protección — Robert Summers · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 130px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: rgba(245,240,228,0.9); }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🌐</div>
+  <div class="header-text">
+    <h1>Los Derechos Humanos y su Protección</h1>
+    <p>CIDDHH · Lectura 4 · Robert Summers · Cornell Law School · Sistemas de Protección</p>
+  </div>
+  <div class="header-badge">Lectura 4</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · ¿Qué son los DDHH?</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Mecanismos de Protección</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · EE.UU. vs. Europa</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Fuerza, ONU y Futuro</button>
+</div>
+
+<!-- ═══════════════════ 1 · PORTADA ═══════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 4 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Los Derechos Humanos y su Protección
+        <em>Robert Summers · McRoberts Research Professor · Cornell Law School · ISONOMÍA No. 20, 2004</em>
+      </div>
+      <p class="portada-desc">
+        ¿Qué son los derechos humanos? ¿Cómo se protegen en el mundo contemporáneo?
+        ¿Cuáles son las diferencias y coincidencias entre los modelos estadounidense y europeo
+        de tutela de los derechos fundamentales? Robert Summers aborda estas tres preguntas
+        desde una perspectiva comparada, analizando los sistemas nacionales, internacionales
+        y regionales de protección, el rol de la ONU, y el debate sobre el uso de la fuerza
+        cuando los mecanismos pacíficos resultan insuficientes.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Derechos Humanos</span>
+        <span class="chip">Dignidad Humana</span>
+        <span class="chip">Declaración Universal ONU</span>
+        <span class="chip">Sistema Interamericano</span>
+        <span class="chip">Derecho Internacional</span>
+        <span class="chip">Protección Regional</span>
+        <span class="chip">Uso de la Fuerza</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 4</span></div>
+      <div class="panel-bgnum">4</div>
+      <div class="panel-label">Estructura del análisis</div>
+      <h2>Tres Grandes Preguntas del Texto</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">❓</span>
+        <p class="tl-body"><strong>¿Qué son?</strong> Naturaleza, fundamento filosófico y catálogo de los derechos humanos reconocidos internacionalmente.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>¿Cómo se protegen?</strong> Los tres sistemas de protección: nacional, internacional y regional, y su evolución histórica.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>¿EE.UU. vs. Europa?</strong> Diferencias y convergencias en el reconocimiento de tratados, uso de la fuerza y eficacia multilateral.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>El rol de la ONU:</strong> logros, limitaciones y la pregunta sobre su eficacia real para detener violaciones masivas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔮</span>
+        <p class="tl-body"><strong>El futuro:</strong> el dilema entre multilateralismo pacífico y la necesidad de respuestas coercitivas frente a estados canallas.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Portada · Summers</span>
+    <span><span class="pie-dot"></span>DDHH · Declaración Universal · Protección · Sistemas Nacionales · ONU</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 2 · ¿QUÉ SON LOS DDHH? ═══════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Naturaleza y fundamento</div>
+      <h2>¿Qué son los Derechos Humanos? Fundamento Filosófico</h2>
+      <div class="divider"></div>
+      <p>Los derechos humanos no son simplemente normas positivas creadas por los Estados. Casi todos ellos tienen su origen en una concepción del ser humano como <strong>persona libre, dotada de dignidad, autonomía y humanidad</strong>. Esta concepción antropológica explica por qué se los considera universales: pertenecen a todos por igual, con independencia de su nacionalidad, cultura o condición social.</p>
+      <p>Esta misma concepción explica por qué los derechos humanos deben distinguirse de simples <strong>intereses</strong>: mientras un interés puede ceder ante otro, un derecho humano implica una pretensión fundada en la dignidad que no puede ser fácilmente sacrificada por razones de conveniencia política o social.</p>
+
+      <div class="highlight-box">
+        <p><strong>¿Existen sin reconocimiento estatal?</strong> Summers sostiene que sí: la mayoría de los derechos humanos son también normas morales, y las normas morales existen con independencia de su reconocimiento legal por parte de un Estado.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Derechos vs. Intereses</h4>
+        <p>El derecho a la libertad de expresión puede chocar con el interés de otra persona a no escuchar ese discurso. El titular del interés puede elegir otro camino; pero no puede intentar suprimir el derecho del otro para satisfacer su preferencia personal.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Catálogo de la DUDH (1948)</div>
+      <h2>Derechos Reconocidos por la Declaración Universal</h2>
+      <div class="divider"></div>
+      <p>La <strong>Declaración Universal de los Derechos Humanos (1948)</strong> fue concebida originalmente como aspiración, pero gran parte de su contenido ha pasado a integrar la costumbre jurídica internacional. Summers destaca los siguientes derechos como ampliamente reconocidos:</p>
+
+      <ul>
+        <li>Derecho a la <strong>vida, la libertad y la seguridad</strong> de la persona</li>
+        <li>Derecho a <strong>no ser sometido a esclavitud</strong> ni servidumbre</li>
+        <li>Derecho a <strong>no ser torturado</strong> ni sometido a tratos crueles o degradantes</li>
+        <li>Derecho a la <strong>igualdad ante la ley</strong> y no discriminación</li>
+        <li>Derecho a un <strong>juicio justo</strong> ante tribunal independiente e imparcial</li>
+        <li>Derecho a la <strong>privacidad</strong> del hogar, la familia y la correspondencia</li>
+        <li>Derecho a la <strong>libertad de expresión</strong>, pensamiento, conciencia y religión</li>
+        <li>Derecho a la <strong>participación política</strong> mediante sufragio universal</li>
+        <li>Derecho a la <strong>propiedad privada</strong> y a no ser privado de ella arbitrariamente</li>
+        <li>Derecho al <strong>matrimonio libre</strong> y a la protección de la familia</li>
+        <li>Derecho al <strong>acceso equitativo</strong> a los servicios públicos</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Nota clave:</strong> muchos de estos derechos coinciden con los reconocidos en los sistemas jurídicos nacionales. Esta convergencia es la base sobre la que se construye el movimiento internacional de derechos humanos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Clasificación y dimensiones</div>
+      <h2>Dimensiones de los Derechos Humanos</h2>
+      <div class="divider"></div>
+      <p>Los derechos humanos no son homogéneos en cuanto a su contenido ni en cuanto a sus destinatarios. Summers identifica dos grandes dimensiones funcionales:</p>
+
+      <h3>Derechos limitativos del poder</h3>
+      <p>La mayoría de los derechos enumerados en la DUDH <strong>limitan los poderes del Estado y los poderes privados</strong> para evitar invasiones en el ámbito de la libertad individual, impedir el uso arbitrario del poder punitivo o impedir el despojo de la propiedad. Son esencialmente derechos de defensa o libertad negativa.</p>
+
+      <h3>Derechos prestacionales</h3>
+      <p>Otros derechos humanos <strong>imponen obligaciones positivas</strong> a los Estados: garantizar acceso a servicios públicos, asegurar elecciones libres, proteger a la familia. Exigen una actuación activa del Estado, no solo su abstención.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1948</span>
+          <span class="sl">Año de la Declaración Universal</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">30</span>
+          <span class="sl">Artículos de la DUDH</span>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <p>"Los derechos humanos son fundamentales en un sentido que los distingue de muchos otros derechos que no lo son tanto, como el derecho a fumar en un parque."</p>
+        <p class="quote-attr">— Robert Summers, 2004</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema I · Naturaleza y Catálogo de los DDHH</span>
+    <span><span class="pie-dot"></span>DUDH 1948 · Dignidad · Autonomía · Universalidad · Normas Morales</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 3 · MECANISMOS DE PROTECCIÓN ═══════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Sistema nacional</div>
+      <h2>La Protección Nacional: Primer y Principal Escudo</h2>
+      <div class="divider"></div>
+      <p>Summers es categórico: la protección de los derechos humanos en el mundo contemporáneo se realiza <strong>principalmente a través de normas constitucionales, estatutarias y otras normas positivas de los sistemas jurídicos nacionales</strong>, mucho más que a través de los sistemas internacionales o regionales.</p>
+      <p>Así, los derechos humanos en contextos de crimen organizado transnacional, Estados Unidos u otros países son protegidos antes que nada por sus propias constituciones, leyes internas y maquinarias de aplicación de la ley. El sistema internacional opera como red de seguridad complementaria, no como mecanismo primario.</p>
+
+      <div class="card-item">
+        <h4>¿Por qué surgió el movimiento internacional?</h4>
+        <p>El movimiento internacional de los DDHH nació en el siglo XX precisamente porque algunos sistemas jurídicos nacionales no protegían suficientemente los derechos de sus propios ciudadanos, o no lo hacían en absoluto. La insuficiencia del nivel nacional justificó la construcción de niveles superiores de protección.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>El rol de las Naciones Unidas</h4>
+        <p>La ONU ha jugado un papel prominente en el movimiento internacional de DDHH operando en tres frentes: apoyar a los Estados en la adopción interna de normas de protección, promover acuerdos internacionales entre Estados, y cooperar con organizaciones regionales como la UE y la OEA.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Sistema internacional</div>
+      <h2>El Sistema Internacional: Evolución de los Tratados</h2>
+      <div class="divider"></div>
+      <p>Los tratados internacionales de derechos humanos fueron concebidos originalmente como acuerdos <strong>exclusivamente entre Estados</strong>: si un Estado violaba el tratado, solo el Estado afectado podía reclamar. Los individuos no tenían acceso directo a mecanismos de reparación.</p>
+
+      <h3>La transformación del siglo XX</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Incorporación nacional:</strong> cuando los Estados integran un tratado en su legislación interna, los individuos pasan a disfrutar de los derechos allí reconocidos ante sus propios tribunales.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Legitimación individual:</strong> progresivamente, los individuos han ganado el derecho a presentar demandas directamente ante órganos internacionales sin depender de la acción de su propio Estado.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Remedios institucionales:</strong> la concesión real de compensaciones por parte de cortes u órganos internacionales, que por mucho tiempo fue escasa, ha aumentado significativamente.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Más allá de los tribunales:</strong> otras formas de presión también pueden ser eficientes: crítica de cuerpos internacionales, presión de la opinión pública, activismo de comités internacionales de DDHH y actuación de ombudsmen.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El reconocimiento del derecho a presentar una demanda es apenas el primer paso. El otorgamiento real de una compensación por un órgano institucional ya es otra cosa."</p>
+        <p class="quote-attr">— Robert Summers, 2004</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Sistemas regionales</div>
+      <h2>Los Sistemas Regionales de Protección</h2>
+      <div class="divider"></div>
+      <p>Los sistemas regionales representan el tercer nivel de protección. Operan en zonas geográficas específicas y tienen mayor capacidad de enforcement que el sistema universal, al trabajar con un número más reducido de Estados con tradiciones jurídicas y valores compartidos.</p>
+
+      <h3>Los dos modelos regionales más relevantes</h3>
+
+      <div class="card-item">
+        <h4>🇪🇺 Sistema Europeo (CEDH / Consejo de Europa)</h4>
+        <p>La Convención Europea sobre Derechos Humanos ha dado lugar al Tribunal Europeo de Derechos Humanos, al que los individuos pueden acudir directamente una vez agotadas las vías internas. Es considerado el sistema regional más desarrollado y con mayor capacidad ejecutiva.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>🌎 Sistema Interamericano (CADH / OEA)</h4>
+        <p>La Organización de Estados Americanos alberga la Comisión y la Corte Interamericana de Derechos Humanos. Ha tenido un rol clave en América Latina, particularmente frente a dictaduras militares, desapariciones forzadas y contextos de justicia transicional.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Complementariedad:</strong> los tres niveles —nacional, internacional y regional— no se excluyen, sino que se complementan. Las víctimas pueden escalar de un nivel a otro cuando el sistema inferior falla en garantizar la protección efectiva de sus derechos.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema II · Mecanismos de Protección</span>
+    <span><span class="pie-dot"></span>Sistema Nacional · ONU · CEDH · OEA · Corte IDH · Tratados</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 4 · EE.UU. VS. EUROPA ═══════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Convergencias</div>
+      <h2>Lo que EE.UU. y Europa Comparten</h2>
+      <div class="divider"></div>
+      <p>Summers subraya que existe un <strong>amplio consenso</strong> entre los sistemas jurídicos de Estados Unidos y los países de Europa Occidental respecto al valor fundamental de la protección de los derechos humanos. La trayectoria de ambos modelos, a pesar de algunas fallas considerables, ha sido generalmente positiva en comparación con el resto del mundo.</p>
+      <p>Muchos de los derechos reconocidos y protegidos a nivel nacional en Estados Unidos y Europa <strong>se superponen con los derechos humanos protegidos por el derecho internacional</strong>. En lo esencial, no existe una diferencia categórica en cuanto al catálogo de derechos protegidos.</p>
+
+      <div class="card-item">
+        <h4>Uso de la fuerza interna</h4>
+        <p>Tanto Estados Unidos como los países europeos arman a sus policías y utilizan la fuerza para proteger a sus ciudadanos de amenazas internas. La defensa de la supremacía de la ley requiere, en ambos sistemas, el uso de la fuerza cuando es necesario. No hay diferencia sustancial en este punto.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Tratados ratificados</h4>
+        <p>Aunque con diferencias de grado, Estados Unidos ha adoptado un número considerable de tratados internacionales de DDHH ratificados por el Senado, generalmente con reservas de ley respecto a disposiciones específicas.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Contra el estereotipo:</strong> la imagen del modelo estadounidense como "vaquero fuera de la ley" versus el modelo europeo como "pacífico y apegado a la legalidad" es, en palabras de Summers, una caricatura, no una caracterización.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Diferencias clave</div>
+      <h2>Diferencias entre el Modelo Americano y el Europeo</h2>
+      <div class="divider"></div>
+
+      <h3>① Incorporación de tratados</h3>
+      <p>Estados Unidos es <strong>más reticente a adoptar tratados internacionales de DDHH</strong> sin las reservas del Congreso. Sin la actuación legislativa correspondiente, las previsiones de un tratado no modifican el orden jurídico interno ni pueden ser invocadas ante tribunales nacionales. Europa, en cambio, tiende a incorporar directamente los tratados en su ordenamiento.</p>
+
+      <h3>② Procesos democráticos</h3>
+      <p>La posición estadounidense refleja una preocupación por el <strong>proceso democrático</strong>: que sea el Congreso, mediante debate y votación, quien adopte las disposiciones que habrán de aplicarse internamente, y no un tratado internacional de incorporación automática.</p>
+
+      <h3>③ Uso de la fuerza exterior</h3>
+      <p>La diferencia más visible se da frente a <strong>violaciones masivas en terceros países</strong>. La percepción es que Estados Unidos está más dispuesto a intervenir militarmente cuando los mecanismos pacíficos no funcionan; Europa, por razones históricas y estructurales, prefiere las soluciones multilaterales y no coercitivas.</p>
+
+      <div class="gold-box">
+        <p><strong>Coincidencia de fondo:</strong> cuando el uso de la fuerza ha sido necesario y justificado —como frente al terrorismo con respaldo estatal o genocidios flagrantes— tanto EE.UU. como la mayoría de los países europeos han respondido de manera similar, frecuentemente bajo el paraguas de la ONU.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El debate sobre Irak</div>
+      <h2>El Caso Irak: DDHH, Fuerza y Legitimidad</h2>
+      <div class="divider"></div>
+      <p>Summers examina la invasión de Irak de 2003 desde la óptica de los derechos humanos. Aunque los argumentos principales de la coalición no enfatizaron los DDHH, el régimen de Saddam Hussein había cometido <strong>violaciones masivas e indiscutibles</strong> contra el pueblo iraquí, incluyendo el uso de armas químicas contra kurdos y chiítas.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Resolución 1441 (2002):</strong> el Consejo de Seguridad de la ONU reconoció unánimemente la amenaza de las armas de destrucción masiva iraquíes y votó "serias consecuencias" si Saddam no cumplía.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>El dilema anticipatorio:</strong> cuando un ataque puede destruir zonas amplias, esperar a que ocurra parece absurdo. El derecho a la legítima defensa anticipatoria es un punto jurídicamente no resuelto.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body"><strong>La base de la decisión:</strong> Estados Unidos actuó sobre la misma evidencia que condujo a la ONU a sancionar a Irak durante 13 años, durante los cuales la organización reconoció su propia impotencia para detener al régimen.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Sabemos que Saddam llegó a tener armas de destrucción masiva. Lo sabemos porque las utilizó en contra de su propio pueblo."</p>
+        <p class="quote-attr">— Robert Summers, 2004</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema III · EE.UU. vs. Europa y el Debate sobre la Fuerza</span>
+    <span><span class="pie-dot"></span>Tratados · Congreso · Multilateralismo · Resolución 1441 · Irak</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ 5 · FUERZA, ONU Y FUTURO ═══════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.1</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Eficacia de la ONU</div>
+      <h2>La ONU Ante el Espejo: Logros y Limitaciones</h2>
+      <div class="divider"></div>
+      <p>Summers plantea una pregunta incómoda pero necesaria: <strong>¿qué tan eficiente ha sido la ONU en la protección real de los derechos humanos?</strong> La pregunta no es retórica; está respaldada por casos concretos donde el sistema multilateral falló de manera dramática.</p>
+
+      <div class="card-item">
+        <h4>Casos de fracaso del multilateralismo</h4>
+        <p>Uganda bajo Idi Amin, el genocidio de Ruanda (800.000 muertos en 100 días), la crisis de Timor Oriental, la persecución de los kurdos en Irak. En todos estos casos, los mecanismos multilaterales de la ONU no actuaron con la celeridad ni la contundencia requeridas.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>La paradoja de Libia en la Comisión de DDHH</h4>
+        <p>Summers señala el caso de Libia encabezando la Comisión de Derechos Humanos de la ONU, un país donde los partidos políticos y la crítica al gobierno estaban prohibidos, había presos políticos sin juicio, la tortura era sistémica y el Estado había financiado el atentado de Lockerbie.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>La pregunta de fondo:</strong> si la ONU puede designar a un Estado que viola sistemáticamente los DDHH para presidir su comisión de protección de esos mismos derechos, ¿puede considerarse ese multilateralismo una garantía efectiva?</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Europa y la fuerza</div>
+      <h2>¿Por qué Europa Evita el Uso de la Fuerza? El Análisis de Kagan</h2>
+      <div class="divider"></div>
+      <p>Summers apoya la tesis del politólogo Robert Kagan: los países europeos que más influyen en la ONU generalmente evitan el uso de la fuerza, incluso cuando sería necesario. Esta actitud no es accidental ni puramente principista: tiene raíces históricas profundas.</p>
+
+      <h3>Razones históricas de la aversión europea a la fuerza</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Memoria de las guerras:</strong> el recuerdo de las dos guerras mundiales que devastaron Europa creó una fuerte aversión cultural y política al uso de la fuerza como instrumento de política exterior.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Experiencia de la UE:</strong> los países europeos han experimentado décadas de integración y cooperación exitosa. El modelo multilateral ha funcionado bien <em>para ellos</em>, lo que refuerza su preferencia por esa vía.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>El paraguas de la OTAN:</strong> durante la Guerra Fría, el gasto militar masivo de EE.UU. proporcionó protección a toda la Alianza. Europa pudo desarrollarse sin necesidad de una fuerza militar propia de envergadura.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><strong>Ausencia de capacidad militar:</strong> la UE, con la excepción del Reino Unido, carece de una fuerza militar de consecuencias significativas. ¿Es natural que quien no puede usar la fuerza prefiera soluciones que no la requieran?</span>
+      </div>
+
+      <div class="quote-block">
+        <p>"Los norteamericanos continuarán cargando con los altos costos que representa la defensa de los derechos humanos de su gente y de otras personas en otros países."</p>
+        <p class="quote-attr">— Robert Summers, 2004</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.3 · Conclusión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Reflexión final</div>
+      <h2>Adónde Vamos: Desafíos del Sistema Internacional de DDHH</h2>
+      <div class="divider"></div>
+      <p>Summers cierra con una reflexión sobre el futuro del sistema internacional de protección de los derechos humanos. El mundo enfrenta estados canallas que no responden a los mecanismos pacíficos multilaterales. El peligro crece, y los costos de la inacción son ya inaceptables.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Evolución del sistema:</strong> los DDHH se protegen cada vez más en todos los niveles simultáneamente: nacional, regional e internacional. La complementariedad es la tendencia dominante.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body"><strong>El desafío de los estados canallas:</strong> cuando un régimen viola masivamente los DDHH y no coopera con el sistema multilateral, los mecanismos pacíficos se muestran insuficientes. No existe aún una respuesta jurídica consensuada.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💰</span>
+        <p class="tl-body"><strong>Asimetría de costos:</strong> mientras la UE se beneficia del sistema multilateral sin costear la capacidad coercitiva que lo respalda, EE.UU. asume desproporcionadamente los costos de la defensa de los DDHH a escala global.</p>
+      </div>
+
+      <h3>Síntesis del texto de Summers</h3>
+      <ul>
+        <li>Los DDHH derivan de la dignidad, autonomía y humanidad del individuo</li>
+        <li>El sistema nacional es la primera y principal línea de protección</li>
+        <li>El sistema internacional opera como red de seguridad complementaria</li>
+        <li>EE.UU. y Europa comparten más de lo que los divide en materia de DDHH</li>
+        <li>La ONU tiene limitaciones estructurales para actuar contra violaciones masivas</li>
+        <li>El multilateralismo sin capacidad coercitiva puede ser insuficiente ante estados canallas</li>
+      </ul>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Declaración Universal de los Derechos Humanos — ONU, 1948.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Convención Europea sobre Derechos Humanos — 213 U.N.T.S. 221.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Resolución 1441 del Consejo de Seguridad de la ONU — 8 de noviembre de 2002.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Summers, R. (2004). ISONOMÍA No. 20. Cornell Law School · McRoberts Research Professor.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 4 · Tema IV · ONU, Fuerza y Reflexión Final</span>
+    <span><span class="pie-dot"></span>Kagan · ONU · Estados Canallas · Multilateralismo · Asimetría · Futuro DDHH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,9 +1,41 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CreditCard, Shield, Lock, CheckCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../services/api';
+import { useTranslation } from 'react-i18next';
 import './Checkout.css';
+
+// Función auxiliar para traducción rápida vía Google API
+async function translateText(text: string, targetLang: string): Promise<string> {
+  if (!text || !targetLang || targetLang === 'es') return text;
+  try {
+    const response = await fetch(
+      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`
+    );
+    const data = await response.json();
+    return data[0].map((item: any) => item[0]).join('');
+  } catch (error) {
+    return text;
+  }
+}
+
+// Componente para manejar la traducción individual
+function TranslatedText({ text }: { text: string }) {
+  const { i18n } = useTranslation();
+  const [displayText, setDisplayText] = useState(text);
+
+  useEffect(() => {
+    const targetLang = i18n.language.split('-')[0];
+    if (targetLang === 'es') {
+      setDisplayText(text);
+    } else {
+      translateText(text, targetLang).then(setDisplayText);
+    }
+  }, [i18n.language, text]);
+
+  return <>{displayText}</>;
+}
 
 type Step = 'summary' | 'payment' | 'confirm';
 
@@ -17,6 +49,7 @@ function formatExpiry(val: string) {
 }
 
 export default function Checkout() {
+  const { t } = useTranslation();
   const { state, enroll, showToast } = useApp();
   const navigate = useNavigate();
   const course = state.selectedCourse;
@@ -32,16 +65,16 @@ export default function Checkout() {
   }
 
   const steps: Step[] = ['summary', 'payment', 'confirm'];
-  const stepLabels = ['Resumen', 'Pago', 'Confirmación'];
+  const stepLabels = [t('chk.steps.summary'), t('chk.steps.payment'), t('chk.steps.confirm')];
 
   const validate = () => {
     if (method === 'paypal') return true;
     const e: Record<string, string> = {};
     const raw = card.number.replace(/\s/g, '');
-    if (raw.length !== 16) e.number = 'Número de tarjeta inválido';
-    if (!card.holder.trim()) e.holder = 'Nombre obligatorio';
-    if (card.expiry.length !== 5) e.expiry = 'Fecha inválida (MM/AA)';
-    if (card.cvv.length < 3) e.cvv = 'CVV inválido';
+    if (raw.length !== 16) e.number = t('chk.errors.card_invalid');
+    if (!card.holder.trim()) e.holder = t('chk.errors.holder_required');
+    if (card.expiry.length !== 5) e.expiry = t('chk.errors.expiry_invalid');
+    if (card.cvv.length < 3) e.cvv = t('chk.errors.cvv_invalid');
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -51,7 +84,6 @@ export default function Checkout() {
     if (!validate()) return;
     setLoading(true);
 
-    // Real payment processing via PHP Gateway
     try {
       const { data: resp } = await api.post(`/api/payment/process`, {
         method,
@@ -64,13 +96,13 @@ export default function Checkout() {
       if (resp.success) {
         if (course) await enroll(course.id);
         navigate('/payment-success');
-        showToast('¡Pago exitoso! Bienvenido al curso 🎉', 'success');
+        showToast(t('chk.toast_success'), 'success');
       } else {
-        showToast(resp.error || 'Pago rechazado', 'error');
+        showToast(resp.error || t('chk.errors.payment_failed'), 'error');
       }
     } catch (err: unknown) {
       const maybeErr = err as { response?: { data?: { error?: string } } };
-      const msg = maybeErr.response?.data?.error || 'Error en el procesador de pagos';
+      const msg = maybeErr.response?.data?.error || t('chk.errors.server_error');
       showToast(msg, 'error');
     } finally {
       setLoading(false);
@@ -98,11 +130,13 @@ export default function Checkout() {
           {/* ORDER SUMMARY */}
           {step === 'summary' && (
             <div className="checkout-card card card-body animate-slide-up">
-              <h2 className="checkout-title">Resumen del pedido</h2>
+              <h2 className="checkout-title">{t('chk.summary_title')}</h2>
               <div className="order-item">
                 <div className="order-emoji">{course.emoji}</div>
                 <div className="order-info">
-                  <h3 className="order-course-title">{course.title}</h3>
+                  <h3 className="order-course-title">
+                    <TranslatedText text={course.title} />
+                  </h3>
                   <div className="order-badges">
                     <span className="badge badge-accent">{course.category}</span>
                     <span className="badge badge-primary">{course.level}</span>
@@ -110,22 +144,22 @@ export default function Checkout() {
                 </div>
               </div>
               <div className="order-total">
-                <div className="order-row"><span>Subtotal</span><span>${course.price}</span></div>
+                <div className="order-row"><span>{t('chk.subtotal')}</span><span>${course.price}</span></div>
                 {course.originalPrice > course.price && (
                   <div className="order-row discount">
-                    <span>Descuento</span>
+                    <span>{t('chk.discount')}</span>
                     <span>-${course.originalPrice - course.price}</span>
                   </div>
                 )}
                 <div className="order-divider" />
-                <div className="order-row total"><span>Total</span><span className="total-price">${course.price}</span></div>
+                <div className="order-row total"><span>{t('chk.total')}</span><span className="total-price">${course.price}</span></div>
               </div>
               <div className="security-badges">
-                <span><Shield size={14} /> SSL Seguro</span>
-                <span><Lock size={14} /> Cifrado 256-bit</span>
+                <span><Shield size={14} /> {t('chk.security_ssl')}</span>
+                <span><Lock size={14} /> {t('chk.security_enc')}</span>
               </div>
               <button className="btn btn-primary btn-lg checkout-cta" onClick={() => setStep('payment')}>
-                Continuar al pago →
+                {t('chk.btn_continue')} →
               </button>
               <button
                 className="btn btn-secondary btn-lg checkout-cta"
@@ -133,21 +167,19 @@ export default function Checkout() {
                 onClick={async () => {
                   setLoading(true);
                   try {
-
                     await enroll(course.id);
                     navigate('/payment-success');
-                    showToast('¡Inscripción exitosa en la base de datos! 🎉', 'success');
+                    showToast(t('chk.toast_db_success'), 'success');
                   } catch (err: unknown) {
                     const maybeErr = err as { response?: { data?: { message?: string } }; message?: string };
-                    console.error("Error al inscribir usuario en la BD:", err);
-                    showToast(maybeErr.response?.data?.message || maybeErr.message || 'Error al conectar con la base de datos', 'error');
+                    showToast(maybeErr.response?.data?.message || maybeErr.message || t('chk.errors.db_error'), 'error');
                   } finally {
                     setLoading(false);
                   }
                 }}
                 disabled={loading}
               >
-                {loading ? 'Procesando...' : 'Inscribirse sin pago'}
+                {loading ? t('chk.processing') : t('chk.btn_enroll_free')}
               </button>
             </div>
           )}
@@ -155,15 +187,14 @@ export default function Checkout() {
           {/* PAYMENT */}
           {step === 'payment' && (
             <div className="checkout-card card card-body animate-slide-up">
-              <h2 className="checkout-title">Método de pago</h2>
+              <h2 className="checkout-title">{t('chk.payment_title')}</h2>
 
-              {/* Tab selector */}
               <div className="payment-tabs">
                 <button className={`payment-tab ${method === 'card' ? 'active' : ''}`} onClick={() => setMethod('card')}>
-                  <CreditCard size={18} /> Tarjeta
+                  <CreditCard size={18} /> {t('chk.method_card')}
                 </button>
                 <button className={`payment-tab ${method === 'paypal' ? 'active' : ''}`} onClick={() => setMethod('paypal')}>
-                  💙 PayPal
+                  💙 {t('chk.method_paypal')}
                 </button>
               </div>
 
@@ -171,7 +202,7 @@ export default function Checkout() {
                 {method === 'card' ? (
                   <>
                     <div className="form-group">
-                      <label className="form-label">Número de tarjeta</label>
+                      <label className="form-label">{t('chk.label_number')}</label>
                       <div className="input-with-icon">
                         <CreditCard size={16} className="input-icon" />
                         <input
@@ -185,16 +216,16 @@ export default function Checkout() {
                       </div>
                       {errors.number && <span className="form-error">{errors.number}</span>}
                       <span className="form-error" style={{ color: 'var(--color-text-subtle)', fontStyle: 'italic' }}>
-                        Aprobada: 4111 1111 1111 1111 · Rechazada: 4111 1111 1111 1117
+                        {t('chk.errors.demo_hint')}
                       </span>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Nombre en la tarjeta</label>
+                      <label className="form-label">{t('chk.label_holder')}</label>
                       <input
                         type="text"
                         className={`form-input ${errors.holder ? 'error' : ''}`}
-                        placeholder="Juan García"
+                        placeholder={t('chk.placeholder_holder')}
                         value={card.holder}
                         onChange={e => setCard(c => ({ ...c, holder: e.target.value }))}
                       />
@@ -203,7 +234,7 @@ export default function Checkout() {
 
                     <div className="card-row">
                       <div className="form-group">
-                        <label className="form-label">Vencimiento</label>
+                        <label className="form-label">{t('chk.label_expiry')}</label>
                         <input
                           type="text"
                           className={`form-input ${errors.expiry ? 'error' : ''}`}
@@ -215,7 +246,7 @@ export default function Checkout() {
                         {errors.expiry && <span className="form-error">{errors.expiry}</span>}
                       </div>
                       <div className="form-group">
-                        <label className="form-label">CVV</label>
+                        <label className="form-label">{t('chk.label_cvv')}</label>
                         <div className="input-with-icon">
                           <Lock size={16} className="input-icon" />
                           <input
@@ -234,14 +265,14 @@ export default function Checkout() {
                 ) : (
                   <div className="paypal-section">
                     <div className="paypal-icon">💙</div>
-                    <p className="text-muted">Serás redirigido a PayPal para completar el pago de forma segura.</p>
+                    <p className="text-muted">{t('chk.paypal_desc')}</p>
                   </div>
                 )}
 
                 <div className="checkout-actions">
-                  <button type="button" className="btn btn-ghost" onClick={() => setStep('summary')}>← Atrás</button>
+                  <button type="button" className="btn btn-ghost" onClick={() => setStep('summary')}>← {t('chk.btn_back')}</button>
                   <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
-                    {loading ? <><span className="spinner" /> Procesando...</> : `Pagar $${course.price}`}
+                    {loading ? <><span className="spinner" /> {t('chk.processing')}</> : `${t('chk.btn_pay')} $${course.price}`}
                   </button>
                 </div>
               </form>

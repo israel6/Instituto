@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad — Crímenes de Lesa Humanidad — Estudio de Caso · Módulo 4 CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a1f14;color:var(--crema);min-height:100vh;}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;border:32px solid rgba(201,168,76,.06);pointer-events:none;}
+.htag{display:inline-block;background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+.header h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.2vw,1.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.2;}
+.header p{color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:130px;padding:12px 10px;background:transparent;border:none;color:rgba(255,255,255,.32);font-family:'Oswald',sans-serif;font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.06);font-weight:600;}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* CONTENT */
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px;}
+
+/* INSTRUCCIONES */
+.obj-box{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-left:4px solid var(--dorado);padding:18px 22px;margin-bottom:24px;}
+.obj-box h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.obj-box p{font-size:.86rem;line-height:1.8;color:rgba(245,240,228,.8);}
+
+.step-block{margin-bottom:22px;}
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.step-num{background:var(--naranja);color:#1e2d10;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:700;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:3px;}
+.step-title{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;}
+.step-body{background:rgba(15,61,42,.4);border:1px solid rgba(201,168,76,.14);padding:16px 20px;font-size:.86rem;line-height:1.82;color:rgba(245,240,228,.78);}
+.step-body ul{list-style:none;margin:6px 0;}
+.step-body ul li{padding-left:16px;position:relative;margin-bottom:6px;}
+.step-body ul li::before{content:'▸';position:absolute;left:0;color:var(--dorado);font-size:.7rem;top:3px;}
+.step-body strong{color:var(--dorado);}
+
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+@media(max-width:600px){.eval-grid{grid-template-columns:1fr;}}
+.eval-card{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:14px 16px;}
+.eval-card h4{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.eval-card p{font-size:.8rem;line-height:1.7;color:rgba(245,240,228,.68);}
+
+/* FORMULARIO */
+.form-section{margin-bottom:28px;}
+.section-lbl{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.section-lbl::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.2);}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.5);}
+.form-group label span{color:var(--naranja);}
+input[type=text],input[type=email],select,textarea{background:rgba(15,61,42,.5);border:1px solid rgba(201,168,76,.22);color:var(--crema);font-family:'Lora',serif;font-size:.86rem;padding:10px 14px;outline:none;transition:border-color .2s;width:100%;border-radius:3px;}
+input[type=text]:focus,input[type=email]:focus,select:focus,textarea:focus{border-color:var(--dorado);background:rgba(15,61,42,.7);}
+select option{background:var(--negro);color:var(--crema);}
+textarea{resize:vertical;line-height:1.7;}
+.char-count{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.3);text-align:right;margin-top:3px;}
+.char-count.over{color:#e74c3c;}
+
+.pregunta-card{background:var(--verde);border-left:4px solid var(--dorado);padding:18px 22px;margin-bottom:16px;}
+.pregunta-card .qn{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--naranja);margin-bottom:6px;}
+.pregunta-card .qtext{font-size:.9rem;line-height:1.7;color:var(--crema);font-weight:600;margin-bottom:12px;}
+.pregunta-card textarea{min-height:120px;}
+
+.plan-card{background:rgba(30,107,80,.2);border:1px solid rgba(42,138,102,.3);border-left:4px solid var(--verde-c);padding:18px 22px;margin-bottom:16px;}
+.plan-card .pn{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--verde-c);margin-bottom:6px;}
+.plan-card .ptitle{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:700;color:#7fcfb5;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.plan-card .pdesc{font-size:.82rem;line-height:1.7;color:rgba(245,240,228,.62);margin-bottom:12px;}
+.plan-card textarea{min-height:100px;}
+
+/* BOTÓN ENVIAR */
+.submit-area{text-align:center;padding:24px 0;}
+.btn-enviar{background:var(--naranja);color:#1e2d10;border:none;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:16px 52px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:12px;border-radius:3px;}
+.btn-enviar:hover:not(:disabled){background:#d4521f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(90,110,42,.3);}
+.btn-enviar:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-enviar .ico{font-size:1.1rem;}
+.submit-note{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.3);margin-top:10px;}
+
+/* REPOSITORIO SCREEN */
+.repo-empty{text-align:center;padding:60px 24px;}
+.repo-empty .ico{font-size:2.5rem;margin-bottom:14px;}
+.repo-empty h3{font-family:'Oswald',sans-serif;font-size:1.2rem;color:rgba(245,240,228,.4);text-transform:uppercase;letter-spacing:2px;}
+.repo-empty p{font-size:.84rem;color:rgba(245,240,228,.3);margin-top:8px;}
+
+.repo-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.repo-count{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);padding:6px 14px;font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);}
+.btn-clear{background:transparent;border:1px solid rgba(192,57,43,.3);color:rgba(192,57,43,.6);font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;cursor:pointer;transition:all .2s;border-radius:3px;}
+.btn-clear:hover{border-color:#c0392b;color:#e74c3c;}
+
+.student-folder{background:rgba(15,61,42,.5);border:1px solid rgba(201,168,76,.15);margin-bottom:16px;overflow:hidden;}
+.folder-header{background:rgba(15,45,28,.8);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border-bottom:1px solid rgba(201,168,76,.1);}
+.folder-icon{font-size:1.1rem;}
+.folder-name{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;flex:1;}
+.folder-meta{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.35);}
+.folder-arrow{font-size:.8rem;color:rgba(245,240,228,.3);transition:transform .2s;}
+.folder-arrow.open{transform:rotate(90deg);}
+
+.folder-body{display:none;padding:18px 20px;}
+.folder-body.open{display:block;}
+.sub-field{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(201,168,76,.08);}
+.sub-field:last-child{margin-bottom:0;border-bottom:none;}
+.sf-label{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:5px;}
+.sf-value{font-size:.84rem;line-height:1.75;color:rgba(245,240,228,.78);white-space:pre-wrap;}
+.sf-meta{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.28);margin-top:4px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--verde-m);border:1px solid var(--dorado);color:var(--crema);font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;padding:12px 28px;border-radius:4px;transition:transform .4s ease;z-index:999;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.error{background:#8b1a1a;border-color:#c0392b;}
+
+/* LOADING */
+.loading{display:none;font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-top:10px;}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:0;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="htag">Actividad Independiente · Módulo 4 · CIDDHH</div>
+  <h1>Estudio de Caso: Genocidio y Crímenes de Lesa Humanidad</h1>
+  <p>Fuerzas Armadas e Instituciones de Seguridad · Derechos Humanos y Responsabilidad Internacional</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('instrucciones',this)">📋 Instrucciones</button>
+  <button class="tab" onclick="showTab('actividad',this)">✏️ Completar actividad</button>
+  <button class="tab" onclick="showTab('repositorio',this);loadRepo()">📁 Repositorio de entregas</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- TAB 1: INSTRUCCIONES                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="screen active" id="tab-instrucciones">
+  <div class="wrap">
+
+    <div class="obj-box">
+      <h3>🎯 Objetivo de la actividad</h3>
+      <p>Analizar el caso del genocidio en Ruanda para entender los delitos de lesa humanidad, explorar la responsabilidad internacional y reflexionar sobre el papel de las Fuerzas Armadas y los actores estatales en la prevención de estos crímenes. La actividad busca profundizar en el concepto de responsabilidad individual.</p>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Estudio del Caso</div>
+      </div>
+      <div class="step-body">
+        <p>Lee el caso de estudio sobre el genocidio en Ruanda. El texto te proporcionará un contexto detallado sobre el evento, los crímenes cometidos, y el papel de la comunidad internacional y las cortes internacionales.</p>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Reflexión y Análisis Individual</div>
+      </div>
+      <div class="step-body">
+        <p>Reflexiona sobre los siguientes puntos clave:</p>
+        <ul>
+          <li><strong>Características del Genocidio:</strong> ¿Cuáles son los elementos fundamentales que definen el genocidio en Ruanda? ¿Qué hace que este caso califique como un delito de lesa humanidad?</li>
+          <li><strong>Responsabilidad Estatal:</strong> ¿Qué responsabilidad tiene el Estado ruandés en la comisión de estos crímenes? ¿Cómo fallaron en proteger a sus ciudadanos?</li>
+          <li><strong>Corte Penal Internacional (CPI):</strong> ¿Qué rol tiene la CPI en procesar a los responsables? ¿Qué importancia tiene la justicia internacional?</li>
+          <li><strong>Lecciones para el ámbito internacional:</strong> Como miembro de las FFAA o la fuerzas navales y de seguridad marítima, ¿cómo puedes aplicar las lecciones del genocidio de Ruanda para prevenir violaciones de DDHH?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">Respuestas Individuales</div>
+      </div>
+      <div class="step-body">
+        <p>Responde por escrito a las siguientes <strong>3 preguntas</strong>, proporcionando un análisis detallado:</p>
+        <ul>
+          <li>¿Cómo se podría haber prevenido el genocidio de Ruanda desde la perspectiva del Derecho Internacional?</li>
+          <li>¿Qué rol desempeñan las Fuerzas Armadas en la protección de los DDHH durante situaciones de violencia masiva?</li>
+          <li>¿Qué lecciones puedes aprender de la CPI y el Derecho Internacional para tomar decisiones responsables en tu carrera?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">Propuesta de Acción (Plan Personal)</div>
+      </div>
+      <div class="step-body">
+        <p>Elabora un <strong>plan personal de acción</strong> que incluya medidas para las FFAA o fuerzas navales y de seguridad marítima. Debe abordar <strong>3 áreas:</strong></p>
+        <ul>
+          <li><strong>Prevención:</strong> Propuestas de políticas o estrategias para prevenir violaciones graves de DDHH.</li>
+          <li><strong>Colaboración Internacional:</strong> Reflexión sobre la cooperación con organizaciones internacionales y cortes.</li>
+          <li><strong>Responsabilidad Profesional:</strong> Cómo asegurar que las normas internacionales se respeten en operaciones cotidianas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">Criterios de Evaluación</div>
+      </div>
+      <div class="eval-grid">
+        <div class="eval-card">
+          <h4>📊 Claridad y profundidad</h4>
+          <p>Capacidad para analizar el genocidio de Ruanda y conectarlo con los delitos de lesa humanidad y la responsabilidad internacional.</p>
+        </div>
+        <div class="eval-card">
+          <h4>🔧 Aplicación práctica</h4>
+          <p>Viabilidad y creatividad de las propuestas para prevenir crímenes de lesa humanidad en las FFAA.</p>
+        </div>
+        <div class="eval-card">
+          <h4>⚖️ Responsabilidad ética</h4>
+          <p>Reflexión sobre la responsabilidad ética en el futuro rol como miembro de las FFAA, enfocada en dignidad humana.</p>
+        </div>
+        <div class="eval-card">
+          <h4>✍️ Coherencia y presentación</h4>
+          <p>Calidad de la redacción, claridad en las ideas y cumplimiento de los requisitos establecidos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-box" style="border-left-color:var(--naranja);margin-top:8px;">
+      <h3>📌 Formato y entrega</h3>
+      <p>Máximo <strong>2 páginas · 1,000 palabras</strong>. Completa el formulario en la pestaña <strong>"Completar actividad"</strong> y presiona <strong>Enviar tarea</strong>. Tu trabajo quedará guardado automáticamente en el repositorio con una carpeta creada con tu nombre.</p>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn-enviar" onclick="showTab('actividad',document.querySelectorAll('.tab')[1])">
+        <span class="ico">✏️</span> Ir a completar la actividad
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- TAB 2: FORMULARIO DE ACTIVIDAD            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="screen" id="tab-actividad">
+  <div class="wrap">
+
+    <!-- DATOS DEL ESTUDIANTE -->
+    <div class="form-section">
+      <div class="section-lbl">👤 Datos del estudiante</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo <span>*</span></label>
+          <input type="text" id="f-nombre" placeholder="Ej: Juan Carlos Pérez López" maxlength="80"/>
+        </div>
+        <div class="form-group">
+          <label>Número de cédula / ID <span>*</span></label>
+          <input type="text" id="f-cedula" placeholder="Ej: 1712345678" maxlength="20"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Correo electrónico <span>*</span></label>
+          <input type="email" id="f-email" placeholder="correo@institución.edu.ec"/>
+        </div>
+        <div class="form-group">
+          <label>Institución / Unidad <span>*</span></label>
+          <input type="text" id="f-inst" placeholder="Ej: fuerzas navales y de seguridad marítima"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Rango o cargo</label>
+          <input type="text" id="f-rango" placeholder="Ej: Subteniente de Fragata"/>
+        </div>
+        <div class="form-group">
+          <label>Fecha de entrega</label>
+          <input type="text" id="f-fecha" placeholder="Se registra automáticamente" disabled style="opacity:.5;cursor:not-allowed;"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREGUNTAS DE REFLEXIÓN -->
+    <div class="form-section">
+      <div class="section-lbl">💭 Preguntas de reflexión y análisis</div>
+
+      <div class="pregunta-card">
+        <div class="qn">Pregunta 1 de 3</div>
+        <div class="qtext">¿Cómo se podría haber prevenido el genocidio de Ruanda desde la perspectiva del Derecho Internacional? Analiza las fallas del sistema internacional y propone medidas concretas.</div>
+        <textarea id="r1" placeholder="Escribe tu respuesta aquí..." oninput="updateCount(this,'c1',350)" rows="6"></textarea>
+        <div class="char-count" id="c1">0 / 350 palabras sugeridas</div>
+      </div>
+
+      <div class="pregunta-card">
+        <div class="qn">Pregunta 2 de 3</div>
+        <div class="qtext">¿Qué rol desempeñan las Fuerzas Armadas en la protección de los derechos humanos durante situaciones de violencia masiva? Reflexiona sobre cómo tu futuro profesional podría contribuir a la protección de los DDHH a nivel internacional.</div>
+        <textarea id="r2" placeholder="Escribe tu respuesta aquí..." oninput="updateCount(this,'c2',350)" rows="6"></textarea>
+        <div class="char-count" id="c2">0 / 350 palabras sugeridas</div>
+      </div>
+
+      <div class="pregunta-card">
+        <div class="qn">Pregunta 3 de 3</div>
+        <div class="qtext">¿Qué lecciones puedes aprender de la Corte Penal Internacional (CPI) y el Derecho Internacional que te ayudarán a tomar decisiones responsables y éticas en tu carrera como miembro de las FFAA?</div>
+        <textarea id="r3" placeholder="Escribe tu respuesta aquí..." oninput="updateCount(this,'c3',300)" rows="6"></textarea>
+        <div class="char-count" id="c3">0 / 300 palabras sugeridas</div>
+      </div>
+    </div>
+
+    <!-- PLAN DE ACCIÓN -->
+    <div class="form-section">
+      <div class="section-lbl">🛡️ Plan personal de acción</div>
+
+      <div class="plan-card">
+        <div class="pn">Área 1 de 3</div>
+        <div class="ptitle">Prevención</div>
+        <div class="pdesc">Propuestas de políticas o estrategias para prevenir violaciones graves de derechos humanos, inspiradas en los errores del genocidio de Ruanda.</div>
+        <textarea id="p1" placeholder="Describe tus propuestas de prevención..." oninput="updateCount(this,'cp1',200)" rows="5"></textarea>
+        <div class="char-count" id="cp1">0 / 200 palabras sugeridas</div>
+      </div>
+
+      <div class="plan-card">
+        <div class="pn">Área 2 de 3</div>
+        <div class="ptitle">Colaboración Internacional</div>
+        <div class="pdesc">Reflexiona sobre la colaboración con organizaciones internacionales y las Cortes Internacionales para enfrentar crímenes graves.</div>
+        <textarea id="p2" placeholder="Describe cómo colaborarías con organismos internacionales..." oninput="updateCount(this,'cp2',200)" rows="5"></textarea>
+        <div class="char-count" id="cp2">0 / 200 palabras sugeridas</div>
+      </div>
+
+      <div class="plan-card">
+        <div class="pn">Área 3 de 3</div>
+        <div class="ptitle">Responsabilidad Profesional</div>
+        <div class="pdesc">¿Cómo como miembro de las FFAA/Marina puedes asegurar que las normas internacionales de derechos humanos se respeten en tus operaciones y actividades cotidianas?</div>
+        <textarea id="p3" placeholder="Describe tu compromiso con la responsabilidad profesional..." oninput="updateCount(this,'cp3',200)" rows="5"></textarea>
+        <div class="char-count" id="cp3">0 / 200 palabras sugeridas</div>
+      </div>
+    </div>
+
+    <!-- BOTÓN ENVIAR -->
+    <div class="submit-area">
+      <button class="btn-enviar" id="btn-submit" onclick="submitTarea()">
+        <span class="ico">📤</span> Enviar tarea
+      </button>
+      <div class="loading" id="loading">⏳ Guardando en el repositorio...</div>
+      <div class="submit-note">Al enviar, tu trabajo se guardará automáticamente en el repositorio con tu nombre como carpeta</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- TAB 3: REPOSITORIO                        -->
+<!-- ══════════════════════════════════════════ -->
+<div class="screen" id="tab-repositorio">
+  <div class="wrap" id="repo-content">
+    <div class="repo-empty">
+      <div class="ico">📂</div>
+      <h3>Cargando repositorio...</h3>
+      <p>Espera un momento</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Módulo 4 · CIDDHH · Actividad Independiente</span>
+  <span class="ft">Genocidio en Ruanda · Delitos de Lesa Humanidad</span>
+  <span class="ft">Fuerzas Armadas e Instituciones de Seguridad</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// TAB NAVIGATION
+// ═══════════════════════════════════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+// WORD COUNT
+// ═══════════════════════════════════════════════════
+function updateCount(el, counterId, max) {
+  const words = el.value.trim() === '' ? 0 : el.value.trim().split(/\s+/).length;
+  const el2 = document.getElementById(counterId);
+  el2.textContent = words + ' / ' + max + ' palabras sugeridas';
+  el2.classList.toggle('over', words > max);
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════════════════════
+// STORAGE KEY HELPERS
+// ═══════════════════════════════════════════════════
+function makeKey(nombre, cedula) {
+  const n = nombre.trim().toUpperCase().replace(/\s+/g, '_').replace(/[^A-Z0-9_]/g, '');
+  const c = cedula.trim().replace(/\D/g, '');
+  return 'tarea:' + n + '_' + c;
+}
+
+// ═══════════════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════════════
+async function submitTarea() {
+  const nombre  = document.getElementById('f-nombre').value.trim();
+  const cedula  = document.getElementById('f-cedula').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const inst    = document.getElementById('f-inst').value.trim();
+  const rango   = document.getElementById('f-rango').value.trim();
+  const r1      = document.getElementById('r1').value.trim();
+  const r2      = document.getElementById('r2').value.trim();
+  const r3      = document.getElementById('r3').value.trim();
+  const p1      = document.getElementById('p1').value.trim();
+  const p2      = document.getElementById('p2').value.trim();
+  const p3      = document.getElementById('p3').value.trim();
+
+  // Validación
+  if (!nombre) { showToast('⚠ Ingresa tu nombre completo', true); return; }
+  if (!cedula) { showToast('⚠ Ingresa tu número de cédula / ID', true); return; }
+  if (!email)  { showToast('⚠ Ingresa tu correo electrónico', true); return; }
+  if (!inst)   { showToast('⚠ Ingresa tu institución / unidad', true); return; }
+  if (!r1)     { showToast('⚠ Responde la Pregunta 1', true); return; }
+  if (!r2)     { showToast('⚠ Responde la Pregunta 2', true); return; }
+  if (!r3)     { showToast('⚠ Responde la Pregunta 3', true); return; }
+  if (!p1)     { showToast('⚠ Completa el área de Prevención del plan', true); return; }
+  if (!p2)     { showToast('⚠ Completa el área de Colaboración Internacional', true); return; }
+  if (!p3)     { showToast('⚠ Completa el área de Responsabilidad Profesional', true); return; }
+
+  const btn = document.getElementById('btn-submit');
+  const loading = document.getElementById('loading');
+  btn.disabled = true;
+  loading.style.display = 'block';
+
+  const fecha = new Date().toLocaleString('es-EC', {
+    year:'numeric', month:'long', day:'numeric',
+    hour:'2-digit', minute:'2-digit'
+  });
+
+  const entry = {
+    nombre, cedula, email, inst, rango,
+    fecha,
+    r1, r2, r3,
+    p1, p2, p3
+  };
+
+  const key = makeKey(nombre, cedula);
+
+  try {
+    // ─── AQUÍ SE GUARDA EN EL REPOSITORIO ───
+    // window.storage guarda los datos de forma persistente.
+    // La clave usa el nombre + cédula del estudiante como identificador único.
+    // Cada estudiante tiene su propia "carpeta" en el repositorio.
+    const result = await window.storage.set(key, JSON.stringify(entry), true);
+
+    if (result) {
+      loading.style.display = 'none';
+      btn.disabled = false;
+      showToast('✅ Tarea entregada con éxito — guardada en repositorio');
+
+      // Limpiar formulario
+      setTimeout(() => {
+        if (confirm('¿Deseas limpiar el formulario? Tu tarea ya está guardada en el repositorio.')) {
+          ['f-nombre','f-cedula','f-email','f-inst','f-rango','r1','r2','r3','p1','p2','p3']
+            .forEach(id => { document.getElementById(id).value = ''; });
+          ['c1','c2','c3','cp1','cp2','cp3'].forEach(id => {
+            document.getElementById(id).textContent = '0 / ... palabras sugeridas';
+          });
+        }
+        // Redirigir al repositorio
+        showTab('repositorio', document.querySelectorAll('.tab')[2]);
+        loadRepo();
+      }, 1200);
+    } else {
+      throw new Error('Storage returned null');
+    }
+  } catch(e) {
+    loading.style.display = 'none';
+    btn.disabled = false;
+    showToast('❌ Error al guardar. Intenta nuevamente.', true);
+    console.error(e);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// LOAD REPOSITORY
+// ═══════════════════════════════════════════════════
+async function loadRepo() {
+  const container = document.getElementById('repo-content');
+  container.innerHTML = '<div class="repo-empty"><div class="ico">⏳</div><h3>Cargando entregas...</h3></div>';
+
+  try {
+    const keysResult = await window.storage.list('tarea:', true);
+    const keys = keysResult ? keysResult.keys : [];
+
+    if (!keys || keys.length === 0) {
+      container.innerHTML = `
+        <div class="repo-empty">
+          <div class="ico">📂</div>
+          <h3>No hay entregas aún</h3>
+          <p>Las tareas entregadas aparecerán aquí organizadas por estudiante</p>
+        </div>`;
+      return;
+    }
+
+    // Cargar todas las entregas
+    const entries = [];
+    for (const k of keys) {
+      try {
+        const r = await window.storage.get(k, true);
+        if (r && r.value) {
+          const data = JSON.parse(r.value);
+          entries.push({ key: k, data });
+        }
+      } catch(e) { /* skip */ }
+    }
+
+    if (entries.length === 0) {
+      container.innerHTML = `<div class="repo-empty"><div class="ico">📂</div><h3>No hay entregas aún</h3></div>`;
+      return;
+    }
+
+    // Ordenar por nombre
+    entries.sort((a, b) => a.data.nombre.localeCompare(b.data.nombre));
+
+    let html = `
+      <div class="repo-header">
+        <div>
+          <div class="section-lbl">📁 Repositorio de entregas</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="repo-count">${entries.length} entrega${entries.length!==1?'s':''} registrada${entries.length!==1?'s':''}</span>
+          <button class="btn-clear" onclick="clearRepo()">🗑 Limpiar todo</button>
+        </div>
+      </div>`;
+
+    entries.forEach((e, i) => {
+      const d = e.data;
+      const initials = d.nombre.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+      html += `
+        <div class="student-folder">
+          <div class="folder-header" onclick="toggleFolder('f${i}')">
+            <span class="folder-icon">📁</span>
+            <div>
+              <div class="folder-name">${d.nombre}</div>
+              <div class="folder-meta">📋 ${d.inst || 'Sin institución'} &nbsp;·&nbsp; 🕐 ${d.fecha}</div>
+            </div>
+            <span class="folder-arrow" id="fa${i}">▶</span>
+          </div>
+          <div class="folder-body" id="f${i}">
+            <div class="sub-field">
+              <div class="sf-label">Datos del estudiante</div>
+              <div class="sf-value">📛 ${d.nombre} &nbsp;·&nbsp; 🪪 ${d.cedula}
+${d.rango ? '🎖 ' + d.rango + ' &nbsp;·&nbsp; ' : ''}📧 ${d.email}
+🏛 ${d.inst}</div>
+              <div class="sf-meta">Entregado el ${d.fecha}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Pregunta 1 — Prevención del genocidio desde el Derecho Internacional</div>
+              <div class="sf-value">${d.r1}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Pregunta 2 — Rol de las FFAA en la protección de DDHH</div>
+              <div class="sf-value">${d.r2}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Pregunta 3 — Lecciones de la CPI para la carrera profesional</div>
+              <div class="sf-value">${d.r3}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Plan — Prevención</div>
+              <div class="sf-value">${d.p1}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Plan — Colaboración Internacional</div>
+              <div class="sf-value">${d.p2}</div>
+            </div>
+            <div class="sub-field">
+              <div class="sf-label">Plan — Responsabilidad Profesional</div>
+              <div class="sf-value">${d.p3}</div>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+
+  } catch(e) {
+    container.innerHTML = `
+      <div class="repo-empty">
+        <div class="ico">⚠️</div>
+        <h3>Error al cargar</h3>
+        <p>No se pudo acceder al repositorio. Intenta nuevamente.</p>
+      </div>`;
+    console.error(e);
+  }
+}
+
+function toggleFolder(id) {
+  const body = document.getElementById(id);
+  const idx = id.replace('f','');
+  const arrow = document.getElementById('fa' + idx);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+async function clearRepo() {
+  if (!confirm('¿Estás seguro de que deseas eliminar TODAS las entregas del repositorio? Esta acción no se puede deshacer.')) return;
+  try {
+    const keysResult = await window.storage.list('tarea:', true);
+    if (keysResult && keysResult.keys) {
+      for (const k of keysResult.keys) {
+        await window.storage.delete(k, true);
+      }
+    }
+    showToast('🗑 Repositorio limpiado');
+    loadRepo();
+  } catch(e) {
+    showToast('❌ Error al limpiar', true);
+  }
+}
+</script>
+</body>
+</html>

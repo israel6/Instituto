@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Ética en el Proceso Militar para la Toma de Decisiones</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+    letter-spacing: 2px; text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 140px; padding: 13px 16px;
+    background: transparent; border: none;
+    color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.69rem; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 400; cursor: pointer; transition: all 0.25s;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem; font-weight: 700;
+    right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* VARIANTES */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: 0.75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,0.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,0.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-oscuro); opacity: 0.6; }
+  .p-crema .sidebar-label { background: rgba(15,61,42,0.12); }
+  .p-crema .sidebar-label span { color: var(--verde-oscuro); }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .panel-bgnum { color: var(--verde-oscuro); opacity: 0.06; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--naranja); opacity: 0.8; }
+  .p-negro .sidebar-label { background: rgba(255,255,255,0.05); }
+  .p-negro .sidebar-label span { color: var(--naranja); }
+  .p-negro h2, .p-negro h3 { color: var(--naranja); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,0.8); }
+  .p-negro .divider { background: var(--naranja); }
+  .p-negro strong { color: var(--naranja); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,0.65); }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.15); }
+  .p-naranja .sidebar-label span { color: #fff; }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,0.9); }
+  .p-naranja .divider { background: rgba(255,255,255,0.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .panel-bgnum { color:#fff; opacity: 0.08; }
+
+  /* TIPOGRAFÍA */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.67rem;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-weight: 400;
+  }
+  h2 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 8px;
+  }
+  h4 {
+    font-family: 'Oswald', sans-serif; font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
+  }
+  p { font-size: 0.84rem; line-height: 1.65; margin-bottom: 10px; }
+  ul { padding-left: 16px; }
+  li { font-size: 0.82rem; line-height: 1.6; margin-bottom: 5px; }
+  .divider { height: 3px; width: 44px; margin: 10px 0 18px; border-radius: 2px; }
+
+  /* COMPONENTES */
+  .highlight-box {
+    margin-top: 16px; padding: 14px 16px;
+    border-left: 3px solid var(--dorado);
+    background: rgba(201,168,76,0.08); border-radius: 0 4px 4px 0;
+  }
+  .p-crema .highlight-box { border-left-color: var(--verde-oscuro); background: rgba(15,61,42,0.07); }
+  .p-negro .highlight-box { border-left-color: var(--naranja); background: rgba(232,96,42,0.09); }
+  .p-naranja .highlight-box { border-left-color: rgba(255,255,255,0.6); background: rgba(0,0,0,0.1); }
+
+  .card-item {
+    padding: 12px 14px; margin-bottom: 10px;
+    border-radius: 4px; background: rgba(0,0,0,0.12);
+  }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); }
+  .p-negro .card-item { background: rgba(255,255,255,0.04); }
+  .p-naranja .card-item { background: rgba(0,0,0,0.1); }
+  .p-verde-m .card-item { background: rgba(0,0,0,0.12); }
+
+  .tl-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 13px; }
+  .tl-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+  .tl-body { font-size: 0.82rem; line-height: 1.6; margin: 0; }
+
+  /* PASOS NUMERADOS */
+  .paso-item {
+    display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start;
+  }
+  .paso-num {
+    font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 700;
+    color: var(--dorado); background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    min-width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; letter-spacing: 0;
+  }
+  .p-crema .paso-num { color: var(--verde-oscuro); background: rgba(15,61,42,0.1); border-color: rgba(15,61,42,0.25); }
+  .p-negro .paso-num { color: var(--naranja); background: rgba(232,96,42,0.1); border-color: rgba(232,96,42,0.3); }
+  .p-naranja .paso-num { color: #fff; background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+  .paso-txt { font-size: 0.82rem; line-height: 1.58; margin: 0; padding-top: 3px; }
+
+  /* TRIÁNGULO */
+  .triangulo-wrap {
+    margin: 14px 0;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .tri-vertice {
+    padding: 11px 14px; position: relative;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+    margin-bottom: 6px; border-radius: 3px;
+  }
+  .p-crema .tri-vertice { background: rgba(15,61,42,0.08); border-color: rgba(15,61,42,0.2); }
+  .p-negro .tri-vertice { background: rgba(232,96,42,0.1); border-color: rgba(232,96,42,0.25); }
+  .tri-tag {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--dorado);
+    display: block; margin-bottom: 4px;
+  }
+  .p-crema .tri-tag { color: var(--verde-oscuro); }
+  .p-negro .tri-tag { color: var(--naranja); }
+  .tri-desc { font-size: 0.8rem; line-height: 1.55; margin: 0; }
+
+  /* DILEMA BADGE */
+  .dilema-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; margin-bottom: 7px;
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 3px; gap: 10px;
+  }
+  .p-crema .dilema-item { background: rgba(15,61,42,0.07); border-color: rgba(15,61,42,0.18); }
+  .p-negro .dilema-item { background: rgba(232,96,42,0.08); border-color: rgba(232,96,42,0.2); }
+  .dilema-vs {
+    font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 2px;
+    color: var(--naranja); flex-shrink: 0; font-weight: 700;
+  }
+  .p-crema .dilema-vs { color: var(--naranja); }
+  .dilema-lado { font-size: 0.78rem; flex: 1; line-height: 1.35; }
+
+  .ref-item {
+    padding: 9px 0; border-bottom: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.79rem; line-height: 1.55; color: rgba(245,240,228,0.8);
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-num {
+    display: inline-block; font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem; letter-spacing: 2px; color: var(--dorado);
+    background: rgba(201,168,76,0.12); padding: 2px 7px;
+    margin-bottom: 4px; font-weight: 600; text-transform: uppercase;
+  }
+  .p-crema .ref-item { border-bottom-color: rgba(15,61,42,0.18); color: #2a2a2a; }
+  .p-crema .ref-num { color: var(--verde-oscuro); background: rgba(15,61,42,0.1); }
+
+  .stat-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+  .stat-box {
+    flex: 1; min-width: 70px; padding: 11px 8px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+    text-align: center; border-radius: 3px;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,0.07); border-color: rgba(15,61,42,0.2); }
+  .p-negro .stat-box { background: rgba(232,96,42,0.09); border-color: rgba(232,96,42,0.25); }
+  .stat-num {
+    font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--dorado); line-height: 1; display: block;
+  }
+  .p-crema .stat-num { color: var(--verde-oscuro); }
+  .p-negro .stat-num { color: var(--naranja); }
+  .stat-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.55rem;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; display: block; opacity: 0.7;
+  }
+
+  .cita-box {
+    margin: 14px 0; padding: 14px 16px;
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+    border-top: 3px solid var(--dorado); position: relative;
+  }
+  .p-crema .cita-box { background: rgba(15,61,42,0.06); border-color: rgba(15,61,42,0.2); border-top-color: var(--verde-oscuro); }
+  .p-negro .cita-box { background: rgba(232,96,42,0.07); border-color: rgba(232,96,42,0.22); border-top-color: var(--naranja); }
+  .cita-box::before {
+    content: '"'; position: absolute; top: -12px; left: 14px;
+    font-family: 'Lora', serif; font-size: 2.5rem; line-height: 1;
+    color: var(--dorado); background: var(--verde-oscuro); padding: 0 4px;
+  }
+  .p-crema .cita-box::before { background: var(--crema); color: var(--verde-oscuro); }
+  .p-negro .cita-box::before { background: var(--negro); color: var(--naranja); }
+  .cita-txt { font-style: italic; font-size: 0.83rem; line-height: 1.7; margin: 0 0 6px; }
+  .cita-autor { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+
+  .pie {
+    background: var(--negro); border-top: 2px solid rgba(201,168,76,0.2);
+    padding: 12px 40px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif; font-size: 0.65rem;
+    letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35);
+  }
+  .pie-dot {
+    display: inline-block; width: 5px; height: 5px;
+    background: var(--dorado); border-radius: 50%;
+    margin-right: 8px; vertical-align: middle;
+  }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">🧭</div>
+  <div class="header-text">
+    <h1>La Ética en el Proceso Militar para la Toma de Decisiones</h1>
+    <p>En el interior del planeamiento operacional · Jiménez, Páez & Cadena · ESDEGUE / ESMIC · Lectura 2</p>
+  </div>
+  <div class="header-badge">PMTD · 5 Módulos</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Contexto y Problema</button>
+  <button class="nav-tab" onclick="ir(2,this)">II · El PMTD y sus 7 Pasos</button>
+  <button class="nav-tab" onclick="ir(3,this)">III · El Triángulo Ético</button>
+  <button class="nav-tab" onclick="ir(4,this)">IV · Incertidumbre y Riesgo</button>
+  <button class="nav-tab" onclick="ir(5,this)">V · Integración y Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 1 · CONTEXTO Y PROBLEMA                   -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">El problema de fondo</div>
+      <h2>El Vacío Ético en el Planeamiento Militar</h2>
+      <div class="divider"></div>
+      <p>La ética militar ha sido un <strong>determinante fundamental</strong> en la conducción de operaciones, sin embargo, dentro de la concepción teórica del planeamiento se deja por sentada su presencia y, en consecuencia, se resta el interés que esta requiere.</p>
+      <p>Los manuales de procesos de planeamiento de las fuerzas militares —incluyendo el ADRP 5-0 del Ejército de los EE.UU., el JP 5-0 de las Fuerzas Conjuntas y el MFE 5-0 del Ejército Nacional de contextos de conflicto armado— <strong>no contemplan la ética de manera específica</strong> en el detalle del proceso de planeamiento.</p>
+      <p>Esto genera un supuesto peligroso: que el planeador militar que siga acuciosamente el PMTD <em>aparentemente no cometería ninguna falta ética en el proceso</em>. La doctrina asume que el seguimiento metodológico es, en sí mismo, éticamente suficiente.</p>
+      <div class="highlight-box">
+        <p><strong>Pregunta de investigación:</strong> ¿Cuál es el marco ético que debe ser aplicado en el proceso militar para la toma de decisiones con el fin de garantizar una legítima conducción de operaciones militares?</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Contexto</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Por qué esto importa hoy</div>
+      <h2>La Profesión Militar ante el Escrutinio Global</h2>
+      <div class="divider"></div>
+      <p>Las fuerzas armadas del siglo XXI operan en escenarios de <strong>complejidad creciente</strong>: teatros asimétricos, actores no estatales, guerras híbridas y una quinta revolución de las comunicaciones que pone cualquier acción militar bajo escrutinio inmediato y global.</p>
+
+      <div class="card-item">
+        <h4>Narrativas de deslegitimación</h4>
+        <p>Narrativas antidemocráticas buscan despojar de legitimidad las acciones militares atacando sus marcos legales, jurídicos y constitucionales. La polarización política en países como contextos de postconflicto y EE.UU. intensifica este cuestionamiento.</p>
+      </div>
+      <div class="card-item">
+        <h4>Control civil democrático</h4>
+        <p>La condición democrática del gobierno y la autoridad civil sobre la defensa exigen la verificación continua de las acciones del personal militar respecto a su misión constitucional. Los riesgos provienen tanto de actores externos como de los propios procesos de control interno.</p>
+      </div>
+      <div class="card-item">
+        <h4>Avances y deudas pendientes</h4>
+        <p>Las fuerzas militares han logrado grandes avances en sus referentes éticos y su enmarcación en los Derechos Humanos. Sin embargo, los cuestionamientos persisten porque la posesión de las armas del Estado y el ejercicio legítimo de la violencia generarán contradicciones de manera inherente.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Código de Honor del Soldado (contextos de postconflicto), numeral 11:</strong> "La ética es mi única regla para tomar decisiones." — Este principio aplica para miembros de la Fuerza de todo rango como guía personal de actuación.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Historial</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Contexto histórico</div>
+      <h2>La Ética en la Historia de las Organizaciones Militares</h2>
+      <div class="divider"></div>
+      <p>La ética ha estado presente en la formación de sociedades, naciones y organizaciones como parte de una evolución humana que busca constantemente una mejor actuación para sí misma y para su entorno. Las fuerzas militares no son la excepción.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Imperio Romano:</strong> demostró que sus sólidos códigos de comportamiento como sociedad le permitieron mantener una supremacía durante más de mil años. La ética fue la columna vertebral de su disciplina y moral.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚔️</span>
+        <p class="tl-body"><strong>Guerras mundiales:</strong> ejemplos de destrucción y ausencia de valores. El Holocausto, los crímenes de guerra japoneses en China, el bombardeo de Hiroshima y Nagasaki, y el de Dresde son referencias ineludibles.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Posguerra (1945–hoy):</strong> el impacto moral del Holocausto abrió el escenario para la creación de la ONU y la estructuración del DIH como fundamento esencial de la humanización de la guerra.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Doctrina colombiana (MFE 1-01, 2016):</strong> establece que la actuación idónea del personal determina que la doctrina se rige por la ética del Ejército y no al revés. La ética enmarca incluso la construcción de la doctrina.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Paradoja histórica:</strong> si bien la ética ha avanzado con marcado progreso en la doctrina, su inclusión ha tenido un enfoque presuntuoso concentrado en liderazgo, dejando fuera los procesos de planeamiento operacional.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Vacío Ético, Contexto Global e Historia</span>
+    <span><span class="pie-dot"></span>PMTD · Legitimidad · DIH · Código de Honor · ESDEGUE/ESMIC</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 2 · EL PMTD Y SUS 7 PASOS                -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">El proceso metodológico</div>
+      <h2>El PMTD: Los 7 Pasos del Planeamiento Militar</h2>
+      <div class="divider"></div>
+      <p>El Proceso Militar para la Toma de Decisiones (PMTD) es un <strong>recurso metodológico esencial</strong> para entender una misión dentro de su contexto situacional, con el objetivo de producir un plan u orden de operaciones que guíe la ejecución militar.</p>
+      <p>El modelo vigente en la doctrina del Ejército Nacional de contextos de conflicto armado (MFE 5-0) consta de <strong>7 pasos secuenciales</strong>:</p>
+
+      <div class="paso-item"><span class="paso-num">1</span><p class="paso-txt"><strong>Recibir la misión:</strong> inicio del proceso; el comandante y el estado mayor reciben la misión del escalón superior.</p></div>
+      <div class="paso-item"><span class="paso-num">2</span><p class="paso-txt"><strong>Análisis de la misión:</strong> comprensión profunda del propósito, las restricciones y el entorno operacional. Aquí se inicia el manejo del riesgo.</p></div>
+      <div class="paso-item"><span class="paso-num">3</span><p class="paso-txt"><strong>Desarrollo de los cursos de acción:</strong> elaboración de opciones viables para cumplir la misión.</p></div>
+      <div class="paso-item"><span class="paso-num">4</span><p class="paso-txt"><strong>Análisis de los cursos de acción (juego de guerra):</strong> evaluación de cada opción contra el adversario.</p></div>
+      <div class="paso-item"><span class="paso-num">5</span><p class="paso-txt"><strong>Comparación de los cursos de acción:</strong> evaluación relativa para identificar el más favorable.</p></div>
+      <div class="paso-item"><span class="paso-num">6</span><p class="paso-txt"><strong>Aprobación:</strong> el comandante toma la decisión y aprueba el curso de acción seleccionado.</p></div>
+      <div class="paso-item"><span class="paso-num">7</span><p class="paso-txt"><strong>Producción de órdenes:</strong> elaboración de la orden de operaciones como documento guía para la ejecución.</p></div>
+
+      <div class="highlight-box">
+        <p><strong>El vacío:</strong> ninguno de estos 7 pasos incluye explícitamente consideraciones éticas en su metodología. El parámetro de "correcto" se asocia puramente al seguimiento riguroso del procedimiento.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Riesgo</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">El riesgo en el planeamiento</div>
+      <h2>Riesgo como Constante del Planeamiento Operacional</h2>
+      <div class="divider"></div>
+      <p>El riesgo es <strong>inherente a las operaciones militares</strong>. Se mide en factores de probabilidad e impacto, y su gestión adecuada permite tomar decisiones de mejor calidad dentro del proceso militar.</p>
+      <p>Según el General Dennis J. Reimer (EE.UU., 1995), el manejo del riesgo es un <strong>multiplicador de combate</strong>: preserva el poderío de la fuerza, brinda flexibilidad y es un elemento de total integración en el PMTD.</p>
+
+      <h3>El proceso de manejo del riesgo (5 pasos cíclicos)</h3>
+      <div class="paso-item"><span class="paso-num">①</span><p class="paso-txt"><strong>Identificar peligros:</strong> reconocer todas las fuentes de riesgo en la operación planeada.</p></div>
+      <div class="paso-item"><span class="paso-num">②</span><p class="paso-txt"><strong>Evaluar peligros:</strong> determinar probabilidad e impacto de cada riesgo identificado.</p></div>
+      <div class="paso-item"><span class="paso-num">③</span><p class="paso-txt"><strong>Desarrollar controles y tomar decisiones de riesgo:</strong> diseñar medidas de mitigación.</p></div>
+      <div class="paso-item"><span class="paso-num">④</span><p class="paso-txt"><strong>Implementar controles:</strong> incorporar las medidas en el plan y la orden de operaciones.</p></div>
+      <div class="paso-item"><span class="paso-num">⑤</span><p class="paso-txt"><strong>Supervisar y evaluar:</strong> proceso continuo durante y después de la ejecución.</p></div>
+
+      <div class="highlight-box">
+        <p><strong>Clave:</strong> el riesgo no puede analizarse de forma general. Cada unidad lo evalúa según sus condiciones específicas. El manejo progresivo del riesgo: a medida que se asumen riesgos, se adquiere capacidad para asumir otros mayores.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Elementos</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Interacción de elementos</div>
+      <h2>Los Elementos que Interactúan en el Proceso de Planeamiento</h2>
+      <div class="divider"></div>
+      <p>El planeamiento operacional no se reduce a seguir los 7 pasos. Hay elementos cognitivos e intangibles que todo planeador debe integrar:</p>
+
+      <div class="card-item">
+        <h4>Arte operacional</h4>
+        <p>Elemento cognitivo e intangible que complementa el proceso con base en aspectos no definibles científicamente: talento, experiencia, análisis, criterio, coherencia y malicia operacional.</p>
+      </div>
+      <div class="card-item">
+        <h4>Mando tipo misión</h4>
+        <p>Filosofía de mando que otorga iniciativa a los subordinados para alcanzar el propósito del comandante. Requiere confianza mutua y un marco ético claro para que la descentralización no genere arbitrariedades.</p>
+      </div>
+      <div class="card-item">
+        <h4>Ambiente estratégico y operacional</h4>
+        <p>El entorno VUCA (volátil, incierto, complejo y ambiguo) donde se desarrollarán las operaciones. Genera la complejidad que exige consideraciones éticas específicas.</p>
+      </div>
+      <div class="card-item">
+        <h4>Misión única e irrepetible</h4>
+        <p>Cada misión es única: aun cuando se ejecute una aparentemente similar, el hecho de no ser en el mismo tiempo la hace diferente. Esto implica que los dilemas éticos también son situacionales y no pueden resolverse con fórmulas fijas.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>El problema:</strong> los manuales califican los productos del PMTD como "buenos" o de "alta calidad" si cumplieron con el esquema paso a paso — sin evaluar el contexto ético de cada decisión tomada en el proceso.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo II · PMTD, Riesgo y Elementos del Planeamiento</span>
+    <span><span class="pie-dot"></span>7 Pasos · MFE 5-0 · Manejo del Riesgo · Arte Operacional</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 3 · EL TRIÁNGULO ÉTICO                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El modelo central</div>
+      <h2>El Triángulo Ético de Kem (2006)</h2>
+      <div class="divider"></div>
+      <p>El triángulo ético es el modelo de toma de decisiones más apropiado para complementar el PMTD. Propone analizar cualquier decisión desde <strong>tres vértices simultáneos</strong>, impidiendo que uno solo de ellos gobierne el razonamiento:</p>
+
+      <div class="triangulo-wrap">
+        <div class="tri-vertice">
+          <span class="tri-tag">📐 Principios (Deontología)</span>
+          <p class="tri-desc">Actúa como si la máxima de tu acción fuera a convertirse en ley natural. ¿Esta decisión podría ser una regla universal de conducta militar? Corresponde al vértice kantiano: el deber firme.</p>
+        </div>
+        <div class="tri-vertice">
+          <span class="tri-tag">⚖️ Consecuencias (Utilitarismo)</span>
+          <p class="tri-desc">Haz lo que produce el mayor bien o el menor daño al mayor número. ¿Cuáles son los efectos probables —en las tropas, la población civil y la misión— de cada curso de acción?</p>
+        </div>
+        <div class="tri-vertice">
+          <span class="tri-tag">🌟 Virtudes (Ética aristotélica)</span>
+          <p class="tri-desc">Regla de oro: no hagas a los demás lo que no te gustaría que te hicieran a ti. ¿Este curso de acción es compatible con el carácter que quiero tener como militar y con los valores de la institución?</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Sistema de pesos y contrapesos:</strong> el triángulo representa un check and balance del razonamiento, comparable a la división de poderes en democracia. Ninguno de sus tres vértices domina en solitario: se balancean y complementan para producir una decisión éticamente equilibrada.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Dilemas</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Los 4 tipos de dilemas</div>
+      <h2>Los Cuatro Tipos de Dilemas Éticos en el Planeamiento</h2>
+      <div class="divider"></div>
+      <p>Un dilema ético es una situación en la que el decisor tiene un <strong>conflicto moral</strong> donde valores y virtudes entran en choque, y dos o más soluciones tienen similar apoyo y mérito moral (Kem, 2006). Los dilemas se presentan cuando existe relativismo en las opciones disponibles, haciéndolas parecer todas "correctas".</p>
+
+      <h3>Los cuatro tipos según Kem (2006)</h3>
+      <div class="dilema-item">
+        <span class="dilema-lado" style="text-align:right">Decir la verdad al mando sobre una operación fallida</span>
+        <span class="dilema-vs">VERDAD<br>vs.<br>LEALTAD</span>
+        <span class="dilema-lado">Proteger la reputación de la unidad y de los camaradas</span>
+      </div>
+      <div class="dilema-item">
+        <span class="dilema-lado" style="text-align:right">Preservar la vida de un soldado propio</span>
+        <span class="dilema-vs">INDIVIDUO<br>vs.<br>COMUNIDAD</span>
+        <span class="dilema-lado">Salvar a la comunidad civil aunque implique riesgo para la tropa</span>
+      </div>
+      <div class="dilema-item">
+        <span class="dilema-lado" style="text-align:right">Resolver la crisis táctica hoy con un método cuestionable</span>
+        <span class="dilema-vs">CORTO PLAZO<br>vs.<br>LARGO PLAZO</span>
+        <span class="dilema-lado">Preservar la legitimidad institucional a largo plazo</span>
+      </div>
+      <div class="dilema-item">
+        <span class="dilema-lado" style="text-align:right">Aplicar la norma con rigor al combatiente capturado</span>
+        <span class="dilema-vs">JUSTICIA<br>vs.<br>MISERICORDIA</span>
+        <span class="dilema-lado">Considerar las circunstancias y actuar con clemencia</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Clave del triángulo:</strong> en la mayoría de los dilemas, las fricciones ocurren entre principios y virtudes. Sin embargo, cuando se contrastan con las consecuencias, estas tienden a determinar la decisión final. Cuando las consecuencias son igualmente impactantes, los principios o valores marcan la diferencia.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo III · Triángulo Ético y Dilemas en el Planeamiento</span>
+    <span><span class="pie-dot"></span>Principios · Consecuencias · Virtudes · 4 Tipos de Dilemas · Kem 2006</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 4 · INCERTIDUMBRE Y RIESGO ÉTICO          -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Incertidumbre y ética</div>
+      <h2>A Mayor Incertidumbre, Mayor Riesgo Ético</h2>
+      <div class="divider"></div>
+      <p>La incertidumbre está <strong>directamente relacionada</strong> con la calidad de la decisión ética: cuanto mayor sea el nivel de incertidumbre, menores serán las probabilidades de tomar decisiones éticas correctas en el terreno durante las operaciones.</p>
+      <p>La incertidumbre se da cuando hay <strong>poca información</strong> respecto a un sujeto, lugar, tiempo o condición que las unidades militares enfrentarán. Con mayor información, las probabilidades de tomar decisiones éticas adecuadas aumentan significativamente.</p>
+
+      <h3>Las 5 hipótesis de Dean y Sharfman (1993)</h3>
+      <p>Para el nivel estratégico, estas hipótesis vinculan incertidumbre y racionalidad decisional:</p>
+      <div class="paso-item"><span class="paso-num">H1</span><p class="paso-txt">La <strong>amenaza competitiva</strong> será positivamente relacionada con el procedimiento racional en decisiones estratégicas.</p></div>
+      <div class="paso-item"><span class="paso-num">H2</span><p class="paso-txt">La <strong>importancia de la decisión</strong> será positivamente relacionada con el procedimiento racional.</p></div>
+      <div class="paso-item"><span class="paso-num">H3</span><p class="paso-txt">El <strong>control externo</strong> (mando y supervisión) será positivamente relacionado con la racionalidad.</p></div>
+      <div class="paso-item"><span class="paso-num">H4</span><p class="paso-txt">La <strong>contención de objetivos</strong> (defensa, restricciones) será negativamente relacionada con la racionalidad.</p></div>
+      <div class="paso-item"><span class="paso-num">H5</span><p class="paso-txt">La <strong>incertidumbre</strong> será <em>negativamente</em> asociada con el procedimiento racional: a más incertidumbre, menos racionalidad y más riesgo ético.</p></div>
+
+      <div class="highlight-box">
+        <p><strong>Ecuación clave:</strong> mayor incertidumbre = menor probabilidad de decisión ética correcta. Reducir la incertidumbre en el planeamiento es, por tanto, también un acto ético.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Transferencia</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">El riesgo que se transfiere</div>
+      <h2>La Transferencia del Dilema Ético hacia el Terreno</h2>
+      <div class="divider"></div>
+      <p>Este es el hallazgo más crítico de la investigación: la <strong>falta de concepciones éticas específicas</strong> en el PMTD provoca que el riesgo y el dilema ético sean transferidos desde las planas y estados mayores hacia las unidades militares en el terreno.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🏢</span>
+        <p class="tl-body"><strong>Planas y estados mayores</strong> planean en instalaciones militares, con tiempo para el análisis, menor riesgo físico inmediato y condiciones favorables para el razonamiento ético.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚡</span>
+        <p class="tl-body"><strong>Unidades en el terreno</strong> ejecutan bajo hostilidad, alto riesgo, estrés, fatiga y urgencia. Deben tomar decisiones inmediatas bajo presión, con menor capacidad de análisis objetivo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎯</span>
+        <p class="tl-body"><strong>El dilema ético táctico:</strong> cuando el planeamiento no anticipa las situaciones éticamente complejas, el soldado de todo rango enfrenta el dilema en condiciones extremas — con mayor probabilidad de actuar equívocamente.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Las consecuencias:</strong> operaciones cuestionadas legal, legítima y jurídicamente. Erosión de la credibilidad institucional. Posibles crímenes de guerra no premeditados pero sí evitables con un mejor planeamiento.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Responsabilidad de quienes planean:</strong> los planeadores militares deben analizar durante el PMTD si están <em>causando dilemas éticos a las unidades</em> por fallas en su proceso. Proveer información clave sobre decisiones éticas en la orden de operaciones es esencial.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Decisión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Intuición y racionalidad</div>
+      <h2>La Dimensión Sensorial en las Decisiones Militares</h2>
+      <div class="divider"></div>
+      <p>El manejo del riesgo ha llevado la toma de decisiones al campo analítico y procesal. Sin embargo, la <strong>dimensión sensorial no puede descartarse</strong> del proceso decisional: intuición, instinto y presentimiento regulan las decisiones en momentos críticos.</p>
+
+      <div class="card-item">
+        <h4>Decisión metódica (tiempo disponible)</h4>
+        <p>Cuando hay margen temporal, los planeadores deben analizar el riesgo con metodología rigurosa. La anticipación de dilemas éticos en el proceso reduce la probabilidad de errores irreparables en el terreno.</p>
+      </div>
+      <div class="card-item">
+        <h4>Decisión instintiva (urgencia inmediata)</h4>
+        <p>El líder en el terreno tomará decisiones inmediatas recurriendo al instinto porque no tendrá tiempo para procedimientos. Por esta razón, el entrenamiento ético previo es fundamental: el carácter se construye antes del momento de la crisis.</p>
+      </div>
+      <div class="card-item">
+        <h4>La paradoja de la complejidad</h4>
+        <p>En algunas situaciones urgentes, lo más ético puede ser ejecutar el PMTD de forma resumida, obviando pasos innecesarios para la misión. En otras, la eticidad exige la rigurosidad total del proceso. El planeador debe tener el juicio para distinguir cuándo aplicar cada enfoque.</p>
+      </div>
+
+      <div class="cita-box">
+        <p class="cita-txt">Un plan operacional con mayor nivel de incertidumbre entregado a las unidades causará mayor probabilidad de riesgo ético en las decisiones inmediatas que les exija la misión.</p>
+        <span class="cita-autor">Jiménez, Páez & Cadena · ESDEGUE/ESMIC · 2021</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Incertidumbre, Transferencia del Dilema y Decisión en Terreno</span>
+    <span><span class="pie-dot"></span>Riesgo Ético · Dilema Táctico · Transferencia · Dean & Sharfman 1993</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- 5 · INTEGRACIÓN Y CONCLUSIONES            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Propuesta de integración</div>
+      <h2>Cómo Integrar la Ética al PMTD</h2>
+      <div class="divider"></div>
+      <p>La integración ética no implica una exigencia de cambio radical ni una previsión imposible. Se trata de <strong>mejorar los niveles de análisis</strong> con una proyección ética prospectiva que permita evitar cuestionamientos a la Fuerza.</p>
+
+      <h3>Aplicación del triángulo ético en el PMTD</h3>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body"><strong>Pasos 3, 4 y 5 (Desarrollo, Análisis y Comparación de cursos de acción):</strong> aplicar el filtro de principios, consecuencias y virtudes a cada curso de acción antes de seleccionar el más adecuado.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🎮</span>
+        <p class="tl-body"><strong>Juego de guerra (paso 4):</strong> incluir ejercicios de simulación ética, además de los elementos operacionales de acción-reacción-contrarreacción. Esto prevendría dilemas éticos tácticos en el terreno.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Orden de operaciones (paso 7):</strong> incluir información clave sobre posibles situaciones de dilema ético en las zonas de alta incertidumbre, para orientar al comandante de terreno antes del momento crítico.</p>
+      </div>
+
+      <h3>Aplicación de la medición de incertidumbre</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔍</span>
+        <p class="tl-body">Identificar en el análisis del riesgo (paso 2) los puntos de alta incertidumbre donde podrían surgir dilemas éticos. Buscar más información para reducirlos antes de que lleguen como carga no resuelta al terreno.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚠️</span>
+        <p class="tl-body">Cuando no se logra información suficiente, al menos informar a las tropas sobre esa incertidumbre para que tengan mayor precaución ante los posibles eventos.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Síntesis</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Ideas fuerza del documento</div>
+      <h2>Conclusiones Clave del Estudio</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">🚨</span>
+        <p class="tl-body">Existe un <strong>vacío ético-doctrinal real</strong> en el PMTD: ni el manual colombiano MFE 5-0, ni el ADRP 5-0 de EE.UU., ni el JP 5-0 conjunto incluyen consideraciones éticas específicas en sus procedimientos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body">Asumir que seguir el procedimiento metodológico es suficientemente ético genera un <strong>falso sentido de seguridad</strong> que ha contribuido a errores evitables en la conducción de operaciones.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📍</span>
+        <p class="tl-body">La falta de análisis ético en el planeamiento <strong>transfiere el dilema</strong> desde quienes tienen condiciones favorables para analizarlo (planas y estados mayores) hacia quienes deben resolverlo bajo presión extrema (unidades en terreno).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔺</span>
+        <p class="tl-body">El <strong>triángulo ético de Kem (2006)</strong> — principios, consecuencias y virtudes — ofrece un marco adaptable para analizar los cursos de acción del PMTD sin necesidad de códigos rígidos.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📉</span>
+        <p class="tl-body">Reducir la <strong>incertidumbre en el planeamiento</strong> es también un acto ético: a mayor información disponible, mayor probabilidad de decisiones éticamente correctas en el terreno.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏆</span>
+        <p class="tl-body">Un PMTD con mayor alcance ético brinda <strong>mayor legitimidad, respaldo y efectividad operacional</strong>, traducible en beneficios estratégicos para la defensa de la democracia y el Estado.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Marco bibliográfico</div>
+      <h2>Fuentes del Estudio</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">Kem · 2006</span>
+        The use of the "ethical triangle" in military ethical decision making. Public Administration and Management, 11(1). El modelo central del triángulo ético: principios, consecuencias y virtudes.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Ejército Nacional · 2017</span>
+        MFE 5-0. Proceso de Operaciones. Manual que establece los 7 pasos del PMTD en la doctrina colombiana. Analizado en busca del vacío ético-doctrinal.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">U.S. Army · 2019</span>
+        ADP 5-0. The Operations Process. Proceso de planeamiento del Ejército de los EE.UU. No hace menciones éticas específicas en sus procedimientos.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Joint Chiefs · 2020</span>
+        JP 5-0. Joint Planning. Proceso de planeamiento conjunto de las FF.MM. de EE.UU. Tampoco hace menciones éticas en su contenido.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Dean & Sharfman · 1993</span>
+        Procedural rationality in the strategic decision-making process. Journal of Management Studies, 30(4). Las 5 hipótesis sobre incertidumbre y racionalidad en decisiones estratégicas.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">Lipshitz & Strauss · 1997</span>
+        Coping with uncertainty: A naturalistic decision-making analysis. Relación entre incertidumbre y probabilidad de decisiones éticas correctas en el terreno.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">U.S. Army · 2014</span>
+        Risk Management ATP 5-19. Proceso de manejo del riesgo en 5 pasos cíclicos, integrado al PMTD desde el paso 2 (análisis de la misión).
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">7</span><span class="stat-label">Pasos PMTD</span></div>
+        <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Vértices triángulo</span></div>
+        <div class="stat-box"><span class="stat-num">4</span><span class="stat-label">Tipos dilemas</span></div>
+        <div class="stat-box"><span class="stat-num">5</span><span class="stat-label">Pasos riesgo</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Integración Ética al PMTD, Conclusiones y Bibliografía</span>
+    <span><span class="pie-dot"></span>Triángulo Ético · Incertidumbre · Kem 2006 · ESDEGUE · ESMIC · Lectura 2</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {1:'20%', 2:'40%', 3:'60%', 4:'80%', 5:'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

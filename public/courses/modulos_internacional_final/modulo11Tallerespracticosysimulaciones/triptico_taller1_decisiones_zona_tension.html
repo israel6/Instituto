@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico – Taller 1: Decisiones en Zona de Tensión</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --panel-main:   #1e2d10;
+    --panel-sec:    #3a4e20;
+    --dorado:       #d4af37;
+    --negro:        #0a0a0a;
+    --body-bg:      #0a1a08;
+    --crema:        #f2ecd8;
+    --blanco:       #fdfcf8;
+    --acento:       #a8b870;
+    --rojo-alerta:  #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--body-bg);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+    min-height: 100vh;
+  }
+
+  /* ── META HEADER ── */
+  .meta-header {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .meta-header .kicker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .meta-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    color: var(--crema);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .meta-header h1 em {
+    color: var(--dorado);
+    font-style: italic;
+  }
+  .meta-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--dorado);
+    margin: 14px auto 0;
+    opacity: 0.5;
+  }
+
+  /* ── TRIPTYCH WRAPPER ── */
+  .triptych {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 860px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+
+  /* ══════════════════════════════════════
+     PANEL IZQUIERDO  (contraportada / dorso)
+  ══════════════════════════════════════ */
+  .panel-left {
+    background: #0a1a08;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid rgba(212,175,55,0.15);
+  }
+  .panel-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 36px,
+      rgba(212,175,55,0.025) 36px,
+      rgba(212,175,55,0.025) 37px
+    );
+    pointer-events: none;
+  }
+
+  .pl-top {
+    background: var(--panel-sec);
+    padding: 28px 22px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pl-top::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 4px;
+    background: var(--dorado);
+  }
+  .pl-top .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 10px;
+  }
+  .pl-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--blanco);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .pl-top h2 em {
+    color: var(--dorado);
+    font-style: italic;
+  }
+
+  .pl-body {
+    flex: 1;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .bib-section .bib-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+  }
+  .bib-entry {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(212,175,55,0.3);
+  }
+  .bib-entry p {
+    font-size: 0.68rem;
+    color: rgba(242,236,216,0.65);
+    line-height: 1.55;
+  }
+  .bib-entry strong {
+    color: rgba(242,236,216,0.85);
+  }
+
+  .nota-legal {
+    margin-top: auto;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(212,175,55,0.1);
+  }
+  .nota-legal p {
+    font-size: 0.6rem;
+    color: rgba(242,236,216,0.35);
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* decorative number */
+  .deco-num {
+    position: absolute;
+    bottom: 80px;
+    right: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: rgba(212,175,55,0.04);
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ══════════════════════════════════════
+     PANEL CENTRAL  (portada / frente)
+  ══════════════════════════════════════ */
+  .panel-center {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-center::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 0%, rgba(31,63,107,0.6) 0%, transparent 70%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 50px,
+        rgba(78,142,196,0.03) 50px,
+        rgba(78,142,196,0.03) 51px
+      );
+    pointer-events: none;
+  }
+
+  .pc-hero {
+    padding: 36px 28px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .taller-badge {
+    display: inline-block;
+    background: var(--dorado);
+    color: var(--negro);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-bottom: 16px;
+  }
+  .pc-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    color: var(--crema);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .pc-hero h1 em {
+    color: var(--dorado);
+    font-style: italic;
+  }
+  .pc-hero .subtitle {
+    font-size: 0.72rem;
+    color: rgba(242,236,216,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .pc-divider {
+    width: 40px;
+    height: 3px;
+    background: var(--dorado);
+    margin: 14px auto;
+  }
+
+  /* Intro paragraph */
+  .pc-intro {
+    padding: 0 28px 20px;
+    font-size: 0.75rem;
+    color: rgba(242,236,216,0.72);
+    line-height: 1.7;
+    text-align: justify;
+    border-bottom: 1px solid rgba(212,175,55,0.12);
+    margin-bottom: 20px;
+  }
+  .pc-intro strong {
+    color: var(--dorado);
+  }
+
+  /* Objective box */
+  .obj-box {
+    margin: 0 22px 20px;
+    border: 1px solid rgba(212,175,55,0.25);
+    padding: 16px 18px;
+    position: relative;
+    background: rgba(31,63,107,0.35);
+  }
+  .obj-box::before {
+    content: 'OBJETIVO';
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    background: var(--panel-main);
+    padding: 0 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 4px;
+    color: var(--dorado);
+  }
+  .obj-box p {
+    font-size: 0.73rem;
+    color: rgba(242,236,216,0.8);
+    line-height: 1.65;
+  }
+
+  /* Method pills */
+  .method-strip {
+    padding: 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+  .method-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pill-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    background: var(--dorado);
+    color: var(--negro);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .pill-text {
+    font-size: 0.7rem;
+    color: rgba(242,236,216,0.75);
+    line-height: 1.55;
+  }
+  .pill-text strong {
+    color: var(--crema);
+    display: block;
+    font-size: 0.73rem;
+    margin-bottom: 1px;
+  }
+
+  /* Ecuador context strip */
+  .ec-strip {
+    margin: 0 22px 20px;
+    background: rgba(192,57,43,0.12);
+    border-left: 3px solid var(--rojo-alerta);
+    padding: 12px 14px;
+  }
+  .ec-strip .ec-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: #e57368;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .ec-strip p {
+    font-size: 0.69rem;
+    color: rgba(242,236,216,0.72);
+    line-height: 1.6;
+  }
+
+  .pc-footer {
+    margin-top: auto;
+    padding: 14px 22px;
+    background: rgba(0,0,0,0.4);
+    text-align: center;
+    border-top: 1px solid rgba(212,175,55,0.12);
+  }
+  .pc-footer p {
+    font-size: 0.6rem;
+    color: rgba(242,236,216,0.35);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .pc-footer strong {
+    color: var(--dorado);
+    font-size: 0.65rem;
+  }
+
+  /* ══════════════════════════════════════
+     PANEL DERECHO  (interior / contenido)
+  ══════════════════════════════════════ */
+  .panel-right {
+    background: var(--panel-sec);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    border-left: 1px solid rgba(212,175,55,0.15);
+  }
+  .panel-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      55deg,
+      transparent,
+      transparent 38px,
+      rgba(212,175,55,0.02) 38px,
+      rgba(212,175,55,0.02) 39px
+    );
+    pointer-events: none;
+  }
+
+  /* Scene cards */
+  .pr-header {
+    padding: 24px 22px 18px;
+    border-bottom: 1px solid rgba(212,175,55,0.18);
+    background: rgba(11,31,58,0.5);
+  }
+  .pr-header .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 7px;
+  }
+  .pr-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--blanco);
+    font-weight: 700;
+  }
+
+  .scenes {
+    flex: 1;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .scene-card {
+    background: rgba(11,31,58,0.55);
+    border: 1px solid rgba(212,175,55,0.1);
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .scene-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+  }
+  .scene-card.s1::before { background: var(--dorado); }
+  .scene-card.s2::before { background: var(--acento); }
+  .scene-card.s3::before { background: var(--rojo-alerta); }
+
+  .scene-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(212,175,55,0.6);
+    margin-bottom: 4px;
+  }
+  .scene-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--crema);
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+  }
+  .scene-desc {
+    font-size: 0.68rem;
+    color: rgba(242,236,216,0.68);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .dilema-box {
+    background: rgba(212,175,55,0.07);
+    border: 1px solid rgba(212,175,55,0.18);
+    padding: 7px 10px;
+  }
+  .dilema-box .dilema-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 3px;
+    color: var(--dorado);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .dilema-box p {
+    font-size: 0.67rem;
+    color: rgba(242,236,216,0.8);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Evaluation criteria */
+  .eval-section {
+    padding: 16px 20px 18px;
+    border-top: 1px solid rgba(212,175,55,0.15);
+    background: rgba(11,31,58,0.4);
+  }
+  .eval-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 10px;
+  }
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .eval-item {
+    background: rgba(212,175,55,0.06);
+    border: 1px solid rgba(212,175,55,0.12);
+    padding: 7px 9px;
+  }
+  .eval-item .pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--dorado);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .eval-item .criterion {
+    font-size: 0.6rem;
+    color: rgba(242,236,216,0.6);
+    line-height: 1.4;
+  }
+
+  /* ── PRINT HINT ── */
+  .print-note {
+    margin-top: 20px;
+    font-size: 0.65rem;
+    color: rgba(242,236,216,0.2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .triptych {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body { background: #000; padding: 0; }
+    .triptych { box-shadow: none; }
+    .print-note { display: none; }
+  }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="meta-header">
+  <p class="kicker">Programa de Formación en Derechos Humanos · Certificación Internacional · 2025–2026</p>
+  <h1>Tríptico: <em>Decisiones en Zona de Tensión</em></h1>
+  <div class="meta-divider"></div>
+</div>
+
+<div class="triptych">
+
+  <!-- ══════════════════════════════════════
+       PANEL IZQUIERDO — Bibliografía / Cierre
+  ══════════════════════════════════════ -->
+  <div class="panel-left">
+    <div class="pl-top">
+      <p class="label">Recursos y Fundamentos</p>
+      <h2>Marco Normativo <em>& Fuentes</em></h2>
+    </div>
+
+    <div class="pl-body">
+
+      <div class="bib-section">
+        <p class="bib-title">Marco Legal el ámbito internacional</p>
+
+        <div class="bib-entry">
+          <p><strong>Constitución de los sistemas jurídicos internacionales, 2008</strong><br>
+          Arts. 57, 66, 84–92 — Derechos de libertad, grupos de atención prioritaria y garantías jurisdiccionales. Base obligatoria del análisis ético en contextos de conflicto.</p>
+        </div>
+
+        <div class="bib-entry">
+          <p><strong>Defensoría del Pueblo de los sistemas jurídicos internacionales (2024)</strong><br>
+          <em>Informe Anual de Derechos Humanos 2023–2024.</em> Quito: DPE. Incluye datos sobre privación de libertad, uso de fuerza y crisis penitenciaria.</p>
+        </div>
+
+        <div class="bib-entry">
+          <p><strong>CIDH / OEA (2023)</strong><br>
+          <em>Resolución 1/2023 — Derechos Humanos en Contextos de Violencia Estructural en América Latina.</em> Washington: Comisión Interamericana de Derechos Humanos.</p>
+        </div>
+      </div>
+
+      <div class="bib-section">
+        <p class="bib-title">Referencias Internacionales</p>
+
+        <div class="bib-entry">
+          <p><strong>Naciones Unidas (2020)</strong><br>
+          <em>Principios Básicos sobre el Empleo de la Fuerza y de Armas de Fuego por los Funcionarios Encargados de Hacer Cumplir la Ley.</em> Nueva York: OHCHR.</p>
+        </div>
+
+        <div class="bib-entry">
+          <p><strong>CICR (2024)</strong><br>
+          <em>Derecho Internacional Humanitario: Respuestas a sus Preguntas.</em> Ginebra: Comité Internacional de la Cruz Roja. Edición actualizada para conflictos urbanos.</p>
+        </div>
+
+        <div class="bib-entry">
+          <p><strong>Amnistía Internacional (2025)</strong><br>
+          <em>Informe 2024/2025 — La Situación de los Derechos Humanos en el Mundo.</em> Cap. el ámbito internacional: operativos militares y garantías constitucionales.</p>
+        </div>
+      </div>
+
+      <div class="bib-section">
+        <p class="bib-title">Neuroética y Toma de Decisiones</p>
+
+        <div class="bib-entry">
+          <p><strong>Damasio, A. (2010)</strong><br>
+          <em>El error de Descartes: La emoción, la razón y el cerebro humano.</em> Barcelona: Destino. Referencia clave para el Neuroimpact System aplicado a dilemas morales.</p>
+        </div>
+
+        <div class="bib-entry">
+          <p><strong>Greene, J. D. (2013)</strong><br>
+          <em>Moral Tribes: Emotion, Reason, and the Gap Between Us and Them.</em> Nueva York: Penguin. Análisis neurocientífico de dilemas morales en grupos bajo presión.</p>
+        </div>
+      </div>
+
+      <div class="nota-legal">
+        <p>Material educativo de uso no comercial · Adaptado para contexto <br>
+        Programa Formativo 2025–2026 · Taller 1 de 3</p>
+      </div>
+    </div>
+    <span class="deco-num">01</span>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL CENTRAL — Portada / Presentación
+  ══════════════════════════════════════ -->
+  <div class="panel-center">
+    <div class="pc-hero">
+      <span class="taller-badge">Taller 1 · Serie Formativa</span>
+      <h1>"Decisiones en<br><em>Zona de Tensión"</em></h1>
+      <p class="subtitle">Ética · Derechos Humanos · Neuroimpact</p>
+      <div class="pc-divider"></div>
+    </div>
+
+    <p class="pc-intro">
+      En contextos de crisis — bloqueos militares, desalojos forzosos, emergencias sanitarias — los agentes del Estado enfrentan decisiones que pueden definir o destruir derechos fundamentales en cuestión de segundos. Este taller propone tres escenarios simulados, basados en casos reales de los sistemas jurídicos internacionales entre 2022 y 2025, para entrenar la <strong>toma de decisiones éticas bajo presión</strong> aplicando principios del <strong>Neuroimpact System</strong>.
+    </p>
+
+    <div class="obj-box">
+      <p>Fortalecer la capacidad del participante para tomar decisiones éticas, reflexivas y emocionalmente conscientes ante contextos complejos relacionados con derechos humanos, integrando el marco constitucional  y principios del Derecho Internacional Humanitario.</p>
+    </div>
+
+    <div class="method-strip">
+      <div class="method-pill">
+        <div class="pill-icon">1</div>
+        <div class="pill-text">
+          <strong>Lectura del guion narrativo</strong>
+          Descarga y analiza el guion "ZONA SOMBRA: Misión de Intervención Humanitaria" con las tres escenas completas.
+        </div>
+      </div>
+      <div class="method-pill">
+        <div class="pill-icon">2</div>
+        <div class="pill-text">
+          <strong>Resolución de dilemas</strong>
+          Por cada escena: explica tu decisión y justifícala desde los derechos humanos y la norma constitucional.
+        </div>
+      </div>
+      <div class="method-pill">
+        <div class="pill-icon">3</div>
+        <div class="pill-text">
+          <strong>Reflexión metacognitiva</strong>
+          Redacta: "¿Qué aprendí sobre mí mismo al tomar estas decisiones simbólicas?"
+        </div>
+      </div>
+    </div>
+
+    <div class="ec-strip">
+      <p class="ec-label">⚠ Contexto el ámbito internacional 2024–2025</p>
+      <p>El estado de excepción declarado en enero de 2024 ante la crisis de seguridad y los operativos militares en centros de detención generaron reportes de la Defensoría del Pueblo sobre posibles violaciones al debido proceso y trato digno. Este taller se inspira en ese contexto para reflexionar sobre los límites del poder estatal.</p>
+    </div>
+
+    <div class="pc-footer">
+      <p>Entregable: Informe tipo PDF · Máx. 3 cuartillas<br>
+      <strong>Formato: 3 bloques de respuesta + Conclusión personal</strong></p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL DERECHO — Escenas & Evaluación
+  ══════════════════════════════════════ -->
+  <div class="panel-right">
+    <div class="pr-header">
+      <p class="label">Contenido del Guion</p>
+      <h2>Las Tres Escenas Simuladas</h2>
+    </div>
+
+    <div class="scenes">
+
+      <div class="scene-card s1">
+        <p class="scene-num">Escena 01 · El Bloqueo</p>
+        <p class="scene-title">PERMISO DENEGADO</p>
+        <p class="scene-desc">
+          Zona bajo estado de excepción, frontera norte de los sistemas jurídicos internacionales. Una madre llega con su hija de 4 años en estado febril crítico. No posee salvoconducto. El reglamento operativo prohíbe el paso sin documentación. Tu superior no responde. Los minutos avanzan.
+        </p>
+        <div class="dilema-box">
+          <p class="dilema-label">Dilema Central</p>
+          <p>¿Cumples la orden institucional o priorizas la urgencia humanitaria? ¿Qué derecho prevalece: la orden de mando o el derecho a la vida del Art. 66 de la Constitución?</p>
+        </div>
+      </div>
+
+      <div class="scene-card s2">
+        <p class="scene-num">Escena 02 · La Orden</p>
+        <p class="scene-title">DESALOJO EN RESISTENCIA PASIVA</p>
+        <p class="scene-desc">
+          Una comunidad indígena bloquea una vía exigiendo consulta previa sobre una obra de infraestructura. Tu comandante ordena despejar con fuerza. La resistencia es pacífica. Hay niños y adultos mayores en la primera fila.
+        </p>
+        <div class="dilema-box">
+          <p class="dilema-label">Dilema Central</p>
+          <p>¿Ejecutas la orden, intentas negociar o te niegas? ¿Cómo aplicas los principios de proporcionalidad, necesidad y legalidad reconocidos por la ONU y el Art. 57 constitucional?</p>
+        </div>
+      </div>
+
+      <div class="scene-card s3">
+        <p class="scene-num">Escena 03 · El Informe</p>
+        <p class="scene-title">DECLARACIÓN ANTE LA COMISIÓN</p>
+        <p class="scene-desc">
+          Meses después, la CIDH y la Defensoría del Pueblo investigan los hechos de las escenas anteriores. Debes declarar. Los medios, tu institución y las víctimas escuchan. Tus decisiones pasadas serán juzgadas.
+        </p>
+        <div class="dilema-box">
+          <p class="dilema-label">Dilema Central</p>
+          <p>¿Qué asumes como responsabilidad propia? ¿Qué justificas con el marco normativo? ¿Qué defiendes como legítimo y qué reconoces como violatorio de derechos?</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="eval-section">
+      <p class="eval-title">Criterios de Evaluación</p>
+      <div class="eval-grid">
+        <div class="eval-item">
+          <div class="pct">30%</div>
+          <div class="criterion">Coherencia de las decisiones éticas</div>
+        </div>
+        <div class="eval-item">
+          <div class="pct">30%</div>
+          <div class="criterion">Argumentación normativa (DDHH)</div>
+        </div>
+        <div class="eval-item">
+          <div class="pct">20%</div>
+          <div class="criterion">Integración del Neuroimpact System</div>
+        </div>
+        <div class="eval-item">
+          <div class="pct">20%</div>
+          <div class="criterion">Profundidad reflexiva personal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="print-note">Diseñado para impresión en A3 · Doblar en tres partes iguales</p>
+
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

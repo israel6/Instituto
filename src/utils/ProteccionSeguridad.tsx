@@ -26,7 +26,7 @@ export const useDevToolsBlocker = () => {
         const threshold = 160;
         if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold)
           console.warn('DevTools detectadas');
-      } catch {}
+      } catch { }
     };
     const id = setInterval(detect, 1000);
     return () => clearInterval(id);
@@ -48,10 +48,10 @@ export const useDisableKeyboardShortcuts = () => {
     const handler = (e: KeyboardEvent) => {
       try {
         if (e.key === 'F12' ||
-          ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I','J','C'].includes(e.key)) ||
-          ((e.ctrlKey || e.metaKey) && ['u','s'].includes(e.key)))
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C'].includes(e.key)) ||
+          ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(e.key)))
           e.preventDefault();
-      } catch {}
+      } catch { }
     };
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
@@ -74,7 +74,7 @@ export const useConsoleProtection = () => {
 
 export const useAntiClickjacking = () => {
   useEffect(() => {
-    try { 
+    try {
       // Evitar redirecciones en navegadores de apps móviles (Instagram, FB, etc.)
       const isMobileApp = /FBAN|FBAV|Instagram|Twitter|WhatsApp/i.test(navigator.userAgent);
       if (!isMobileApp && window.self !== window.top) {
@@ -95,7 +95,7 @@ export const useContentProtection = () => {
       document.addEventListener('copy', preventCopy);
       document.addEventListener('dragstart', preventDrag);
       return () => { document.removeEventListener('copy', preventCopy); document.removeEventListener('dragstart', preventDrag); };
-    } catch {}
+    } catch { }
   }, []);
 };
 
@@ -104,12 +104,12 @@ export const useScreenshotProtection = () => {
     if (import.meta.env.MODE !== 'production') return;
     try {
       const handler = (e: KeyboardEvent) => {
-        if (e.key === 'PrintScreen' || (e.shiftKey && e.metaKey && ['3','4','5'].includes(e.key))) e.preventDefault();
+        if (e.key === 'PrintScreen' || (e.shiftKey && e.metaKey && ['3', '4', '5'].includes(e.key))) e.preventDefault();
       };
       document.addEventListener('keydown', handler);
       document.addEventListener('keyup', handler);
       return () => { document.removeEventListener('keydown', handler); document.removeEventListener('keyup', handler); };
-    } catch {}
+    } catch { }
   }, []);
 };
 
@@ -128,7 +128,7 @@ export const useSecurityMonitoring = () => {
         if ((mouseMovements + clicks) / elapsed > 200) console.warn('Actividad sospechosa');
       }, 10000);
       return () => { document.removeEventListener('mousemove', trackMouse); document.removeEventListener('click', trackClick); clearInterval(id); };
-    } catch {}
+    } catch { }
   }, []);
 };
 
@@ -146,7 +146,7 @@ export const decryptData = (encrypted: string, key: string): string => {
 
 export class SecureStorage {
   private static key = 'SIHR_SecureKey_2024';
-  static setItem(k: string, value: any): void { try { localStorage.setItem(k, encryptData(JSON.stringify(value), this.key)); } catch {} }
+  static setItem(k: string, value: any): void { try { localStorage.setItem(k, encryptData(JSON.stringify(value), this.key)); } catch { } }
   static getItem(k: string): any { try { const raw = localStorage.getItem(k); if (!raw) return null; return JSON.parse(decryptData(raw, this.key)); } catch { return null; } }
   static removeItem(k: string): void { localStorage.removeItem(k); }
   static clear(): void { localStorage.clear(); }

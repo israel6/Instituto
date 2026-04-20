@@ -43,13 +43,16 @@ app.use(generalLimiter);
 app.use(express.json({ limit: '10kb' }));
 
 // ─── Routes ──────────────────────────────────────────────────────────────────
-app.get('/api/health', (_req, res) => {
+import miscRoutes from './routes/misc';
+
+app.use('/api/v1/health', (_req, res) => {
   res.json({ success: true, status: 'ok', timestamp: new Date().toISOString(), version: '1.0.0' });
 });
 
-app.use('/api/auth', authLimiter, authRoutes);
-app.use('/api/courses', courseRoutes);
-app.use('/api/payment', paymentRoutes);
+app.use('/api/v1/auth', authLimiter, authRoutes);
+app.use('/api/v1/courses', courseRoutes);
+app.use('/api/v1/payment', paymentRoutes);
+app.use('/api/v1', miscRoutes);
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 app.use((_req, res) => {

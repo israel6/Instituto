@@ -11,7 +11,7 @@
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 .course-card-hero {
-  height: 180px;
+  height: 256px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +41,8 @@
 }
 
 .course-card-hero.has-image .hero-pattern,
-.course-card-hero.has-image .course-emoji {
+.course-card-hero.has-image .course-emoji,
+.course-card-hero.has-image::after {
   display: none !important;
 }
 

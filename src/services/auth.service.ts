@@ -21,6 +21,9 @@ export const authService = {
   },
   verifyEmail: async (token: string) => {
     return api.get(`/api/v1/users/verify`, { params: { token } });
+  },
+  resendVerification: async (email: string) => {
+    return api.post('/api/v1/users/resend-verification', { email });
   }
 };
 

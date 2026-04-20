@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test · Módulo 7 y Lectura 3 · Ética, FF.AA. y DDHH · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);min-height:100vh;}
+
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:16px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-45px;top:-45px;width:190px;height:190px;border-radius:50%;border:32px solid rgba(201,168,76,.06);pointer-events:none;}
+.htag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;padding:3px 12px;margin-bottom:6px;}
+.header h1{font-family:'Oswald',sans-serif;font-size:clamp(.88rem,2.2vw,1.42rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* INICIO */
+.inicio{max-width:760px;margin:0 auto;padding:44px 26px;text-align:center;}
+.inicio h2{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.inicio .sub{color:rgba(245,240,228,.55);font-size:.88rem;line-height:1.82;margin-bottom:24px;max-width:580px;margin-left:auto;margin-right:auto;}
+
+.temas-banner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 22px;}
+.tema-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);padding:16px 14px;text-align:left;}
+.tb-tag{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--naranja);margin-bottom:6px;}
+.tb-titulo{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:5px;}
+.tb-desc{font-size:.78rem;line-height:1.68;color:rgba(245,240,228,.55);}
+
+.info-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;}
+.ibox{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:14px 8px;text-align:center;}
+.ibox .in{font-family:'Oswald',sans-serif;font-size:1.7rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.ibox .il{font-family:'Oswald',sans-serif;font-size:.54rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:4px;display:block;}
+
+.tipo-nota{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:14px 18px;margin:12px 0 26px;text-align:left;display:flex;gap:12px;align-items:flex-start;}
+.tipo-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.tipo-txt{font-size:.84rem;line-height:1.75;color:rgba(245,240,228,.72);}
+.tipo-txt strong{color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;}
+
+.btn-start{background:var(--naranja);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:15px 48px;cursor:pointer;transition:all .2s;display:inline-block;}
+.btn-start:hover{background:#d4521f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,96,42,.28);}
+
+/* QUIZ */
+.quiz-wrap{max-width:900px;margin:0 auto;padding:30px 24px;}
+.prog-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.12);}
+.prog-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--verde-c),var(--dorado));border-radius:3px;transition:width .5s ease;width:0%;}
+.prog-num{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;color:var(--dorado);white-space:nowrap;}
+.prog-lbl{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.36);white-space:nowrap;}
+
+.nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.ndot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.15);font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;color:rgba(245,240,228,.38);display:flex;align-items:center;justify-content:center;cursor:default;transition:all .2s;}
+.ndot.act{border-color:var(--dorado);color:var(--dorado);background:rgba(201,168,76,.1);}
+.ndot.ok{background:rgba(30,107,80,.4);border-color:var(--verde-c);color:#fff;}
+.ndot.mal{background:rgba(192,57,43,.3);border-color:#c0392b;color:#fff;}
+
+.qcard{background:var(--verde);border-left:5px solid var(--dorado);padding:28px 32px;margin-bottom:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease;}
+.qcard::before{content:'';position:absolute;right:-15px;top:-15px;width:90px;height:90px;border-radius:50%;background:rgba(201,168,76,.04);}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.qnum{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--naranja);}
+.qpill{font-family:'Oswald',sans-serif;font-size:.61rem;font-weight:700;letter-spacing:1px;padding:3px 10px;background:rgba(232,96,42,.2);color:#f4956a;border:1px solid rgba(232,96,42,.28);}
+.qfuente{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.3);margin-top:4px;}
+.qtxt{font-family:'Lora',serif;font-size:.98rem;line-height:1.85;color:#fff;font-weight:600;}
+
+.ops-grid{display:grid;gap:10px;margin-top:20px;}
+.op{background:rgba(245,240,228,.04);border:1px solid rgba(201,168,76,.18);padding:13px 18px 13px 52px;cursor:pointer;position:relative;transition:all .2s;font-family:'Lora',serif;font-size:.88rem;line-height:1.6;color:rgba(245,240,228,.8);}
+.op::before{content:attr(data-l);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;color:var(--dorado);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.op:hover:not(.disabled){background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.38);transform:translateX(3px);}
+.op.correcto{background:rgba(30,107,80,.35);border-color:var(--verde-c);color:#fff;}
+.op.incorrecto{background:rgba(192,57,43,.25);border-color:#c0392b;color:#fff;}
+.op.disabled{cursor:default;}
+
+.fb-box{padding:15px 19px;margin-top:14px;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .25s ease;}
+.fb-box.ok{background:rgba(30,107,80,.22);border-color:var(--verde-c);}
+.fb-box.mal{background:rgba(192,57,43,.18);border-color:#c0392b;}
+.fb-ico{font-size:1.2rem;flex-shrink:0;}
+.fb-txt{font-size:.84rem;line-height:1.72;color:rgba(245,240,228,.84);}
+
+.btn-next{display:none;background:var(--verde-m);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 36px;cursor:pointer;transition:all .2s;margin-top:10px;border-right:4px solid var(--dorado);}
+.btn-next:hover{background:var(--verde-c);transform:translateX(3px);}
+.btn-next.visible{display:inline-block;}
+
+/* RESULTADO */
+.result-wrap{max-width:780px;margin:0 auto;padding:38px 24px;}
+.score-box{background:var(--verde);border:2px solid var(--dorado);padding:40px 32px;text-align:center;margin-bottom:28px;position:relative;overflow:hidden;}
+.score-box::before{content:'';position:absolute;inset:10px;border:1px solid rgba(201,168,76,.14);pointer-events:none;}
+.score-box::after{content:'';position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;border:32px solid rgba(201,168,76,.04);}
+.score-badge{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:3px;padding:3px 14px;margin-bottom:16px;text-transform:uppercase;}
+.score-titulo{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-bottom:10px;}
+.score-num{font-family:'Oswald',sans-serif;font-size:5rem;font-weight:700;color:var(--dorado);line-height:1;display:block;}
+.score-denom{font-family:'Oswald',sans-serif;font-size:1.4rem;color:rgba(245,240,228,.35);letter-spacing:1px;}
+.score-pct{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;color:rgba(245,240,228,.55);margin-top:8px;letter-spacing:2px;}
+.score-estado{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;margin-top:18px;letter-spacing:2px;text-transform:uppercase;}
+.score-estado.aprobado{color:var(--verde-c);}
+.score-estado.reprobado{color:#e74c3c;}
+.score-bar-wrap{margin:18px auto 0;max-width:380px;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:5px;transition:width 1.2s ease;}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.stat{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:18px 10px;text-align:center;}
+.stat .sn{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:var(--dorado);display:block;line-height:1;}
+.stat .sl{font-family:'Oswald',sans-serif;font-size:.55rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-top:5px;display:block;}
+
+.rev-titulo{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.rev-titulo::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.2);}
+.rev-list{display:grid;gap:12px;margin-bottom:28px;}
+.rev-item{background:rgba(15,61,42,.55);border:1px solid rgba(201,168,76,.12);padding:16px 18px;border-left:4px solid transparent;}
+.rev-item.ok-r{border-left-color:var(--verde-c);}
+.rev-item.mal-r{border-left-color:#c0392b;}
+.rev-q{font-size:.84rem;line-height:1.62;color:rgba(245,240,228,.72);margin-bottom:7px;}
+.rev-fuente{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.28);margin-bottom:7px;}
+.rev-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:5px;}
+.rev-tag{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;}
+.rev-tag.ok-t{background:rgba(30,107,80,.3);color:var(--verde-c);border:1px solid rgba(42,138,102,.3);}
+.rev-tag.mal-t{background:rgba(192,57,43,.25);color:#e74c3c;border:1px solid rgba(192,57,43,.3);}
+.rev-r{font-size:.82rem;color:rgba(245,240,228,.58);}
+.rev-c{font-size:.82rem;color:rgba(127,207,181,.8);}
+.rev-fb{font-size:.78rem;line-height:1.62;color:rgba(245,240,228,.48);border-top:1px solid rgba(201,168,76,.09);padding-top:8px;margin-top:8px;}
+
+.btns-res{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-reintentar{background:var(--naranja);color:#fff;border:none;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:12px 32px;cursor:pointer;transition:all .2s;}
+.btn-reintentar:hover{background:#d4521f;transform:translateY(-2px);}
+
+/* CERTIFICADO */
+.cert-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.cert-overlay.show{display:flex;}
+.cert-box{background:linear-gradient(145deg,#0f3d2a,#0a2018);border:2px solid var(--dorado);padding:42px 36px;max-width:570px;width:100%;text-align:center;position:relative;}
+.cert-box::before{content:'';position:absolute;inset:8px;border:1px solid rgba(201,168,76,.18);pointer-events:none;}
+.cert-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(245,240,228,.4);font-size:1.1rem;cursor:pointer;}
+.cert-close:hover{color:var(--crema);}
+.cert-seal{font-size:2.6rem;margin-bottom:12px;}
+.cert-title{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--naranja);margin-bottom:8px;}
+.cert-inst{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dorado);letter-spacing:2px;margin-bottom:4px;}
+.cert-sub{font-size:.84rem;color:rgba(245,240,228,.95);margin-bottom:12px;}
+.cert-mod{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--crema);text-transform:uppercase;letter-spacing:1px;line-height:1.2;margin-bottom:3px;}
+.cert-desc{font-size:.82rem;color:rgba(245,240,228,.95);margin-bottom:16px;}
+.cert-line{width:60px;height:3px;background:var(--dorado);margin:0 auto 16px;}
+.cert-score{font-family:'Oswald',sans-serif;font-size:2.8rem;font-weight:700;color:var(--dorado);display:block;}
+.cert-det{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.38);margin-top:5px;}
+.cert-footer{margin-top:18px;border-top:1px solid rgba(201,168,76,.18);padding-top:14px;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media(max-width:540px){
+  .header{padding:12px 16px;}
+  .quiz-wrap,.result-wrap,.inicio{padding:20px 14px;}
+  .qcard{padding:18px 16px;}
+  .info-g{grid-template-columns:repeat(2,1fr);}
+  .temas-banner{grid-template-columns:1fr;}
+  .score-num{font-size:4rem;}
+}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="htag">CIDDHH · Test de Evaluación · Módulo 7 y Lectura 3</div>
+  <h1>Ética Militar, Fuerzas Armadas y Derechos Humanos</h1>
+  <p>Módulo 7 — Ética y DDHH en las FF.AA. · Lectura 3 — General Álvaro Valencia Tovar</p>
+</div>
+
+<div class="cert-overlay" id="cert-overlay">
+  <div class="cert-box" id="cert-box">
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+  </div>
+</div>
+
+<!-- PANTALLA INICIO -->
+<div class="screen active" id="sc-inicio">
+  <div class="inicio">
+    <h2>Test · Ética Militar y Derechos Humanos</h2>
+    <p class="sub">Este test evalúa los contenidos del Tríptico Módulo 7 (Ética, DDHH y las Fuerzas Armadas e instituciones de seguridad) y del Tríptico Lectura 3 (Fuerzas Armadas y Derechos Humanos — General Álvaro Valencia Tovar). La puntuación se revela al finalizar las 10 preguntas.</p>
+
+    <div class="temas-banner">
+      <div class="tema-box">
+        <div class="tb-tag">Tríptico I · Módulo 7 · CIDDHH</div>
+        <div class="tb-titulo">Ética, Valores y DDHH en las FF.AA. el ámbito internacional</div>
+        <div class="tb-desc">Ética militar, ethos institucional, Manual de Ética de las FF.AA. el ámbito internacional, principios del DIH, responsabilidad personal y toma de decisiones bajo presión.</div>
+      </div>
+      <div class="tema-box">
+        <div class="tb-tag">Tríptico II · Lectura 3 · IIDH</div>
+        <div class="tb-titulo">FF.AA. y DDHH — General Valencia Tovar</div>
+        <div class="tb-desc">Trasfondo histórico de los DDHH, origen del DIH, guerras ideológicas, democracia y fuerza pública, mando militar y docencia en derechos humanos.</div>
+      </div>
+    </div>
+
+    <div class="info-g">
+      <div class="ibox"><span class="in">10</span><span class="il">Preguntas</span></div>
+      <div class="ibox"><span class="in">10</span><span class="il">Puntos totales</span></div>
+      <div class="ibox"><span class="in">7</span><span class="il">Mín. aprobar</span></div>
+      <div class="ibox"><span class="in">★</span><span class="il">Score al final</span></div>
+    </div>
+
+    <div class="tipo-nota">
+      <div class="tipo-icon">📋</div>
+      <div class="tipo-txt">
+        <strong>Instrucciones</strong><br>
+        10 preguntas de opción múltiple, 1 punto cada una. Responde todas sin ver el puntaje — la puntuación completa y la revisión detallada se revelan al finalizar. Al aprobar con 7 o más podrás ver tu certificado de evaluación.
+      </div>
+    </div>
+    <button class="btn-start" onclick="iniciar()">▶ &nbsp;Comenzar Test</button>
+  </div>
+</div>
+
+<!-- PANTALLA QUIZ -->
+<div class="screen" id="sc-quiz">
+  <div class="quiz-wrap">
+    <div class="prog-header">
+      <span class="prog-lbl">Progreso</span>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="prog-num" id="prog-num">0 / 10</span>
+    </div>
+    <div class="nav-dots" id="navdots"></div>
+    <div id="qcontenedor"></div>
+    <button class="btn-next" id="btn-next" onclick="siguiente()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- PANTALLA RESULTADO -->
+<div class="screen" id="sc-resultado">
+  <div class="result-wrap" id="rcontenido"></div>
+</div>
+
+<script>
+const PREGUNTAS = [
+  {
+    n:1,
+    tema:'⚖️ Ética Militar · Módulo 7',
+    fuente:'Tríptico Módulo 7 · Tema I · Ética como fundamento del profesionalismo',
+    txt:'Según el Módulo 7 del CIDDHH, ¿cuál es la relación entre la ética militar y la legitimidad de las acciones de las Fuerzas Armadas?',
+    ops:[
+      'La ética es un valor deseable pero secundario; lo que garantiza la legitimidad es el cumplimiento de órdenes del mando superior.',
+      'La legitimidad de toda acción militar depende del cumplimiento correcto de las normas internacionales y del respeto a los derechos fundamentales; sin ética no hay legitimidad.',
+      'La legitimidad proviene exclusivamente de la Constitución, y la ética es una consideración filosófica independiente del ejercicio militar.',
+      'La ética militar solo es relevante en operaciones internacionales; en conflictos internos se aplican criterios distintos según el contexto.'
+    ],
+    ok:1,
+    fb:'El Módulo 7 establece que la ética es un imperativo institucional, no una opción. La legitimidad de toda acción militar se garantiza si se cumplen correctamente las obligaciones internacionales y se respetan los derechos fundamentales. Sin ética, el uso de la fuerza carece de legitimidad legal y moral, independientemente del resultado táctico obtenido.'
+  },
+  {
+    n:2,
+    tema:'📜 Manual de Ética Ecuador · Módulo 7',
+    fuente:'Tríptico Módulo 7 · Tema I · Ethos Militar y principios institucionales',
+    txt:'El Manual de Ética para los Miembros de las Fuerzas Armadas del Ecuador establece dos principios fundamentales de inclusión. ¿Cuáles son?',
+    ops:[
+      'Neutralidad política y obediencia debida como principios cardinales de la institución castrense.',
+      'Inclusión o no discriminación e igualdad, como principios fundamentales que rigen todo acto de los miembros de las FF.AA.',
+      'Lealtad institucional y disciplina como condiciones previas para el ejercicio de cualquier derecho individual del militar.',
+      'Patriotismo y subordinación como valores supremos que prevalecen sobre cualquier otra consideración ética.'
+    ],
+    ok:1,
+    fb:'Según el Manual de Ética de las FF.AA. del Ecuador, los dos principios fundamentales son inclusión o no discriminación e igualdad. Todos los actos militares deben respetar la igualdad de trato sin distinción de etnia, género, condición social o creencia. A estos se suman la cohesión institucional y la rendición de cuentas como pilares del ethos institucional.'
+  },
+  {
+    n:3,
+    tema:'🛡️ DIH · Módulo 7',
+    fuente:'Tríptico Módulo 7 · Tema II · Vínculo entre ética, DDHH y DIH',
+    txt:'En el contexto del Módulo 7, ¿cuál de los siguientes NO es un principio básico del Derecho Internacional Humanitario aplicable a las operaciones militares ecuatorianas?',
+    ops:[
+      'Distinción: separar en todo momento combatientes de civiles y bienes protegidos.',
+      'Proporcionalidad: los daños colaterales no deben ser excesivos respecto a la ventaja militar esperada.',
+      'Impunidad selectiva: los comandantes en campo pueden decidir suspender temporalmente los principios del DIH ante amenazas terroristas graves.',
+      'Precaución: tomar todas las medidas posibles para evitar daños a civiles antes y durante las operaciones.'
+    ],
+    ok:2,
+    fb:'La "impunidad selectiva" no existe en el DIH ni en el derecho internacional. Los cuatro principios básicos del DIH son: distinción, proporcionalidad, precaución y humanidad. Ninguna amenaza, por grave que sea, suspende estos principios. El Módulo 7 enfatiza que la Constitución del Ecuador y el Manual de Ética prohíben de manera absoluta cualquier atropello a los derechos humanos.'
+  },
+  {
+    n:4,
+    tema:'👤 Responsabilidad Personal · Módulo 7',
+    fuente:'Tríptico Módulo 7 · Tema III · Responsabilidad personal en el ejercicio militar',
+    txt:'De acuerdo con el Módulo 7, ¿qué establece el Manual de Ética de las FF.AA. del Ecuador respecto a la responsabilidad de cada integrante?',
+    ops:[
+      'La responsabilidad recae exclusivamente en los mandos superiores; el soldado ejecuta órdenes y no puede ser sancionado por actos realizados bajo mando directo.',
+      'La responsabilidad es compartida entre el Estado y el militar; en caso de violaciones el Estado asume todos los costos jurídicos del personal.',
+      'Todo integrante se compromete formalmente a conocer, respetar, cumplir y aplicar el Manual de Ética, y a manejar la información pública y los recursos de forma responsable y honesta.',
+      'La responsabilidad individual se activa únicamente cuando el militar actúa fuera del servicio activo; dentro de él rige la cadena de mando.'
+    ],
+    ok:2,
+    fb:'El Manual de Ética de las FF.AA. del Ecuador establece que todo integrante se compromete a asumir la responsabilidad de conocer, respetar, cumplir y aplicar el Manual, así como a manejar la información pública y los recursos de forma responsable y honesta. La responsabilidad es personal, indelegable e independiente de las órdenes recibidas cuando estas son manifiestamente ilegales.'
+  },
+  {
+    n:5,
+    tema:'🏛️ Carta Magna · Lectura 3',
+    fuente:'Tríptico Lectura 3 · Tema I · Trasfondo histórico de los DDHH',
+    txt:'Según la Lectura 3 del General Valencia Tovar, ¿qué importancia histórica tiene la Carta Magna de 1215 en el desarrollo de los derechos humanos?',
+    ops:[
+      'Fue el primer documento que reconoció los derechos de todos los ciudadanos sin distinción de clase, incluyendo a los siervos y campesinos.',
+      'Instauró en Inglaterra la primera limitación del poder absoluto del rey sobre sus súbditos, constituyendo una filosofía política de las relaciones entre gobernante y gobernados.',
+      'Estableció el principio de separación de poderes entre el ejecutivo, el legislativo y el judicial, base de toda democracia moderna.',
+      'Reconoció por primera vez el derecho de los pueblos colonizados a la autodeterminación, sentando las bases del derecho internacional.'
+    ],
+    ok:1,
+    fb:'Según Valencia Tovar, la Carta Magna de 1215 instauró en Inglaterra la limitación del poder absoluto del rey. Los caballeros ante Juan sin Tierra impusieron reglas que constituyen una filosofía política de las relaciones entre gobernante y gobernados. Aunque se trató inicialmente de un acuerdo de la nobleza, es el primero de tres pactos históricos hacia la democracia moderna, junto a la Petición de Derechos (1628) y el Código de Derechos (1689).'
+  },
+  {
+    n:6,
+    tema:'⚔️ Origen del DIH · Lectura 3',
+    fuente:'Tríptico Lectura 3 · Tema I · De Solferino a los Convenios de Ginebra',
+    txt:'¿Cuál fue el evento que impulsó a Henri Dunant a promover la primera Conferencia de Ginebra en 1863, dando origen jurídico al DIH?',
+    ops:[
+      'El genocidio armenio durante la Primera Guerra Mundial, que reveló la necesidad de proteger a civiles en conflictos.',
+      'La batalla de Solferino (1859), donde más de 35.000 muertos y el doble de heridos quedaron sin atención médica por haber caído en terrenos del enemigo.',
+      'La Revolución Francesa de 1789, que evidenció la necesidad de regular el trato a prisioneros políticos durante conflictos civiles.',
+      'Los campos de concentración de la Segunda Guerra Mundial, que motivaron la creación del CICR y la codificación del derecho humanitario.'
+    ],
+    ok:1,
+    fb:'La batalla de Solferino (24 de junio de 1859), librada durante la guerra austro-francesa por la posesión de Cerdeña, dejó más de 35.000 muertos y el doble de heridos. Henri Dunant, testigo del sufrimiento de los heridos sin atención médica por haber caído en terrenos del enemigo, impulsó la primera Conferencia de Ginebra en 1863. Este evento es considerado el origen jurídico del Derecho Internacional Humanitario.'
+  },
+  {
+    n:7,
+    tema:'🕵️ Guerras Ideológicas · Lectura 3',
+    fuente:'Tríptico Lectura 3 · Tema II · Politización de los DDHH',
+    txt:'Valencia Tovar describe cómo los movimientos insurgentes utilizan el discurso de los DDHH como arma política. ¿Cuál es el primer paso de esa estrategia de polarización según la Lectura 3?',
+    ops:[
+      'Crear canales de comunicación directa con organizaciones internacionales para documentar violaciones reales de DDHH.',
+      'Intensas campañas de desinformación para crear la percepción de violaciones sistemáticas y generalizadas, aunque estas sean aisladas, persuadiendo a la opinión pública y a organismos internacionales.',
+      'Promover reformas constitucionales en los países afectados para limitar los poderes de emergencia de las fuerzas armadas.',
+      'Solicitar la intervención de la Corte Penal Internacional para juzgar a los comandantes militares responsables de operaciones contrainsurgentes.'
+    ],
+    ok:1,
+    fb:'Según Valencia Tovar, el primer paso de la estrategia de polarización insurgente son intensas campañas contra los organismos militares y policiales, adelantadas mediante desinformación que acabe persuadiendo a la opinión pública interna y a los organismos internacionales de que existe violación sistemática y generalizada. Sobre atropellos reales se fabrican otros imaginarios para magnificar el daño al Estado.'
+  },
+  {
+    n:8,
+    tema:'🤝 Apoyo Civil · Lectura 3',
+    fuente:'Tríptico Lectura 3 · Tema II · Acción psicológica y DDHH',
+    txt:'Valencia Tovar cita a Mao Tse-Tung para explicar un principio estratégico fundamental. ¿Cuál es ese principio y su implicación para los derechos humanos?',
+    ops:[
+      '"El poder nace del cañón": quien tiene la superioridad de fuego define el conflicto, por lo que la ética puede subordinarse a la eficacia militar.',
+      '"La población es a la guerrilla lo que el agua al pez": el objetivo es la mente del hombre, por lo que respetar los DDHH es la herramienta más efectiva para ganar el apoyo civil.',
+      '"La guerra es la continuación de la política por otros medios": los tratados y convenios de DDHH son instrumentos políticos que los ejércitos pueden ignorar.',
+      '"El terror es el arma del débil": los Estados deben responder al terrorismo con métodos similares para disuadir futuras acciones insurgentes.'
+    ],
+    ok:1,
+    fb:'Valencia Tovar usa el aforismo de Mao para ilustrar que el objetivo de la guerra revolucionaria es la mente del hombre. Quien logra el apoyo de la población civil define la contienda. Esto convierte al respeto de los DDHH en una herramienta estratégica de primer orden: respetar los derechos de las comunidades en zonas de conflicto no es solo un deber moral, sino la vía más efectiva para aislar a la insurgencia y consolidar la legitimidad del Estado.'
+  },
+  {
+    n:9,
+    tema:'🎖️ Mando Militar · Lectura 3',
+    fuente:'Tríptico Lectura 3 · Tema IV · El mando militar y los DDHH',
+    txt:'Según la Lectura 3, ¿por qué es tan grave tolerar aunque sea un solo atropello impune en el contexto de las operaciones militares?',
+    ops:[
+      'Porque genera responsabilidad civil del Estado ante organismos internacionales, aumentando el costo económico de las operaciones.',
+      'Porque basta un atropello impune para que se instale la percepción de violaciones sistemáticas, revistiendo a la fuerza pública del carácter de horda represiva y dañando irreversiblemente su imagen.',
+      'Porque los medios de comunicación amplificarán el caso y afectarán el financiamiento externo de las operaciones de seguridad.',
+      'Porque el soldado que comete el atropello puede convertirse en informante de la insurgencia al ser procesado judicialmente.'
+    ],
+    ok:1,
+    fb:'Valencia Tovar es categórico: cualquier violación debe sancionarse con máxima energía, recordando que basta un atropello impune para que cunda la versión de violaciones sistemáticas. La impunidad tiene efecto multiplicador: un solo caso no sancionado instala una cultura de abuso y destruye la legitimidad institucional. Además, el mando que tolera los abusos genera responsabilidad de mando según el derecho internacional, aunque no haya ordenado los actos directamente.'
+  },
+  {
+    n:10,
+    tema:'🎓 Docencia Militar · Lectura 3 y Módulo 7',
+    fuente:'Tríptico Lectura 3 · Tema IV · Docencia Militar en DDHH',
+    txt:'Tanto el Módulo 7 como la Lectura 3 coinciden en que la formación en DDHH debe abordar tres ángulos fundamentales. ¿Cuáles son esos tres ejes?',
+    ops:[
+      'Disciplina táctica, subordinación al mando y eficiencia operativa.',
+      'Aspecto moral (la persona es intangible), aspecto jurídico-político (obligación constitucional de proteger derechos) y aspecto práctico (las insurgencias se ganan con el apoyo civil).',
+      'Historia de los conflictos, legislación nacional comparada y técnicas de control de masas.',
+      'Liderazgo de vanguardia, inteligencia emocional y manejo de crisis mediáticas.'
+    ],
+    ok:1,
+    fb:'Tanto Valencia Tovar en la Lectura 3 como el Módulo 7 coinciden en los tres ángulos del esfuerzo docente: (1) Aspecto moral: la persona humana es intangible, incluso el criminal es sujeto de derecho; (2) Aspecto jurídico-político: desconocer los DDHH equivale a desobedecer puniblemente la Constitución; (3) Aspecto práctico: los conflictos internos solo se ganan con el apoyo de la población civil, que se pierde irremediablemente cuando se violan sus derechos.'
+  }
+];
+
+const LETRAS=['A','B','C','D'];
+let idx=0, respuestas=[], respondida=false;
+
+function iniciar(){
+  document.getElementById('sc-inicio').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  renderDots();
+  renderPregunta();
+}
+
+function renderDots(){
+  const c=document.getElementById('navdots');
+  c.innerHTML='';
+  PREGUNTAS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='ndot'+(i===idx?' act':'');
+    d.textContent=i+1;
+    d.id='dot-'+i;
+    c.appendChild(d);
+  });
+}
+
+function renderPregunta(){
+  respondida=false;
+  const p=PREGUNTAS[idx];
+  document.getElementById('btn-next').classList.remove('visible');
+  const pct=Math.round(idx/PREGUNTAS.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-num').textContent=idx+' / '+PREGUNTAS.length;
+
+  document.getElementById('qcontenedor').innerHTML=`
+    <div class="qcard">
+      <div class="qhead">
+        <span class="qnum">Pregunta ${p.n} de ${PREGUNTAS.length}</span>
+        <span class="qpill">${p.tema}</span>
+      </div>
+      <div class="qfuente">${p.fuente}</div>
+      <div class="qtxt">${p.txt}</div>
+      <div class="ops-grid" id="ops">
+        ${p.ops.map((o,i)=>`<div class="op" data-l="${LETRAS[i]}" onclick="elegir(${i})">${o}</div>`).join('')}
+      </div>
+      <div id="feedback"></div>
+    </div>`;
+}
+
+function elegir(i){
+  if(respondida) return;
+  respondida=true;
+  const p=PREGUNTAS[idx];
+  const ops=document.querySelectorAll('.op');
+  ops.forEach(o=>o.classList.add('disabled'));
+  const correcto=(i===p.ok);
+  ops[i].classList.add(correcto?'correcto':'incorrecto');
+  if(!correcto) ops[p.ok].classList.add('correcto');
+  respuestas.push({idx,elegida:i,correcta:p.ok,bien:correcto});
+  const dot=document.getElementById('dot-'+idx);
+  dot.classList.remove('act');
+  dot.classList.add(correcto?'ok':'mal');
+  document.getElementById('feedback').innerHTML=`
+    <div class="fb-box ${correcto?'ok':'mal'}">
+      <span class="fb-ico">${correcto?'✅':'❌'}</span>
+      <span class="fb-txt">${correcto?'<strong>¡Correcto!</strong> ':'<strong>Incorrecto.</strong> '}${p.fb}</span>
+    </div>`;
+  document.getElementById('btn-next').textContent=idx<PREGUNTAS.length-1?'Siguiente →':'Ver puntuación →';
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+function siguiente(){
+  idx++;
+  if(idx>=PREGUNTAS.length){ mostrarResultado(); return; }
+  document.getElementById('dot-'+idx).classList.add('act');
+  document.getElementById('prog-fill').style.width=Math.round(idx/PREGUNTAS.length*100)+'%';
+  document.getElementById('prog-num').textContent=idx+' / '+PREGUNTAS.length;
+  renderPregunta();
+}
+
+function mostrarResultado(){
+  document.getElementById('sc-quiz').classList.remove('active');
+  document.getElementById('sc-resultado').classList.add('active');
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('prog-num').textContent=PREGUNTAS.length+' / '+PREGUNTAS.length;
+
+  const correctas=respuestas.filter(r=>r.bien).length;
+  const incorrectas=PREGUNTAS.length-correctas;
+  const pct=Math.round(correctas/PREGUNTAS.length*100);
+  const aprobado=correctas>=7;
+
+  const barColor=aprobado
+    ?'linear-gradient(90deg,var(--verde-c),var(--dorado))'
+    :'linear-gradient(90deg,#c0392b,#e74c3c)';
+
+  const revHTML=respuestas.map((r,i)=>{
+    const p=PREGUNTAS[r.idx];
+    return `<div class="rev-item ${r.bien?'ok-r':'mal-r'}">
+      <div class="rev-q"><strong>${i+1}.</strong> ${p.txt}</div>
+      <div class="rev-fuente">${p.fuente}</div>
+      <div class="rev-row">
+        <span class="rev-tag ${r.bien?'ok-t':'mal-t'}">${r.bien?'✓ Correcto':'✗ Incorrecto'}</span>
+      </div>
+      ${!r.bien?`<div class="rev-r">Tu respuesta: <em>"${p.ops[r.elegida]}"</em></div>
+      <div class="rev-c">Correcta: <em>"${p.ops[r.correcta]}"</em></div>`:''}
+      <div class="rev-fb">${p.fb}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('rcontenido').innerHTML=`
+    <div class="score-box">
+      <div class="score-badge">Resultado Final</div>
+      <div class="score-titulo">Tu puntuación</div>
+      <span class="score-num">${correctas}</span>
+      <span class="score-denom">de ${PREGUNTAS.length} puntos</span>
+      <div class="score-pct">${pct}% de efectividad</div>
+      <div class="score-estado ${aprobado?'aprobado':'reprobado'}">
+        ${aprobado?'✔ APROBADO':'✖ REPROBADO'}
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" style="width:${pct}%;background:${barColor};"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><span class="sn">${correctas}</span><span class="sl">Correctas</span></div>
+      <div class="stat"><span class="sn">${incorrectas}</span><span class="sl">Incorrectas</span></div>
+      <div class="stat"><span class="sn">${pct}%</span><span class="sl">Efectividad</span></div>
+    </div>
+
+    <div class="rev-titulo">Revisión detallada · pregunta por pregunta</div>
+    <div class="rev-list">${revHTML}</div>
+
+    <div class="btns-res">
+      <button class="btn-reintentar" onclick="reintentar()">↺ &nbsp;Reintentar</button>
+      ${aprobado?`<button class="btn-reintentar" style="background:var(--verde-m);border-right:4px solid var(--dorado);" onclick="verCert(${correctas},${pct})">🏅 Ver Certificado</button>`:''}
+    </div>`;
+}
+
+function reintentar(){
+  idx=0; respuestas=[];
+  document.getElementById('sc-resultado').classList.remove('active');
+  document.getElementById('sc-quiz').classList.add('active');
+  document.getElementById('prog-fill').style.width='0%';
+  renderDots();
+  renderPregunta();
+}
+
+function verCert(correctas,pct){
+  const fecha=new Date().toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('cert-box').innerHTML=`
+    <button class="cert-close" onclick="cerrarCert()">✕</button>
+    <div class="cert-seal">📜</div>
+    <div class="cert-title">Certificado de Evaluación</div>
+    <div class="cert-line"></div>
+    <div class="cert-inst">CIDDHH · Certificación Internacional en DDHH</div>
+    <div class="cert-sub">Certifica haber completado satisfactoriamente</div>
+    <div class="cert-mod">Test · Ética Militar y Derechos Humanos</div>
+    <div class="cert-desc">Módulo 7 · Lectura 3 · General Álvaro Valencia Tovar · FF.AA. Ecuador</div>
+    <div class="cert-line"></div>
+    <span class="cert-score">${correctas} / 10</span>
+    <div class="cert-det">${correctas} respuestas correctas · ${pct}% de efectividad</div>
+    <div class="cert-footer">
+      <p>Fecha de emisión: ${fecha}</p>
+      <p style="margin-top:3px">Instituto Interamericano de Derechos Humanos · CIDDHH Internacional</p>
+    </div>`;
+  document.getElementById('cert-overlay').classList.add('show');
+}
+
+function cerrarCert(){
+  document.getElementById('cert-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

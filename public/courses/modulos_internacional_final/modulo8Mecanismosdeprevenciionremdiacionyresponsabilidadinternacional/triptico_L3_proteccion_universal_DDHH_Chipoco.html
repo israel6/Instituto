@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — La Protección Universal de los DDHH · Lectura 3 · Carlos Chipoco · CIDDHHURL</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#c9a84c;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:140px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.86rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.84rem;line-height:1.82;padding-left:18px;position:relative;margin-bottom:7px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* CARD */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:13px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pvm .card{border-color:rgba(201,168,76,.2);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:7px;}
+.pc .card-t{color:var(--verde);}
+.pvm .card-t{color:var(--dorado);}
+.card-row{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.tag{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(201,168,76,.1);color:var(--naranja);border-color:rgba(201,168,76,.25);}
+.tag-r{background:rgba(201,168,76,.18);color:#f4956a;border:1px solid rgba(201,168,76,.3);}
+.card-txt{font-size:.82rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+.pvm .card-txt{color:rgba(245,240,228,.82);}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.83rem;color:rgba(245,240,228,.78);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+.pvm .cita{border-left-color:var(--dorado);background:rgba(201,168,76,.07);}
+
+/* REQ CARD */
+.req-card{border:1px solid rgba(201,168,76,.25);padding:18px 20px;margin-bottom:14px;position:relative;}
+.req-card:last-child{margin-bottom:0;}
+.pc .req-card{border-color:rgba(15,61,42,.2);}
+.pvm .req-card{border-color:rgba(201,168,76,.2);}
+.pn .req-card{border-color:rgba(255,255,255,.25);}
+.req-num{position:absolute;top:-13px;left:16px;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;}
+.pc .req-num{background:var(--verde-m);}
+.req-titulo{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 8px;}
+.pc .req-titulo{color:var(--verde);}
+.pvm .req-titulo{color:var(--dorado);}
+.pn .req-titulo{color:#fff;}
+.req-desc{font-size:.82rem;line-height:1.76;color:rgba(245,240,228,.78);}
+.pc .req-desc{color:#444;}
+.pn .req-desc{color:rgba(255,255,255,.9);}
+
+/* DUAL GRID para universalismo vs relativismo */
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.dual-box{padding:15px 14px;border:1px solid;}
+.dual-box.rel{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.25);}
+.dual-box.uni{background:rgba(42,138,102,.08);border-color:rgba(42,138,102,.25);}
+.pc .dual-box.rel{background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.2);}
+.pc .dual-box.uni{background:rgba(15,61,42,.06);border-color:rgba(15,61,42,.18);}
+.dual-label{font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+.dual-box.rel .dual-label{color:#f4956a;}
+.dual-box.uni .dual-label{color:#7fcfb5;}
+.pc .dual-box.rel .dual-label{color:var(--naranja);}
+.pc .dual-box.uni .dual-label{color:var(--verde-m);}
+.dual-txt{font-size:.79rem;line-height:1.7;color:rgba(245,240,228,.78);}
+.pc .dual-txt{color:#444;}
+
+/* FASES */
+.fase-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
+.fase-num{flex-shrink:0;width:26px;height:26px;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pc .fase-num{background:var(--verde-m);}
+.pvm .fase-num{background:var(--naranja);}
+.fase-body{}
+.fase-titulo{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.4px;line-height:1.2;margin-bottom:4px;}
+.pc .fase-titulo{color:var(--verde);}
+.pvm .fase-titulo{color:var(--dorado);}
+.fase-txt{font-size:.79rem;line-height:1.7;color:rgba(245,240,228,.78);}
+.pc .fase-txt{color:#444;}
+.pvm .fase-txt{color:rgba(245,240,228,.82);}
+
+/* CRITICAS GRID */
+.critica-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.critica-item{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);padding:12px 13px;}
+.pc .critica-item{background:rgba(15,61,42,.06);border-color:rgba(15,61,42,.15);}
+.critica-letra{font-family:'Oswald',sans-serif;font-size:.58rem;font-weight:700;color:var(--naranja);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.pc .critica-letra{color:var(--naranja);}
+.critica-txt{font-size:.78rem;line-height:1.68;color:rgba(245,240,228,.78);}
+.pc .critica-txt{color:#444;}
+
+/* CONC STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:24px 34px;display:grid;grid-template-columns:1fr 2fr;gap:26px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.45rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.78rem;color:rgba(245,240,228,.42);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1px;color:rgba(245,240,228,.28);margin-top:10px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.26);}
+
+/* ALERTA */
+.alerta{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.28);padding:12px 16px;margin:14px 0;}
+.alerta p{font-size:.82rem;color:#f4956a;line-height:1.7;}
+.alerta strong{color:var(--naranja);}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Lectura 3 · CIDDHHURL · Carlos Chipoco · Instituto Interamericano de DDHH</div>
+    <h1>La Protección Universal de los Derechos Humanos: Una Aproximación Crítica</h1>
+    <p>Universalismo · Relativismo Cultural · Sistema ONU · Mecanismos de Protección · ONUSAL</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">🌐 Norma · Realidad · Lucha</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 Universalidad y Sistemas</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">⚖️ Universalismo vs. Relativismo</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🏛️ Mecanismos ONU</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">🕊️ ONUSAL y Retos</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA A — UNIVERSALIDAD Y SISTEMAS DE PROTECCIÓN         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Introducción · Carlos Chipoco</div>
+      <h2>Los DDHH como Problema Real, No Solo Académico</h2>
+      <div class="div"></div>
+
+      <div class="cita">
+        <p>"No es posible enfocar los Derechos Humanos como un problema exclusivamente teórico o académico. Es imposible hablar de los Derechos Humanos sin tomar partido por ellos."</p>
+        <div class="fuente">Carlos Chipoco · La Protección Universal de los DDHH</div>
+      </div>
+
+      <p>Los Derechos Humanos involucran la protección de personas reales: el drama del asesinato, la desaparición y la tortura. La confrontación entre <strong>norma y realidad</strong> es el eje de este texto: no basta con ampliar el sistema legal si los mecanismos de protección siguen siendo débiles ante la voluntad política de los Estados violadores.</p>
+
+      <p>El <strong>Derecho Internacional de los Derechos Humanos</strong> consiste en el cuerpo de reglas, procedimientos e instituciones que implementan dos ideas fundamentales: (i) toda nación tiene la obligación de respetar los DDHH de sus ciudadanos, y (ii) las demás naciones y la comunidad internacional tienen el derecho y la obligación de vigilar ese cumplimiento.</p>
+
+      <h3>Dos grandes tipos de protección legal</h3>
+      <ul>
+        <li><strong>Protección nacional:</strong> A través del Derecho Constitucional, Penal y Civil de cada Estado.</li>
+        <li><strong>Protección internacional:</strong> A través del sistema universal (ONU) y los sistemas regionales (europeo, americano, africano).</li>
+      </ul>
+
+      <h3>Las tres fases del sistema ONU</h3>
+      <ul>
+        <li><strong>Elaboración</strong> de convenciones y declaraciones.</li>
+        <li><strong>Promoción</strong>, servicios de asesoría, estudios y reportes.</li>
+        <li><strong>Protección</strong>: procedimientos para casos de violaciones masivas.</li>
+      </ul>
+
+      <div class="cita">
+        <p>"Rights often means fights" — los derechos con frecuencia significan luchas, y es imposible librarlas sin dar una opinión, sin llamar a la acción por lo que se cree justo.</p>
+        <div class="fuente">Henry Steiner · citado por Chipoco</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco, C. — La Protección Universal de los DDHH: Una Aproximación Crítica. Instituto Interamericano de Derechos Humanos. Serie Estudios de DDHH, Tomo I.</div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="panel pc">
+      <div class="lbl">Arquitectura del sistema · Fuentes y mecanismos</div>
+      <h2>El Sistema Internacional de Protección: Estructura y Fuentes</h2>
+      <div class="div"></div>
+
+      <p>La protección internacional de los DDHH tuvo como origen el fin de la Segunda Guerra Mundial. El horror del nazismo permitió incorporar en el sentido común internacional la idea de que existen derechos universales que deben protegerse no solo por las naciones, sino por el ordenamiento internacional — marcando la <strong>declinación del principio de soberanía absoluta del Estado</strong>.</p>
+
+      <div class="card">
+        <div class="card-n">Fuente 1 · Universal</div>
+        <div class="card-t">Carta de las Naciones Unidas (1945)</div>
+        <div class="card-row"><span class="tag tag-a">Status de tratado vinculante</span></div>
+        <div class="card-txt">Se refiere a los DDHH en siete oportunidades. Proclama como propósito de la ONU el desarrollo del respeto por los derechos humanos. Los artículos 55 y 56 ratifican esta misión. Tuvo tres consecuencias históricas: internacionalización de los DDHH, autoridad a la ONU para codificarlos, y apertura de mecanismos de control.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Fuente 2 · Declarativa</div>
+        <div class="card-t">Declaración Universal de los DDHH (1948)</div>
+        <div class="card-row"><span class="tag tag-b">48 votos a favor · 8 abstenciones</span></div>
+        <div class="card-txt">Aprobada el 10 de diciembre de 1948. Según René Cassin, se basa en 4 pilares: derechos personales (Arts. 3–12), derechos en relación al grupo social (Arts. 13–17), libertades civiles y políticas (Arts. 18–21), y derechos económicos y sociales (Arts. 22–27). Su valor jurídico es debatido: algunos la consideran Derecho Internacional consuetudinario.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Fuente 3 · Vinculante</div>
+        <div class="card-t">Pactos Internacionales (1966)</div>
+        <div class="card-row"><span class="tag tag-a">PIDCP · PIDESC</span></div>
+        <div class="card-txt">El Pacto de Derechos Civiles y Políticos (PIDCP) y el Pacto de Derechos Económicos, Sociales y Culturales (PIDESC). Ambos consignan el derecho a la autodeterminación. El PIDCP creó el Comité de Derechos Humanos como mecanismo de control.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Sistemas regionales</div>
+        <div class="card-t">Tres sistemas complementarios</div>
+        <div class="card-row"><span class="tag tag-b">Europa · América · África</span></div>
+        <div class="card-txt">Sistema europeo: Convenio Europeo (1950). Sistema americano: Convención Americana de DDHH (1969). Sistema africano: Carta Africana de DDHH y de los Pueblos (1986). Todos complementan el sistema universal con mecanismos regionales de control.</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco, C. (op. cit.) · Carta ONU, Arts. 1(3), 55, 56 · DUDH (1948) · PIDCP · PIDESC (1966) · Buergenthal — análisis de consecuencias de la Carta</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA B — UNIVERSALISMO vs. RELATIVISMO CULTURAL         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g2">
+
+    <!-- Panel izquierdo -->
+    <div class="panel pd">
+      <div class="pbg">U</div>
+      <div class="lbl">Debate central · ¿Son universales los DDHH?</div>
+      <h2>El Gran Debate: Universalismo vs. Relativismo Cultural</h2>
+      <div class="div"></div>
+
+      <p>La <strong>fundamentación ideológica última de las prácticas de violación de los DDHH</strong> reside en la negación de su carácter universal. Por eso Chipoco inicia el análisis presentando este debate, que no es meramente filosófico: tiene consecuencias políticas directas sobre quién puede o no exigir derechos.</p>
+
+      <div class="dual-grid">
+        <div class="dual-box rel">
+          <div class="dual-label">🔴 Relativismo Cultural</div>
+          <div class="dual-txt">Los DDHH son un producto occidental. Surgieron de las revoluciones americana y francesa. Las sociedades islámicas, africanas y del Tercer Mundo tienen experiencias históricas distintas (colonialismo, no guerra mundial). La imposición de normas universales equivaldría a imponer valores occidentales.</div>
+        </div>
+        <div class="dual-box uni">
+          <div class="dual-label">🟢 Universalismo</div>
+          <div class="dual-txt">Los DDHH son inherentes a la condición humana, independientemente de la cultura. Constituyen un mínimo que ha pasado a ser herencia de la humanidad. Aun en las sociedades más diversas existen grupos que promueven el respeto de estos derechos. No son propiedad occidental.</div>
+        </div>
+      </div>
+
+      <h3>Origen del relativismo cultural</h3>
+      <p>Surgió como reacción al <strong>evolucionismo cultural</strong>, que asumía un darwinismo social con marcado perfil racista: situaba a la civilización occidental como punto de llegada del desarrollo. El relativismo combatió esta visión eurocéntrica, pero fue derivando —especialmente desde el Tercer Mundo— hacia la justificación de prácticas autoritarias de los Estados.</p>
+
+      <h3>Tres niveles de variación cultural en DDHH</h3>
+      <ul>
+        <li><strong>Sustancia</strong> de los derechos humanos.</li>
+        <li><strong>Interpretación</strong> que reciben en cada contexto.</li>
+        <li><strong>Forma</strong> en que son implementados.</li>
+      </ul>
+
+      <div class="alerta">
+        <p><strong>El relativismo en América Latina:</strong> Howard Wiarda argumentó que Latinoamérica tiene una concepción "distinta" y más restringida de la democracia. Chipoco advierte que ese razonamiento lleva a concluir que la ausencia de DDHH está relacionada con nuestra "identidad cultural" — legitimando las violaciones como consecuencia de la diversidad.</p>
+      </div>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · Wiarda, H.J. — The Democratic Revolution in Latin America (1990) · Donnelly, J. — Universal Human Rights in Theory and Practice</div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="panel pc">
+      <div class="lbl">Cinco críticas al relativismo · Chipoco</div>
+      <h2>Por Qué el Relativismo Cultural No Puede Justificar las Violaciones</h2>
+      <div class="div"></div>
+
+      <p>Chipoco resume las principales críticas al relativismo cultural en cinco puntos, que demuestran que el relativismo es frecuentemente un instrumento político y no una posición filosófica coherente.</p>
+
+      <div class="req-card">
+        <div class="req-num">Crítica i</div>
+        <div class="req-titulo">Las violaciones tienen origen político, no cultural</div>
+        <div class="req-desc">Las violaciones a los DDHH no son expresión de costumbres ancestrales de los dictadores, sino medios para mantener el poder político usando métodos autoritarios. Es una crisis política —de gobierno o de Estado— la que genera las bases para las violaciones, no una cierta "comprensión cultural" de los derechos.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Crítica ii</div>
+        <div class="req-titulo">Las culturas no son estáticas ni hegemónicas</div>
+        <div class="req-desc">¿Quién decide lo que es una costumbre tradicional? Los valores culturales no son absolutamente hegemónicos — carecen de oposición interna. En las mismas sociedades donde se aplica discriminación contra la mujer, existen grupos que buscan cambiar radicalmente su propia cultura.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Crítica iii</div>
+        <div class="req-titulo">Los DDHH no son exclusividad occidental</div>
+        <div class="req-desc">El horror del genocidio no se produjo en África o Asia sino en la propia Europa. Hasta los años sesenta, EE.UU. tenía discriminación racial amparada por ley. La historia enseña que los DDHH no han sido propiedad de los países del Norte, así como las violaciones no han sido exclusividad de los países del Sur.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Crítica iv</div>
+        <div class="req-titulo">El relativismo esconde un etnocentrismo velado</div>
+        <div class="req-desc">Afirmar que los DDHH son solo para los "occidentales" implica un menosprecio por las culturas no occidentales, que "no son capaces" o "no merecen" derechos. Hay un etnocentrismo invertido que infantiliza a las culturas no occidentales.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Crítica v</div>
+        <div class="req-titulo">Nueva interpretación del principio de no-discriminación</div>
+        <div class="req-desc">El gozo de los DDHH no debe depender de la pertenencia a un Estado ni a una cultura. El imperativo de no-discriminación no debe confinarse a fronteras nacionales — excluye las violaciones basadas en tradiciones locales. No se puede discriminar en razón de la pertenencia cultural.</div>
+      </div>
+
+      <div class="cita">
+        <p>Los DDHH constituyen un mínimo de derechos que no solo forman parte de la tradición política de Occidente, sino que han pasado a ser herencia de la humanidad. Aun en las sociedades con patrones culturales más diversos existen grupos que promueven su respeto.</p>
+        <div class="fuente">Chipoco, C. — Conclusión sobre universalidad</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco, C. (op. cit.) · Montealegre, H. — La Seguridad del Estado y los DDHH · Meron, T. — Human Rights Law-Making in the UN</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA C — MECANISMOS ONU DE PROTECCIÓN                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g3">
+
+    <!-- Columna 1: Comisión de DDHH -->
+    <div class="panel pv">
+      <div class="pbg">C</div>
+      <div class="lbl">La Comisión de DDHH · Cinco etapas históricas</div>
+      <h2>La Comisión de DDHH: Historia y Límites</h2>
+      <div class="div"></div>
+
+      <p>La Comisión de Derechos Humanos fue establecida por el Consejo Económico y Social en <strong>1946</strong>. Su evolución revela las tensiones entre la voluntad de proteger y los intereses políticos de los Estados. Tolley divide su historia en cinco etapas:</p>
+
+      <div class="fase-item">
+        <div class="fase-num">1</div>
+        <div class="fase-body">
+          <div class="fase-titulo">Sentando las bases (1947–1954)</div>
+          <div class="fase-txt">La fase más fructífera. Aprueba la DUDH y recomienda los dos Pactos. Se declara incompetente para recibir denuncias individuales — inicia 20 años de autolimitación. Recibió 37.660 comunicaciones entre 1952-54 sin poder actuar sobre ellas.</div>
+        </div>
+      </div>
+
+      <div class="fase-item">
+        <div class="fase-num">2</div>
+        <div class="fase-body">
+          <div class="fase-titulo">Promoción (1955–1966)</div>
+          <div class="fase-txt">Persuadida por EE.UU., la Comisión opta por educación y promoción en lugar de protección de víctimas. La descolonización trae nuevos miembros del Tercer Mundo que exigen mayor acción.</div>
+        </div>
+      </div>
+
+      <div class="fase-item">
+        <div class="fase-num">3</div>
+        <div class="fase-body">
+          <div class="fase-titulo">Inicio de la implementación (1967–1979)</div>
+          <div class="fase-txt">Resoluciones 1235 y 1503 otorgan nuevas facultades. El golpe de Estado en Chile en 1973 lleva las violaciones latinoamericanas a la agenda. Primera condena no basada en razones raciales.</div>
+        </div>
+      </div>
+
+      <div class="fase-item">
+        <div class="fase-num">4</div>
+        <div class="fase-body">
+          <div class="fase-titulo">Nuevas instituciones (1980–1986)</div>
+          <div class="fase-txt">Se crean Grupos de Trabajo sobre desapariciones (1980), ejecuciones arbitrarias (1982), tortura (1985) y tolerancia religiosa (1986). Años de expansión de mecanismos de control.</div>
+        </div>
+      </div>
+
+      <div class="fase-item">
+        <div class="fase-num">5</div>
+        <div class="fase-body">
+          <div class="fase-titulo">Post-guerra fría (1986–1991)</div>
+          <div class="fase-txt">Surgen alianzas regionales de autoprotección (GRULA). La Comisión adopta una actitud más política que técnica, perjudicando la causa de los DDHH. Hiperpolitización que beneficia a los gobiernos violadores.</div>
+        </div>
+      </div>
+
+      <div class="alerta">
+        <p><strong>Paradoja central:</strong> Al mismo tiempo que se expanden los sistemas de protección, se desarrollan nuevas y más complejas formas de violarlos.</p>
+      </div>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · Tolley — The UN Commission on Human Rights · O'Donnell — Protección Internacional de DDHH</div>
+    </div>
+
+    <!-- Columna 2: Procedimiento 1503 y temáticos -->
+    <div class="panel pc">
+      <div class="lbl">Procedimientos · 1503 y mecanismos temáticos</div>
+      <h2>Los Mecanismos de Control: Fortalezas y Críticas</h2>
+      <div class="div"></div>
+
+      <p>El sistema de la ONU generó dos grandes vías de control: el <strong>procedimiento confidencial</strong> (Res. 1503) para situaciones generales de violación, y los <strong>mecanismos temáticos</strong> para temas específicos.</p>
+
+      <h3>El Procedimiento Confidencial (Res. 1503)</h3>
+      <p>Tramita la mayor parte de comunicaciones sobre violaciones. Tiene 5 fases: recepción por el Secretariado → revisión por el Grupo de Trabajo de la SubComisión → decisión de la SubComisión en pleno → recomendación del Grupo de Situaciones → sesión cerrada con el gobierno afectado.</p>
+
+      <h3>Cuatro críticas fundamentales al Procedimiento 1503</h3>
+      <div class="critica-grid">
+        <div class="critica-item">
+          <div class="critica-letra">a) Confidencialidad</div>
+          <div class="critica-txt">Impide el debate público sobre una obligación internacional. Solo favorece a los países investigados.</div>
+        </div>
+        <div class="critica-item">
+          <div class="critica-letra">b) Lentitud</div>
+          <div class="critica-txt">Los temas debatidos siempre están por detrás de los tiempos políticos necesarios para salvar vidas.</div>
+        </div>
+        <div class="critica-item">
+          <div class="critica-letra">c) Influencia política</div>
+          <div class="critica-txt">Los países intercambian votos para consolidar mutua protección e impedir investigaciones en sus propios casos.</div>
+        </div>
+        <div class="critica-item">
+          <div class="critica-letra">d) Desigualdad procesal</div>
+          <div class="critica-txt">El gobierno tiene dos derechos (escrito + oral); los denunciantes solo tienen derecho a denunciar.</div>
+        </div>
+      </div>
+
+      <h3>Los Mecanismos Temáticos (más eficientes)</h3>
+
+      <div class="card">
+        <div class="card-n">Mecanismo 1 · Creado en 1980</div>
+        <div class="card-t">Grupo de Trabajo sobre Desapariciones Forzadas</div>
+        <div class="card-row"><span class="tag tag-a">5 miembros · Humanitarismo y discreción</span></div>
+        <div class="card-txt">Originado por la preocupación sobre desapariciones en Chile y Argentina. Su objetivo es salvar vidas, no acusar países. Permite "acciones urgentes" — consideradas un hábeas corpus internacional. Mayor número histórico: Irak (3.420), Argentina (3.385), Guatemala (2.972).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Mecanismo 2 · Creado en 1991</div>
+        <div class="card-t">Grupo de Trabajo sobre Detención Arbitraria</div>
+        <div class="card-row"><span class="tag tag-b">Res. 1991/42 · 5 expertos independientes</span></div>
+        <div class="card-txt">Examina detenciones incompatibles con normas internacionales. Tiene procedimiento normal y "acción urgente". Entre sep. 1991 y dic. 1992 examinó 382 casos: 93 declaradas arbitrarias, 126 archivadas, 162 pendientes.</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · Amnistía Internacional — Protecting Human Rights: International Procedures (1989) · O'Donnell (op. cit.) pp. 508-509</div>
+    </div>
+
+    <!-- Columna 3: Comité DDHH y Comité Tortura -->
+    <div class="panel pvm">
+      <div class="pbg">T</div>
+      <div class="lbl">Órganos de tratados · Control convencional</div>
+      <h2>El Comité de DDHH y el Comité contra la Tortura</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Órgano 1</div>
+        <div class="req-titulo">Comité de Derechos Humanos (PIDCP)</div>
+        <div class="req-desc">Establecido en 1977 (Art. 26 PIDCP). Compuesto por 18 miembros que actúan a título personal, elegidos por 4 años. Se reúne 3 veces al año (Nueva York y Ginebra). Estudia informes estatales, transmite comentarios, y bajo el Protocolo Facultativo recibe comunicaciones individuales. Prohibido conocer casos bajo otro procedimiento internacional simultáneamente.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Órgano 2</div>
+        <div class="req-titulo">Comité contra la Tortura</div>
+        <div class="req-desc">Creado por el Art. 17 de la Convención contra la Tortura (1984). 10 expertos elegidos por 4 años. Puede realizar investigaciones confidenciales e incluso misiones in loco cuando existan indicadores de tortura sistemática. En 1990, la Convención tenía 51 Estados Partes, de los cuales 23 aceptaron su competencia plena.</div>
+      </div>
+
+      <h3>¿Cómo elegir entre la vía regional y el Comité?</h3>
+      <p>Amnistía Internacional sugiere considerar: (i) naturaleza de la violación y cobertura del tratado; (ii) antecedente de casos similares; (iii) posibilidades de éxito; (iv) velocidad del procedimiento y urgencia; (v) si el uso de uno impide el otro; (vi) actitud del Comité ante precedentes similares.</p>
+
+      <h3>La paradoja central del sistema</h3>
+
+      <div class="cita">
+        <p>"Ha habido suficiente fuerza para crear normas, pero no para doblegar las voluntades de estados que las violan. Ha sido posible expandir la noción de DDHH, pero aún se mantienen débiles los mecanismos para su protección."</p>
+        <div class="fuente">Chipoco, C. — Sección 5: Los retos de la realidad</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · PIDCP, Arts. 40-45 · Convención contra la Tortura, Arts. 17-24 · Protocolo Facultativo PIDCP (1966)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA D — ONUSAL, COMISIÓN VERDAD Y RETOS                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>ONUSAL y los Retos</h2>
+      <div class="div"></div>
+      <p>Lectura 3 · Chipoco · CIDDHHURL</p>
+    </div>
+    <div class="cs-right">
+      <p>El Salvador representó un laboratorio inédito: la primera vez que una misión de observadores de la ONU asumió la verificación activa de los derechos humanos en el terreno mismo donde ocurrían las violaciones. La ONUSAL y la Comisión de la Verdad abrieron posibilidades que el sistema clásico de Ginebra no podía ofrecer: inmediatez, presencia, nombrar a los responsables.</p>
+      <p>La tensión más importante en la teoría moderna de los DDHH es la diferencia entre el discurso y la práctica: la expansión de la protección legal coexiste con la negación diaria de esos derechos en muchas partes del mundo. El sistema es producto de una correlación de fuerzas política — y por eso puede variar, mejorar o deteriorarse.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: ONUSAL -->
+    <div class="panel pv">
+      <div class="pbg">E</div>
+      <div class="lbl">Nueva vía de protección · El Salvador</div>
+      <h2>ONUSAL: La Verificación Activa en el Terreno</h2>
+      <div class="div"></div>
+
+      <p>La <strong>Misión de Observadores de las Naciones Unidas en El Salvador (ONUSAL)</strong> fue la experiencia más desarrollada de un nuevo modelo de protección: ubicar funcionarios especializados en derechos humanos dentro del propio territorio donde ocurren las violaciones.</p>
+
+      <p>El <strong>Acuerdo de San José sobre DDHH</strong> (26 de julio de 1990) estableció obligaciones para ambas partes — el Gobierno de El Salvador y el FMLN — sometiendo la conducta de ambos bandos a la verificación internacional de la ONU.</p>
+
+      <h3>Facultades inéditas de ONUSAL</h3>
+      <ul>
+        <li>Verificar la observancia de los DDHH.</li>
+        <li>Recibir comunicaciones con denuncia sobre violaciones.</li>
+        <li><strong>Visitar libremente</strong> cualquier lugar o establecimiento sin previo aviso.</li>
+        <li>Entrevistar libre y privadamente a cualquier persona o institución.</li>
+        <li>Formular recomendaciones a las partes.</li>
+        <li>Diseñar y ejecutar campañas educativas sobre DDHH.</li>
+        <li>Informar regularmente al Secretario General y a la Asamblea General.</li>
+      </ul>
+
+      <div class="cita">
+        <p>Entre agosto de 1991 y noviembre de 1992, ONUSAL recibió 3.380 denuncias por violación de DDHH o humanitarios. A juicio de todas las partes se constituyó en una pieza central del proceso de paz.</p>
+        <div class="fuente">Chipoco, C. (op. cit.) — Evaluación de ONUSAL</div>
+      </div>
+
+      <p>Lo que ONUSAL llamó <strong>"verificación activa"</strong> — por oposición a la verificación que se realiza desde Ginebra sin presencia en el territorio — plantea retos inéditos y se ofrece como alternativa para países en conflicto armado con sistemáticas violaciones.</p>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · Acuerdo de San José sobre DDHH (1990) · Acuerdo de Chapultepec (1992) · Informe SG Boutros Boutros-Ghali sobre ONUSAL</div>
+    </div>
+
+    <!-- Columna 2: Comisión de la Verdad -->
+    <div class="panel pc">
+      <div class="lbl">Comisión de la Verdad · El Salvador · Precedente histórico</div>
+      <h2>La Comisión de la Verdad: Una Instancia Moral, No Jurisdiccional</h2>
+      <div class="div"></div>
+
+      <p>La Comisión de la Verdad para El Salvador fue una <strong>instancia inédita en la historia del Derecho Internacional</strong>: por primera vez, dos partes en un conflicto armado no internacional acordaron la revisión imparcial e internacional de su conducta durante ese conflicto.</p>
+
+      <div class="card">
+        <div class="card-n">Mandato · Acuerdo de escenarios con crimen organizado (1991)</div>
+        <div class="card-t">Dos grandes tareas</div>
+        <div class="card-row"><span class="tag tag-a">No jurisdiccional · Instancia moral</span></div>
+        <div class="card-txt">(a) Investigar los graves hechos de violencia ocurridos desde 1980, cuya huella sobre la sociedad reclama el conocimiento público de la verdad. (b) Elaborar recomendaciones para prevenir la repetición de tales hechos. Sus actuaciones no son jurisdiccionales: no sanciona, muestra la verdad.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Dos categorías de hechos investigados</div>
+        <div class="card-t">Hechos singulares y patrones sistemáticos</div>
+        <div class="card-row"><span class="tag tag-b">Ejecución · Desaparición · Tortura</span></div>
+        <div class="card-txt">(a) Hechos singulares que, individualmente considerados, conmovieron a la sociedad salvadoreña. (b) Patrones sistemáticos de violencia — formados por la repetición de hechos similares que revelan una responsabilidad común. Ambas categorías no son excluyentes.</div>
+      </div>
+
+      <h3>Lo inédito del precedente salvadoreño</h3>
+      <ul>
+        <li>Primer caso en que <strong>dos partes en conflicto armado no internacional</strong> acuerdan revisión imparcial de su conducta.</li>
+        <li>Diferente a CONADE (Argentina) o Comisión Verdad y Reconciliación (Chile) — nacionales, no internacionales.</li>
+        <li>Diferente al Tribunal de Nuremberg — ligado a guerra internacional.</li>
+        <li>Nombró públicamente a los responsables de cada violación, incluyendo el caso de Monseñor Arnulfo Romero y los jesuitas de la UCA.</li>
+      </ul>
+
+      <div class="cita">
+        <p>El informe demostró que es posible descubrir y denunciar crímenes, aun cuando hayan transcurrido muchos años. La impunidad no es la última palabra.</p>
+        <div class="fuente">Chipoco, C. sobre la Comisión de la Verdad</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco (op. cit.) · Comisión de la Verdad para El Salvador — "De la locura a la Esperanza" (1992-1993) · Acuerdo Final de Chapultepec, países con alta inseguridad (1992)</div>
+    </div>
+
+    <!-- Columna 3: Retos y conclusiones -->
+    <div class="panel pvm">
+      <div class="pbg">R</div>
+      <div class="lbl">Los retos de la realidad · Conclusiones de Chipoco</div>
+      <h2>La Brecha entre Norma y Realidad: Retos del Sistema</h2>
+      <div class="div"></div>
+
+      <p>La <strong>tensión más importante</strong> en la teoría moderna de los DDHH radica en la diferencia entre el discurso y la práctica: la creciente escisión entre una expansión de la protección legal y la realidad de su negación diaria. La causa de esta tensión es política: quienes cometen violaciones tienen poder político y lo usan para protegerse.</p>
+
+      <h3>Tres nociones que relativizan los DDHH en América Latina</h3>
+
+      <div class="req-card">
+        <div class="req-num">Noción 1</div>
+        <div class="req-titulo">Seguridad Nacional</div>
+        <div class="req-desc">Sostiene que "los subversivos" y sus simpatizantes no tienen derechos, subordinados a la seguridad de la nación. La paradoja: la nación comprende a los ciudadanos — violar sus derechos para "defender la nación" es un contrasentido absoluto.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Noción 2</div>
+        <div class="req-titulo">Relativismo Cultural</div>
+        <div class="req-desc">Argumenta que cada cultura tiene sus propios estándares de derechos. Como señaló Chipoco, en muchas ocasiones ha sido una teoría dirigida a justificar prácticas autoritarias de los Estados del Tercer Mundo.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Noción 3</div>
+        <div class="req-titulo">Derechos de Clases, No de Individuos</div>
+        <div class="req-desc">Grupos armados como Sendero Luminoso justifican las violaciones en nombre de la "revolución" — el partido decide qué beneficia a la clase, sin consultar a la clase que dice representar. Lo absurdo: la decisión del partido suele marchar contra la voluntad de esa misma clase.</div>
+      </div>
+
+      <h3>Tres propuestas de innovación (Chipoco)</h3>
+      <ul>
+        <li><strong>Informe Anual sobre DDHH en el Mundo</strong> a cargo de la ONU: generaría acciones preventivas llamando atención sobre situaciones extremas.</li>
+        <li><strong>Alto Comisionado para los DDHH</strong> con misión central de interceder en situaciones de urgencia.</li>
+        <li><strong>Mayor participación del Consejo de Seguridad</strong> en el tema de DDHH: espacio adecuado para casos de graves violaciones.</li>
+      </ul>
+
+      <div class="cita">
+        <p>El sistema de protección universal es producto de una correlación de fuerzas en el escenario internacional. No es algo definido o acabado. Está en proceso de construcción — y por eso puede mejorar.</p>
+        <div class="fuente">Chipoco, C. — Conclusión general</div>
+      </div>
+
+      <div class="bib">Fuente: Chipoco, C. (op. cit.) · Montealegre, H. — La Seguridad del Estado y los DDHH · Carta ONU, Art. 2(7) · Convención de Viena sobre Tratados, Art. 53 (jus cogens)</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Lectura 3 — La Protección Universal de los DDHH: Una Aproximación Crítica · CIDDHHURL</span>
+  <span class="ft">Carlos Chipoco · Instituto Interamericano de Derechos Humanos · Serie Estudios de DDHH Tomo I</span>
+  <span class="ft">Universalismo · Relativismo · Comisión DDHH · Procedimiento 1503 · ONUSAL · Comisión de la Verdad</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

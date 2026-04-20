@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lectura 2 — La Narrativa del L'Osservatore Romano sobre Emergencias Humanitarias · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5); color:#c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.9); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: rgba(245,240,228,0.9); }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #c9a84c; margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: #c9a84c; }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* TABLA DE DATOS */
+  .data-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.79rem; }
+  .data-table th { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; padding: 8px 10px; background: rgba(201,168,76,0.15); color: var(--dorado); text-align: left; border-bottom: 2px solid rgba(201,168,76,0.3); }
+  .data-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(245,240,228,0.82); vertical-align: middle; }
+  .data-table tr:last-child td { border-bottom: none; font-weight: 600; color: var(--dorado); }
+  .data-table .pct { font-family: 'Oswald', sans-serif; font-size: 0.9rem; font-weight: 700; color: #c9a84c; }
+  .p-crema .data-table th { background: rgba(15,61,42,0.1); color: var(--verde-oscuro); border-bottom-color: rgba(15,61,42,0.3); }
+  .p-crema .data-table td { border-bottom-color: rgba(0,0,0,0.07); color: #2a2a2a; }
+  .p-crema .data-table tr:last-child td { color: var(--verde-oscuro); }
+  .p-crema .data-table .pct { color: #c9a84c; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* TITULAR BOX */
+  .titular-item { background: rgba(0,0,0,0.2); padding: 10px 14px; margin-bottom: 8px; border-left: 3px solid var(--naranja); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .titular-item .ti-txt { font-size: 0.8rem; line-height: 1.55; font-style: italic; color: rgba(245,240,228,0.88); flex: 1; }
+  .titular-item .ti-date { font-family: 'Oswald', sans-serif; font-size: 0.58rem; letter-spacing: 1px; color: #c9a84c; white-space: nowrap; padding-top: 2px; }
+  .p-crema .titular-item { background: rgba(15,61,42,0.07); }
+  .p-crema .titular-item .ti-txt { color: #2a2a2a; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; gap: 12px; }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: #c9a84c; white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">📰</div>
+  <div class="header-text">
+    <h1>La Narrativa del L'Osservatore Romano sobre Conflictos Humanitarios: ¿Crisis o Emergencia?</h1>
+    <p>CIDDHH · Comunicación y DDHH · Diplomacia Vaticana · Portillo Ríos · YACHANA 2025</p>
+  </div>
+  <div class="header-badge">Lectura 2</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · Crisis vs. Emergencia</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Medios y Narrativa</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Resultados</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 1 · PORTADA                       -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 2 · Comunicación, DDHH y Diplomacia Vaticana</div>
+      <div class="portada-titulo">
+        La Narrativa del L'Osservatore Romano sobre Emergencias Humanitarias
+        <em>¿Crisis humanitaria o emergencia humanitaria? El rol del discurso periodístico en la construcción de la realidad</em>
+      </div>
+      <p class="portada-desc">
+        En 2018, países en crisis humanitaria protagonizó uno de los mayores flujos migratorios de América Latina. Este estudio
+        analiza cómo el periódico oficial del Vaticano —L'Osservatore Romano— cubrió la situación venezolana
+        a través de 47 ediciones, examinando las categorías de movilidad humana, alimentación, salud y
+        condiciones políticas, y el peso del lenguaje elegido para describir la crisis.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Crisis Humanitaria</span>
+        <span class="chip">Emergencia Humanitaria</span>
+        <span class="chip">Movilidad Humana</span>
+        <span class="chip">Diplomacia Vaticana</span>
+        <span class="chip">Narrativa Mediática</span>
+        <span class="chip">DDHH y Prensa</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 2</span></div>
+      <div class="panel-bgnum">2</div>
+      <div class="panel-label">Estructura de la lectura</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Distinción conceptual:</strong> diferencia jurídica y periodística entre "crisis humanitaria" y "emergencia humanitaria compleja".</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📰</span>
+        <p class="tl-body"><strong>Rol de los medios:</strong> cómo los medios no solo describen sino que construyen y representan realidades sociales complejas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🇻🇦</span>
+        <p class="tl-body"><strong>L'Osservatore Romano:</strong> naturaleza y posición del periódico vaticano como actor diplomático y comunicativo global.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📊</span>
+        <p class="tl-body"><strong>Resultados del estudio:</strong> 47 ediciones analizadas; énfasis editorial en migración (76.6%) y en menores de edad como víctimas principales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🕊️</span>
+        <p class="tl-body"><strong>Diplomacia papal:</strong> implicaciones del uso del término "crisis" vs. "emergencia" para la posición diplomática del Vaticano en países en crisis humanitaria.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Portada · L'Osservatore Romano · países en crisis humanitaria 2018</span>
+    <span><span class="pie-dot"></span>Portillo Ríos · YACHANA 2025 · Comunicación · DDHH · Vaticano · Migración</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 2 · CRISIS VS. EMERGENCIA         -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I · Marco Teórico</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Contexto: países en crisis humanitaria 2018</div>
+      <h2>La Situación Venezolana: Desafío Humanitario Continental</h2>
+      <div class="divider"></div>
+      <p>La situación conflictiva en países en crisis humanitaria se agudizó de forma exponencial en 2018 con <strong>efectos directos sobre todos los países del continente.</strong> El mayor referente fue el flujo migratorio más importante de América Latina en los últimos años, generado por un conjunto de factores multidimensionales.</p>
+
+      <h3>Factores detonantes del conflicto</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Político:</strong> desconocimiento internacional de los resultados de las elecciones presidenciales de mayo de 2018 (Consejo de la Unión Europea, 2018).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Económico:</strong> colapso del sistema formal, hiperinflación y deterioro del presupuesto público con opacidad informativa creciente (FMI, 2018).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Humanitario:</strong> condiciones de vida comprometidas en aspectos fundamentales del desarrollo humano, reconocidas por la ONU al incluir a países en crisis humanitaria en su plan de asistencia (ONU, 2018).</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Tensión institucional:</strong> la ONU nunca declaró oficialmente la "crisis humanitaria" ni la debatió en la Asamblea General, pero sus voceros y resoluciones sí usaron el término. Human Rights Watch exhortó a declarar la "emergencia humanitaria compleja" pero en su narrativa oficial optó por "crisis humanitaria".</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema I · Definiciones</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">¿Crisis o emergencia? El debate conceptual</div>
+      <h2>Diferencia Jurídica y Humanitaria entre los Términos</h2>
+      <div class="divider"></div>
+      <p>La literatura jurídica <strong>no reconoce una definición de "crisis humanitaria" desvinculada de un conflicto armado.</strong> Los primeros referentes parten del Convenio de Ginebra (1949), en un escenario militar donde las víctimas civiles merecen atención especial.</p>
+
+      <div class="card-item">
+        <h4>Crisis humanitaria (OHCHR)</h4>
+        <p>Situación generada por conflictos provocados por el hombre, catástrofes naturales y pandemias —a veces combinadas— que dan lugar a problemas de derechos humanos y exacerban vulnerabilidades preexistentes. No implica necesariamente un escenario bélico activo.</p>
+      </div>
+      <div class="card-item">
+        <h4>Emergencia humanitaria compleja (Pérez de Armiño, 2006)</h4>
+        <p>Crisis causada por la combinación de: derrumbamiento de la economía formal y las estructuras estatales, conflictos civiles, hambrunas, crisis sanitarias y éxodo de la población. Requiere la ruptura de la autoridad y respuesta internacional. Puede ser considerada "un eufemismo para referirse a una violación masiva y deliberada de los derechos humanos".</p>
+      </div>
+      <div class="card-item">
+        <h4>Emergencia política compleja (Estébanes et al., 2018)</h4>
+        <p>Emergencia con orígenes sociales, políticos y económicos, con ruptura de estructuras estatales y violación de DDHH. El escenario político es la causa directa de la afectación humanitaria.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Clave diferenciadora:</strong> la presencia de actores bélicos y militares y de víctimas civiles en medio de la guerra es lo que distingue la emergencia humanitaria compleja de la crisis humanitaria. En países en crisis humanitaria no había conflicto bélico activo en 2018.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema I · Tipología</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Mapa conceptual de los términos</div>
+      <h2>Tres Categorías para un Mismo Tipo de Situación Extrema</h2>
+      <div class="divider"></div>
+      <p>Los autores coinciden en que los términos guardan una relación entre sí pero que la <strong>gravedad de las circunstancias</strong> determina cuál aplicar. Todos se enmarcan en situaciones de conflicto, crispación y, en el caso extremo, guerras y violencia contra civiles.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body"><strong>Emergencia humanitaria compleja:</strong> requiere derrumbe de la autoridad + respuesta internacional masiva. No implica amenaza directa de DDHH.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🟠</span>
+        <p class="tl-body"><strong>Emergencia política compleja:</strong> ruptura de estructuras estatales con violación de principios fundamentales de dignidad humana. La política es la causa directa.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🟡</span>
+        <p class="tl-body"><strong>Crisis humanitaria generalizada:</strong> condiciones de vida severamente comprometidas con necesidad de respuesta masiva ante demandas civiles. No requiere conflicto armado explícito.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>países en crisis humanitaria 2018:</strong> la situación reúne elementos de los tres tipos —derrumbe económico, ruptura institucional, masivo flujo migratorio— sin configurar técnicamente un escenario bélico. La comunidad internacional optó por el término "crisis humanitaria" con implicaciones diplomáticas deliberadas.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">2018</span>
+          <span class="sl">Año de mayor agudización del conflicto venezolano</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">+5M</span>
+          <span class="sl">Venezolanos en el exterior para 2019 según ACNUR</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema I · Marco Conceptual: Crisis vs. Emergencia Humanitaria</span>
+    <span><span class="pie-dot"></span>OHCHR · Pérez de Armiño · Convenios de Ginebra · ONU · HRW · países en crisis humanitaria 2018</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 3 · MEDIOS Y NARRATIVA            -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema II · Teoría</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Los medios como constructores de realidad</div>
+      <h2>Los Medios de Comunicación: Representación, Conflicto y Opinión Pública</h2>
+      <div class="divider"></div>
+      <p>Los medios de comunicación no solo describen una realidad: <strong>la representan, la construyen y configuran los imaginarios sociales</strong> a través de sus distintas expresiones narrativas y visuales.</p>
+
+      <div class="card-item">
+        <h4>Medios como herramienta de relato (Couldry, 2021)</h4>
+        <p>Los medios "sirven para relatarnos la historia de nuestro propio mundo". Son parte indispensable del fundamento que configura a la sociedad, evocando no solo lo que se es, sino cómo se representa la construcción del orden social.</p>
+      </div>
+      <div class="card-item">
+        <h4>Agenda setting y crisis (Guzmán, 2020)</h4>
+        <p>La agenda de contenidos en los medios influye en la percepción de los ciudadanos respecto a los temas públicos, siendo una de las primeras etapas en la formación de la opinión pública. Cómo se describe una crisis define quiénes son sus víctimas y quiénes los responsables.</p>
+      </div>
+      <div class="card-item">
+        <h4>Medios como actores políticos (Poliszuk & Barbier, 2020)</h4>
+        <p>Aunque la interacción ocupa lugar primordial en la realidad cotidiana, los medios son "actores prominentes del juego político". La comunicación periodística interviene activamente en la configuración de los conflictos sociales.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Desafío ético:</strong> el abordaje de situaciones complejas como la migración forzada exige un tratamiento "minuciosamente ético" para que la comunicación sea parte de la solución y no del problema (Lotero-Echeverri & Romero-Rodríguez, 2023).</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema II · El OR</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">L'Osservatore Romano: actor diplomático y mediático</div>
+      <h2>El Periódico del Vaticano: Entre la Autonomía Editorial y la Diplomacia Pontificia</h2>
+      <div class="divider"></div>
+      <p>L'Osservatore Romano es el medio impreso de la Santa Sede, pero es descrito como <strong>"oficioso"</strong> porque pretende una relativa autonomía editorial del Estado que le produce. No es una gaceta legislativa sino una publicación con cierto margen de libertad en los comentarios (Tridente, 2018).</p>
+
+      <h3>Características únicas del periódico vaticano</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Valor diplomático:</strong> contiene la perspectiva de cómo la Santa Sede participa en la discusión pública de los acontecimientos desde la formalidad y cierta autonomía del periodismo.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Alcance global:</strong> se publica diariamente en lengua italiana y es referente de la diplomacia pontificia en más de 114 países.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>El "periódico del papa":</strong> el Papa Francisco lo ha definido así, señalando que el OR representa la visión con la que la Santa Sede participa en los debates del mundo.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><strong>Diplomacia narrativa:</strong> la elección de términos no es casual. Usar "crisis" en lugar de "emergencia" implica posicionamientos diplomáticos concretos sobre la autoridad del país en cuestión.</span>
+      </div>
+
+      <div class="quote-block">
+        <p>"El periódico del partido del papa": así ha definido el Papa Francisco al L'Osservatore Romano, reconociendo su papel como voz que interpreta los hechos desde la perspectiva moral y diplomática de la Santa Sede.</p>
+        <p class="quote-attr">— Papa Francisco · 2021</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema II · Metodología</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Diseño y método del estudio</div>
+      <h2>Cómo Se Estudió la Narrativa: Diseño Metodológico</h2>
+      <div class="divider"></div>
+      <p>La investigación analizó las condiciones humanitarias descritas en L'Osservatore Romano durante 2018 sobre países en crisis humanitaria, con un enfoque <strong>analítico, transeccional y cuantitativo.</strong></p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">295</span>
+          <span class="sl">Números del OR publicados en 2018</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">141</span>
+          <span class="sl">Ediciones con mención de países en crisis humanitaria</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">47</span>
+          <span class="sl">Ediciones en muestra (29.8% versó sobre situación humanitaria)</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">4</span>
+          <span class="sl">Categorías de análisis humanitario</span>
+        </div>
+      </div>
+
+      <h3>Las 4 categorías de análisis (según HRW 2019)</h3>
+      <ul>
+        <li>Condiciones <strong>políticas</strong> — presencia en la agenda informativa</li>
+        <li>Condiciones de <strong>alimentación</strong> — acceso, distribución y malnutrición</li>
+        <li>Condiciones de <strong>salud</strong> — sistema sanitario y desabastecimiento</li>
+        <li><strong>Movilidad humana</strong> — migración, refugiados, éxodo y fronteras</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Instrumento:</strong> escala dicotómica (presencia/ausencia) con tres sub-criterios por categoría: presencia del tema, uso de fotografía y palabras empleadas. Se analizó la versión vespertina del OR en lengua italiana.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema II · Medios, L'Osservatore Romano y Metodología</span>
+    <span><span class="pie-dot"></span>Couldry · Guzmán · Tridente · Agenda Setting · Diplomacia Vaticana · HRW</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 4 · RESULTADOS                    -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema III · Datos</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Distribución temática de la cobertura</div>
+      <h2>Resultados: Movilidad Humana como Eje Central de la Narrativa</h2>
+      <div class="divider"></div>
+      <p>Los datos revelan con claridad la <strong>prioridad editorial</strong> del L'Osservatore Romano frente a la situación venezolana en 2018: la movilidad humana dominó abrumadoramente la cobertura humanitaria.</p>
+
+      <table class="data-table">
+        <tr>
+          <th>Tema humanitario</th>
+          <th>Frecuencia</th>
+          <th>%</th>
+        </tr>
+        <tr>
+          <td>Migración y movilidad humana</td>
+          <td>36</td>
+          <td class="pct">76.6%</td>
+        </tr>
+        <tr>
+          <td>Alimentación y desnutrición</td>
+          <td>10</td>
+          <td class="pct">21.3%</td>
+        </tr>
+        <tr>
+          <td>Salud y sistema sanitario</td>
+          <td>01</td>
+          <td class="pct">02.6%</td>
+        </tr>
+        <tr>
+          <td>Condiciones políticas</td>
+          <td>00</td>
+          <td class="pct">00.0%</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong>47</strong></td>
+          <td class="pct"><strong>100%</strong></td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>Línea editorial clara:</strong> el OR se inclinó hacia las víctimas y no hacia los responsables. Lo político fue deliberadamente excluido de la narrativa humanitaria, priorizando el sufrimiento humano concreto y visible.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema III · Titulares</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Análisis del lenguaje y titulares</div>
+      <h2>El Peso de las Palabras: Éxodo, Diáspora, Tragedia</h2>
+      <div class="divider"></div>
+      <p>El uso de fotografías fue un elemento clave: 26 de 36 noticias de movilidad humana fueron publicadas con imágenes. Las palabras elegidas construyeron un relato de urgencia y drama humanitario.</p>
+
+      <h3>Titulares sobre movilidad humana</h3>
+      <div class="titular-item">
+        <span class="ti-txt">Muchos venezolanos escapan a contextos de postconflicto</span>
+        <span class="ti-date">13 feb. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">Desde países en crisis humanitaria: éxodo sin precedentes</span>
+        <span class="ti-date">28 mar. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">Un país en diáspora</span>
+        <span class="ti-date">13 jun. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">Incesante éxodo de migrantes venezolanos</span>
+        <span class="ti-date">12 oct. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">Alta afluencia de migrantes menores a nivel internacional</span>
+        <span class="ti-date">07 nov. 2018</span>
+      </div>
+
+      <h3>Titulares sobre alimentación</h3>
+      <div class="titular-item">
+        <span class="ti-txt">Saqueos en países en crisis humanitaria por la falta de alimentos</span>
+        <span class="ti-date">15 ene. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">La tragedia de los niños en países en crisis humanitaria</span>
+        <span class="ti-date">15 oct. 2018</span>
+      </div>
+      <div class="titular-item">
+        <span class="ti-txt">Desorden sobre la distribución de ayuda</span>
+        <span class="ti-date">10 may. 2018</span>
+      </div>
+
+      <div class="quote-block">
+        <p>Tragedia, éxodo, diáspora, muerte: no son simples sustantivos periodísticos, sino descripciones precisas de la realidad lacerante que vivieron millones de personas.</p>
+        <p class="quote-attr">— Portillo Ríos · Conclusiones del estudio</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema III · Términos</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Crisis vs. Emergencia en la narrativa del OR</div>
+      <h2>¿Cómo Identificó el OR el Tipo de Conflicto en países en crisis humanitaria?</h2>
+      <div class="divider"></div>
+      <p>Un hallazgo clave: dentro de la narrativa periodística del OR <strong>sí existe una distinción entre "crisis humanitaria" y "emergencia humanitaria"</strong>, aplicados en circunstancias distintas y no como sinónimos.</p>
+
+      <div class="gold-box">
+        <p><strong>países en crisis humanitaria → "Crisis humanitaria":</strong> el OR adoptó el término en línea con los organismos internacionales y con el discurso del Papa Francisco ante el cuerpo diplomático (enero 2018), quien la definió como la más "dramática y sin precedente". Fue la primera vez que se usó en un escenario global de alta relevancia.</p>
+      </div>
+
+      <h3>Uso de "Emergencia humanitaria" en el OR (2018) — otros países</h3>
+      <ul>
+        <li>Indonesia (ene. 28) — República del Congo (feb. 09) — Congo (mar. 09)</li>
+        <li>contextos de postconflicto (abr. 19) — Myanmar (ago. 29) — Indonesia (oct. 03)</li>
+        <li>India (oct. 05) — Líbano (nov. 17) — Argelia (nov. 28)</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Dato revelador:</strong> el término "emergencia humanitaria" fue aplicado a contextos de postconflicto el 19 de abril de 2018 —país vecino de países en crisis humanitaria— en la misma página donde apareció un texto sobre países en crisis humanitaria titulado "La tragedia de los niños venezolanos". El lenguaje no respondió a criterios estrictamente jurídicos ni geográficos.</p>
+      </div>
+
+      <div class="ref-item">
+        <span class="ref-num">CLAVE</span>
+        El uso de "crisis" en lugar de "emergencia" tiene implicaciones diplomáticas: no cuestiona la autoridad del gobierno venezolano y mantiene al Vaticano como posible testigo de buena fe en negociaciones políticas.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema III · Resultados · Distribución Temática y Análisis de Lenguaje</span>
+    <span><span class="pie-dot"></span>Migración 76.6% · Alimentación 21.3% · Salud 2.6% · Crisis vs. Emergencia · Niños</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 5 · CONCLUSIONES                  -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Víctimas</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">La infancia como víctima principal</div>
+      <h2>Los Niños: Las Víctimas Más Visibles de la Crisis Venezolana</h2>
+      <div class="divider"></div>
+      <p>En las tres categorías de estudio —movilidad, alimentación y salud— la preferencia editorial del OR fue <strong>presentar a los menores de edad como las principales víctimas del conflicto político.</strong></p>
+      <p>Esta elección narrativa cobra especial significado porque los niños son el grupo social que <strong>no interviene ni decide en la toma de decisiones de la vida pública</strong>, haciendo más evidente la injusticia de las consecuencias humanitarias.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🧒</span>
+        <p class="tl-body"><strong>Movilidad:</strong> "Alta afluencia de migrantes menores a nivel internacional" (nov. 2018). Las imágenes privilegiaron a niños en las fronteras y en tránsito.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🍽️</span>
+        <p class="tl-body"><strong>Alimentación:</strong> "La tragedia de los niños en países en crisis humanitaria" (oct. 2018). Las palabras: niños venezolanos, tragedia, esclavitud moderna de niños.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏥</span>
+        <p class="tl-body"><strong>Salud:</strong> "Once niños muertos en países en crisis humanitaria por falta de medicamentos" (jun. 2018), publicada como noticia de portada con fotografía de hospital.</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Palabras clave empleadas en alimentación:</strong> saqueos, desorden, esclavitud moderna (niños), tragedia, ayuda, acogida, pueblo, niños venezolanos. La decisión editorial colocó primero a la población vulnerable, específicamente a los menores de edad.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Diplomacia</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Implicaciones diplomáticas del lenguaje</div>
+      <h2>Por Qué Importa el Término Elegido: Diplomacia y Lenguaje</h2>
+      <div class="divider"></div>
+      <p>La diferencia entre "crisis humanitaria" y "emergencia humanitaria" no es meramente semántica. Tiene <strong>consecuencias reales en el plano diplomático internacional.</strong></p>
+
+      <h3>Implicaciones de usar "crisis humanitaria"</h3>
+      <div class="step-item">
+        <span class="step-num">✓</span>
+        <span class="step-body"><strong>No cuestiona la autoridad:</strong> no implica el reconocimiento de que existe un quiebre institucional total ni deslegitima al gobierno en ejercicio del país.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">✓</span>
+        <span class="step-body"><strong>Preserva canales diplomáticos:</strong> el Vaticano puede mantenerse como testigo de buena fe en posibles negociaciones políticas sin comprometer su posición.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">✓</span>
+        <span class="step-body"><strong>Alineación con organismos internacionales:</strong> el OR siguió la misma terminología usada por los voceros de la ONU y Human Rights Watch en su narrativa oficial.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">✗</span>
+        <span class="step-body"><strong>Excluir "emergencia":</strong> usar "emergencia humanitaria compleja" habría implicado reconocer un derrumbe de la autoridad y abogar por intervención internacional directa, comprometiendo la posición neutral del Vaticano.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Neutralidad positiva:</strong> la diplomacia vaticana busca mantener una "neutralidad positiva" constantemente puesta a prueba, especialmente en escenarios ideológicamente complejos como el venezolano, donde la sensibilidad latinoamericana del pontificado de Francisco jugó un papel significativo.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema IV · Síntesis</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Conclusiones y aportes del estudio</div>
+      <h2>Síntesis de Hallazgos y Contribuciones al Campo</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Término adoptado:</strong> la Santa Sede usó "crisis humanitaria" como reflejo de su posición diplomática y en concordancia con la narrativa de organismos internacionales, reforzado por el ingreso de países en crisis humanitaria al programa de asistencia humanitaria de la ONU (dic. 2018).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Énfasis editorial:</strong> la migración fue el eje dominante (76.6%), con énfasis en los menores como principales víctimas en los tres ámbitos humanitarios analizados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Distinción de términos:</strong> el OR sí distingue entre "crisis" y "emergencia", aplicándolos en circunstancias distintas. El uso no responde a criterios jurídicos del DI ni geográficos, sino a decisiones editoriales con implicaciones diplomáticas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📌</span>
+        <p class="tl-body"><strong>Agenda y migración:</strong> la migración es uno de los principales tópicos de la agenda diplomática de la Santa Sede contemporánea, especialmente en el escenario europeo y latinoamericano.</p>
+      </div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Portillo Ríos (2025) — YACHANA Revista Científica, vol. 14, núm. 1, pp. 83-95.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Papa Francisco (2018) — Discurso al cuerpo diplomático: primera mención pública de las crisis humanitarias contemporáneas como "más dramática y sin precedente".
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        ONU (2018) — Primera inclusión de países en crisis humanitaria en el plan anual de ayuda humanitaria (diciembre).
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Pérez de Armiño & Areizaga (2006) — Diccionario de Acción Humanitaria y Cooperación al Desarrollo: marco conceptual de la emergencia compleja.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 2 · Tema IV · Conclusiones · Diplomacia Vaticana y Narrativa Mediática</span>
+    <span><span class="pie-dot"></span>OR · Crisis Humanitaria · Niños · Migración · Papa Francisco · DDHH · CIDDHH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

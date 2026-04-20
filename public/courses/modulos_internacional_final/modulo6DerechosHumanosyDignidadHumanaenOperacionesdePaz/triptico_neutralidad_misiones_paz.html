@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Neutralidad en las Misiones de Paz — Contextos de Crisis Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #f5f0e4;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #07251a;
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,20,5,0.38);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .header > * {
+    position: relative;
+    z-index: 2;
+  }
+  .header-icon {
+    width: 54px; height: 54px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(201,168,76,.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+    font-weight: 700;
+    color: #c9a84c; text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.9);
+    font-size: .72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5);
+    color: #c9a84c;
+    font-family: 'Oswald', sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── PROGRESO ─── */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width .4s ease;
+    width: 14.28%;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid rgba(201,168,76,.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,.38);
+    font-family: 'Oswald', sans-serif;
+    font-size: .69rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all .25s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,.07);
+    font-weight: 600;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion { display: none; animation: fadeIn .35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── GRIDS ─── */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){
+    .t-2col, .t-3col { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PANELES ─── */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+
+  .sidebar-label {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 42px;
+    background: rgba(0,0,0,.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif;
+    font-size: .69rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+
+  .panel-bgnum {
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 8.5rem;
+    font-weight: 700;
+    right: 8px; top: -8px;
+    opacity: .055;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── VARIANTES ─── */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: var(--dorado); opacity: .75; }
+  .p-verde h2, .p-verde h3 { color: var(--dorado); }
+  .p-verde p, .p-verde li { color: rgba(245,240,228,.85); }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: var(--dorado); }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: .8; }
+  .p-verde-m h2, .p-verde-m h3 { color: var(--dorado); }
+  .p-verde-m p, .p-verde-m li { color: rgba(245,240,228,.88); }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #fff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: .75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: var(--naranja); color: #fff; }
+  .p-naranja .panel-label { color: rgba(255,255,255,.7); }
+  .p-naranja h2, .p-naranja h3 { color: #fff; }
+  .p-naranja p, .p-naranja li { color: rgba(255,255,255,.9); }
+  .p-naranja .divider { background: rgba(255,255,255,.5); }
+  .p-naranja strong { color: #fff; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,.18); }
+  .p-naranja li::before { color: rgba(255,255,255,.8); }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: .7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: rgba(245,240,228,.82); }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* ─── TIPOGRAFÍA ─── */
+  .panel-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: .63rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after { content:''; flex:1; height:1px; background:currentColor; opacity:.3; }
+
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
+  }
+  p { font-size: .86rem; line-height: 1.72; margin-bottom: 11px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 13px; }
+  li {
+    font-size: .83rem;
+    line-height: 1.65;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .p-crema li { border-bottom-color: rgba(0,0,0,.07); }
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-size: .75rem;
+    top: 7px;
+  }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* ─── PORTADA HERO ─── */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+  }
+  .portada-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: .65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .portada-titulo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.5rem, 3.8vw, 2.5rem);
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .portada-titulo em {
+    display: block;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: .56em;
+    color: rgba(255,255,255,.6);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+  .portada-desc {
+    font-size: .84rem;
+    line-height: 1.72;
+    color: rgba(255,255,255,.62);
+    max-width: 520px;
+    position: relative; z-index: 1;
+    margin-bottom: 24px;
+  }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip {
+    background: rgba(201,168,76,.14);
+    border: 1px solid rgba(201,168,76,.35);
+    color: var(--dorado);
+    font-family: 'Oswald', sans-serif;
+    font-size: .65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  /* ─── CARD ITEM ─── */
+  .card-item {
+    background: rgba(0,0,0,.2);
+    padding: 13px 16px;
+    margin-bottom: 11px;
+    border-left: 3px solid var(--dorado);
+  }
+  .card-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 5px;
+  }
+  .card-item p { font-size: .8rem; margin: 0; line-height: 1.62; }
+
+  .p-crema .card-item { background: rgba(15,61,42,.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+  .p-naranja .card-item { background: rgba(0,0,0,.15); border-left-color: rgba(255,255,255,.6); }
+  .p-naranja .card-item h4 { color: #fff; }
+
+  /* ─── HIGHLIGHT ─── */
+  .highlight-box {
+    background: rgba(232,96,42,.12);
+    border: 1px solid rgba(232,96,42,.32);
+    padding: 13px 17px;
+    margin: 14px 0;
+  }
+  .highlight-box p { font-size: .82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-verde .highlight-box { background: rgba(201,168,76,.1); border-color: rgba(201,168,76,.3); }
+  .p-verde .highlight-box strong { color: var(--dorado); }
+
+  /* ─── TIMELINE ─── */
+  .tl-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,.08); }
+  .tl-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--dorado);
+    min-width: 48px;
+    padding-top: 2px;
+    line-height: 1.2;
+  }
+  .p-crema .tl-year { color: var(--verde-oscuro); }
+  .tl-body { font-size: .82rem; line-height: 1.65; margin: 0; }
+
+  /* ─── COMPARATIVA TABLA ─── */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .comp-table th {
+    font-family: 'Oswald', sans-serif;
+    font-size: .62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--dorado);
+    color: var(--dorado);
+  }
+  .comp-table td {
+    font-size: .78rem;
+    line-height: 1.6;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    vertical-align: top;
+  }
+  .p-crema .comp-table th { color: var(--verde-oscuro); border-bottom-color: var(--verde-oscuro); }
+  .p-crema .comp-table td { border-bottom-color: rgba(0,0,0,.08); }
+  .comp-table .tag-somalia { color: var(--naranja); font-family: 'Oswald', sans-serif; font-size: .62rem; letter-spacing: 1px; text-transform: uppercase; }
+  .comp-table .tag-ruanda { color: #7ecfb3; font-family: 'Oswald', sans-serif; font-size: .62rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── STAT ROW ─── */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box {
+    background: rgba(0,0,0,.2);
+    padding: 14px 10px;
+    text-align: center;
+    border-top: 2px solid var(--dorado);
+  }
+  .stat-box .sn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dorado);
+    display: block;
+    line-height: 1;
+  }
+  .stat-box .sl {
+    font-family: 'Oswald', sans-serif;
+    font-size: .53rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .65;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.4;
+  }
+  .p-crema .stat-box { background: rgba(15,61,42,.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* ─── REF ITEMS ─── */
+  .ref-item {
+    font-size: .79rem;
+    line-height: 1.6;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    gap: 11px;
+  }
+  .p-crema .ref-item { border-bottom-color: rgba(0,0,0,.08); }
+  .ref-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: .6rem;
+    letter-spacing: 2px;
+    color: var(--naranja);
+    white-space: nowrap;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── PIE ─── */
+  .pie {
+    background: var(--negro);
+    border-top: 1px solid rgba(201,168,76,.2);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie span {
+    font-family: 'Oswald', sans-serif;
+    font-size: .63rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.38);
+  }
+  .pie-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--dorado);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>La Neutralidad en las Misiones de Paz de la ONU</h1>
+    <p>Silvia Alejandra Perazzo · Marco Internacional de DDHH y Marco Internacional de DDHH · Análisis de Casos</p>
+  </div>
+  <div class="header-badge">ONU · Peacekeeping</div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(0,this)">Introducción</button>
+  <button class="nav-tab" onclick="ir(1,this)">Fundamentos</button>
+  <button class="nav-tab" onclick="ir(2,this)">Caso de Estudio I</button>
+  <button class="nav-tab" onclick="ir(3,this)">Caso de Estudio II</button>
+  <button class="nav-tab" onclick="ir(4,this)">Comparativa</button>
+  <button class="nav-tab" onclick="ir(5,this)">Lecciones</button>
+  <button class="nav-tab" onclick="ir(6,this)">Referencias</button>
+</div>
+
+<!-- ══════════════ 0 · PORTADA ══════════════ -->
+<div class="seccion active" id="s0">
+  <div class="triptico t-2col">
+
+    <div class="portada-hero">
+      <div class="portada-eyebrow">Certificación Internacional · Derechos Humanos</div>
+      <div class="portada-titulo">
+        La Neutralidad en las<br>Misiones de Paz
+        <em>Un análisis a partir de los casos de Somalia y Ruanda</em>
+      </div>
+      <p class="portada-desc">
+        ¿Puede la neutralidad —principio rector de las misiones de paz— convertirse en cómplice de la violencia? Los casos de Somalia y Ruanda demuestran cómo sus interpretaciones opuestas condujeron, por caminos distintos, al mismo resultado trágico.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Peacekeeping</span>
+        <span class="chip">ONUSOM II</span>
+        <span class="chip">UNAMIR</span>
+        <span class="chip">Genocidio</span>
+        <span class="chip">Cap. VI / VII</span>
+      </div>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-bgnum">00</div>
+      <div class="panel-label">Autora · Contexto</div>
+      <h2>El Problema de la Neutralidad</h2>
+      <div class="divider"></div>
+      <p>Las misiones de paz de Naciones Unidas son controvertidas por definición. Su naturaleza, las condiciones de despliegue y el mandato han generado debates permanentes sobre su legalidad y conveniencia desde su creación.</p>
+      <p>La neutralidad, entendida como <em>la actitud política de quien frente a un conflicto mantiene una postura de no compromiso y equidistancia entre las partes en lucha</em> (Bobbio, 2002), es fácil de observar en operaciones de mantenimiento de la paz, pero no así en las de imposición.</p>
+
+      <div class="highlight-box">
+        <p><strong>Tesis central:</strong> Insistir en que las operaciones de <em>peace enforcement</em> sigan a rajatabla los principios de neutralidad puede resultar contraproducente. Su interpretación rígida puede atentar contra el éxito de la misión y causar catástrofes humanitarias de la peor expresión: el genocidio.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1993</span>
+          <span class="sl">ONUSOM II<br>Somalia · Cap. VII</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">1994</span>
+          <span class="sl">UNAMIR<br>Ruanda · Cap. VI</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>La Neutralidad en las Misiones de Paz · Perazzo, 2010</span>
+    <span><span class="pie-dot"></span>Revista Política y Estrategia N° 116</span>
+  </div>
+</div>
+
+<!-- ══════════════ 1 · FUNDAMENTOS ══════════════ -->
+<div class="seccion" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Definición y marco</div>
+      <h2>¿Qué Son las Misiones de Paz?</h2>
+      <div class="divider"></div>
+      <p>Las misiones de paz de la ONU son contingentes desplegados en escenarios conflictivos bajo mandato, control y comando de Naciones Unidas —o delegado a un Estado miembro u organización regional— a través de una resolución del Consejo de Seguridad.</p>
+      <p>Su sustento jurídico proviene de los artículos <strong>39, 42 y 43</strong> de la Carta y de la opinión consultiva de la CIJ del 20 de julio de 1962.</p>
+      <h3>Objetivos fundamentales</h3>
+      <ul>
+        <li>Resolver situaciones que significan amenazas a la paz y seguridad internacionales</li>
+        <li>Establecer la paz si se hubiera producido su quebrantamiento</li>
+        <li>Asegurar condiciones para que la paz pueda autoperpetuarse</li>
+        <li>Proteger a las poblaciones civiles en zonas de conflicto</li>
+      </ul>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Tres principios clásicos</div>
+      <h2>Reglas de Despliegue Tradicional</h2>
+      <div class="divider"></div>
+
+      <div class="card-item">
+        <h4>① Consentimiento del Estado receptor</h4>
+        <p>La misión solo puede desplegarse con la autorización del Estado donde opera. Este principio preserva la soberanía estatal y evita la acusación de implementar un «colonialismo multilateral».</p>
+      </div>
+      <div class="card-item">
+        <h4>② No uso de la fuerza (salvo legítima defensa)</h4>
+        <p>Los Cascos Azules solo pueden emplear la fuerza para defenderse a sí mismos. No están autorizados a intervenir militarmente de forma ofensiva en el conflicto.</p>
+      </div>
+      <div class="card-item">
+        <h4>③ Estricta neutralidad</h4>
+        <p>La misión no debe identificar a ninguna parte como agresora ni tomar partido en el conflicto. Esto permite a la ONU evitar transformarse en parte del mismo y preservar su legitimidad de mediadora.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Módulo I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Evolución histórica</div>
+      <h2>De Peacekeeping a Peace Enforcement</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-year">Guerra<br>Fría</span>
+        <p class="tl-body"><strong>Peacekeeping clásico:</strong> misiones bajo Cap. VI, verificación de cese del fuego, buenos oficios, uso mínimo de la fuerza. Marcos claros y mandatos acotados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1990s</span>
+        <p class="tl-body">Las catástrofes de Bosnia y Ruanda revelaron los límites del peacekeeping tradicional. La comunidad internacional comenzó a recurrir al <strong>Cap. VII</strong> y al <em>peace enforcement</em>, incluyendo el uso de la fuerza.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Hoy</span>
+        <p class="tl-body">Misiones multidimensionales con mandatos que incluyen tareas militares, <em>nation building</em>, DDR (desarme, desmovilización y reinserción) y protección de civiles. La neutralidad se vuelve cada vez más difícil de sostener.</p>
+      </div>
+
+      <div class="highlight-box" style="margin-top:14px;">
+        <p><strong>Tensión clave:</strong> las misiones enviadas bajo el Cap. VII no deberían aplicar mecánicamente los principios de neutralidad propios del Cap. VI.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo I · Fundamentos de las Misiones de Paz</span>
+    <span><span class="pie-dot"></span>Definición · Principios · Evolución histórica</span>
+  </div>
+</div>
+
+<!-- ══════════════ 2 · SOMALIA ══════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-2col">
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Caso de Estudio I</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Abandonar la neutralidad · 1991-1995</div>
+      <h2>Cómo Perder la Neutralidad y Perpetuar el Conflicto: Análisis de Caso</h2>
+      <div class="divider"></div>
+      <p>Tras la caída de Siad Barre en 1991, Somalia quedó dividida en territorios gobernados por <em>warlords</em>. La disputa entre Mahamed Farah Aydeed y Alí Mahdí Mohamed dejó más de <strong>200.000 refugiados y 14.000 muertos</strong> solo en Mogadishu entre noviembre 1991 y marzo 1992.</p>
+
+      <h3>Cronología crítica</h3>
+      <div class="card-item">
+        <h4>ONUSOM (Res. 751/1992) · Cap. VI</h4>
+        <p>50 observadores y contingente para proteger ayuda humanitaria. El general Aydeed tardó cuatro meses en autorizar el despliegue. No logró imponerse ni desmovilizar grupos armados.</p>
+      </div>
+      <div class="card-item">
+        <h4>UNITAF · Operación «Devolver la Esperanza» (dic. 1992)</h4>
+        <p>37.000 soldados liderados por EE.UU. bajo Res. 794. Desembarcaron con un enorme show mediático. En dos días declararon el «entorno seguro» alcanzado, sin realizar el desarme que Boutros Ghali consideraba imprescindible.</p>
+      </div>
+      <div class="card-item">
+        <h4>ONUSOM II (Res. 814/1993) · Cap. VII</h4>
+        <p>Mandato de desarme, reconstrucción y <em>nation building</em>. Pero la misión pasó de perseguir el desarme a perseguir a Aydeed, abandonando la neutralidad y convirtiéndose en una facción más del conflicto.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Caso de Estudio I</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">El fracaso y sus causas</div>
+      <h2>Por Qué Fallan las Misiones de Paz: Lecciones del Derecho Internacional</h2>
+      <div class="divider"></div>
+      <p>La ONUSOM II identificó a Aydeed como su principal obstáculo, abocándose a su persecución. La población comenzó a sentir la intervención como una <strong>«conquista extranjera»</strong>.</p>
+
+      <ul>
+        <li>Bombardeos con helicópteros cobra y ataques a hospitales que costaron cientos de muertos civiles</li>
+        <li>Respuesta armada de Aydeed: 23 Cascos Azules paquistaníes asesinados</li>
+        <li>Res. 837: el Consejo avaló el rol de la ONU como parte del conflicto</li>
+        <li>3 octubre 1993: helicóptero derribado, 18 soldados norteamericanos muertos. Imágenes televisadas → retirada de Clinton</li>
+        <li>Países europeos levantaron tropas silenciosamente hasta 1995</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p><strong>Diagnóstico:</strong> El abandono de la neutralidad —por desconocimiento del escenario somalí y por los intereses políticos de EE.UU.— fortaleció a los <em>warlords</em> que se pretendía desmantelar, alejó las posibilidades de democracia y profundizó un conflicto en el que Somalia sigue inmersa hasta hoy.</p>
+      </div>
+
+      <p style="font-size:.8rem; opacity:.75; margin-top:8px;">Costo estimado: ~200 civiles muertos y más de 2.000 heridos por ataques directos de la ONUSOM II (Cruz Roja / Human Rights Watch, 1993).</p>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Caso Somalia · ONUSOM I, UNITAF, ONUSOM II</span>
+    <span><span class="pie-dot"></span>1991-1995 · Abandono de la neutralidad · Fracaso</span>
+  </div>
+</div>
+
+<!-- ══════════════ 3 · RUANDA ══════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Caso de Estudio II</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Contexto previo · 1990-1993</div>
+      <h2>El Camino al Genocidio: Análisis de un Caso Histórico</h2>
+      <div class="divider"></div>
+      <p>En octubre de 1990 el Frente Patriótico Ruandés (FPR), predominantemente tutsi, invadió Ruanda desde Uganda. El presidente Habyarimana llevaba 18 años gobernando bajo un sistema unipartidista (MRND) que controlaba todos los aspectos de la sociedad.</p>
+      <p>La invasión desencadenó el <strong>extremismo hutu</strong>: planificación sistemática del exterminio tutsi, milicias armadas (<em>Interahamwe</em>), propaganda de radio y distribución de armas — incluidos <strong>581.000 machetes</strong> importados entre 1993 y 1994.</p>
+
+      <h3>Acuerdos de Arusha (1993)</h3>
+      <p>Crearon un Gobierno de Transición de Base Amplia (GTBA). El extremismo hutu los condenó y aceleró la «solución final». Habyarimana los saboteó sistemáticamente para no ceder el poder.</p>
+
+      <div class="highlight-box">
+        <p><strong>La UNAMIR:</strong> enviada bajo Cap. VI con solo 2.548 efectivos, mandato confuso que no incluía ninguna cláusula para frenar la violencia cotidiana contra civiles ni para el desarme.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Caso de Estudio II</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El «genocide fax» · enero 1994</div>
+      <h2>Las Advertencias Ignoradas</h2>
+      <div class="divider"></div>
+      <p>El general Romeo Dallaire, comandante de la UNAMIR, verificó sobre el terreno señales inequívocas del genocidio planificado: distribución de armas, entrenamiento de milicias, listas de tutsis para eliminar.</p>
+
+      <div class="card-item">
+        <h4>El informante Jean Pierre</h4>
+        <p>Un «arrepentido» de las milicias reveló a Dallaire que 1.700 hombres distribuidos en grupos de 40 eran capaces de eliminar 1.000 tutsis en 20 minutos. Proveyó ubicación exacta de arsenales y oferta de confiscación en 36 horas.</p>
+      </div>
+      <div class="card-item">
+        <h4>El cable (enero 1994)</h4>
+        <p>Dallaire envió el hoy llamado <em>genocide fax</em> al DOMP en Nueva York: alerta inequívoca sobre la inminencia del genocidio. Solicitó autorización para confiscar armas y protección para Jean Pierre.</p>
+      </div>
+      <div class="card-item">
+        <h4>La respuesta de Kofi Annan (vía Iqbal Riza)</h4>
+        <p>Desestimó el alerta. Ningún secuestro de armas podía efectuarse por no estar en el mandato. Instrucción: informar al propio Habyarimana. Boutros Ghali avaló la postura. Ninguno informó al Consejo de Seguridad.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Caso de Estudio II</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El genocidio · abril-junio 1994</div>
+      <h2>Mantener la Neutralidad: Complicidad con el Genocidio</h2>
+      <div class="divider"></div>
+      <p>El 6 de abril de 1994, el avión del presidente Habyarimana fue derribado por dos misiles al regresar de Tanzania. Inmediatamente, cientos de hutus comenzaron el genocidio planificado.</p>
+
+      <div class="stat-row" style="margin:16px 0;">
+        <div class="stat-box">
+          <span class="sn">800K</span>
+          <span class="sl">Personas asesinadas en<br>solo 6 semanas</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">90%</span>
+          <span class="sl">Población tutsi<br>exterminada</span>
+        </div>
+      </div>
+
+      <p>Desde enero hasta abril Dallaire continuó cableando a Nueva York insistiendo en confiscación de armas, solicitando refuerzo de 150 hombres. La respuesta de la ONU fue siempre la misma: ceñirse al mandato, trabajar con las autoridades locales —que eran las responsables de la violencia—, no abandonar la neutralidad.</p>
+
+      <div class="highlight-box">
+        <p><strong>Conclusión de Perazzo:</strong> La obstinación en mantener la neutralidad escudada en la estrechez del mandato fue utilizada para esconder la desidia de la comunidad internacional. <strong>La UNAMIR podría haberlo evitado.</strong></p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Caso Ruanda · UNAMIR · 1993-1994</span>
+    <span><span class="pie-dot"></span>Neutralidad mantenida · 800.000 muertos · Genocidio evitable</span>
+  </div>
+</div>
+
+<!-- ══════════════ 4 · COMPARATIVA ══════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Análisis comparado</div>
+      <h2>Dos Errores Opuestos, Un Mismo Fracaso</h2>
+      <div class="divider"></div>
+      <p>Los casos de Ruanda y Somalia fueron contemporáneos: las condiciones de degradación, igualmente terribles; las violaciones de derechos humanos, constantes. Sin embargo, la ONU aplicó interpretaciones radicalmente distintas de la neutralidad y llegó a resultados igualmente trágicos.</p>
+
+      <table class="comp-table">
+        <tr>
+          <th>Dimensión</th>
+          <th><span class="tag-somalia">Somalia</span></th>
+          <th><span class="tag-ruanda">Ruanda</span></th>
+        </tr>
+        <tr>
+          <td>Capítulo ONU</td>
+          <td>Cap. VII (ONUSOM II)</td>
+          <td>Cap. VI (UNAMIR)</td>
+        </tr>
+        <tr>
+          <td>Neutralidad</td>
+          <td>Abandonada</td>
+          <td>Mantenida rígidamente</td>
+        </tr>
+        <tr>
+          <td>Error central</td>
+          <td>Identificó a un solo culpable sin conocer el escenario</td>
+          <td>Ignoró alertas claras sobre el genocidio planificado</td>
+        </tr>
+        <tr>
+          <td>Interés de EE.UU.</td>
+          <td>Campaña mediática + pie en el Cuerno de África</td>
+          <td>Desidia tras el fracaso somalí</td>
+        </tr>
+        <tr>
+          <td>Rol de Francia</td>
+          <td>Menor</td>
+          <td>Obstaculizó el Consejo para proteger a Habyarimana</td>
+        </tr>
+        <tr>
+          <td>Resultado</td>
+          <td>Perpetuación del conflicto</td>
+          <td>Genocidio: 800.000 muertos</td>
+        </tr>
+        <tr>
+          <td>Legado</td>
+          <td>Desintegración estatal permanente</td>
+          <td>Conflicto trasladado al Congo (RDC)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Raíz política del problema</div>
+      <h2>La Neutralidad como Decisión Política</h2>
+      <div class="divider"></div>
+      <p>Más allá de que la neutralidad sea un principio rector, detrás de su interpretación subyace la <strong>naturaleza política del Consejo de Seguridad</strong>, responsable del envío de las misiones y de sus mandatos.</p>
+      <p>Las características de cada misión —desde la decisión de enviarla hasta cada cláusula del mandato— son resultado de la voluntad política de los miembros permanentes, que actúan según sus propios intereses.</p>
+
+      <div class="card-item">
+        <h4>Somalia · Interés de EE.UU.</h4>
+        <p>Buscaba una campaña corta, mediática y de alto impacto que mostrara a través de la CNN su rol de policía mundial, a la vez que posicionaba intereses en el Cuerno de África. Por ello favoreció el abandono de la neutralidad.</p>
+      </div>
+      <div class="card-item">
+        <h4>Ruanda · Interés de Francia</h4>
+        <p>La obstinación francesa para que el Consejo tratara lo menos posible la cuestión —defendiendo a su aliado Habyarimana— unida a la desidia norteamericana post-Somalia, llevó a la ONU a mantener la neutralidad y ser cómplice del genocidio.</p>
+      </div>
+      <div class="card-item">
+        <h4>El Consejo de Seguridad raramente actúa</h4>
+        <p>El Consejo raramente actúa en regiones donde los intereses de sus miembros permanentes necesitan resguardarse, ni actúa con decisión si ninguno de ellos tiene intereses específicos que defender en esa región.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo IV · Análisis Comparado</span>
+    <span><span class="pie-dot"></span>Somalia vs. Ruanda · Neutralidad como decisión política</span>
+  </div>
+</div>
+
+<!-- ══════════════ 5 · LECCIONES ══════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Lección central</div>
+      <h2>Hacia una Neutralidad Pragmática</h2>
+      <div class="divider"></div>
+      <p>La neutralidad de las misiones de paz debería ser un principio rector susceptible de ser <strong>interpretado pragmáticamente a partir del contexto del conflicto</strong>, y no según la voluntad política de los poderes consagrados en la Carta.</p>
+
+      <div class="card-item">
+        <h4>Cuando el responsable está identificado</h4>
+        <p>Mantener la neutralidad cuando los causantes de la crisis humanitaria están claramente identificados es transformar a la ONU en cómplice de la violencia. El caso de Ruanda lo demuestra trágicamente.</p>
+      </div>
+      <div class="card-item">
+        <h4>Cuando no se conoce el escenario</h4>
+        <p>Dejar de lado la neutralidad sin conocer a fondo el escenario, sus actores y responsabilidades puede conducir al agravamiento del conflicto. El caso somalí lo ilustra con claridad.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio de Perazzo:</strong> Con cada misión que fracasa, el desprestigio de la ONU crece y se pone en peligro el sistema de seguridad colectivo que ella encarna.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Requisitos para el éxito</div>
+      <h2>Qué Necesitan las Misiones de Paz</h2>
+      <div class="divider"></div>
+      <h3>Problemas estructurales identificados</h3>
+      <ul>
+        <li>Mandatos vagos e imprecisos que no responden a la situación real del terreno</li>
+        <li>Falta de voluntad política de los miembros permanentes del Consejo</li>
+        <li>Desconocimiento del contexto sociopolítico y cultural del escenario de intervención</li>
+        <li>Insuficiencia de recursos humanos y materiales frente a la magnitud de la crisis</li>
+        <li>Interposición de intereses nacionales de grandes potencias en decisiones técnicas humanitarias</li>
+        <li>Falta de cadena de mando clara entre el Secretario General y el Consejo</li>
+      </ul>
+      <h3>Condiciones para misiones efectivas</h3>
+      <ul>
+        <li>Mandatos claros, adaptados al escenario y con recursos suficientes</li>
+        <li>Comprensión profunda del contexto local antes del despliegue</li>
+        <li>Capacidad de reacción ante alertas tempranas de atrocidades masivas</li>
+        <li>Independencia de criterio del Secretario General frente a presiones políticas</li>
+      </ul>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Módulo V</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Vigencia y casos actuales</div>
+      <h2>Lecciones para Misiones Vigentes</h2>
+      <div class="divider"></div>
+      <p>Ambos casos deberían servir de guía para misiones enviadas a escenarios actuales de catástrofe humanitaria. Las fallas identificadas en Somalia y Ruanda siguen reproduciéndose.</p>
+
+      <div class="tl-item">
+        <span class="tl-year">Congo<br>MONUC</span>
+        <p class="tl-body">El presidente Kabila pidió a la ONU que levantara la MONUC tras 10 años en el terreno, considerando que agravaba el conflicto al no tener posición clara respecto a los rebeldes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">zonas de operaciones de paz de la ONU<br>MINU-STAH</span>
+        <p class="tl-body">La falta de decisión sobre cómo neutralizar grupos violentos y profundizar el proceso político amenazaba el fracaso de la misión. Patrón idéntico al identificado en Somalia.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Hoy</span>
+        <p class="tl-body">Los efectos de los fracasos en misiones de paz trascienden las fronteras de la región. Ningún fracaso es local: cada uno erosiona la credibilidad del sistema de seguridad colectivo global.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Paradoja vigente:</strong> Las misiones exitosas de Nicaragua o Mozambique —contemporáneas a las de Somalia y Ruanda— quedaron opacadas por estos fracasos. La visibilidad de los desastres supera siempre a la de los logros.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo V · Lecciones y Vigencia</span>
+    <span><span class="pie-dot"></span>Neutralidad pragmática · Requisitos · Casos actuales</span>
+  </div>
+</div>
+
+<!-- ══════════════ 6 · REFERENCIAS ══════════════ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-2col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Referencias</span></div>
+      <div class="panel-label">Fuentes documentales</div>
+      <h2>Resoluciones y Documentos ONU</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">RES 01</span>
+        S/RES/733 (1992) — Embargo de armas sobre Somalia. Primera respuesta del Consejo de Seguridad a la crisis somalí.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 02</span>
+        S/RES/751 (1992) — Creación de la ONUSOM para monitorear el cese del fuego y proteger la asistencia humanitaria.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 03</span>
+        S/RES/794 (1992) — Autorización de la UNITAF («Devolver la Esperanza»): «todos los medios necesarios» para establecer un ambiente seguro en Somalia.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 04</span>
+        S/RES/814 (1993) — Creación de la ONUSOM II bajo Cap. VII con mandato de desarme y <em>nation building</em>.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 05</span>
+        S/RES/837 (1993) — Autorizó «todas las acciones necesarias» contra los responsables del ataque que mató a 23 Cascos Azules paquistaníes. Avaló el rol de la ONU como parte del conflicto.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">RES 06</span>
+        S/RES/872 (1993) — Creación de la UNAMIR con mandato confuso y solo 2.548 efectivos para Ruanda.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">DOC 01</span>
+        S/1999/1257 — Informe de la Comisión Independiente de investigación sobre las medidas adoptadas por la ONU durante el genocidio de 1994 en Ruanda.
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Bibliografía</span></div>
+      <div class="panel-label">Fuentes académicas</div>
+      <h2>Bibliografía Seleccionada</h2>
+      <div class="divider"></div>
+
+      <div class="ref-item">
+        <span class="ref-num">BIB 01</span>
+        Perazzo, Silvia A. (2010). La neutralidad en las misiones de paz de Naciones Unidas: un análisis a partir de los casos de Somalia y Ruanda. <em>Revista Política y Estrategia</em>, N° 116, pp. 169-189. ANEPE, Chile.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 02</span>
+        Des Forges, Alison (1999). <em>Leave None to Tell the Story</em>. Human Rights Watch Arms Project. Análisis exhaustivo del genocidio ruandés.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 03</span>
+        Prunier, Gérard (1997). <em>The Rwanda Crisis: History of a Genocide</em>. New York: Columbia University Press.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 04</span>
+        Lebor, Adam (2006). <em>Complicity with Evil: The United Nations in the Age of Modern Genocide</em>. London: Yale University Press.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 05</span>
+        Murphy, Ray (2002). <em>Peacekeeping in Lebanon, Somalia and Kosovo</em>. New York: Cambridge University Press.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 06</span>
+        Bobbio, Norberto; Matteucci, N. & Pasquino, G. (2002). <em>Diccionario de Política</em>. países con alta inseguridad: Siglo XXI. [Definición de neutralidad, p. 1049.]
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">BIB 07</span>
+        Human Rights Watch (1993). <em>Report Somalia 1993</em>. Estimación: ~200 civiles muertos y 2.000 heridos por acción directa de la ONUSOM II.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>La Neutralidad en las Misiones de Paz · Perazzo, 2010</span>
+    <span><span class="pie-dot"></span>Resoluciones ONU · Bibliografía académica</span>
+  </div>
+</div>
+
+<script>
+  const progresos = ['14%','28%','43%','57%','71%','85%','100%'];
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

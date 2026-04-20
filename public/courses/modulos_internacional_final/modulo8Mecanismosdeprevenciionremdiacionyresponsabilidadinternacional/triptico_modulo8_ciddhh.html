@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 8 — Prevención, Remediación y Responsabilidad Internacional · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  /* PROGRESS */
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease; width: 20%;
+  }
+
+  /* TABS */
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* GRID */
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  /* PANELS */
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  /* PANEL VARIANTS */
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: rgba(245,240,228,0.9); }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  /* TYPOGRAPHY */
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  /* PORTADA HERO */
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  /* CARD */
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  /* GOLD BOX */
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  /* TIMELINE */
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  /* STEPS */
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  /* STAT BOXES */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  /* QUOTE */
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  /* REF ITEMS */
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* PIE */
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Módulo 8 — Prevención, Remediación y Responsabilidad Internacional</h1>
+    <p>CIDDHH · Protección de los Derechos Humanos · Responsabilidad del Estado y de los Actores</p>
+  </div>
+  <div class="header-badge">Módulo 8</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active"  onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"         onclick="ir(2,this)">II · Prevención</button>
+  <button class="nav-tab"         onclick="ir(3,this)">III · Remediación</button>
+  <button class="nav-tab"         onclick="ir(4,this)">IV · Resp. del Estado</button>
+  <button class="nav-tab"         onclick="ir(5,this)">V · Resp. Individual</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1 · PORTADA                            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Módulo 8 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Prevención, Remediación y Responsabilidad Internacional
+        <em>Obligaciones del Estado y de los actores en la protección de los Derechos Humanos</em>
+      </div>
+      <p class="portada-desc">
+        El Módulo 8 aborda las obligaciones jurídicas internacionales del Estado frente a las violaciones
+        de derechos humanos: el deber de prevenirlas antes de que ocurran, de repararlas cuando suceden,
+        y de investigar, juzgar y sancionar a los responsables. Incluye la responsabilidad individual —
+        tanto del actor directo como del superior jerárquico — ante el derecho internacional.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Obligaciones Erga Omnes</span>
+        <span class="chip">Debida Diligencia</span>
+        <span class="chip">Reparación</span>
+        <span class="chip">Corte IDH</span>
+        <span class="chip">Responsabilidad de Mando</span>
+        <span class="chip">Estatuto de Roma</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo 8</span></div>
+      <div class="panel-bgnum">8</div>
+      <div class="panel-label">Estructura del módulo</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">🛡️</span>
+        <p class="tl-body"><strong>Prevención:</strong> obligaciones del Estado de respetar, garantizar y adoptar medidas para evitar violaciones de DDHH.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔧</span>
+        <p class="tl-body"><strong>Remediación:</strong> derecho de las víctimas a la reparación integral, formas de reparación y mecanismos extrajudiciales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Responsabilidad del Estado:</strong> fundamentos, actos de particulares, deber de investigar, juzgar y sancionar, y leyes de amnistía.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">👤</span>
+        <p class="tl-body"><strong>Responsabilidad individual:</strong> responsabilidad penal del actor directo y del superior jerárquico (Estatuto de Roma, art. 28).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Corte IDH:</strong> rol en la fijación de estándares de responsabilidad y su impacto en la justicia transicional latinoamericana.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 8 · Portada</span>
+    <span><span class="pie-dot"></span>Prevención · Remediación · Responsabilidad · Convención Americana</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2 · PREVENCIÓN                         -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Obligaciones generales</div>
+      <h2>Obligaciones del Estado de Respetar y Garantizar los DDHH</h2>
+      <div class="divider"></div>
+      <p>El marco normativo de protección de los DDHH está concebido para <strong>proteger al individuo de los diferentes poderes públicos.</strong> La responsabilidad internacional del Estado surge de la violación de obligaciones generales, de carácter <strong>erga omnes</strong>, de respetar y garantizar las normas consagradas en los artículos 1.1 y 2 de la Convención Americana sobre Derechos Humanos (CADH).</p>
+      <p>Estas obligaciones constituyen la base para determinar la responsabilidad internacional de un Estado. El deber de garantizar implica la <strong>obligación de organizar todo el aparato del poder público</strong> para asegurar jurídicamente el libre y pleno ejercicio de los derechos, así como <strong>investigar seriamente las violaciones y sancionar a los responsables.</strong></p>
+
+      <div class="highlight-box">
+        <p><strong>Obligación positiva clave:</strong> el Estado debe adoptar todas las medidas necesarias para asegurar la protección efectiva de los derechos humanos en las relaciones interindividuales, no solo en las relaciones Estado-ciudadano.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Alcance y límites</div>
+      <h2>El Deber de Prevención: Alcance y Condicionantes</h2>
+      <div class="divider"></div>
+      <p>El deber de prevención abarca todas las medidas de carácter <strong>jurídico, político, administrativo y cultural</strong> que promuevan la salvaguarda de los DDHH. La responsabilidad del Estado por actos de particulares puede darse por falta de la debida diligencia para prevenir la violación.</p>
+
+      <h3>¿Cuándo se activa el deber de prevenir?</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Debe existir <strong>conocimiento de una situación de riesgo real e inmediato</strong> para un individuo o grupo identificable.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Deben existir <strong>posibilidades razonables de prevenir o evitar ese riesgo</strong> con los medios disponibles del Estado.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">El deber positivo debe interpretarse de forma que <strong>no imponga a las autoridades una carga imposible o desproporcionada.</strong></span>
+      </div>
+
+      <div class="card-item">
+        <h4>Obligación de regular servicios delegados</h4>
+        <p>Cuando el Estado delega la prestación de servicios públicos a particulares (tercerización), <strong>mantiene la titularidad de la obligación</strong> de proveerlos y proteger el bien público. La responsabilidad por omisión en la fiscalización genera responsabilidad internacional del Estado.</p>
+      </div>
+
+      <div class="card-item">
+        <h4>Ética Militar y Prevención</h4>
+        <p>Una sólida base ética en las fuerzas armadas es crucial para evitar violaciones sistemáticas. La formación ética del militar es fundamental para garantizar el respeto a los DDHH en situaciones de conflicto y paz.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 1.5</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Mecanismos internacionales</div>
+      <h2>Sistemas de Promoción y Prevención Internacional</h2>
+      <div class="divider"></div>
+      <p>Organismos como la <strong>Comisión Interamericana de Derechos Humanos (CIDH)</strong> tienen la función de promover la observancia y defensa de los DDHH. En contextos específicos, misiones internacionales tienen facultades de verificación y divulgación.</p>
+
+      <h3>Funciones de los mecanismos internacionales</h3>
+      <ul>
+        <li>Verificar la observancia de los derechos humanos en terreno</li>
+        <li>Recibir denuncias de víctimas y organizaciones de la sociedad civil</li>
+        <li>Diseñar y ejecutar campañas educativas y divulgativas sobre DDHH</li>
+        <li>Producir informes anuales sobre la situación global de los DDHH</li>
+        <li>Generar recomendaciones preventivas con enfoque diferencial</li>
+        <li>Impulsar la adopción de tratados y protocolos de protección</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Caso ONUSAL (El Salvador):</strong> paradigma de misión internacional con mandato preventivo activo. Combinó verificación, educación en DDHH y divulgación en contexto posconflicto, demostrando que la presencia internacional sostenida reduce las recaídas en violaciones sistemáticas.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El Estado posee una constante obligación positiva de actuar mediante la vigilancia y regulación, siendo irrelevante si conocía previamente la existencia de un riesgo cierto y determinable."</p>
+        <p class="quote-attr">— Módulo 8 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 8 · Tema I · Prevención de Violaciones</span>
+    <span><span class="pie-dot"></span>Erga Omnes · Debida Diligencia · CADH · CIDH</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3 · REMEDIACIÓN                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.1</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Derecho a la reparación</div>
+      <h2>El Derecho de las Víctimas a la Reparación Integral</h2>
+      <div class="divider"></div>
+      <p>El ordenamiento jurídico puede establecer el orden vulnerado y otorgar, si procede, una <strong>"satisfacción equitativa a la víctima".</strong> La obligación del Estado de garantizar los DDHH incluye asegurar a la víctima una <strong>adecuada reparación.</strong></p>
+      <p>Bajo el artículo 63.1 de la Convención Americana, la Corte IDH tiene la facultad de disponer que se garantice al lesionado el goce de su derecho violado y que <strong>se reparen las consecuencias de la medida o situación</strong> que ha configurado la vulneración de esos derechos.</p>
+
+      <h3>Formas de reparación reconocidas</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Restitutio in integrum:</strong> regreso de la víctima a la situación material y jurídica previa a la acción u omisión ilícita. Es la forma preferida de reparación.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">💰</span>
+        <p class="tl-body"><strong>Indemnización justa:</strong> cuando la restitución es imposible (violaciones al derecho a la vida), se procede por vía sustitutiva. Incluye daños materiales y morales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔧</span>
+        <p class="tl-body"><strong>Reparación alternativa o por equivalente:</strong> el régimen de responsabilidad de la CADH permite opciones complementarias que van desde compensaciones hasta medidas de carácter aflictivo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📢</span>
+        <p class="tl-body"><strong>Satisfacción y garantías de no repetición:</strong> reconocimiento público, actos de memoria, reformas institucionales, formación en DDHH para agentes del Estado.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Mecanismos extrajudiciales</div>
+      <h2>Comisiones de la Verdad y sus Limitaciones</h2>
+      <div class="divider"></div>
+      <p>En procesos de justicia transicional se han implementado mecanismos extrajudiciales como las <strong>comisiones de la verdad.</strong> Sin embargo, la Corte IDH ha establecido una posición clara y restrictiva respecto a su alcance.</p>
+
+      <div class="highlight-box">
+        <p><strong>Posición de la Corte IDH:</strong> las comisiones de la verdad establecidas en el marco de la justicia transicional <em>no satisfacen por sí solas el derecho a la verdad</em> de las víctimas. Son complementarias pero no sustitutivas de la justicia penal.</p>
+      </div>
+
+      <h3>¿Por qué no son suficientes?</h3>
+      <div class="card-item">
+        <h4>Ausencia de sanción penal</h4>
+        <p>Las comisiones de la verdad documentan y esclarecen, pero no condenan a los perpetradores. Sin sanción penal efectiva, el derecho a la justicia de las víctimas queda incompleto.</p>
+      </div>
+      <div class="card-item">
+        <h4>Riesgo de impunidad estructural</h4>
+        <p>Cuando se usan como sustitutos del proceso penal, pueden convertirse en instrumentos de impunidad disfrazada de reconciliación, especialmente en contextos de amnistías amplias.</p>
+      </div>
+      <div class="card-item">
+        <h4>Derecho a la verdad es autónomo</h4>
+        <p>La Corte IDH reconoce el derecho a la verdad como un derecho autónomo de las víctimas y sus familiares, que no puede verse satisfecho solo con declaraciones institucionales sin consecuencias jurídicas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 2.4</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Obligación de investigar</div>
+      <h2>Investigar, Juzgar y Sancionar como Garantía de Protección</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH ha podido conocer violaciones de DDHH cometidas antes de la ratificación de su competencia, mediante el análisis del cumplimiento de la <strong>obligación general de investigar, juzgar y sancionar,</strong> contenida en los artículos 1.1, 8 y 25 de la Convención Americana.</p>
+      <p>Esta obligación es la vía escogida por la Corte IDH para <strong>proteger los derechos de las víctimas</strong> en contextos de justicia transicional, y constituye una de sus herramientas más poderosas para combatir la impunidad estructural.</p>
+
+      <h3>Alcance en graves violaciones y crímenes de sistema</h3>
+      <ul>
+        <li>Identificar a todos los responsables, no solo a los perpetradores inmediatos</li>
+        <li>Desentrañar las estructuras que permitieron las violaciones y sus causas</li>
+        <li>Determinar beneficiarios directos e indirectos de los crímenes de sistema</li>
+        <li>Aplicar sanciones proporcionales a la gravedad de los hechos</li>
+        <li>Garantizar el acceso efectivo de las víctimas a los procesos judiciales</li>
+      </ul>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">Art. 1.1</span>
+          <span class="sl">CADH · Obligación de respetar y garantizar</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">Art. 63.1</span>
+          <span class="sl">CADH · Reparación integral de la Corte IDH</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 8 · Tema II · Medidas de Remediación</span>
+    <span><span class="pie-dot"></span>Reparación · Comisiones de Verdad · Investigar · Juzgar · Sancionar</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4 · RESPONSABILIDAD DEL ESTADO        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.1</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Fundamento jurídico</div>
+      <h2>Fundamentos de la Responsabilidad Internacional del Estado</h2>
+      <div class="divider"></div>
+      <p>La responsabilidad del Estado se funda en la violación de una <strong>obligación internacional (teoría del hecho ilícito).</strong> El fundamento bajo el derecho común regional americano se inscribe en principios generales del derecho reconocidos por las naciones: la igualdad entre Estados, la limitación de derechos de un Estado por el derecho de otros, la prohibición de actos injustos y el respeto a los tratados <em>(pacta sunt servanda).</em></p>
+      <p>El restablecimiento del orden infringido transita por la aplicación de los <strong>principios generales de responsabilidad</strong> acopiados por la doctrina y la jurisprudencia internacionales, que incluyen la obligación de reparar y la no repetición de la conducta ilícita.</p>
+
+      <div class="gold-box">
+        <p><strong>Dimensión erga omnes:</strong> las obligaciones de respetar y garantizar tienen una dimensión vertical (vinculan órganos estatales) y una dimensión horizontal (el Estado debe proteger al individuo frente a actos de terceros particulares dentro de su jurisdicción).</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Actos de particulares</div>
+      <h2>Responsabilidad por Tolerancia, Complicidad o Falta de Diligencia</h2>
+      <div class="divider"></div>
+      <p>La responsabilidad internacional del Estado puede verse comprometida incluso si el hecho ilícito es obra de un particular o no se ha identificado al autor, por falta de la debida diligencia para prevenir la violación o para tratarla.</p>
+
+      <h3>Dos escenarios específicos (Corte IDH)</h3>
+      <div class="card-item">
+        <h4>A · Tolerancia o complicidad</h4>
+        <p>La tolerancia o complicidad de los agentes estatales, ya sea por acción o por omisión, configura directamente la responsabilidad internacional del Estado. El Estado no puede ampararse en que el acto fue cometido entre particulares si sus agentes lo permitieron o facilitaron.</p>
+      </div>
+      <div class="card-item">
+        <h4>B · Falta de debida diligencia</h4>
+        <p>Cuando el Estado no adopta las medidas razonablemente exigibles para prevenir un acto de un particular que viola los DDHH. La atribución de responsabilidad se determina atendiendo a las particularidades de cada caso y a los correlativos deberes de prevención y protección.</p>
+      </div>
+
+      <h3>Incompatibilidad con leyes de amnistía</h3>
+      <p>El Tribunal Interamericano ha declarado de manera constante la <strong>incompatibilidad de las leyes de amnistía</strong> con la obligación del Estado de investigar, juzgar y sancionar graves violaciones. Sin embargo, el debate sobre <strong>amnistías condicionadas sigue abierto,</strong> así como la posibilidad de restringir algunos derechos para alcanzar la paz.</p>
+
+      <div class="highlight-box">
+        <p><strong>Punto crítico:</strong> en Latinoamérica, las leyes de amnistía de las transiciones privilegiaron el olvido judicial de los crímenes. El sistema interamericano ha jugado un rol fundamental en desafiar estos contextos de impunidad estructural.</p>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema 3.5</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Corte IDH · Estándares</div>
+      <h2>El Rol de la Corte IDH en la Fijación de Estándares</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH ha contribuido significativamente al establecimiento de <strong>estándares normativos que buscan luchar contra la impunidad</strong> en casos de violaciones a los DDHH. Estos estándares han sido particularmente útiles para reconfigurar las políticas de justicia transicional en América Latina.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">📏</span>
+        <p class="tl-body"><strong>Adecuación de políticas transicionales:</strong> la Corte ha fijado estándares normativos sobre la adecuación de las políticas de transición con la Convención Americana.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Responsabilidad por actos de particulares:</strong> el análisis se realizará atendiendo a las particularidades y circunstancias de cada caso y a los deberes de prevención aplicables.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Progresividad:</strong> la interpretación de las reglas de responsabilidad debe tener presente la naturaleza y complejidad de las obligaciones, con la idea de progresividad para un régimen eficaz de medidas abiertas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Rol principal:</strong> fijar lineamientos sobre cómo enfrentar los dilemas entre justicia y paz, equilibrando los derechos de las víctimas con la sostenibilidad de los procesos de transición.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El rol principal de la Corte IDH debería seguir siendo el de fijar lineamientos sobre cómo enfrentar los dilemas entre justicia y paz."</p>
+        <p class="quote-attr">— Módulo 8 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 8 · Tema III · Responsabilidad Internacional del Estado</span>
+    <span><span class="pie-dot"></span>Hecho Ilícito · Debida Diligencia · Corte IDH · Amnistías</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 5 · RESPONSABILIDAD INDIVIDUAL        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.1</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Responsabilidad penal individual</div>
+      <h2>Responsabilidad Penal Individual en el Derecho Internacional</h2>
+      <div class="divider"></div>
+      <p>En el ámbito del derecho internacional, se ha admitido la <strong>responsabilidad del individuo,</strong> haciéndole directamente pasible de penas o medidas aflictivas. Sin embargo, el marco normativo fundamental de protección de los DDHH no constituye un tribunal en el cual pueda analizarse la <strong>responsabilidad penal de los individuos por violaciones a los DDHH,</strong> pues ese cuidado corresponde a las jurisdicciones internas.</p>
+      <p>Es la <strong>Corte Penal Internacional</strong> (a través del Estatuto de Roma) el instrumento que establece la responsabilidad penal individual por los crímenes más graves: genocidio, crímenes de lesa humanidad, crímenes de guerra y el crimen de agresión.</p>
+
+      <div class="card-item">
+        <h4>Crímenes bajo jurisdicción de la CPI</h4>
+        <p>Genocidio, crímenes de lesa humanidad, crímenes de guerra y crimen de agresión. La CPI interviene cuando el Estado no puede o no quiere juzgar (principio de complementariedad).</p>
+      </div>
+      <div class="card-item">
+        <h4>Principio de complementariedad</h4>
+        <p>La CPI actúa solo cuando los sistemas judiciales nacionales son incapaces o no tienen voluntad real de ejercer su jurisdicción. La responsabilidad primaria de juzgar recae en los Estados.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.2 – 4.3</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Responsabilidad del superior</div>
+      <h2>La Responsabilidad de Mando por Omisión (Art. 28 ER)</h2>
+      <div class="divider"></div>
+      <p>El artículo 28 del Estatuto de Roma implica la responsabilidad del superior jerárquico por los delitos cometidos por sus subordinados. La responsabilidad proviene de la <strong>posición de garante del foco de peligro</strong> que representarían los soldados para la población civil u otros contendientes, emanando de los artículos 86 y 87 del Protocolo Adicional I a los Convenios de Ginebra.</p>
+
+      <h3>Requisitos para la configuración (parte objetiva)</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">Concurrencia de la <strong>situación típica:</strong> el superior ocupa efectivamente una posición de mando o control sobre los subordinados.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Posición de garante</strong> del superior frente al bien jurídico protegido (vida, integridad, etc.).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Producción de un <strong>resultado material</strong> (la violación cometida por el subordinado).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">El superior tenía la <strong>capacidad de actuar</strong> para evitar el resultado típico y no lo hizo.</span>
+      </div>
+
+      <h3>Requisitos (parte subjetiva)</h3>
+      <div class="step-item">
+        <span class="step-num">⑤</span>
+        <span class="step-body">Conocimiento de la <strong>concurrencia de la situación típica.</strong></span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑥</span>
+        <span class="step-body">Conocimiento de la <strong>capacidad de actuar</strong> para evitar el riesgo.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">⑦</span>
+        <span class="step-body">Conocimiento de estar en <strong>posición de garantía</strong> frente al bien jurídico.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Imputación objetiva:</strong> el superior es responsable de los delitos cometidos por sus subordinados a su cargo, siendo necesaria la imputación objetiva de los resultados de los delitos al no actuar del superior.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema 4.4 · Conclusión</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Decisiones militares y síntesis</div>
+      <h2>Responsabilidad en la Toma de Decisiones Militares</h2>
+      <div class="divider"></div>
+      <p>La profesión militar enfrenta sistemáticamente un ciclo de <strong>toma de decisiones del cual dependen vidas y la integridad de terceros.</strong> La responsabilidad como virtud militar implica el cumplimiento cabal de una misión, orden o deber, mediante la toma de decisiones conscientes y con apego a la normativa vigente.</p>
+      <p>La falta de concepciones éticas específicas en el planeamiento militar puede causar una <strong>transferencia del riesgo y dilema ético</strong> a las unidades en el terreno, quienes podrían actuar equivocadamente bajo estrés y presión.</p>
+
+      <div class="gold-box">
+        <p><strong>Principio fundamental:</strong> la mejor toma de decisiones se basará en consideraciones tanto éticas como legales. Nunca solo en criterios de eficacia táctica.</p>
+      </div>
+
+      <h3>Conclusión del Módulo 8</h3>
+      <ul>
+        <li>La legitimidad del Estado depende del respeto a los DDHH y al DIH</li>
+        <li>Las violaciones erosionan la legitimidad y la confianza pública</li>
+        <li>El Estado debe prevenir, investigar, juzgar y sancionar</li>
+        <li>La responsabilidad es tanto del actor directo como del mando</li>
+        <li>La ética y la legalidad son inseparables en el ejercicio militar</li>
+        <li>El sistema interamericano es el guardián clave ante la impunidad</li>
+      </ul>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Convención Americana sobre DDHH (CADH) — Arts. 1.1, 2, 8, 25 y 63.1.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Estatuto de Roma (1998) — Art. 28: Responsabilidad de los jefes y otros superiores.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        Protocolos Adicionales I y II (1977) — Arts. 86 y 87: obligación de prevenir y sancionar infracciones.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Jurisprudencia Corte IDH — Estándares sobre responsabilidad estatal y justicia transicional.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 8 · Tema IV · Responsabilidad Individual y de Mando</span>
+    <span><span class="pie-dot"></span>Estatuto de Roma · Art. 28 · CPI · Decisiones Éticas · CIDDHH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Lecturas y Perspectivas de la Ética Militar · Módulo 6 · Lectura 1 · CIDDHHURL</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:140px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.86rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.84rem;line-height:1.82;padding-left:18px;position:relative;margin-bottom:7px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* TARJETA VARIABLE */
+.var-card{border:1px solid rgba(201,168,76,.25);padding:18px 20px;margin-bottom:14px;position:relative;}
+.var-card:last-child{margin-bottom:0;}
+.pc .var-card{border-color:rgba(15,61,42,.2);}
+.pvm .var-card{border-color:rgba(201,168,76,.18);}
+.var-num{position:absolute;top:-13px;left:16px;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;}
+.pc .var-num{background:var(--verde-m);}
+.pvm .var-num{background:var(--naranja);}
+.var-titulo{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 8px;}
+.pc .var-titulo{color:var(--verde);}
+.pvm .var-titulo{color:var(--dorado);}
+.var-desc{font-size:.82rem;line-height:1.76;color:rgba(245,240,228,.78);}
+.pc .var-desc{color:#444;}
+.pvm .var-desc{color:rgba(245,240,228,.82);}
+
+/* TARJETA normal */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:12px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pvm .card{border-color:rgba(201,168,76,.18);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:7px;}
+.pc .card-t{color:var(--verde);}
+.pvm .card-t{color:var(--dorado);}
+.card-row{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.tag{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(232,96,42,.1);color:var(--naranja);border-color:rgba(232,96,42,.25);}
+.card-txt{font-size:.82rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+.pvm .card-txt{color:rgba(245,240,228,.82);}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.83rem;color:rgba(245,240,228,.78);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+.pvm .cita{border-left-color:var(--dorado);background:rgba(201,168,76,.07);}
+
+/* CONTRASTE EDUCACIÓN vs CAPACITACIÓN */
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.dual-box{padding:16px 14px;border:1px solid;}
+.dual-box.cap{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.22);}
+.dual-box.edu{background:rgba(42,138,102,.08);border-color:rgba(42,138,102,.25);}
+.pc .dual-box.cap{background:rgba(15,61,42,.06);border-color:rgba(15,61,42,.18);}
+.pc .dual-box.edu{background:rgba(232,96,42,.06);border-color:rgba(232,96,42,.2);}
+.dual-label{font-family:'Oswald',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+.dual-box.cap .dual-label{color:var(--dorado);}
+.dual-box.edu .dual-label{color:#7fcfb5;}
+.pc .dual-box.cap .dual-label{color:var(--verde-m);}
+.pc .dual-box.edu .dual-label{color:var(--naranja);}
+.dual-txt{font-size:.8rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .dual-txt{color:#444;}
+
+/* ESCENARIO VUCA */
+.vuca-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.vuca-item{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);padding:12px 13px;}
+.pc .vuca-item{background:rgba(15,61,42,.06);border-color:rgba(15,61,42,.15);}
+.vuca-letra{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dorado);line-height:1;margin-bottom:3px;}
+.pc .vuca-letra{color:var(--verde-m);}
+.vuca-palabra{font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.pc .vuca-palabra{color:var(--verde);}
+.vuca-txt{font-size:.78rem;line-height:1.68;color:rgba(245,240,228,.78);}
+.pc .vuca-txt{color:#444;}
+
+/* CONC STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:24px 34px;display:grid;grid-template-columns:1fr 2fr;gap:26px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.45rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.78rem;color:rgba(245,240,228,.42);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* AUTORES */
+.autor-card{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(201,168,76,.2);padding:12px 14px;margin-bottom:10px;background:rgba(201,168,76,.04);}
+.pc .autor-card{border-color:rgba(15,61,42,.16);background:rgba(15,61,42,.04);}
+.autor-icon{font-size:1.4rem;flex-shrink:0;line-height:1;margin-top:2px;}
+.autor-info{}
+.autor-name{font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+.pc .autor-name{color:var(--verde);}
+.autor-inst{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,228,.4);margin-bottom:5px;}
+.pc .autor-inst{color:rgba(0,0,0,.3);}
+.autor-desc{font-size:.78rem;line-height:1.68;color:rgba(245,240,228,.75);}
+.pc .autor-desc{color:#444;}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1px;color:rgba(245,240,228,.28);margin-top:10px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.26);}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Módulo 6 · Lectura 1 · CIDDHHURL · Whetham · Fernández · Miron</div>
+    <h1>Lecturas y Perspectivas de la Ética Militar</h1>
+    <p>Profesión Militar · Legitimidad · Variables del Campo · Educación vs. Capacitación · Dilemas Éticos</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">⚖️ Ética · Derecho · Decisión</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 La Profesión y su Ética</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">⚠️ Variables y Dilemas del Campo</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🎓 Educar vs. Capacitar</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">📋 Síntesis y Perspectivas</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA A — LA PROFESIÓN MILITAR Y SU ÉTICA                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo -->
+    <div class="panel pv">
+      <div class="pbg">E</div>
+      <div class="lbl">Introducción · Whetham, Fernández & Miron</div>
+      <h2>La Ética como Núcleo Identitario de la Profesión Militar</h2>
+      <div class="div"></div>
+
+      <p>La profesión militar, como todas las profesiones, <strong>se define y se rige en gran parte por su ética</strong>: las reglas y los comportamientos por los cuales se conducen sus miembros. Cualquier fuerza militar profesional en cualquier parte del mundo se ve a sí misma como distinta de un simple grupo de mercenarios o contratistas, y esa identidad propia se basa en más que ser un servidor del Estado autorizado para emplear la violencia.</p>
+
+      <p>Un cierto grado de <strong>autonomía sobre cómo se emplea esa violencia</strong> y la adherencia estructurada a las leyes, los códigos y las normas aceptadas es parte esencial de esa identidad profesional. El incumplimiento puede ser legalmente incorrecto —y generar sanciones legales— pero también se considera <strong>institucionalmente incorrecto</strong>: se percibe como una falla de profesionalismo.</p>
+
+      <h3>¿Por qué importa tanto la ética militar?</h3>
+      <p>Las fallas éticas de los militares tienen consecuencias que se propagan en múltiples dimensiones simultáneamente:</p>
+      <ul>
+        <li><strong>Poblaciones civiles locales</strong> y combatientes de ambos lados del conflicto.</li>
+        <li><strong>Salud interna</strong> de la propia organización militar: cohesión, moral y confianza institucional.</li>
+        <li><strong>Relación entre el ejército y la sociedad</strong>: legitimidad democrática del uso de la fuerza.</li>
+        <li><strong>Utilidad estratégica</strong> de las fuerzas comprometidas en nombre de su comunidad política.</li>
+      </ul>
+
+      <div class="cita">
+        <p>"Las victorias militares legítimas contribuyen a consolidar la confianza en las instituciones públicas. Sin ética, no hay victoria real."</p>
+        <div class="fuente">Whetham, Fernández & Miron · Lecturas y perspectivas de la ética militar (2021)</div>
+      </div>
+
+      <h3>El contexto actual: conflicto discrecional</h3>
+      <p>El tipo de <strong>"conflicto discrecional"</strong> —donde los intereses nacionales vitales no están obviamente en juego— plantea desafíos éticos y legales distintos a los de las guerras de supervivencia nacional. Los problemas son más complejos, ambiguos y cambiantes, y la gama de dilemas se amplía por los diversos tipos de actividades en que pueden involucrarse los militares modernos.</p>
+
+      <div class="bib">Fuente: Whetham, D.; Fernández, A.E.; Miron, M. (2021) — Lecturas y perspectivas de la ética militar. Escuela Superior de Guerra / King's College London · Adaptado de Whetham (2017) — Making the Military Moral. Routledge.</div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="panel pc">
+      <div class="lbl">Autores · Fuente académica</div>
+      <h2>Quiénes Escriben y Desde Dónde</h2>
+      <div class="div"></div>
+
+      <p>Este capítulo es resultado de dos proyectos de investigación colaborativos entre instituciones de contextos de conflicto armado y el Reino Unido, que abordan la ética militar desde la experiencia concreta de las fuerzas armadas en escenarios de conflicto real.</p>
+
+      <div class="autor-card">
+        <div class="autor-icon">🎓</div>
+        <div class="autor-info">
+          <div class="autor-name">David Whetham</div>
+          <div class="autor-inst">King's College London · Director del Centro de Ética Militar</div>
+          <div class="autor-desc">PhD en Estudios de Guerra. Referente mundial en ética militar profesional. Autor del capítulo base "Challenges to the professional military ethics education landscape" (Routledge, 2017).</div>
+        </div>
+      </div>
+
+      <div class="autor-card">
+        <div class="autor-icon">🎖️</div>
+        <div class="autor-info">
+          <div class="autor-name">Andrés Eduardo Fernández Osorio</div>
+          <div class="autor-inst">Teniente Coronel · Ejército Nacional de contextos de conflicto armado · ESMIC</div>
+          <div class="autor-desc">PhD en Derecho y Ciencia Política (U. Barcelona). Magíster en Política y Seguridad (UCL Londres) y en Relaciones Internacionales (HSE Moscú). Investigador grupo Ciencias Militares.</div>
+        </div>
+      </div>
+
+      <div class="autor-card">
+        <div class="autor-icon">🔬</div>
+        <div class="autor-info">
+          <div class="autor-name">Marina Miron</div>
+          <div class="autor-inst">King's College London · Centro de Ética Militar</div>
+          <div class="autor-desc">PhD en Estudios Estratégicos (U. Nueva Gales del Sur, Academia de Fuerzas Australianas de Defensa). Investigadora del Centro de Ética Militar del King's College London.</div>
+        </div>
+      </div>
+
+      <h3>¿Ética o solo legalidad?</h3>
+      <p>Una pregunta central del capítulo: si los militares deben cumplir el derecho de los conflictos armados —actualizado anualmente para todo el personal— ¿no sería redundante la educación en ética? La respuesta es no, por tres razones:</p>
+
+      <div class="card">
+        <div class="card-n">Razón 1</div>
+        <div class="card-t">La ley no siempre es clara en el campo</div>
+        <div class="card-row"><span class="tag tag-a">Incertidumbre jurídica operacional</span></div>
+        <div class="card-txt">El entorno operativo presenta situaciones en que no está claro cuál es la situación jurídica. El Manual de pequeñas guerras de los EE.UU. (1990) advierte que se actúa "en la incertidumbre, con responsabilidad precaria y autoridad dudosa, bajo órdenes indeterminadas".</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Razón 2</div>
+        <div class="card-t">Lo legal no siempre es lo correcto</div>
+        <div class="card-row"><span class="tag tag-b">Brecha ética-legal</span></div>
+        <div class="card-txt">Incluso cuando la ley es clara, aún se necesita decidir qué curso de acción seguir. La mejor toma de decisiones se basa en consideraciones tanto éticas como legales. Preguntar "¿es legal?" no es suficiente: hay que preguntar también "¿es lo correcto?".</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Razón 3</div>
+        <div class="card-t">La superposición entre ética y derecho es real pero insuficiente</div>
+        <div class="card-row"><span class="tag tag-a">Complementariedad necesaria</span></div>
+        <div class="card-txt">Existe gran superposición entre ambas áreas, pero las cuestiones éticas militares a veces no tienen respuestas sencillas. La percepción de que "todo es relativo" en zonas de conflicto solo puede contrarrestarse con una formación ética sólida y previa al despliegue.</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Cuerpo de Infantería de los EE.UU. (1990) FMFRP 12-15 Small Wars Manual · Ejército de los EE.UU. (2017) ADRP 3-0 Operations</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA B — VARIABLES Y DILEMAS DEL CAMPO                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g2">
+
+    <!-- Panel izquierdo: VUCA + Variables -->
+    <div class="panel pd">
+      <div class="pbg">V</div>
+      <div class="lbl">El escenario operacional · Entorno VUCA</div>
+      <h2>Por Qué el Campo de Batalla Pone a Prueba la Integridad Ética</h2>
+      <div class="div"></div>
+
+      <p>Los autores señalan que el escenario operacional es por naturaleza <strong>volátil, incierto, complejo y ambiguo</strong>, lo que genera condiciones estructurales que dificultan la toma de decisiones éticas correctas, incluso para militares bien formados.</p>
+
+      <div class="vuca-grid">
+        <div class="vuca-item">
+          <div class="vuca-letra">V</div>
+          <div class="vuca-palabra">Volátil</div>
+          <div class="vuca-txt">El ritmo de cambio en el campo de batalla puede superar la capacidad de procesamiento ético. Lo que era válido hace 10 minutos puede haber cambiado radicalmente.</div>
+        </div>
+        <div class="vuca-item">
+          <div class="vuca-letra">U</div>
+          <div class="vuca-palabra">Incierto</div>
+          <div class="vuca-txt">La escasez e inexactitud de la información disponible es endémica en los conflictos. La tecnología ha mejorado, pero los errores no intencionales siguen siendo posibles.</div>
+        </div>
+        <div class="vuca-item">
+          <div class="vuca-letra">C</div>
+          <div class="vuca-palabra">Complejo</div>
+          <div class="vuca-txt">Múltiples actores, mandatos superpuestos, normas de distintos cuerpos jurídicos y variables culturales interactúan simultáneamente en cada decisión operacional.</div>
+        </div>
+        <div class="vuca-item">
+          <div class="vuca-letra">A</div>
+          <div class="vuca-palabra">Ambiguo</div>
+          <div class="vuca-txt">Las mismas acciones pueden ser éticamente correctas o incorrectas según el contexto. Las reglas de enfrentamiento no siempre prevén todos los escenarios posibles.</div>
+        </div>
+      </div>
+
+      <p>En este entorno, los miembros de las fuerzas armadas se enfrentan a <strong>tres variables que ponen a prueba su integridad ética</strong> de manera simultánea y constante.</p>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Ejército de los EE.UU. (2017) ADRP 3-0 Operations · Concepto VUCA (Bennett & Lemoine, 2014)</div>
+    </div>
+
+    <!-- Panel derecho: Las 3 variables -->
+    <div class="panel pc">
+      <div class="lbl">Las tres variables críticas · Ética en el campo</div>
+      <h2>Las Tres Variables que Condicionan la Decisión Ética Militar</h2>
+      <div class="div"></div>
+
+      <p>Los autores identifican tres variables estructurales del entorno operacional que condicionan el accionar ético de los militares, incluso cuando existe voluntad de actuar correctamente.</p>
+
+      <div class="var-card">
+        <div class="var-num">Variable 1</div>
+        <div class="var-titulo">Escasez e Inexactitud de la Información</div>
+        <div class="var-desc">La información disponible para la adopción de cursos de acción es frecuentemente incompleta o incorrecta. Si bien la tecnología ha mejorado la rapidez en la consecución y procesamiento de datos, aún se pueden cometer <strong>errores no intencionales</strong> en el establecimiento de objetivos militares legítimos que impliquen el uso inadecuado de la fuerza. Un blanco mal identificado por datos erróneos puede convertirse en una tragedia humanitaria que ninguna norma pudo haber prevenido si la información de inteligencia era defectuosa desde el origen.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Variable 2</div>
+        <div class="var-titulo">Tiempo Limitado para la Toma de Decisiones</div>
+        <div class="var-desc">El llamado <strong>ritmo de la batalla y el tempo operacional</strong> —definido por el Ejército de los EE.UU. como "la velocidad relativa y el ritmo de las operaciones militares con el tiempo respecto al adversario"— implica imprimir rapidez para aprovechar oportunidades y debilidades del enemigo. Esta presión temporal reduce el espacio para la reflexión ética profunda. Las decisiones que en condiciones normales tomarían horas de deliberación deben tomarse en segundos, con consecuencias que pueden ser irreversibles.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Variable 3</div>
+        <div class="var-titulo">Capacidad de Afectación y Daños Colaterales</div>
+        <div class="var-desc">Los sistemas de armamento son diseñados para impactar negativamente al adversario y conducirlo a su rendición a través de la disminución de su personal, equipo e instalaciones. Sin embargo, la utilización de sistemas <strong>cada vez más precisos</strong> en ocasiones trae desenlaces fatales por daños colaterales no previstos o que emergen durante el empleo de la fuerza. Mayor precisión tecnológica no elimina el riesgo ético: lo desplaza hacia la fase de planificación y selección de objetivos.</div>
+      </div>
+
+      <div class="cita">
+        <p>"En la gran mayoría de los dilemas éticos hay una decisión correcta, mucho más fácil de identificar si los uniformados han tenido la oportunidad de estudiarlos con anticipación."</p>
+        <div class="fuente">Whetham, Fernández & Miron (2021)</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Ejército de los EE.UU. (2017) ADRP 3-0 · Reiter & Stam (1998) — Democracy and Battlefield Military Effectiveness · Journal of Conflict Resolution 42(3)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA C — EDUCAR VS. CAPACITAR                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g3">
+
+    <!-- Columna 1: La distinción fundamental -->
+    <div class="panel pv">
+      <div class="pbg">E</div>
+      <div class="lbl">Educación vs. Capacitación · Distinción esencial</div>
+      <h2>Por Qué Hay que Educar y No Solo Capacitar en Ética</h2>
+      <div class="div"></div>
+
+      <p>Esta es quizás la <strong>distinción más importante</strong> del capítulo, y la que fundamenta toda la arquitectura pedagógica de la ética militar como disciplina autónoma dentro de la formación profesional de las fuerzas armadas.</p>
+
+      <div class="dual-grid">
+        <div class="dual-box cap">
+          <div class="dual-label">⚙️ Capacitación</div>
+          <div class="dual-txt">Enseña <strong>qué hacer</strong> en una situación específica y previamente definida. Funciona bien para procedimientos repetibles, técnicas operacionales y protocolos estandarizados. Su límite es que solo sirve para situaciones previstas.</div>
+        </div>
+        <div class="dual-box edu">
+          <div class="dual-label">🧠 Educación</div>
+          <div class="dual-txt">Equipa a las personas con <strong>herramientas y habilidades</strong> para entender y hacer lo correcto en <em>cualquier</em> situación, independientemente de si han sido capacitadas para ella. Es transferible a escenarios no previstos.</div>
+        </div>
+      </div>
+
+      <p>La distinción es decisiva porque los conflictos armados modernos presentan constantemente <strong>situaciones que ningún manual previó</strong>. Solo una persona educada —no apenas capacitada— puede tomar decisiones correctas en esos vacíos.</p>
+
+      <h3>Las preguntas que no tienen respuesta en blanco y negro</h3>
+      <p>Son precisamente las preguntas sin respuesta fácil las que deben ser <strong>asumidas, pensadas y discutidas</strong> por los militares <em>antes</em> de que se encuentren en situaciones donde realmente necesitan tomarlas. La preparación anticipada es la única garantía posible.</p>
+
+      <div class="cita">
+        <p>"La formación, bien realizada, enseña qué hacer en una situación específica. La educación, bien hecha, consiste en equipar a las personas para que puedan hacer lo correcto en cualquier situación."</p>
+        <div class="fuente">Whetham, Fernández & Miron (2021)</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Whetham (2017) — Making the Military Moral, Routledge · Manual CIDDHHURL M6 Lectura 1</div>
+    </div>
+
+    <!-- Columna 2: Dilemas en operaciones específicas -->
+    <div class="panel pc">
+      <div class="lbl">Tipos de operaciones · Desafíos éticos específicos</div>
+      <h2>Qué Tipo de Operación Genera Qué Tipo de Dilema</h2>
+      <div class="div"></div>
+
+      <p>Los autores subrayan que distintos tipos de operaciones militares generan categorías cualitativamente diferentes de dilemas éticos, que no pueden abordarse con los mismos marcos conceptuales.</p>
+
+      <div class="card">
+        <div class="card-n">Tipo 1</div>
+        <div class="card-t">Guerra convencional de alta intensidad (Estado vs. Estado)</div>
+        <div class="card-row"><span class="tag tag-a">DIH clásico aplicable</span></div>
+        <div class="card-txt">Los principios del DIH —distinción, proporcionalidad, precaución— fueron diseñados principalmente para este escenario. Los combatientes son identificables, los objetivos más claros y el marco jurídico más consolidado. Aun así, la presión temporal y los daños colaterales plantean dilemas constantes.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Tipo 2</div>
+        <div class="card-t">Operaciones de Paz y Ayuda Humanitaria</div>
+        <div class="card-row"><span class="tag tag-b">Desafíos distintos al combate</span></div>
+        <div class="card-txt">Plantean tipos de desafíos muy diferentes a la guerra de alta intensidad. La neutralidad como mandato choca con la obligación moral de proteger a víctimas. El uso de la fuerza en legítima defensa coexiste con misiones de asistencia. El militar actúa simultáneamente como combatiente potencial y como actor humanitario.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Tipo 3</div>
+        <div class="card-t">Contrainsurgencia y Operaciones Antiterroristas</div>
+        <div class="card-row"><span class="tag tag-a">Mayor complejidad ética</span></div>
+        <div class="card-txt">Es donde la complejidad ética alcanza su mayor intensidad. El enemigo no es identificable, se camufla entre la población civil, explota las reglas del DIH y obliga al militar a tomar decisiones de vida o muerte en fracciones de segundo con información incompleta.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Tipo 4</div>
+        <div class="card-t">Guerras Irregulares — "Conflictos Discrecionales"</div>
+        <div class="card-row"><span class="tag tag-b">Legitimidad democrática en juego</span></div>
+        <div class="card-txt">Los intereses nacionales vitales no siempre están claramente en juego. Esto genera tensiones adicionales: ¿por qué se arriesga la vida de los soldados? ¿Qué justifica el uso de la fuerza? La legitimidad del conflicto mismo se vuelve un objeto de debate ético permanente.</div>
+      </div>
+
+      <div class="cita">
+        <p>"En ninguna parte los dilemas éticos son más obvios que en la contrainsurgencia, las operaciones antiterroristas o las guerras irregulares."</p>
+        <div class="fuente">Whetham, Fernández & Miron (2021)</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Cuerpo de Infantería EE.UU. (1990) FMFRP 12-15 · DIH — Protocolos Adicionales I y II (1977)</div>
+    </div>
+
+    <!-- Columna 3: Enfoque holístico -->
+    <div class="panel pvm">
+      <div class="pbg">H</div>
+      <div class="lbl">Enfoque holístico · Cotidianidad y preparación</div>
+      <h2>La Ética en la Vida Cotidiana del Militar</h2>
+      <div class="div"></div>
+
+      <p>Un aporte clave del capítulo es su énfasis en que la ética militar no se reduce a los grandes dilemas del campo de batalla. La cotidianidad de las fuerzas armadas está <strong>atravesada de decisiones éticas</strong> que también requieren fundamentación.</p>
+
+      <p>Explorar en forma holística todos los aspectos de la cotidianidad de las fuerzas armadas y los dilemas éticos que estos representan permite:</p>
+
+      <ul>
+        <li>Comprender la <strong>multiplicidad de lecturas</strong> que pueden tener las situaciones operacionales.</li>
+        <li>Establecer la <strong>evolución y perspectivas</strong> de la ética militar como disciplina.</li>
+        <li>Determinar las <strong>circunstancias, fortalezas y debilidades</strong> en la preparación ética que requieren los integrantes.</li>
+      </ul>
+
+      <div class="var-card">
+        <div class="var-num">Caso con decisión correcta</div>
+        <div class="var-titulo">La mayoría de los dilemas</div>
+        <div class="var-desc">En la gran mayoría de las circunstancias que plantean un dilema ético existe una <strong>decisión correcta</strong>, así como cursos de acción incorrectos, los cuales son mucho más fáciles de identificar y evitar si los uniformados han estudiado esos escenarios con anticipación y cuentan con las herramientas para comprenderlos.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Caso sin decisión clara</div>
+        <div class="var-titulo">Los dilemas de la zona gris</div>
+        <div class="var-desc">En el reducido número de casos en los que no puede determinarse el curso correcto, se requiere definir <strong>cuál es el menos perjudicial</strong>. Aquí también es esencial la fundamentación profesional que haya fortalecido el entendimiento de los conceptos y principios que rigen la profesión, sin detrimento de la efectividad militar.</div>
+      </div>
+
+      <h3>Efectividad militar y ética: ¿complementarias o en tensión?</h3>
+      <p>La <strong>efectividad militar</strong> —la conducción exitosa de la guerra (Reiter & Stam, 1998)— es uno de los temas más discutidos. Las victorias militares legítimas consolidan la confianza en las instituciones. Pero distintas perspectivas sobre el uso de la fuerza y las reglas de enfrentamiento generan desacuerdos. Los autores sostienen que ética y efectividad no son opuestos: la ética bien fundada <em>mejora</em> la efectividad al reducir errores, aumentar la legitimidad y preservar el apoyo de la población civil.</p>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Reiter, D. & Stam, A.C. (1998) — Democracy and Battlefield Military Effectiveness, Journal of Conflict Resolution 42(3), 259-277</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA D — SÍNTESIS Y PERSPECTIVAS                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>Síntesis y Perspectivas</h2>
+      <div class="div"></div>
+      <p>Lectura 1 · Módulo 6 · CIDDHHURL</p>
+    </div>
+    <div class="cs-right">
+      <p>Este capítulo es mucho más que una introducción conceptual: es un argumento sólido para situar la educación ética como el núcleo de la formación militar profesional. La ética no es un complemento decorativo al entrenamiento técnico —es la condición que hace posible que ese entrenamiento sea legítimo, eficaz y humano.</p>
+      <p>Para los estudiantes de la CIDDHHURL, este texto provee el marco filosófico y pedagógico desde el cual deben leerse todos los demás módulos. Saber qué hacer y saber por qué es lo correcto son dos dimensiones que no pueden separarse en quien defiende los derechos humanos en contextos de conflicto.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: Mapa conceptual -->
+    <div class="panel pv">
+      <div class="pbg">M</div>
+      <div class="lbl">Mapa conceptual · Estructura del argumento</div>
+      <h2>Las Cinco Tesis Centrales del Capítulo</h2>
+      <div class="div"></div>
+
+      <div class="var-card">
+        <div class="var-num">Tesis 1</div>
+        <div class="var-titulo">La ética define la identidad profesional militar</div>
+        <div class="var-desc">No son mercenarios ni simples servidores del Estado: son profesionales cuya identidad se basa en la adherencia a leyes, códigos y normas. Esa adherencia no es externa: es parte constitutiva de lo que significa ser militar.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Tesis 2</div>
+        <div class="var-titulo">La ley es necesaria pero insuficiente</div>
+        <div class="var-desc">El derecho de los conflictos armados delimita lo permitido, pero no determina lo correcto. La ética llena ese espacio donde la ley guarda silencio o resulta ambigua. Ambas dimensiones son complementarias e indisociables.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Tesis 3</div>
+        <div class="var-titulo">Tres variables estructurales limitan la decisión ética</div>
+        <div class="var-desc">Información incompleta, tiempo insuficiente y capacidad destructiva del armamento son condicionantes permanentes del campo de batalla que no pueden eliminarse, solo mitigarse con preparación ética anticipada.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Tesis 4</div>
+        <div class="var-titulo">Educar supera a capacitar</div>
+        <div class="var-desc">La capacitación enseña qué hacer en situaciones previstas. La educación habilita para actuar correctamente en cualquier situación, incluidas las que ningún manual anticipó. La formación ética es el único instrumento transferible a escenarios inéditos.</div>
+      </div>
+
+      <div class="var-card">
+        <div class="var-num">Tesis 5</div>
+        <div class="var-titulo">Ética y efectividad se refuerzan mutuamente</div>
+        <div class="var-desc">Las victorias militares legítimas fortalecen la confianza institucional. La ética no debilita la efectividad: la hace sostenible, legítima y compatible con el Estado de derecho y los derechos humanos.</div>
+      </div>
+
+      <div class="bib">Fuente: Síntesis basada en Whetham, D.; Fernández, A.E.; Miron, M. (2021) — Lecturas y perspectivas de la ética militar. Vol. I. Escuela Superior de Guerra "Rafael Reyes Prieto".</div>
+    </div>
+
+    <!-- Columna 2: Implicaciones prácticas -->
+    <div class="panel pc">
+      <div class="lbl">Implicaciones para la práctica · CIDDHHURL</div>
+      <h2>Qué Cambia Cuando se Integra la Ética a la Formación</h2>
+      <div class="div"></div>
+
+      <p>Las conclusiones de los autores tienen implicaciones directas para quienes trabajan en derechos humanos, en gestión de conflictos o en formación de personal uniformado.</p>
+
+      <div class="card">
+        <div class="card-n">Implicación 1 · Diseño curricular</div>
+        <div class="card-t">La ética no puede ser un módulo aislado</div>
+        <div class="card-row"><span class="tag tag-a">Transversalidad obligatoria</span></div>
+        <div class="card-txt">Si la ética define la identidad profesional, no puede enseñarse como un tema aparte: debe impregnar transversalmente toda la formación, desde el manejo de armas hasta los procedimientos de inteligencia y la gestión de prisioneros.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Implicación 2 · Supervisión</div>
+        <div class="card-t">Los supervisores deben crear espacio para la reflexión ética</div>
+        <div class="card-row"><span class="tag tag-b">Liderazgo ético</span></div>
+        <div class="card-txt">Los mandos que no generan condiciones para que los subordinados planteen dilemas éticos sin temor a represalias están creando organizaciones donde los errores se cometen en silencio. El liderazgo ético es condición del profesionalismo militar.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Implicación 3 · Rendición de cuentas</div>
+        <div class="card-t">Las fallas éticas deben ser investigadas, no minimizadas</div>
+        <div class="card-row"><span class="tag tag-a">Accountability institucional</span></div>
+        <div class="card-txt">La impunidad frente a fallas éticas daña la salud interna de la organización, erosiona la relación ejército-sociedad y reduce la utilidad estratégica de las fuerzas. La rendición de cuentas no es enemiga de la institución: es su mejor defensa.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Implicación 4 · Defensa de DDHH</div>
+        <div class="card-t">Comprender la ética militar mejora la capacidad de incidencia</div>
+        <div class="card-row"><span class="tag tag-b">Relevancia para la CIDDHHURL</span></div>
+        <div class="card-txt">Los defensores y gestores de derechos humanos que comprenden la estructura ética de la profesión militar pueden dialogar con más precisión, identificar cuándo hay fallas institucionales versus errores individuales, y construir argumentos más sólidos ante instancias nacionales e internacionales.</div>
+      </div>
+
+      <div class="cita">
+        <p>"La colección se planteó como herramienta para la fundamentación profesional en ética militar y como reconocimiento a la complejidad de los escenarios a los que los militares se enfrentan diariamente."</p>
+        <div class="fuente">Whetham, Fernández & Miron (2021)</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham et al. (2021) · Colección "Ética Militar y Fuerza Pública en contextos de postconflicto" (3 vols.) · King's College London Centre for Military Ethics</div>
+    </div>
+
+    <!-- Columna 3: Referencias clave y perspectiva -->
+    <div class="panel pvm">
+      <div class="pbg">R</div>
+      <div class="lbl">Referencias y perspectiva académica</div>
+      <h2>El Debate Académico que Sustenta la Lectura</h2>
+      <div class="div"></div>
+
+      <p>El capítulo no opera en un vacío: se inscribe en una conversación académica internacional sobre la naturaleza, límites y pedagogía de la ética militar que lleva décadas desarrollándose en centros especializados del mundo.</p>
+
+      <div class="card">
+        <div class="card-n">Referencia 1</div>
+        <div class="card-t">Reiter & Stam (1998) — Democracy and Battlefield Military Effectiveness</div>
+        <div class="card-row"><span class="tag tag-a">Journal of Conflict Resolution · 42(3)</span></div>
+        <div class="card-txt">Fundamento empírico de la relación entre legitimidad democrática y efectividad militar. Demuestra que las fuerzas armadas de regímenes democráticos tienden a ser militarmente más efectivas precisamente porque sus soldados internalizan valores —no solo órdenes.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Referencia 2</div>
+        <div class="card-t">Whetham (2017) — Challenges to the Professional Military Ethics Education Landscape</div>
+        <div class="card-row"><span class="tag tag-b">Making the Military Moral · Routledge</span></div>
+        <div class="card-txt">Texto base del capítulo, publicado originalmente en inglés y adaptado para el contexto colombiano. Analiza los desafíos institucionales y pedagógicos de la educación en ética militar en el mundo contemporáneo.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Referencia 3</div>
+        <div class="card-t">Small Wars Manual (1990) — Cuerpo de Infantería de los EE.UU.</div>
+        <div class="card-row"><span class="tag tag-a">FMFRP 12-15 · Departamento de la Armada</span></div>
+        <div class="card-txt">Citado para ilustrar la incertidumbre jurídica endémica en operaciones irregulares. Las "pequeñas guerras" exigen el tipo más alto de liderazgo dirigido por inteligencia, iniciativa e ingenio, bajo "órdenes indeterminadas que carecen de instrucciones específicas".</div>
+      </div>
+
+      <h3>Proyección: La colección completa</h3>
+      <p>Este capítulo es el preámbulo de la colección de tres volúmenes <strong>"Ética Militar y Fuerza Pública en contextos de postconflicto"</strong>, desarrollada conjuntamente entre la Escuela Superior de Guerra, la Escuela Militar de Cadetes y el King's College London. Representa un esfuerzo académico sin precedente para sistematizar la experiencia ética de las fuerzas armadas colombianas desde una perspectiva tanto nacional como de derecho internacional.</p>
+
+      <div class="cita">
+        <p>"Justo reconocimiento a la complejidad de los cambiantes escenarios a los cuales los militares se enfrentan diariamente para la defensa de los Derechos Humanos y el Estado social de derecho."</p>
+        <div class="fuente">Whetham, Fernández & Miron (2021) — Propósito de la colección</div>
+      </div>
+
+      <div class="bib">Fuente: Whetham, D.; Fernández, A.E.; Miron, M. (2021) — Lecturas y perspectivas de la ética militar. En: Ética Militar y Fuerza Pública en contextos de postconflicto, Vol. I. ESGUERRA · ESMIC · King's College London.</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Módulo 6 · Lectura 1 — Lecturas y Perspectivas de la Ética Militar · CIDDHHURL</span>
+  <span class="ft">Whetham · Fernández Osorio · Miron · King's College London · ESGUERRA · ESMIC (2021)</span>
+  <span class="ft">Ética Militar · Legalidad · Variables VUCA · Educación vs. Capacitación · Efectividad Militar</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

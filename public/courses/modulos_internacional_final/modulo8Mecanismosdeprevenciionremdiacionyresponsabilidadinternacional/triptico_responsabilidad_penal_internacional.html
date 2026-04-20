@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lectura 8 — Principios de la Responsabilidad Internacional Penal · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro:  #0f3d2a;
+    --verde-medio:   #1e6b50;
+    --crema:         #f5f0e4;
+    --naranja:       #c9a84c;
+    --dorado:        #c9a84c;
+    --negro:         #111111;
+    --texto-oscuro:  #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #07251a; font-family: 'Lora', serif; min-height: 100vh; }
+
+  .header {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    border-bottom: 4px solid var(--dorado);
+    padding: 22px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header-icon {
+    width: 54px; height: 54px; background: var(--dorado); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 0 18px rgba(201,168,76,0.4);
+  }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.8vw, 1.55rem);
+    font-weight: 700; color: #c9a84c; text-shadow: 0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8); letter-spacing: 2px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .header-text p {
+    color: rgba(245,240,228,0.95); font-size: 0.72rem; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-top: 4px; font-family: 'Oswald', sans-serif;
+  }
+  .header-badge {
+    margin-left: auto; background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5); color: #c9a84c;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; white-space: nowrap;
+  }
+
+  .progress-bar { height: 4px; background: #0a2018; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    background: var(--negro); display: flex; overflow-x: auto;
+    scrollbar-width: none; border-bottom: 2px solid rgba(201,168,76,0.18);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1; min-width: 120px; padding: 13px 14px; background: transparent;
+    border: none; color: rgba(255,255,255,0.38); font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.25s; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--dorado); background: rgba(201,168,76,0.04); }
+  .nav-tab.active {
+    color: var(--dorado); border-bottom-color: var(--dorado);
+    background: rgba(201,168,76,0.07); font-weight: 600;
+  }
+
+  .seccion { display: none; animation: fadeIn 0.35s ease; }
+  .seccion.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .triptico { display: grid; min-height: 580px; }
+  .t-2col { grid-template-columns: 1fr 1fr; }
+  .t-3col { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:860px){ .t-2col, .t-3col { grid-template-columns: 1fr; } }
+
+  .panel { padding: 40px 38px; position: relative; overflow: hidden; }
+  .sidebar-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 42px;
+    background: rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-label span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Oswald', sans-serif; font-size: 0.69rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--dorado); font-weight: 600;
+  }
+  .panel.has-sidebar { padding-left: 60px; }
+  .panel-bgnum {
+    position: absolute; font-family: 'Oswald', sans-serif; font-size: 8.5rem;
+    font-weight: 700; right: 8px; top: -8px; opacity: 0.055; color: #fff;
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .p-verde { background: var(--verde-oscuro); color: var(--crema); }
+  .p-verde .panel-label { color: #e8c86a; opacity: 1; }
+  .p-verde h2, .p-verde h3 { color: #e8c86a; }
+  .p-verde p, .p-verde li { color: #ffffff; }
+  .p-verde .divider { background: var(--dorado); }
+  .p-verde strong { color: #ffffff; }
+
+  .p-verde-m { background: var(--verde-medio); color: var(--crema); }
+  .p-verde-m .panel-label { color: var(--dorado); opacity: 0.8; }
+  .p-verde-m h2, .p-verde-m h3 { color: #e8c86a; }
+  .p-verde-m p, .p-verde-m li { color: #ffffff; }
+  .p-verde-m .divider { background: var(--dorado); }
+  .p-verde-m strong { color: #ffffff; }
+
+  .p-crema { background: var(--crema); color: var(--texto-oscuro); }
+  .p-crema .panel-label { color: var(--verde-medio); opacity: 0.75; }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #2a2a2a; }
+  .p-crema .divider { background: var(--verde-oscuro); }
+  .p-crema strong { color: var(--verde-oscuro); }
+  .p-crema .sidebar-label { background: rgba(0,80,40,0.1); }
+  .p-crema .panel-bgnum { color: #000; }
+  .p-crema li::before { color: var(--verde-medio); }
+
+  .p-naranja { background: #1a3520; color: #f5f0e4; }
+  .p-naranja .panel-label { color: rgba(201,168,76,0.85); }
+  .p-naranja h2, .p-naranja h3 { color: #c9a84c; }
+  .p-naranja p, .p-naranja li { color: rgba(245,240,228,0.9); }
+  .p-naranja .divider { background: rgba(201,168,76,0.6); }
+  .p-naranja strong { color: #c9a84c; font-weight: 700; }
+  .p-naranja .sidebar-label { background: rgba(0,0,0,0.18); }
+  .p-naranja li::before { color: #c9a84c; }
+
+  .p-negro { background: var(--negro); color: var(--crema); }
+  .p-negro .panel-label { color: var(--dorado); opacity: 0.7; }
+  .p-negro h2, .p-negro h3 { color: var(--dorado); }
+  .p-negro p, .p-negro li { color: #ffffff; }
+  .p-negro .divider { background: var(--dorado); }
+  .p-negro strong { color: var(--dorado); }
+
+  .panel-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.3; }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(1.05rem, 2.4vw, 1.42rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  h3 { font-family: 'Oswald', sans-serif; font-size: 0.87rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin: 16px 0 8px; }
+  p { font-size: 0.83rem; line-height: 1.72; margin-bottom: 10px; }
+  ul { padding-left: 0; list-style: none; margin: 8px 0 12px; }
+  li { font-size: 0.81rem; line-height: 1.65; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .p-crema li { border-bottom-color: rgba(0,0,0,0.07); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--dorado); font-size: 0.75rem; top: 7px; }
+  .divider { width: 48px; height: 3px; margin: 14px 0 20px; }
+
+  .portada-hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, #071d12 65%);
+    padding: 52px 48px; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; min-height: 440px;
+  }
+  .portada-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(30,107,80,0.28) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+  .portada-eyebrow { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--naranja); margin-bottom: 18px; position: relative; z-index: 1; }
+  .portada-titulo { font-family: 'Oswald', sans-serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; position: relative; z-index: 1; }
+  .portada-titulo em { display: block; font-family: 'Lora', serif; font-style: italic; font-size: 0.58em; color: rgba(255,255,255,0.6); text-transform: none; letter-spacing: 0; margin-top: 6px; }
+  .portada-desc { font-size: 0.84rem; line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 520px; position: relative; z-index: 1; margin-bottom: 24px; }
+  .portada-chips { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .chip { background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35); color: var(--dorado); font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; }
+
+  .card-item { background: rgba(0,0,0,0.2); padding: 13px 16px; margin-bottom: 11px; border-left: 3px solid var(--dorado); }
+  .card-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado); margin-bottom: 5px; }
+  .card-item p { font-size: 0.79rem; margin: 0; line-height: 1.62; }
+  .p-crema .card-item { background: rgba(15,61,42,0.07); border-left-color: var(--verde-oscuro); }
+  .p-crema .card-item h4 { color: var(--verde-oscuro); }
+
+  .highlight-box { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.32); padding: 13px 17px; margin: 14px 0; }
+  .highlight-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .highlight-box strong { color: var(--naranja); }
+  .p-crema .highlight-box { background: rgba(201,168,76,0.08); }
+
+  .gold-box { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); padding: 13px 17px; margin: 14px 0; }
+  .gold-box p { font-size: 0.82rem; margin: 0; line-height: 1.65; }
+  .p-crema .gold-box { background: rgba(201,168,76,0.12); border-color: rgba(15,61,42,0.3); }
+
+  .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .p-crema .tl-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .tl-icon { font-size: 1.2rem; min-width: 32px; padding-top: 2px; text-align: center; }
+  .tl-body { font-size: 0.82rem; line-height: 1.65; margin: 0; }
+
+  .step-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; }
+  .p-crema .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+  .step-num { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dorado); line-height: 1; min-width: 26px; }
+  .p-crema .step-num { color: var(--verde-oscuro); }
+  .step-body { font-size: 0.81rem; line-height: 1.65; }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .stat-box { background: rgba(0,0,0,0.2); padding: 14px 10px; text-align: center; border-top: 2px solid var(--dorado); }
+  .stat-box .sn { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--dorado); display: block; line-height: 1; }
+  .stat-box .sl { font-family: 'Oswald', sans-serif; font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.65; margin-top: 4px; display: block; line-height: 1.4; }
+  .p-crema .stat-box { background: rgba(15,61,42,0.08); border-top-color: var(--verde-oscuro); }
+  .p-crema .stat-box .sn { color: var(--verde-oscuro); }
+
+  .quote-block { border-left: 4px solid var(--dorado); padding: 10px 16px; margin: 14px 0; background: rgba(0,0,0,0.15); }
+  .p-crema .quote-block { background: rgba(15,61,42,0.06); border-left-color: var(--verde-oscuro); }
+  .quote-block p { font-style: italic; font-size: 0.83rem; margin: 0; line-height: 1.7; }
+  .quote-attr { font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; opacity: 0.65; }
+
+  .ref-item { font-size: 0.8rem; line-height: 1.6; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 12px; }
+  .p-verde .ref-item, .p-verde-m .ref-item, .p-negro .ref-item { border-bottom-color: rgba(255,255,255,0.1); }
+  .ref-num { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 2px; color: var(--naranja); white-space: nowrap; padding-top: 2px; font-weight: 600; }
+
+  /* PRINCIPIO BADGE */
+  .principio-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+    padding: 6px 12px; margin-bottom: 10px;
+  }
+  .principio-badge .pb-num {
+    font-family: 'Oswald', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: var(--dorado); line-height: 1;
+  }
+  .principio-badge .pb-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--dorado); opacity: 0.8;
+  }
+  .p-crema .principio-badge { background: rgba(15,61,42,0.08); border-color: rgba(15,61,42,0.3); }
+  .p-crema .principio-badge .pb-num,
+  .p-crema .principio-badge .pb-label { color: var(--verde-oscuro); opacity: 1; }
+
+  .pie {
+    background: var(--negro); border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pie span { font-family: 'Oswald', sans-serif; font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .pie-dot { display: inline-block; width: 5px; height: 5px; background: var(--dorado); border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Principios que Rigen la Responsabilidad Internacional Penal por Crímenes Internacionales</h1>
+    <p>CIDDHH · Estatuto de Roma · CPI · Tribunales Ad Hoc · Derecho Internacional Penal</p>
+  </div>
+  <div class="header-badge">Lectura 8</div>
+</div>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · Principios 1–2</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Principios 3–4</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Principios 5–6</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Principios 7–9</button>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 1 · PORTADA                       -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Lectura 8 · Material de Estudio</div>
+      <div class="portada-titulo">
+        Responsabilidad Internacional Penal
+        <em>Principios que rigen la imputación individual por crímenes internacionales ante la CPI y los tribunales ad hoc</em>
+      </div>
+      <p class="portada-desc">
+        La responsabilidad penal internacional no recae en los Estados sino en las personas naturales que
+        dirigen, ordenan o ejecutan los crímenes más graves contra la humanidad. Esta lectura examina los
+        nueve principios fundamentales que articulan dicha responsabilidad —desde Núremberg hasta el
+        Estatuto de Roma— y su evolución a través de la jurisprudencia de la CPI, el TPIY y el TPIR.
+      </p>
+      <div class="portada-chips">
+        <span class="chip">Nullum Crimen Sine Lege</span>
+        <span class="chip">Responsabilidad Individual</span>
+        <span class="chip">Imprescriptibilidad</span>
+        <span class="chip">Sin Inmunidad Diplomática</span>
+        <span class="chip">Ne Bis In Idem</span>
+        <span class="chip">Estatuto de Roma</span>
+      </div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Lectura 8</span></div>
+      <div class="panel-bgnum">8</div>
+      <div class="panel-label">Estructura de la lectura</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item">
+        <span class="tl-icon">👤</span>
+        <p class="tl-body"><strong>Responsabilidad individual:</strong> solo las personas naturales responden penalmente; no los Estados ni personas jurídicas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📜</span>
+        <p class="tl-body"><strong>Legalidad penal:</strong> ningún crimen ni pena sin ley previa. Evolución del <em>nullum crimen</em> en el derecho internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🌐</span>
+        <p class="tl-body"><strong>Supremacía del DIP:</strong> el derecho interno no puede eximir de responsabilidad internacional; la CPI actúa como instancia complementaria.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🚫</span>
+        <p class="tl-body"><strong>Sin inmunidades:</strong> jefes de Estado y ministros no pueden invocar inmunidad diplomática ante jurisdicciones internacionales penales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⏳</span>
+        <p class="tl-body"><strong>Imprescriptibilidad y cosa juzgada:</strong> los crímenes internacionales no prescriben y la cosa juzgada fraudulenta no extingue la acción penal.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔒</span>
+        <p class="tl-body"><strong>Amnistías e indultos:</strong> no son oponibles ante jurisdicciones internacionales cuando encubren crímenes de jus cogens.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 8 · Portada · Responsabilidad Internacional Penal Individual</span>
+    <span><span class="pie-dot"></span>Núremberg · CPI · TPIY · TPIR · Estatuto de Roma · Impunidad</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 2 · PRINCIPIOS 1–2                -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Principio 1</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Responsabilidad individual y personal</div>
+      <h2>La Responsabilidad Penal Concierne Solo a la Persona Natural</h2>
+      <div class="divider"></div>
+      <p>El primer principio de Núremberg establece que <strong>toda persona que cometa un acto que constituya delito de derecho internacional es responsable de él y está sujeta a sanción.</strong> Los crímenes internacionales los cometen hombres, no entidades abstractas, y solo sancionando a los individuos puede hacerse efectivo el derecho internacional.</p>
+
+      <div class="card-item">
+        <h4>Origen histórico: Tribunal de Núremberg (1945)</h4>
+        <p>Tras la Segunda Guerra Mundial se estableció que la responsabilidad penal internacional del individuo supone la existencia de un deber de respeto del derecho internacional que <strong>sobrepasa la esfera de los Estados.</strong></p>
+      </div>
+      <div class="card-item">
+        <h4>Artículo 25 del Estatuto de Roma</h4>
+        <p>La CPI tiene competencia respecto de <strong>personas naturales.</strong> Quien cometa un crimen de su competencia será responsable individualmente y podrá ser penado conforme al Estatuto. La responsabilidad es individual y personal en todo caso.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Crimes against international law are committed by men, not by abstract entities, and only by punishing individuals who commit such crimes can the provisions of international law be enforced."</p>
+        <p class="quote-attr">— Tribunal Militar Internacional de Núremberg · 1947</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Principio TPIY:</strong> nadie puede ser responsable de un acto criminal perpetrado por otra persona, ni declarado culpable sin haber participado personalmente. <em>Nulla poena sine culpa</em>.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Principio 1 · cont.</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Criminalidad de grupo vs. responsabilidad individual</div>
+      <h2>Organizaciones Criminales y Responsabilidad Personal</h2>
+      <div class="divider"></div>
+      <p>El Tribunal de Núremberg admitió declarar la <strong>naturaleza criminal de ciertas organizaciones</strong> (SS, Gestapo, Partido Nazi), pero fijó condiciones estrictas para que esa declaración afectara individualmente a sus miembros.</p>
+
+      <h3>Condiciones para la imputación individual en grupos</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body">El miembro debía haber <strong>actuado dolosamente,</strong> con mens rea dirigida a la perpetración de crímenes internacionales.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body">Quedaban excluidos quienes <strong>abandonaron sus cargos antes del inicio de la guerra</strong> (antes del 1 de septiembre de 1939).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body">Quedaban excluidos quienes <strong>desconocían los fines criminales</strong> de la organización o fueron incorporados por el Estado de forma coercitiva.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body">La <strong>mera pertenencia</strong> a la organización <em>no era suficiente</em> para la condena: se requería participación activa en los crímenes.</span>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Conclusión:</strong> la declaración de criminalidad de organizaciones operó como prueba de conspiración criminal individual, confirmando que la culpa penal es siempre personal y que las penas colectivas deben evitarse.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"Criminal guilt is personal, and mass punishments should be avoided."</p>
+        <p class="quote-attr">— TMIN · Principios sobre las organizaciones acusadas</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Principio 2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Personas jurídicas y responsabilidad del Estado</div>
+      <h2>La Responsabilidad Penal No Alcanza a Personas Jurídicas ni al Estado</h2>
+      <div class="divider"></div>
+      <p>Durante los trabajos preparatorios del Estatuto de Roma se <strong>descartó expresamente</strong> la responsabilidad penal de las personas jurídicas y del Estado como sujeto pasivo de la jurisdicción de la CPI. El art. 25-4 lo consagra:</p>
+
+      <div class="gold-box">
+        <p><strong>Art. 25-4 Estatuto de Roma:</strong> "Nada de lo dispuesto en el presente Estatuto respecto de la responsabilidad penal de las personas naturales afectará a la responsabilidad del Estado conforme al derecho internacional."</p>
+      </div>
+
+      <h3>Distinción clave: responsabilidad penal individual vs. responsabilidad internacional del Estado</h3>
+      <div class="tl-item">
+        <span class="tl-icon">👤</span>
+        <p class="tl-body"><strong>Responsabilidad penal individual:</strong> requiere culpabilidad, dolo y participación personal. Se imputa a la persona natural ante jurisdicción penal internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🏛️</span>
+        <p class="tl-body"><strong>Responsabilidad internacional del Estado:</strong> se genera de forma inmediata con el ilícito atribuido al Estado; no requiere determinar la culpabilidad ni la intencionalidad de sus agentes (Corte IDH, caso La Cantuta).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🔄</span>
+        <p class="tl-body"><strong>Coexistencia:</strong> un alto funcionario estatal puede ser responsable penalmente a título individual y el Estado puede quedar sujeto a responsabilidad internacional de forma simultánea, pero son regímenes de naturaleza distinta.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">Art. 25</span>
+          <span class="sl">Estatuto de Roma: solo personas naturales</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">1998</span>
+          <span class="sl">Propuesta francesa de vincular al Estado fue rechazada en Roma</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 8 · Principios 1 y 2 · Responsabilidad Individual y Personas Jurídicas</span>
+    <span><span class="pie-dot"></span>Núremberg · CPI · TPIY · Mens Rea · Personas Naturales · Art. 25 ER</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 3 · PRINCIPIOS 3–4                -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Principio 3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Legalidad de los delitos y las penas</div>
+      <h2>Nullum Crimen, Nulla Poena Sine Lege: El Principio de Legalidad</h2>
+      <div class="divider"></div>
+      <p>Todo ejercicio del poder punitivo debe estar sometido a la voluntad de la ley. El principio, acuñado por von Feuerbach como <em>nullum crimen, nulla poena sine proevia lege,</em> exige que la conducta esté tipificada <strong>antes de su ejecución</strong> y que la pena sea previamente especificada.</p>
+
+      <h3>Los cuatro presupuestos del principio de legalidad en el ER</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Lex scripta:</strong> el crimen debe constar en un instrumento internacional suscrito con las formalidades del derecho de los tratados (art. 22-1 ER).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Lex certa:</strong> interpretación estricta sin analogía. Los elementos constitutivos de cada crimen deben especificarse para garantizar los derechos del acusado (art. 22-2 ER).</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">③</span>
+        <span class="step-body"><strong>Lex proevia:</strong> no retroactividad de la norma penal internacional. La persona solo puede ser condenada por actos que constituían violación de la ley al momento de su comisión.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">④</span>
+        <span class="step-body"><strong>Lex stricta:</strong> la pena debe estar previamente especificada. La CPI no puede imponer sanciones sobre la base del derecho consuetudinario si no existe definición clara del crimen.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Fuentes complementarias (art. 21 ER):</strong> el juez puede usar principios generales de derecho internacional y costumbre internacional para adaptar la ley formal a los cambios sociales y administrar justicia efectiva.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Principio 3 · cont.</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Evolución histórica del principio de legalidad</div>
+      <h2>Del Substantive Justice al Nullum Crimen: Trayectoria Histórica</h2>
+      <div class="divider"></div>
+      <p>Hasta finales del siglo XX el Derecho Internacional Penal estuvo regido por el principio de <em>substantive justice,</em> que privilegiaba el interés general sobre el individuo y subordinaba la legalidad a la justicia efectiva. La soberanía estatal impedía codificar infracciones y penas en el orden internacional.</p>
+
+      <div class="tl-item">
+        <span class="tl-icon">🕰️</span>
+        <p class="tl-body"><strong>Post-1945:</strong> la comunidad internacional usó la costumbre y los principios generales para justificar el ejercicio punitivo <em>ex post facto.</em> Solo los crímenes de guerra encontraron base consuetudinaria sólida.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📋</span>
+        <p class="tl-body"><strong>Tribunales ad hoc (TPIY/TPIR):</strong> acogieron implícitamente el principio de legalidad como principio general de derecho internacional, incorporando el acervo convencional de DDHH y DIH para dar precisión a los elementos del crimen.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">📖</span>
+        <p class="tl-body"><strong>Caso Tadic (TPIY, 1995):</strong> piedra angular. Estableció que la no retroactividad debe interpretarse considerando otras fuentes de DI y que el juez puede clarificar elementos del crimen sin violar la lex proevia.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚖️</span>
+        <p class="tl-body"><strong>Estatuto de Roma (1998):</strong> consagración explícita del principio de legalidad penal con contenido particular para infracciones (art. 22), penas (art. 23) y procedimiento (art. 51-4).</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="sn">1764</span>
+          <span class="sl">Beccaria: "Los delitos y las penas" — base filosófica del nullum crimen</span>
+        </div>
+        <div class="stat-box">
+          <span class="sn">Art. 22</span>
+          <span class="sl">Estatuto de Roma: nullum crimen sine lege codificado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Principio 4</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">Sujeto activo no calificado</div>
+      <h2>Los Responsables por Crímenes Internacionales No Son Sujetos Calificados</h2>
+      <div class="divider"></div>
+      <p>Para la protección efectiva de las víctimas, <strong>cualquier persona</strong> —civil o militar— puede ser autor de crímenes internacionales. La categoría del perpetrador no constituye un requisito previo de imputación.</p>
+
+      <div class="card-item">
+        <h4>Caso Akayesu (TPIR, 1998)</h4>
+        <p>Jean-Paul Akayesu, alcalde y persona civil, fue condenado por genocidio y crímenes de guerra. El TPIR afirmó que una persona civil podía sostener la guerra o contribuir a un ataque generalizado con la misma eficiencia que un comandante militar.</p>
+      </div>
+      <div class="card-item">
+        <h4>Caso Bemba Gombo (CPI)</h4>
+        <p>El ex senador Jean-Pierre Bemba fue procesado como superior civil de tropas acusadas de crímenes cometidos en la República Centroafricana, confirmando que la responsabilidad de mando aplica también a líderes políticos.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Nexo suficiente:</strong> la existencia de un vínculo entre el conflicto armado y los crímenes implica en sí misma la adhesión del autor a una estructura organizada, sin que esa condición deba probarse de forma separada como requisito previo.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"El derecho internacional humanitario sería devaluado si se admitiera que ciertas personas pueden ser eximidas de responsabilidad penal individual por no pertenecer a una categoría particular."</p>
+        <p class="quote-attr">— TPIR · Sala de Apelaciones · Caso Akayesu · 2001</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 8 · Principios 3 y 4 · Legalidad Penal y Sujeto Activo</span>
+    <span><span class="pie-dot"></span>Nullum Crimen · Lex Proevia · Tadic · Akayesu · CPI · TPIY · TPIR</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 4 · PRINCIPIOS 5–6                -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Principio 5</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Supremacía del derecho internacional</div>
+      <h2>La Responsabilidad Penal Internacional Prevalece sobre el Derecho Interno</h2>
+      <div class="divider"></div>
+      <p>El <strong>Principio II de Núremberg</strong> establece que el hecho de que el derecho interno no imponga pena alguna por un acto que constituya delito de derecho internacional <strong>no exime de responsabilidad</strong> en derecho internacional a quien lo haya cometido.</p>
+      <p>Los individuos tienen responsabilidades que trascienden sus obligaciones nacionales. La responsabilidad internacional penal puede reclamarse ante jurisdicción internacional independientemente de que la conducta esté o no sancionada en el derecho interno del Estado concernido.</p>
+
+      <h3>Justificaciones de la supremacía (Preámbulo ER)</h3>
+      <ul>
+        <li>Protección de valores reconocidos por la comunidad internacional: paz, seguridad y bienestar</li>
+        <li>Los crímenes más graves constituyen una amenaza para la paz y la seguridad colectiva</li>
+        <li>El <em>jus puniendi</em> internacional actúa como <em>ultima ratio</em> cuando el Estado no puede o no quiere juzgar</li>
+        <li>La cooperación estatal y la adopción de normas nacionales son deberes, no opciones</li>
+      </ul>
+
+      <div class="gold-box">
+        <p><strong>Art. 13-b Estatuto de Roma:</strong> el Consejo de Seguridad puede remitir situaciones al Fiscal de la CPI incluso cuando el Estado involucrado no ha ratificado el Estatuto (casos de Sudán y Libia), demostrando la autoridad superior del DIP.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Principio 6</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Inmunidades diplomáticas</div>
+      <h2>Las Inmunidades Diplomáticas No Eximen de Responsabilidad Penal Internacional</h2>
+      <div class="divider"></div>
+      <p>El <strong>Principio III de Núremberg</strong> consagra que actuar como Jefe de Estado o autoridad del Estado <strong>no exime de responsabilidad</strong> conforme al derecho internacional. Las inmunidades tienen carácter procesal; la responsabilidad penal es de derecho sustantivo.</p>
+
+      <h3>Tipología de inmunidades en DI</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔵</span>
+        <p class="tl-body"><strong>Inmunidad funcional (ratione materiae):</strong> protege a todo agente del Estado actuando en ejercicio de su mandato oficial; oponible erga omnes; no cesa con el fin del cargo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🟡</span>
+        <p class="tl-body"><strong>Inmunidad personal (ratione personae):</strong> protege a jefes de Estado, jefes de gobierno y cancilleres; abarca conductas públicas y privadas; cesa al término del mandato.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">⚫</span>
+        <p class="tl-body"><strong>Inmunidad nacional:</strong> otorgada por ley interna a altos funcionarios; sin relevancia para el DIP.</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Art. 27-2 Estatuto de Roma:</strong> "Las inmunidades y las normas de procedimiento especiales que conlleve el cargo oficial de una persona, con arreglo al derecho interno o al derecho internacional, no obstarán para que la Corte ejerza su competencia sobre ella."</p>
+      </div>
+
+      <div class="gold-box">
+        <p><strong>Casos paradigmáticos:</strong> CPI emitió órdenes de detención contra Omar Al Bashir (presidente en ejercicio de Sudán) y Muamar Gaddafi (presidente de Libia) por crímenes de lesa humanidad y crímenes de guerra, confirmando que la inmunidad personal no opera ante tribunales penales internacionales.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Principio 6 · cont.</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Inmunidad vs. impunidad: jurisprudencia CIJ</div>
+      <h2>La Tensión entre Inmunidad Diplomática y Jurisdicción Nacional Penal</h2>
+      <div class="divider"></div>
+      <p>La CIJ ha trazado una línea fundamental: <strong>la competencia de los tribunales internacionales</strong> para desconocer inmunidades es distinta de la competencia de los tribunales nacionales para hacer lo mismo.</p>
+
+      <div class="card-item">
+        <h4>Caso Congo vs. Bélgica (CIJ, 2002)</h4>
+        <p>La CIJ determinó que no existe derecho consuetudinario que autorice a tribunales de terceros Estados perseguir penalmente a ministros de Exteriores en ejercicio, aunque estén imputados por crímenes de guerra y lesa humanidad ante esos tribunales.</p>
+      </div>
+      <div class="card-item">
+        <h4>Caso Djibouti vs. Francia (CIJ, 2008)</h4>
+        <p>Un jefe de Estado o canciller puede rendir testimonio voluntariamente ante autoridades de terceros países en asuntos penales sin que ello atente contra sus inmunidades diplomáticas.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La compétence n'implique pas l'absence d'immunité et l'absence d'immunité n'implique pas la compétence."</p>
+        <p class="quote-attr">— CIJ · Caso Mandat d'Arrêt · 2002 · pár. 59</p>
+      </div>
+
+      <div class="ref-item">
+        <span class="ref-num">REF 01</span>
+        Art. 27 ER — Improcedencia del cargo oficial ante la CPI.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Tratado de Viena sobre Relaciones Diplomáticas (1961) — Art. 41-2.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        CPI — Caso Al Bashir (2009/2010): primera orden de detención contra presidente en ejercicio.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 8 · Principios 5 y 6 · Supremacía del DIP e Inmunidades Diplomáticas</span>
+    <span><span class="pie-dot"></span>Jus Cogens · Art. 27 ER · CIJ · Al Bashir · Gaddafi · Impunidad</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- 5 · PRINCIPIOS 7–9                -->
+<!-- ══════════════════════════════════ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Principios 7 y 8</span></div>
+      <div class="panel-bgnum">VII</div>
+      <div class="panel-label">Imprescriptibilidad y cosa juzgada</div>
+      <h2>La Responsabilidad Penal Internacional No Prescribe ni Cede ante Cosa Juzgada Fraudulenta</h2>
+      <div class="divider"></div>
+
+      <div class="principio-badge">
+        <span class="pb-num">P.7</span>
+        <span class="pb-label">Imprescriptibilidad</span>
+      </div>
+      <p>La <strong>Convención sobre la Imprescriptibilidad de los Crímenes de Guerra y de Lesa Humanidad</strong> (ONU, 1968) y el artículo 29 del Estatuto de Roma consagran que los crímenes internacionales no prescriben. Las Naciones Unidas han reiterado que las violaciones manifiestas de normas de DDHH y DIH que constituyan crímenes no prescriben aunque el derecho interno lo prevea.</p>
+
+      <div class="divider"></div>
+      <div class="principio-badge">
+        <span class="pb-num">P.8</span>
+        <span class="pb-label">Cosa juzgada aparente o fraudulenta</span>
+      </div>
+      <p>El artículo 20-3 del Estatuto de Roma establece que el principio <em>ne bis in idem</em> <strong>no es aplicable</strong> cuando se busca sustraer al acusado de la jurisdicción penal internacional, cuando el proceso no fue instruido con imparcialidad, o cuando no hubo intención real de administrar justicia.</p>
+
+      <div class="highlight-box">
+        <p><strong>Corte IDH:</strong> el principio ne bis in idem no protege las sentencias que constituyen "cosa juzgada aparente o fraudulenta". Un hecho o prueba sobreviviente puede habilitar la reapertura de investigaciones incluso frente a sentencias absolutorias con efecto de cosa juzgada en crímenes graves de DDHH y DIH.</p>
+      </div>
+
+      <div class="quote-block">
+        <p>"La justicia penal internacional se rehúsa a convalidar decisiones de instancias penales domésticas que no pueden o no quieren hacer justicia."</p>
+        <p class="quote-attr">— Corte IDH · Caso La Cantuta v. países con jurisprudencia internacional relevante · Voto razonado J. García Ramírez</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Principio 9</span></div>
+      <div class="panel-bgnum">IX</div>
+      <div class="panel-label">Amnistías e indultos</div>
+      <h2>Las Leyes de Amnistía e Indulto No Extinguen la Responsabilidad Internacional Penal</h2>
+      <div class="divider"></div>
+      <p>Cuando las leyes de amnistía e indulto <strong>obstaculizan el cumplimiento de compromisos convencionales</strong> de persecución y sanción de graves crímenes, son violatorias de los tratados suscritos y no son oponibles en derecho internacional.</p>
+
+      <h3>Estado del debate doctrinal</h3>
+      <div class="tl-item">
+        <span class="tl-icon">🔴</span>
+        <p class="tl-body"><strong>Posición restrictiva (Cassese):</strong> no existe aún una obligación general consuetudinaria de abstenerse de conceder amnistías. Un tercer Estado puede perseguir al beneficiario sin violar la soberanía del Estado que la otorgó.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">🟢</span>
+        <p class="tl-body"><strong>Posición expansiva (Bou Franch):</strong> las amnistías e indultos quedaron proscritos en materia de crímenes internacionales y sobre los Estados pesa una obligación general de no concederlos.</p>
+      </div>
+
+      <h3>Consecuencias jurídicas de las amnistías ilegítimas (TPIY)</h3>
+      <div class="step-item">
+        <span class="step-num">①</span>
+        <span class="step-body"><strong>Plano interestatal:</strong> cualquier norma interna que autorice o perdone crímenes de jus cogens (tortura) es nula de pleno derecho a nivel internacional.</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">②</span>
+        <span class="step-body"><strong>Plano individual:</strong> todos los Estados tienen obligación de perseguir, sancionar o extraditar a los individuos responsables de tales crímenes.</span>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Corte IDH · Caso Barrios Altos v. países con jurisprudencia internacional relevante (2001):</strong> son inadmisibles las disposiciones de amnistía, prescripción y excluyentes de responsabilidad que pretenden impedir la investigación y sanción de torturas, ejecuciones sumarias y desapariciones forzadas.</p>
+      </div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Síntesis · Conclusión</span></div>
+      <div class="panel-bgnum">IX</div>
+      <div class="panel-label">Los 9 principios en síntesis</div>
+      <h2>Cuadro Integrador de los Principios de la Responsabilidad Internacional Penal</h2>
+      <div class="divider"></div>
+
+      <div class="tl-item">
+        <span class="tl-icon">1️⃣</span>
+        <p class="tl-body"><strong>Responsabilidad individual:</strong> solo la persona natural responde penalmente; la culpa es personal.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">2️⃣</span>
+        <p class="tl-body"><strong>Sin responsabilidad de personas jurídicas ni del Estado</strong> en materia penal internacional (art. 25-4 ER).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">3️⃣</span>
+        <p class="tl-body"><strong>Legalidad:</strong> nullum crimen, nulla poena sine proevia lege certa et stricta.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">4️⃣</span>
+        <p class="tl-body"><strong>Sujeto activo no calificado:</strong> civiles y militares son igualmente imputables.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">5️⃣</span>
+        <p class="tl-body"><strong>Supremacía del DIP:</strong> el derecho interno no exime de responsabilidad internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">6️⃣</span>
+        <p class="tl-body"><strong>Sin inmunidad:</strong> la condición de Jefe de Estado o funcionario no exime ante jurisdicciones internacionales.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">7️⃣</span>
+        <p class="tl-body"><strong>Imprescriptibilidad:</strong> los crímenes internacionales no prescriben jamás (art. 29 ER).</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">8️⃣</span>
+        <p class="tl-body"><strong>Ne bis in idem relativo:</strong> la cosa juzgada fraudulenta no extingue la acción penal internacional.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-icon">9️⃣</span>
+        <p class="tl-body"><strong>Amnistías e indultos inoponibles:</strong> no extinguen la responsabilidad por crímenes de jus cogens.</p>
+      </div>
+
+      <div class="ref-item" style="margin-top:14px;">
+        <span class="ref-num">REF 01</span>
+        Estatuto de Roma (1998) — Arts. 20, 22, 23, 25, 27, 29.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 02</span>
+        Corte IDH — Casos Barrios Altos, La Cantuta y Almonacid Arellano.
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 03</span>
+        TPIY — Caso Tadic (IT-94-1-A) y Furundzija (IT-95-17/1-T).
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">REF 04</span>
+        Principios de Núremberg (CDI, 1950) — Principios I, II y III.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Lectura 8 · Principios 7–9 · Imprescriptibilidad · Cosa Juzgada · Amnistías</span>
+    <span><span class="pie-dot"></span>Art. 29 ER · Ne Bis In Idem · Jus Cogens · Corte IDH · Tribunales Internacionales · CIDDHH</span>
+  </div>
+</div>
+
+<script>
+  const progresos = {'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

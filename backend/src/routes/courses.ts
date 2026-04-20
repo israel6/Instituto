@@ -10,6 +10,11 @@ router.get('/', (_req: Request, res: Response): void => {
   res.json({ success: true, data: coursesCatalog });
 });
 
+// GET /api/courses/catalog (paginated response expected by frontend)
+router.get('/catalog', (_req: Request, res: Response): void => {
+  res.json({ success: true, data: { content: coursesCatalog, totalPages: 1 } });
+});
+
 // GET /api/courses/user/enrolled (protected) — must come before :id
 router.get('/user/enrolled', requireAuth, async (req: Request, res: Response): Promise<void> => {
   const enrolled = await getUserEnrollments(req.user!.userId);

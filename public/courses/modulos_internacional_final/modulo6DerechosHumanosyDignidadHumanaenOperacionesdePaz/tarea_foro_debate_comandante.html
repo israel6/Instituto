@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foro Debate · La Comandante · Misiones de Paz ONU</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+  INTEGRACIÓN CON REPOSITORIO / BASE DE DATOS
+  ============================================================
+  Para conectar este foro con tu repositorio online o base de datos,
+  reemplaza las secciones marcadas con [REPO] a continuación.
+
+  OPCIÓN A — Firebase Firestore (recomendado para tiempo real):
+    1. Incluye los scripts de Firebase:
+       <script src="https://www.gstatic.com/firebasejs/10.x.x/firebase-app-compat.js"></script>
+       <script src="https://www.gstatic.com/firebasejs/10.x.x/firebase-firestore-compat.js"></script>
+    2. Inicializa con tu configuración en la sección [REPO: FIREBASE CONFIG]
+    3. Descomenta las funciones cargarRespuestas(), guardarRespuesta() y cargarComentarios()
+
+  OPCIÓN B — Supabase (PostgreSQL online):
+    1. Incluye: <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    2. Reemplaza [REPO: SUPABASE CONFIG] con tu URL y clave pública
+    3. Descomenta las funciones correspondientes de Supabase
+
+  OPCIÓN C — API REST propia (backend Node/Python/PHP):
+    - Sustituye la URL en [REPO: API_ENDPOINT] con tu endpoint real
+    - Las funciones fetch() ya están estructuradas para recibir JSON
+
+  ESTRUCTURA DE DATOS ESPERADA (colección "foro_respuestas"):
+  {
+    id: string,
+    pregunta_num: number (1-5),
+    autor: string,
+    texto: string,
+    fecha: timestamp,
+    comentarios: [{ autor, texto, fecha }]
+  }
+  ============================================================ -->
+
+<style>
+:root {
+  --verde-oscuro: #0f3d2a;
+  --verde-medio:  #1e6b50;
+  --verde-claro:  #2a8a66;
+  --crema:        #f5f0e4;
+  --naranja:      #f5f0e4;
+  --dorado:       #c9a84c;
+  --negro:        #111111;
+  --texto-oscuro: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lora', serif;
+  background: #07251a;
+  color: var(--crema);
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background-color: #1e2d10;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+  background-size: 400px 200px;
+  background-repeat: repeat;
+  border-bottom: 4px solid var(--dorado);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,20,5,0.38);
+  pointer-events: none;
+  z-index: 0;
+}
+.header > * {
+  position: relative;
+  z-index: 2;
+}
+.header-icon {
+  width: 52px; height: 52px;
+  background: var(--dorado);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(201,168,76,.4);
+}
+.header-text h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(.95rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  color: #c9a84c; text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.header-text p {
+  color: rgba(245,240,228,0.9);
+  font-family: 'Oswald', sans-serif;
+  font-size: .68rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.header-badge {
+  margin-left: auto;
+  background: rgba(201,168,76,0.25); border: 1px solid rgba(201,168,76,0.5);
+  color: #c9a84c;
+  font-family: 'Oswald', sans-serif;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  white-space: nowrap;
+}
+
+/* ─── BARRA PROGRESO ─── */
+.progress-bar { height: 4px; background: #0a2018; }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde-claro), var(--dorado));
+  transition: width .5s ease;
+  width: 0%;
+}
+
+/* ─── LAYOUT PRINCIPAL ─── */
+.main-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+@media(max-width: 860px) {
+  .main-wrap { grid-template-columns: 1fr; padding: 20px 16px; }
+}
+
+/* ─── PANEL LATERAL IZQUIERDO ─── */
+.sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--verde-oscuro);
+  border: 1px solid rgba(201,168,76,.2);
+  padding: 22px 20px;
+  border-top: 3px solid var(--dorado);
+}
+.info-card .ic-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: .6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 8px;
+}
+.info-card h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dorado);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.info-card p {
+  font-size: .82rem;
+  line-height: 1.72;
+  color: rgba(245,240,228,.72);
+  margin-bottom: 0;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.meta-box {
+  background: rgba(201,168,76,.07);
+  border: 1px solid rgba(201,168,76,.18);
+  padding: 12px 8px;
+  text-align: center;
+}
+.meta-box .mn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dorado);
+  display: block;
+  line-height: 1;
+}
+.meta-box .ml {
+  font-family: 'Oswald', sans-serif;
+  font-size: .52rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.4);
+  margin-top: 3px;
+  display: block;
+}
+
+/* Instrucciones */
+.inst-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.inst-list li {
+  font-size: .81rem;
+  line-height: 1.65;
+  padding: 7px 0 7px 22px;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  color: rgba(245,240,228,.75);
+}
+.inst-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--dorado);
+  font-size: .72rem;
+  top: 9px;
+}
+
+/* Nav preguntas */
+.nav-preguntas {
+  background: var(--negro);
+  border: 1px solid rgba(201,168,76,.15);
+  padding: 16px;
+}
+.nav-preguntas .np-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: .6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.35);
+  margin-bottom: 10px;
+}
+.np-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 9px 0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: all .2s;
+  text-align: left;
+}
+.np-btn:last-child { border-bottom: none; }
+.np-btn:hover .np-label { color: var(--dorado); }
+.np-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--dorado);
+  background: rgba(201,168,76,.12);
+  border: 1px solid rgba(201,168,76,.25);
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.np-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: .68rem;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.45);
+  line-height: 1.35;
+  transition: color .2s;
+}
+.np-btn.respondida .np-num {
+  background: rgba(30,107,80,.35);
+  border-color: var(--verde-claro);
+  color: #fff;
+}
+.np-btn.respondida .np-label { color: rgba(245,240,228,.65); }
+
+/* ─── PANEL CENTRAL ─── */
+.content-area { display: flex; flex-direction: column; gap: 24px; }
+
+/* Bloque objetivo */
+.objetivo-box {
+  background: linear-gradient(135deg, var(--verde-oscuro), #071d12);
+  border: 1px solid rgba(201,168,76,.22);
+  border-left: 5px solid var(--dorado);
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.objetivo-box::after {
+  content: '🎯';
+  position: absolute;
+  right: 20px; top: 16px;
+  font-size: 2.5rem;
+  opacity: .12;
+}
+.ob-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: .6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 8px;
+}
+.objetivo-box h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dorado);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.objetivo-box p {
+  font-size: .87rem;
+  line-height: 1.78;
+  color: rgba(245,240,228,.78);
+}
+
+/* Descripción del tema */
+.tema-box {
+  background: rgba(30,107,80,.18);
+  border: 1px solid rgba(42,138,102,.25);
+  padding: 22px 24px;
+}
+.tema-box .tm-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: .6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 8px;
+}
+.tema-box h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--crema);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+.tema-box p {
+  font-size: .84rem;
+  line-height: 1.75;
+  color: rgba(245,240,228,.72);
+  margin-bottom: 8px;
+}
+.tema-box p:last-child { margin-bottom: 0; }
+
+/* ─── TARJETA PREGUNTA ─── */
+.pregunta-card {
+  background: var(--verde-oscuro);
+  border: 1px solid rgba(201,168,76,.18);
+  border-left: 5px solid var(--dorado);
+  overflow: hidden;
+  transition: border-color .25s;
+}
+.pregunta-card.respondida { border-left-color: var(--verde-claro); }
+
+.pq-header {
+  padding: 20px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid rgba(201,168,76,.12);
+}
+.pq-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--dorado);
+  background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.25);
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pregunta-card.respondida .pq-num {
+  background: rgba(30,107,80,.35);
+  border-color: var(--verde-claro);
+  color: #fff;
+}
+.pq-meta { flex: 1; }
+.pq-etiqueta {
+  font-family: 'Oswald', sans-serif;
+  font-size: .58rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 5px;
+}
+.pq-txt {
+  font-family: 'Lora', serif;
+  font-size: .95rem;
+  line-height: 1.78;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Área de respuesta */
+.pq-body { padding: 20px 24px; }
+
+/* Respuestas del foro cargadas del repositorio */
+.respuestas-zona {
+  margin-bottom: 18px;
+  min-height: 40px;
+}
+.respuesta-item {
+  background: rgba(0,0,0,.22);
+  border-left: 3px solid var(--verde-claro);
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  animation: fadeIn .3s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+.ri-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+.ri-autor {
+  font-family: 'Oswald', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--dorado);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.ri-fecha {
+  font-family: 'Oswald', sans-serif;
+  font-size: .58rem;
+  letter-spacing: 1px;
+  color: rgba(245,240,228,.3);
+  text-transform: uppercase;
+}
+.ri-texto {
+  font-size: .84rem;
+  line-height: 1.7;
+  color: rgba(245,240,228,.8);
+}
+
+/* Comentarios anidados */
+.comentarios-zona {
+  padding-left: 16px;
+  border-left: 2px solid rgba(201,168,76,.15);
+  margin-top: 8px;
+}
+.comentario-item {
+  background: rgba(30,107,80,.12);
+  border-left: 2px solid rgba(42,138,102,.3);
+  padding: 9px 13px;
+  margin-bottom: 7px;
+  font-size: .8rem;
+  line-height: 1.65;
+  color: rgba(245,240,228,.7);
+}
+.ci-autor {
+  font-family: 'Oswald', sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  color: var(--verde-claro);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* Estado vacío */
+.estado-vacio {
+  text-align: center;
+  padding: 18px 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: .65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.22);
+}
+
+/* Form de nueva respuesta */
+.form-respuesta {
+  background: rgba(0,0,0,.18);
+  padding: 16px 18px;
+  border-top: 1px solid rgba(201,168,76,.1);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-field label {
+  font-family: 'Oswald', sans-serif;
+  font-size: .6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.45);
+}
+.form-input, .form-textarea {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(201,168,76,.22);
+  color: var(--crema);
+  font-family: 'Lora', serif;
+  font-size: .85rem;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color .2s;
+  resize: none;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: rgba(201,168,76,.55);
+  background: rgba(255,255,255,.07);
+}
+.form-input::placeholder, .form-textarea::placeholder {
+  color: rgba(245,240,228,.25);
+}
+.form-textarea { height: 90px; }
+
+.btn-enviar {
+  background: var(--verde-medio);
+  color: #fff;
+  border: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 11px 28px;
+  cursor: pointer;
+  transition: all .2s;
+  border-right: 4px solid var(--dorado);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-enviar:hover { background: var(--verde-claro); transform: translateX(2px); }
+.btn-enviar:disabled { opacity: .5; cursor: default; transform: none; }
+
+/* Toast notificación */
+.toast {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: var(--verde-oscuro);
+  border: 1px solid var(--dorado);
+  border-left: 4px solid var(--verde-claro);
+  padding: 13px 20px;
+  font-family: 'Oswald', sans-serif;
+  font-size: .75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all .3s ease;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Contador de respuestas */
+.resp-counter {
+  font-family: 'Oswald', sans-serif;
+  font-size: .62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,228,.3);
+  padding: 6px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.resp-counter::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(201,168,76,.12);
+}
+
+/* Banner repositorio */
+.repo-banner {
+  background: rgba(232,96,42,.08);
+  border: 1px solid rgba(232,96,42,.28);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.repo-banner .rb-icon { font-size: 1.2rem; flex-shrink: 0; }
+.repo-banner p {
+  font-size: .78rem;
+  line-height: 1.6;
+  color: rgba(245,240,228,.65);
+  margin: 0;
+}
+.repo-banner strong { color: var(--naranja); font-family: 'Oswald', sans-serif; font-size: .76rem; letter-spacing: .5px; }
+
+/* PIE */
+.pie {
+  background: var(--negro);
+  border-top: 1px solid rgba(201,168,76,.2);
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.pie span {
+  font-family: 'Oswald', sans-serif;
+  font-size: .63rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.38);
+}
+.pie-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: var(--dorado);
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">💬</div>
+  <div class="header-text">
+    <h1>Foro Debate · La Comandante</h1>
+    <p>Misiones de Paz ONU · Derechos Humanos · Integridad y Eficacia</p>
+  </div>
+  <div class="header-badge">Foro · Actividad</div>
+</div>
+
+<!-- PROGRESO -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ &nbsp;Respuesta enviada</div>
+
+<!-- LAYOUT -->
+<div class="main-wrap">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+
+    <div class="info-card">
+      <div class="ic-tag">Actividad · Foro de Debate</div>
+      <h3>La Comandante</h3>
+      <p>Discusión enriquecedora sobre los factores cruciales para la integridad y eficacia de las misiones de la ONU.</p>
+      <div class="meta-grid">
+        <div class="meta-box"><span class="mn">5</span><span class="ml">Preguntas guía</span></div>
+        <div class="meta-box"><span class="mn">2+</span><span class="ml">Resp. mínimas</span></div>
+        <div class="meta-box" id="meta-respondidas"><span class="mn" id="num-resp">0</span><span class="ml">Respondidas</span></div>
+        <div class="meta-box"><span class="mn">★</span><span class="ml">Interactúa</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="ic-tag">Indicaciones</div>
+      <h3>Cómo Participar</h3>
+      <ul class="inst-list">
+        <li>Responde al menos <strong>dos preguntas guía</strong></li>
+        <li>Interactúa con las respuestas de tus compañeros generando intercambio de ideas</li>
+        <li>Reflexiona sobre los desafíos globales actuales en la labor de la ONU</li>
+        <li>Comparte propuestas innovadoras para fortalecer la integridad y eficacia de las misiones</li>
+      </ul>
+    </div>
+
+    <div class="nav-preguntas">
+      <div class="np-title">Navegación rápida</div>
+      <button class="np-btn" id="nav-1" onclick="irA('pq1')">
+        <span class="np-num">1</span>
+        <span class="np-label">Integridad ética y DDHH</span>
+      </button>
+      <button class="np-btn" id="nav-2" onclick="irA('pq2')">
+        <span class="np-num">2</span>
+        <span class="np-label">Género y sensibilidad cultural</span>
+      </button>
+      <button class="np-btn" id="nav-3" onclick="irA('pq3')">
+        <span class="np-num">3</span>
+        <span class="np-label">Nuevas amenazas</span>
+      </button>
+      <button class="np-btn" id="nav-4" onclick="irA('pq4')">
+        <span class="np-num">4</span>
+        <span class="np-label">Rendición de cuentas</span>
+      </button>
+      <button class="np-btn" id="nav-5" onclick="irA('pq5')">
+        <span class="np-num">5</span>
+        <span class="np-label">Propuesta integral (zonas de operaciones de paz de la ONU)</span>
+      </button>
+    </div>
+
+    <!-- [REPO: ESTADO DE CONEXIÓN] -->
+    <!-- Descomentar cuando conectes con repositorio:
+    <div class="repo-banner">
+      <span class="rb-icon">🔗</span>
+      <p><strong>Repositorio:</strong> Conectado · Firebase Firestore<br>
+      Respuestas en tiempo real</p>
+    </div>
+    -->
+    <div class="repo-banner">
+      <span class="rb-icon">🔌</span>
+      <p><strong>Repositorio:</strong> Pendiente de conexión.<br>
+      Ver comentarios en el código para enlazar con tu base de datos.</p>
+    </div>
+
+  </aside>
+
+  <!-- ─── CONTENIDO PRINCIPAL ─── -->
+  <div class="content-area">
+
+    <!-- OBJETIVO -->
+    <div class="objetivo-box">
+      <div class="ob-tag">Objetivo del Foro</div>
+      <h2>Integridad y Eficacia en las Misiones de la ONU</h2>
+      <p>Fomentar una discusión enriquecedora que permita a los participantes analizar los factores cruciales para la integridad y la eficacia de las misiones de la ONU y reflexionar sobre cómo la comprensión de estos factores puede influir en la mejora de la paz y la seguridad internacionales en contextos complejos.</p>
+    </div>
+
+    <!-- DESCRIPCIÓN DEL TEMA -->
+    <div class="tema-box">
+      <div class="tm-tag">Descripción del Tema</div>
+      <h3>Las Misiones de la ONU en un Entorno Global Desafiante</h3>
+      <p>Las misiones de la ONU no solo buscan mantener la paz, sino que operan en un entorno global cada vez más desafiante. En este foro, discutiremos cómo diversos factores pueden ser cruciales para asegurar que estas misiones se desarrollen con integridad y alcancen sus objetivos de manera eficaz.</p>
+      <p>Reflexionaremos sobre el impacto de elementos como la ética, los derechos humanos, la perspectiva de género y la sensibilidad cultural en el éxito de las operaciones de paz.</p>
+      <p>¿Cómo pueden integrarse estos factores para fortalecer el accionar de las misiones de la ONU? ¿De qué manera la comprensión de la complejidad global actual puede enriquecer nuestras perspectivas sobre el futuro de las operaciones de paz?</p>
+    </div>
+
+    <!-- ══════════════ PREGUNTA 1 ══════════════ -->
+    <div class="pregunta-card" id="pq1">
+      <div class="pq-header">
+        <div class="pq-num">1</div>
+        <div class="pq-meta">
+          <div class="pq-etiqueta">Pregunta guía 1 · Integridad y DDHH</div>
+          <div class="pq-txt">Desde tu perspectiva y basándote en las fuentes, ¿cuáles son los principales beneficios de asegurar la integridad ética y la observancia de los derechos humanos como elementos centrales en las misiones de la ONU?</div>
+        </div>
+      </div>
+      <div class="pq-body">
+
+        <!-- [REPO: ZONA DE RESPUESTAS P1] -->
+        <!-- Las respuestas se cargarán aquí desde el repositorio.
+             Función: cargarRespuestas(preguntaNum=1, zonaId='respuestas-p1') -->
+        <div class="respuestas-zona" id="respuestas-p1">
+          <div class="estado-vacio" id="vacio-p1">— Aún no hay respuestas. Sé el primero en participar —</div>
+        </div>
+
+        <!-- FORMULARIO DE RESPUESTA -->
+        <div class="form-respuesta">
+          <div class="resp-counter" id="counter-p1">0 respuestas en este hilo</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" class="form-input" id="autor-p1" placeholder="Nombre completo...">
+            </div>
+            <div class="form-field">
+              <label>Citar a compañero (opcional)</label>
+              <input type="text" class="form-input" id="citar-p1" placeholder="Responder a...">
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Tu respuesta</label>
+            <textarea class="form-textarea" id="texto-p1" placeholder="Comparte tu análisis fundamentado en las fuentes del módulo..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarRespuesta(1)">
+            ✉ &nbsp;Publicar respuesta
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PREGUNTA 2 ══════════════ -->
+    <div class="pregunta-card" id="pq2">
+      <div class="pq-header">
+        <div class="pq-num">2</div>
+        <div class="pq-meta">
+          <div class="pq-etiqueta">Pregunta guía 2 · Género y Cultura</div>
+          <div class="pq-txt">¿Qué estrategias para fomentar la sensibilidad cultural y la inclusión de la perspectiva de género en las misiones de la ONU consideras más efectivas para promover la eficacia y evitar controversias?</div>
+        </div>
+      </div>
+      <div class="pq-body">
+        <!-- [REPO: ZONA DE RESPUESTAS P2] -->
+        <div class="respuestas-zona" id="respuestas-p2">
+          <div class="estado-vacio" id="vacio-p2">— Aún no hay respuestas. Sé el primero en participar —</div>
+        </div>
+        <div class="form-respuesta">
+          <div class="resp-counter" id="counter-p2">0 respuestas en este hilo</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" class="form-input" id="autor-p2" placeholder="Nombre completo...">
+            </div>
+            <div class="form-field">
+              <label>Citar a compañero (opcional)</label>
+              <input type="text" class="form-input" id="citar-p2" placeholder="Responder a...">
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Tu respuesta</label>
+            <textarea class="form-textarea" id="texto-p2" placeholder="Argumenta con ejemplos concretos y referencias a los módulos..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarRespuesta(2)">✉ &nbsp;Publicar respuesta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PREGUNTA 3 ══════════════ -->
+    <div class="pregunta-card" id="pq3">
+      <div class="pq-header">
+        <div class="pq-num">3</div>
+        <div class="pq-meta">
+          <div class="pq-etiqueta">Pregunta guía 3 · Nuevas Amenazas</div>
+          <div class="pq-txt">Reflexionando sobre la complejidad de los conflictos actuales, ¿cómo pueden adaptarse las misiones de la ONU para abordar nuevas amenazas y garantizar la seguridad de los civiles manteniendo la integridad de su mandato?</div>
+        </div>
+      </div>
+      <div class="pq-body">
+        <!-- [REPO: ZONA DE RESPUESTAS P3] -->
+        <div class="respuestas-zona" id="respuestas-p3">
+          <div class="estado-vacio" id="vacio-p3">— Aún no hay respuestas. Sé el primero en participar —</div>
+        </div>
+        <div class="form-respuesta">
+          <div class="resp-counter" id="counter-p3">0 respuestas en este hilo</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" class="form-input" id="autor-p3" placeholder="Nombre completo...">
+            </div>
+            <div class="form-field">
+              <label>Citar a compañero (opcional)</label>
+              <input type="text" class="form-input" id="citar-p3" placeholder="Responder a...">
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Tu respuesta</label>
+            <textarea class="form-textarea" id="texto-p3" placeholder="Considera guerras híbridas, IA, grupos irregulares y tecnología..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarRespuesta(3)">✉ &nbsp;Publicar respuesta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PREGUNTA 4 ══════════════ -->
+    <div class="pregunta-card" id="pq4">
+      <div class="pq-header">
+        <div class="pq-num">4</div>
+        <div class="pq-meta">
+          <div class="pq-etiqueta">Pregunta guía 4 · Rendición de Cuentas</div>
+          <div class="pq-txt">¿Crees que la rendición de cuentas y la transparencia en las misiones de la ONU ayudan a fortalecer su eficacia y la confianza de las comunidades locales? ¿Por qué sí o por qué no, según lo que hemos discutido?</div>
+        </div>
+      </div>
+      <div class="pq-body">
+        <!-- [REPO: ZONA DE RESPUESTAS P4] -->
+        <div class="respuestas-zona" id="respuestas-p4">
+          <div class="estado-vacio" id="vacio-p4">— Aún no hay respuestas. Sé el primero en participar —</div>
+        </div>
+        <div class="form-respuesta">
+          <div class="resp-counter" id="counter-p4">0 respuestas en este hilo</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" class="form-input" id="autor-p4" placeholder="Nombre completo...">
+            </div>
+            <div class="form-field">
+              <label>Citar a compañero (opcional)</label>
+              <input type="text" class="form-input" id="citar-p4" placeholder="Responder a...">
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Tu respuesta</label>
+            <textarea class="form-textarea" id="texto-p4" placeholder="Fundamenta tu posición con argumentos del tríptico y módulos del curso..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarRespuesta(4)">✉ &nbsp;Publicar respuesta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PREGUNTA 5 ══════════════ -->
+    <div class="pregunta-card" id="pq5">
+      <div class="pq-header">
+        <div class="pq-num">5</div>
+        <div class="pq-meta">
+          <div class="pq-etiqueta">Pregunta guía 5 · Propuesta Integral</div>
+          <div class="pq-txt">Comparte un ejemplo o propuesta sobre cómo la ONU podría utilizar un enfoque más integral, considerando los diversos factores que hemos mencionado, para abordar una crisis específica en el mundo actual, como la situación en zonas de operaciones de paz de la ONU.</div>
+        </div>
+      </div>
+      <div class="pq-body">
+        <!-- [REPO: ZONA DE RESPUESTAS P5] -->
+        <div class="respuestas-zona" id="respuestas-p5">
+          <div class="estado-vacio" id="vacio-p5">— Aún no hay respuestas. Sé el primero en participar —</div>
+        </div>
+        <div class="form-respuesta">
+          <div class="resp-counter" id="counter-p5">0 respuestas en este hilo</div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Tu nombre</label>
+              <input type="text" class="form-input" id="autor-p5" placeholder="Nombre completo...">
+            </div>
+            <div class="form-field">
+              <label>Citar a compañero (opcional)</label>
+              <input type="text" class="form-input" id="citar-p5" placeholder="Responder a...">
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Tu respuesta</label>
+            <textarea class="form-textarea" id="texto-p5" placeholder="Propón un enfoque multidimensional: ética, género, cultura, nuevas amenazas, transparencia..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarRespuesta(5)">✉ &nbsp;Publicar respuesta</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main-wrap -->
+
+<div class="pie">
+  <span>Foro Debate · La Comandante</span>
+  <span><span class="pie-dot"></span>Misiones de Paz ONU · Derechos Humanos · Integridad</span>
+</div>
+
+<!-- ============================================================
+  JAVASCRIPT · LÓGICA DEL FORO
+  ============================================================ -->
+<script>
+
+// ────────────────────────────────────────────────────────────
+// [REPO: FIREBASE CONFIG]
+// Descomentar y reemplazar con tu configuración de Firebase:
+//
+// import { initializeApp } from "firebase/app";
+// import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "firebase/firestore";
+//
+// const firebaseConfig = {
+//   apiKey:            "TU_API_KEY",
+//   authDomain:        "TU_PROYECTO.firebaseapp.com",
+//   projectId:         "TU_PROYECTO_ID",
+//   storageBucket:     "TU_PROYECTO.appspot.com",
+//   messagingSenderId: "TU_SENDER_ID",
+//   appId:             "TU_APP_ID"
+// };
+// const app = initializeApp(firebaseConfig);
+// const db  = getFirestore(app);
+// ────────────────────────────────────────────────────────────
+
+// ────────────────────────────────────────────────────────────
+// [REPO: SUPABASE CONFIG]
+// Alternativa con Supabase:
+//
+// const supabase = createClient(
+//   'https://TU_PROYECTO.supabase.co',   // [REPO: SUPABASE_URL]
+//   'TU_CLAVE_PUBLICA_ANON'              // [REPO: SUPABASE_ANON_KEY]
+// );
+// ────────────────────────────────────────────────────────────
+
+// ────────────────────────────────────────────────────────────
+// [REPO: API_ENDPOINT]
+// Si usas tu propio backend REST:
+// const API_BASE = 'https://TU_BACKEND.com/api/foro';
+// ────────────────────────────────────────────────────────────
+
+
+// ── ESTADO LOCAL (funciona sin repositorio) ──────────────────
+const respuestasLocales = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+const respondidas = new Set();
+
+// ── FUNCIÓN: ENVIAR RESPUESTA ────────────────────────────────
+async function enviarRespuesta(num) {
+  const autor  = document.getElementById(`autor-p${num}`).value.trim();
+  const texto  = document.getElementById(`texto-p${num}`).value.trim();
+  const citar  = document.getElementById(`citar-p${num}`)?.value.trim() || '';
+
+  if (!autor || !texto) {
+    mostrarToast('⚠ Completa tu nombre y respuesta', true);
+    return;
+  }
+
+  const nuevaRespuesta = {
+    id:           Date.now(),
+    pregunta_num: num,
+    autor,
+    texto,
+    citar,
+    fecha:        new Date().toLocaleString('es-ES', { dateStyle:'short', timeStyle:'short' }),
+    comentarios:  []
+  };
+
+  // ── [REPO: GUARDAR EN FIREBASE] ──
+  // Descomentar para guardar en Firestore:
+  // try {
+  //   await addDoc(collection(db, 'foro_respuestas'), {
+  //     ...nuevaRespuesta,
+  //     fecha: serverTimestamp()
+  //   });
+  // } catch(e) { console.error('Error al guardar en Firebase:', e); }
+
+  // ── [REPO: GUARDAR EN SUPABASE] ──
+  // Descomentar para guardar en Supabase:
+  // const { error } = await supabase
+  //   .from('foro_respuestas')
+  //   .insert([nuevaRespuesta]);
+  // if (error) console.error('Error Supabase:', error);
+
+  // ── [REPO: GUARDAR EN API REST] ──
+  // Descomentar para guardar en tu API:
+  // await fetch(`${API_BASE}/respuestas`, {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify(nuevaRespuesta)
+  // });
+
+  // Guardado local (activo hasta conectar repositorio)
+  respuestasLocales[num].push(nuevaRespuesta);
+  renderRespuesta(num, nuevaRespuesta);
+
+  // Limpiar formulario
+  document.getElementById(`autor-p${num}`).value = '';
+  document.getElementById(`texto-p${num}`).value = '';
+  if (document.getElementById(`citar-p${num}`)) document.getElementById(`citar-p${num}`).value = '';
+
+  // Marcar como respondida
+  respondidas.add(num);
+  actualizarEstado(num);
+  mostrarToast('✓ Respuesta publicada correctamente');
+}
+
+// ── FUNCIÓN: RENDERIZAR UNA RESPUESTA ───────────────────────
+function renderRespuesta(num, r) {
+  const zona = document.getElementById(`respuestas-p${num}`);
+  const vacio = document.getElementById(`vacio-p${num}`);
+  if (vacio) vacio.style.display = 'none';
+
+  const citaHtml = r.citar
+    ? `<div style="font-size:.75rem;color:var(--verde-claro);margin-bottom:5px;font-family:'Oswald',sans-serif;letter-spacing:.5px;">↩ En respuesta a: <em>${r.citar}</em></div>`
+    : '';
+
+  const div = document.createElement('div');
+  div.className = 'respuesta-item';
+  div.innerHTML = `
+    <div class="ri-header">
+      <span class="ri-autor">👤 ${r.autor}</span>
+      <span class="ri-fecha">${r.fecha}</span>
+    </div>
+    ${citaHtml}
+    <div class="ri-texto">${r.texto}</div>
+    <div class="comentarios-zona" id="coms-${num}-${r.id}"></div>
+    <div style="margin-top:8px;">
+      <button onclick="toggleComentario(${num},${r.id})"
+        style="background:none;border:none;font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.35);cursor:pointer;padding:2px 0;">
+        💬 &nbsp;Comentar
+      </button>
+    </div>
+    <div id="form-com-${num}-${r.id}" style="display:none;margin-top:8px;">
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <input id="nombre-com-${num}-${r.id}" type="text" class="form-input" placeholder="Tu nombre" style="width:140px;padding:6px 10px;">
+        <textarea id="txt-com-${num}-${r.id}" class="form-textarea" placeholder="Añade un comentario..." style="height:60px;flex:1;"></textarea>
+        <button onclick="enviarComentario(${num},${r.id})" class="btn-enviar" style="padding:8px 14px;font-size:.72rem;">→</button>
+      </div>
+    </div>`;
+  zona.appendChild(div);
+  actualizarContador(num);
+}
+
+// ── FUNCIÓN: TOGGLE COMENTARIO ───────────────────────────────
+function toggleComentario(num, rid) {
+  const f = document.getElementById(`form-com-${num}-${rid}`);
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── FUNCIÓN: ENVIAR COMENTARIO ───────────────────────────────
+function enviarComentario(num, rid) {
+  const nombre = document.getElementById(`nombre-com-${num}-${rid}`).value.trim();
+  const txt    = document.getElementById(`txt-com-${num}-${rid}`).value.trim();
+  if (!nombre || !txt) return;
+
+  // ── [REPO: GUARDAR COMENTARIO EN FIREBASE] ──
+  // await addDoc(collection(db, 'foro_comentarios'), {
+  //   respuesta_id: rid, pregunta_num: num, autor: nombre,
+  //   texto: txt, fecha: serverTimestamp()
+  // });
+
+  const zona = document.getElementById(`coms-${num}-${rid}`);
+  const div  = document.createElement('div');
+  div.className = 'comentario-item';
+  div.innerHTML = `<div class="ci-autor">↩ ${nombre}</div>${txt}`;
+  zona.appendChild(div);
+
+  document.getElementById(`nombre-com-${num}-${rid}`).value = '';
+  document.getElementById(`txt-com-${num}-${rid}`).value = '';
+  document.getElementById(`form-com-${num}-${rid}`).style.display = 'none';
+  mostrarToast('✓ Comentario añadido');
+}
+
+// ── FUNCIÓN: CARGAR DESDE REPOSITORIO ───────────────────────
+// [REPO: CARGAR RESPUESTAS EN TIEMPO REAL (Firebase onSnapshot)]
+// function iniciarEscuchaFirebase(num) {
+//   const q = query(
+//     collection(db, 'foro_respuestas'),
+//     where('pregunta_num', '==', num),
+//     orderBy('fecha', 'asc')
+//   );
+//   onSnapshot(q, (snapshot) => {
+//     snapshot.docChanges().forEach((change) => {
+//       if (change.type === 'added') {
+//         renderRespuesta(num, { id: change.doc.id, ...change.doc.data() });
+//       }
+//     });
+//   });
+// }
+// // Llamar al iniciar para cada pregunta:
+// [1,2,3,4,5].forEach(n => iniciarEscuchaFirebase(n));
+
+// [REPO: CARGAR DESDE API REST]
+// async function cargarRespuestas(num) {
+//   const res  = await fetch(`${API_BASE}/respuestas?pregunta=${num}`);
+//   const data = await res.json();
+//   data.forEach(r => renderRespuesta(num, r));
+// }
+// [1,2,3,4,5].forEach(n => cargarRespuestas(n));
+
+// ── HELPERS ──────────────────────────────────────────────────
+function actualizarContador(num) {
+  const total = respuestasLocales[num].length;
+  const el    = document.getElementById(`counter-p${num}`);
+  if (el) el.textContent = `${total} respuesta${total!==1?'s':''} en este hilo`;
+  actualizarProgreso();
+}
+
+function actualizarEstado(num) {
+  const card = document.getElementById(`pq${num}`);
+  const nav  = document.getElementById(`nav-${num}`);
+  if (card) card.classList.add('respondida');
+  if (nav)  nav.classList.add('respondida');
+  document.getElementById('num-resp').textContent = respondidas.size;
+  actualizarProgreso();
+}
+
+function actualizarProgreso() {
+  const pct = Math.min(100, Math.round(respondidas.size / 5 * 100));
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function irA(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+let toastTimer;
+function mostrarToast(msg, error=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderLeftColor = error ? '#e74c3c' : 'var(--verde-claro)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+</script>
+</body>
+</html>

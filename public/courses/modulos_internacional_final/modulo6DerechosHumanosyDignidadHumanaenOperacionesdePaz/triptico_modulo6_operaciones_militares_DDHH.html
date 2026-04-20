@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Operaciones Militares y Derechos Humanos · Módulo 6 · CIDDHHURL</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:130px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.86rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.84rem;line-height:1.82;padding-left:18px;position:relative;margin-bottom:6px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* TARJETA REQUISITO */
+.req-card{border:1px solid rgba(201,168,76,.25);padding:18px 20px;margin-bottom:16px;position:relative;}
+.req-card:last-child{margin-bottom:0;}
+.pc .req-card{border-color:rgba(15,61,42,.2);}
+.pn .req-card{border-color:rgba(255,255,255,.25);}
+.pvm .req-card{border-color:rgba(201,168,76,.2);}
+.req-num{position:absolute;top:-14px;left:18px;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;}
+.pc .req-num{background:var(--naranja);}
+.req-titulo{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 10px;}
+.pc .req-titulo{color:var(--verde);}
+.pn .req-titulo{color:#fff;}
+.pvm .req-titulo{color:var(--dorado);}
+.req-cita{font-style:italic;font-size:.83rem;line-height:1.72;color:rgba(245,240,228,.78);border-left:3px solid var(--dorado);padding-left:12px;margin-bottom:10px;}
+.pc .req-cita{color:#444;border-left-color:var(--naranja);}
+.pn .req-cita{color:rgba(255,255,255,.9);border-left-color:rgba(255,255,255,.4);}
+.req-desc{font-size:.83rem;line-height:1.78;color:rgba(245,240,228,.78);}
+.pc .req-desc{color:#444;}
+.pn .req-desc{color:rgba(255,255,255,.9);}
+
+/* TARJETA normal */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:13px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pvm .card{border-color:rgba(201,168,76,.2);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.87rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:8px;}
+.pc .card-t{color:var(--verde);}
+.pvm .card-t{color:var(--dorado);}
+.card-row{display:flex;gap:10px;margin-bottom:5px;flex-wrap:wrap;}
+.tag{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;height:fit-content;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(232,96,42,.1);color:var(--naranja);border-color:rgba(232,96,42,.25);}
+.tag-r{background:rgba(232,96,42,.18);color:#f4956a;border:1px solid rgba(232,96,42,.3);}
+.card-txt{font-size:.82rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+.pvm .card-txt{color:rgba(245,240,228,.82);}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.83rem;color:rgba(245,240,228,.75);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+
+/* ESQUEMA VISUAL */
+.acumulativo{display:flex;align-items:stretch;gap:0;margin:16px 0;}
+.acum-item{flex:1;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);padding:14px 12px;text-align:center;position:relative;}
+.acum-item:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--dorado);z-index:2;background:var(--negro);padding:2px 3px;font-family:'Oswald',sans-serif;}
+.acum-n{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:5px;}
+.acum-t{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;}
+.acum-eq{text-align:center;font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.45);margin:10px 0 6px;}
+.acum-result{background:rgba(232,96,42,.15);border:1px solid rgba(232,96,42,.3);padding:8px 14px;text-align:center;font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:#f4956a;text-transform:uppercase;letter-spacing:.5px;}
+.acum-result-ok{background:rgba(42,138,102,.15);border:1px solid rgba(42,138,102,.3);padding:8px 14px;text-align:center;font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:#7fcfb5;text-transform:uppercase;letter-spacing:.5px;}
+
+/* CASO STRIP */
+.caso-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:26px 34px;display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:start;}
+@media(max-width:700px){.caso-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.8rem;color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* CONCLUSIÓN STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:26px 34px;display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.3);margin-top:8px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.28);}
+
+/* ALERTA */
+.alerta{background:rgba(232,96,42,.12);border:1px solid rgba(232,96,42,.3);padding:12px 16px;margin:14px 0;}
+.alerta p{font-size:.83rem;color:#f4956a;line-height:1.7;}
+.alerta strong{color:var(--naranja);}
+
+/* STAT ROW */
+.stat-row{display:flex;gap:14px;margin:14px 0;flex-wrap:wrap;}
+.stat{flex:1;min-width:80px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:12px 10px;text-align:center;}
+.stat-num{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:var(--dorado);line-height:1;}
+.stat-lbl{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,228,.45);margin-top:5px;}
+.pc .stat{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.15);}
+.pc .stat-num{color:var(--verde-m);}
+.pc .stat-lbl{color:rgba(0,0,0,.35);}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Tríptico · Módulo 6 · CIDDHHURL · Temario</div>
+    <h1>Operaciones Militares, Misiones de Paz y Protección de los Derechos Humanos</h1>
+    <p>Enfoques Humanitarios · Marco Jurídico Internacional · Casos Reales · Perspectiva de Género</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">🕊️ Seguridad · Dignidad · Derecho</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 Fundamentos y Marco Jurídico</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">⚖️ Principios y Enfoques Humanitarios</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🌍 Casos Reales y Lecciones</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">📋 Responsabilidad y Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA A — FUNDAMENTOS Y MARCO JURÍDICO                 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo: fundamentos -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Introducción · Módulo 6 CIDDHHURL</div>
+      <h2>Operaciones de Paz: Naturaleza y Fundamentos</h2>
+      <div class="div"></div>
+
+      <div class="cita">
+        <p>"La paz no puede ser mantenida por la fuerza; solo puede lograrse mediante la comprensión. Las operaciones militares deben estar siempre subordinadas al respeto de la dignidad humana."</p>
+        <div class="fuente">Dag Hammarskjöld · Secretario General de la ONU (1953–1961)</div>
+      </div>
+
+      <p>Las <strong>operaciones de mantenimiento de la paz</strong> de las Naciones Unidas constituyen uno de los instrumentos más complejos del sistema internacional para preservar la seguridad colectiva. Surgieron en 1948 con la misión UNTSO en Palestina y han evolucionado de simples funciones de observación hacia intervenciones multidimensionales que integran componentes militares, civiles y policiales.</p>
+
+      <p>Estas misiones se despliegan bajo tres principios cardinales que definen su legitimidad y eficacia operacional sobre el terreno:</p>
+
+      <div class="req-card">
+        <div class="req-num">Principio 1</div>
+        <div class="req-titulo">Consentimiento de las partes</div>
+        <div class="req-desc">El Estado anfitrión y/o las partes en conflicto deben autorizar el despliegue. Sin este consentimiento, la operación deja de ser de mantenimiento de paz y entra en la categoría de imposición de paz bajo el Capítulo VII de la Carta de la ONU.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Principio 2</div>
+        <div class="req-titulo">Imparcialidad</div>
+        <div class="req-desc">Las fuerzas no pueden favorecer a ninguna de las partes en conflicto. La imparcialidad no significa neutralidad ante las violaciones de derechos humanos: cuando ocurren crímenes graves, el mandato impone actuar para proteger a las víctimas.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Principio 3</div>
+        <div class="req-titulo">No uso de la fuerza, salvo en legítima defensa</div>
+        <div class="req-desc">El uso de la fuerza letal es excepcional. Las misiones modernas bajo Capítulo VII pueden usar la fuerza también para proteger civiles, pero siempre bajo criterios de necesidad, proporcionalidad y distinción.</div>
+      </div>
+
+      <div class="bib">Fuente: ONU — Doctrina Capstone (2008) · Carta de las Naciones Unidas, Arts. 33, 42, 43 · DPKO/DFS 2010</div>
+    </div>
+
+    <!-- Panel derecho: marco jurídico -->
+    <div class="panel pc">
+      <div class="lbl">Marco normativo internacional aplicable</div>
+      <h2>El Derecho que Rige las Operaciones Militares</h2>
+      <div class="div"></div>
+
+      <p>Las operaciones militares en contextos de paz y conflicto están sujetas a un conjunto normativo superpuesto que obliga tanto a los Estados como a las organizaciones internacionales y a cada soldado individualmente.</p>
+
+      <div class="card">
+        <div class="card-n">Instrumento 1 · Universal</div>
+        <div class="card-t">Carta de las Naciones Unidas (1945)</div>
+        <div class="card-row"><span class="tag tag-a">Capítulos VI, VII y VIII</span></div>
+        <div class="card-txt">Define los mecanismos de solución pacífica (Cap. VI), autoriza el uso de la fuerza colectiva por el Consejo de Seguridad (Cap. VII) y regula los acuerdos regionales (Cap. VIII). Las resoluciones del Consejo de Seguridad son jurídicamente vinculantes para todos los miembros.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 2 · Humanitario</div>
+        <div class="card-t">Convenios de Ginebra (1949) y Protocolos Adicionales (1977)</div>
+        <div class="card-row"><span class="tag tag-b">DIH · Aplicación universal</span></div>
+        <div class="card-txt">Rigen la conducción de las hostilidades. El Art. 3 común protege a quienes no participan activamente en los conflictos armados no internacionales. Los cuatro convenios y sus protocolos establecen las obligaciones básicas de los combatientes.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 3 · Derechos Humanos</div>
+        <div class="card-t">Pacto Internacional de Derechos Civiles y Políticos (1966)</div>
+        <div class="card-row"><span class="tag tag-a">PIDCP · Art. 4 — Derogaciones</span></div>
+        <div class="card-txt">Aplica incluso en estados de excepción. Solo permite derogaciones cuando sean estrictamente necesarias. Los derechos inderogables —vida, prohibición de tortura, no esclavitud— no pueden suspenderse bajo ninguna circunstancia, ni en el marco de operaciones militares.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 4 · Complementario</div>
+        <div class="card-t">Estatuto de Roma y Corte Penal Internacional (1998)</div>
+        <div class="card-row"><span class="tag tag-b">Responsabilidad penal individual</span></div>
+        <div class="card-txt">Establece la responsabilidad penal individual por crímenes de guerra, crímenes de lesa humanidad y genocidio. Los militares que cometan o toleren estas conductas durante misiones de paz pueden ser juzgados internacionalmente, con independencia de sus órdenes superiores.</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">125</div><div class="stat-lbl">Estados en el Estatuto de Roma</div></div>
+        <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Misiones ONU activas 2024</div></div>
+        <div class="stat"><div class="stat-num">87.000</div><div class="stat-lbl">Efectivos desplegados</div></div>
+      </div>
+
+      <div class="bib">Fuente: ONU — DPKO 2024 · Estatuto de Roma, Art. 8 · CICR — Normas DIH Consuetudinario (2005) · PIDCP, Arts. 4, 6, 7</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA B — PRINCIPIOS Y ENFOQUES HUMANITARIOS          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g3">
+
+    <!-- Columna 1 -->
+    <div class="panel pv">
+      <div class="pbg">II</div>
+      <div class="lbl">Enfoque humanitario en operaciones</div>
+      <h2>Proteger la Vida, la Dignidad y el Bienestar</h2>
+      <div class="div"></div>
+
+      <p>El <strong>enfoque humanitario</strong> en las misiones de paz reconoce que la seguridad no es un fin en sí mismo: su propósito último es garantizar condiciones en las que los derechos fundamentales de las personas sean respetados y protegidos, incluso en contextos de conflicto activo.</p>
+
+      <p>Las misiones modernas integran unidades civiles especializadas —Asuntos Civiles, Derechos Humanos, Asuntos Humanitarios— que trabajan junto a los contingentes militares para:</p>
+
+      <ul>
+        <li><strong>Monitorear violaciones</strong> de derechos humanos y documentarlas con estándares probatorios internacionales.</li>
+        <li><strong>Acompañar y proteger</strong> a poblaciones desplazadas, refugiadas y comunidades en riesgo de ataques.</li>
+        <li><strong>Facilitar la entrega</strong> de asistencia humanitaria en zonas de acceso restringido.</li>
+        <li><strong>Coordinar con agencias</strong> de la ONU (ACNUR, UNICEF, PMA) para atender necesidades de protección integral.</li>
+        <li><strong>Apoyar procesos</strong> de Desmovilización, Desarme y Reintegración (DDR) de combatientes.</li>
+      </ul>
+
+      <h3>El Concepto de Protección de Civiles (PoC)</h3>
+      <p>Desde la Resolución del Consejo de Seguridad <strong>1265 (1999)</strong>, la protección de civiles se ha consolidado como mandato explícito en casi todas las misiones. Implica el uso de la fuerza cuando otras medidas fallen para prevenir violencia inminente contra la población civil.</p>
+
+      <div class="cita">
+        <p>"La protección de civiles no es una opción política: es una obligación legal y moral para todos los contingentes desplegados bajo bandera de la ONU."</p>
+        <div class="fuente">DPKO/DFS — Manual de Protección de Civiles (2015)</div>
+      </div>
+
+      <div class="bib">Fuente: ONU DPKO/DFS — Policy on Protection of Civilians (2015) · S/RES/1265(1999) · ACNUR — Manual UNHCR-DPKO (2014)</div>
+    </div>
+
+    <!-- Columna 2 -->
+    <div class="panel pc">
+      <div class="lbl">Perspectiva de género · Resolución 1325</div>
+      <h2>Mujeres, Paz y Seguridad: Un Mandato Vinculante</h2>
+      <div class="div"></div>
+
+      <p>La <strong>Resolución 1325 del Consejo de Seguridad (2000)</strong> constituyó un hito histórico al reconocer que los conflictos armados tienen impactos diferenciados según el género y que la participación de las mujeres en la construcción de la paz es indispensable para lograr acuerdos sostenibles.</p>
+
+      <div class="card">
+        <div class="card-n">Pilar 1 · Participación</div>
+        <div class="card-t">Inclusión de mujeres en todos los niveles</div>
+        <div class="card-row"><span class="tag tag-a">Obligación de los Estados</span></div>
+        <div class="card-txt">Los Estados y la ONU deben aumentar la representación de mujeres en sus fuerzas desplegadas, en los procesos de mediación y en la toma de decisiones posconflicto. Las misiones con mayor porcentaje de personal femenino registran menos incidentes de explotación y abuso sexual.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Pilar 2 · Prevención</div>
+        <div class="card-t">Combatir la violencia sexual en conflictos</div>
+        <div class="card-row"><span class="tag tag-b">Resoluciones 1820, 1888, 1960</span></div>
+        <div class="card-txt">Las Resoluciones complementarias 1820 (2008) y 1888 (2009) reconocen la violencia sexual en conflictos como táctica de guerra y crimen de lesa humanidad, e instruyen medidas específicas para su prevención y sanción dentro de las misiones.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Pilar 3 · Protección</div>
+        <div class="card-t">Necesidades diferenciadas en zonas de crisis</div>
+        <div class="card-row"><span class="tag tag-a">Género en el ciclo de misión</span></div>
+        <div class="card-txt">Los planes de misión deben incorporar análisis de género desde la fase de planificación: identificar los riesgos específicos para mujeres, niñas, hombres y niños y adaptar las respuestas operacionales para abordar vulnerabilidades diferenciadas.</div>
+      </div>
+
+      <div class="alerta">
+        <p><strong>Dato crítico:</strong> Solo el 4,8% del personal uniformado de la ONU en operaciones de paz son mujeres (2023). La ONU ha fijado como meta el 15% para tropas y el 25% para policías.</p>
+      </div>
+
+      <div class="bib">Fuente: S/RES/1325(2000) · S/RES/1820(2008) · ONU Mujeres — Informe Anual 2023 · DPKO — Gender Resource Package (2010)</div>
+    </div>
+
+    <!-- Columna 3 -->
+    <div class="panel pvm">
+      <div class="pbg">E</div>
+      <div class="lbl">Ética militar y conducta en operaciones</div>
+      <h2>Normas de Conducta, Disciplina y Responsabilidad</h2>
+      <div class="div"></div>
+
+      <p>Cada efectivo desplegado en una misión de paz firma los <strong>Estándares de Conducta del Personal de la ONU</strong>, que establecen obligaciones éticas y jurídicas que van más allá de las normas del derecho penal militar del Estado de origen.</p>
+
+      <h3>Conductas prohibidas absolutamente</h3>
+      <ul>
+        <li><strong>Explotación y abuso sexual (SEA):</strong> Relaciones sexuales con la población local —especialmente con beneficiarios de asistencia— están rigurosamente prohibidas, independientemente del consentimiento aparente.</li>
+        <li><strong>Trata de personas:</strong> La participación o facilitación de redes de trata bajo cualquier forma.</li>
+        <li><strong>Comercio ilícito:</strong> Tráfico de armas, recursos naturales o cualquier mercancía ilegal.</li>
+        <li><strong>Tortura y tratos degradantes:</strong> Prohibidos en absoluto por la Convención contra la Tortura (1984) y el Art. 7 del PIDCP.</li>
+      </ul>
+
+      <h3>El desafío de la impunidad estructural</h3>
+      <p>Un problema recurrente es que los Estados de origen del personal retienen la jurisdicción exclusiva sobre sus tropas. Cuando los sistemas judiciales nacionales no investigan, se genera un ciclo de <strong>impunidad institucional</strong> que daña la credibilidad de las misiones y revictimiza a las comunidades.</p>
+
+      <div class="req-card">
+        <div class="req-num">Mecanismo clave</div>
+        <div class="req-titulo">Política de Tolerancia Cero de la ONU</div>
+        <div class="req-desc">Desde 2003, la ONU aplica formalmente la política de "tolerancia cero" frente a la explotación y el abuso sexual. Esta política implica repatriación inmediata, notificación al Estado de origen, exclusión de futuras misiones y publicación del nombre del país responsable en los informes anuales.</div>
+      </div>
+
+      <div class="bib">Fuente: ONU — ST/SGB/2003/13 · Convención contra la Tortura (1984) · Informe del SG A/75/705 (2021) · DPKO Conduct & Discipline Unit</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA C — CASOS REALES Y LECCIONES                    -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+
+  <div class="caso-strip">
+    <div class="cs-left">
+      <h2>Casos Reales</h2>
+      <div class="div"></div>
+      <p>Lecciones aprendidas en el terreno</p>
+    </div>
+    <div class="cs-right">
+      <p>El estudio de casos reales es esencial para comprender cómo los principios del DIH, los derechos humanos y los mandatos de las misiones se traducen —o fracasan— en la práctica. Cada misión ha dejado enseñanzas que han reformado la doctrina, los procedimientos y las normas del sistema internacional de paz y seguridad.</p>
+      <p>Los siguientes casos ilustran tanto los logros posibles cuando existe voluntad política, mandato claro y coordinación efectiva, como los riesgos y consecuencias trágicas de la inacción, la impunidad o la falta de recursos operacionales adecuados.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: Casos positivos -->
+    <div class="panel pv">
+      <div class="pbg">+</div>
+      <div class="lbl">Misiones con resultados positivos</div>
+      <h2>Cuando los Mandatos Claros Funcionan</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-n">Caso 1 · América Central</div>
+        <div class="card-t">MINUGUA — Guatemala (1994–2004)</div>
+        <div class="card-row"><span class="tag tag-a">Verificación DDHH</span><span class="tag tag-b">DDR exitoso</span></div>
+        <div class="card-txt">La Misión de Verificación de la ONU en Guatemala fue pionera en integrar derechos humanos como eje transversal. Supervisó el cumplimiento de los Acuerdos de Paz de 1996, documentó más de 14.000 violaciones y contribuyó a reformar las fuerzas de seguridad. Fue modelo por su coordinación con la sociedad civil y los pueblos indígenas.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Caso 2 · África Occidental</div>
+        <div class="card-t">UNMIL — Liberia (2003–2018)</div>
+        <div class="card-row"><span class="tag tag-a">Protección de civiles</span><span class="tag tag-b">Reforma institucional</span></div>
+        <div class="card-txt">Tras 14 años de guerra civil, UNMIL contribuyó a estabilizar Liberia, desmovilizó a más de 100.000 combatientes y apoyó las primeras elecciones democráticas del país. Ellen Johnson Sirleaf se convirtió en la primera presidenta elegida de África. La misión es ejemplo de transición exitosa del estado de emergencia a la estabilidad democrática.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Caso 3 · Timor Oriental</div>
+        <div class="card-t">UNTAET / UNMISET (1999–2005)</div>
+        <div class="card-row"><span class="tag tag-a">Construcción estatal</span></div>
+        <div class="card-txt">Asumió la administración transitoria completa del territorio tras la consulta de independencia de 1999. Construyó desde cero instituciones estatales, un sistema judicial y unas fuerzas de defensa. Permitió la independencia en 2002 y dejó capacidades instaladas. Es el caso más completo de nation-building bajo mandato de la ONU.</div>
+      </div>
+
+      <h3>Factores de éxito identificados</h3>
+      <ul>
+        <li>Mandato claro con autorización robusta del Consejo de Seguridad</li>
+        <li>Participación genuina de comunidades locales en el diseño</li>
+        <li>Formación permanente en DDHH y género para todos los efectivos</li>
+        <li>Sistemas de rendición de cuentas funcionales y transparentes</li>
+      </ul>
+      <div class="bib">Fuente: ONU — Evaluaciones de Misiones DPKO · Human Security Report 2013 · Informe Brahimi (A/55/305, 2000)</div>
+    </div>
+
+    <!-- Columna 2: Casos críticos -->
+    <div class="panel pc">
+      <div class="lbl">Fracasos y lecciones dolorosas</div>
+      <h2>Cuando la Misión Fue Insuficiente o Fallida</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-n">Caso Crítico 1 · África Central</div>
+        <div class="card-t">Ruanda — UNAMIR (1994)</div>
+        <div class="card-row"><span class="tag tag-r">Fallo sistémico</span></div>
+        <div class="card-txt">El Genocidio de Ruanda fue el fracaso más dramático del sistema internacional. En 100 días fueron asesinadas entre 500.000 y 800.000 personas, mayoritariamente tutsis. El General Romeo Dallaire, comandante de UNAMIR, alertó al Departamento de Operaciones de Paz con tres meses de anticipación. La respuesta fue retirar tropas. La inacción fue posible porque el mandato de la misión no incluía protección de civiles bajo Capítulo VII.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Caso Crítico 2 · África Occidental</div>
+        <div class="card-t">Srebrenica — UNPROFOR · Bosnia (1995)</div>
+        <div class="card-row"><span class="tag tag-r">Zona segura violada</span></div>
+        <div class="card-txt">La caída de Srebrenica —declarada "zona segura" por la ONU— resultó en la masacre de más de 8.000 hombres y niños bosnios. Los 400 cascos azules holandeses (Dutchbat) no intervinieron. El Tribunal Internacional para la ex Yugoslavia calificó los hechos como genocidio. La ONU reconoció institucionalmente su responsabilidad en el fracaso en 1999.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Caso Crítico 3 · Caribe</div>
+        <div class="card-t">las Misiones de la ONU — zonas de operaciones de paz de la ONU (2004–2017)</div>
+        <div class="card-row"><span class="tag tag-r">Abuso y epidemia</span></div>
+        <div class="card-txt">La misión en zonas de operaciones de paz de la ONU quedó marcada por dos escándalos graves: la introducción del cólera por tropas nepalesas (que causó más de 10.000 muertes) y múltiples casos de explotación sexual. La ONU tardó años en reconocer responsabilidad por el cólera y los programas de reparación fueron insuficientes. El caso impulsó reformas sustanciales en los mecanismos de rendición de cuentas.</div>
+      </div>
+
+      <div class="cita">
+        <p>"El mayor riesgo no es actuar, sino no actuar cuando tenemos la capacidad y el mandato de proteger vidas humanas."</p>
+        <div class="fuente">Kofi Annan · Secretario General ONU (1997–2006)</div>
+      </div>
+
+      <div class="bib">Fuente: Informe Carlsson sobre Ruanda (1999) · Informe Srebrenica A/54/549 · Comisión Independiente sobre las Misiones de la ONU (2011)</div>
+    </div>
+
+    <!-- Columna 3: Lecciones y Somalia -->
+    <div class="panel pvm">
+      <div class="pbg">III</div>
+      <div class="lbl">Neutralidad, soberanía y dilemas éticos</div>
+      <h2>La Lógica de la Intervención Humanitaria: Marco y Principios</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Caso de Estudio I</div>
+        <div class="req-titulo">UNOSOM II (1993–1995) — El "Efecto Mogadiscio"</div>
+        <div class="req-desc">La Operación Devolver la Esperanza y UNOSOM II marcaron el límite de la intervención armada en estados fallidos. El derribamiento de helicópteros Black Hawk en octubre de 1993 y la muerte de 18 soldados estadounidenses generó el retiro de las fuerzas de EE.UU. y finalmente de toda la misión, sin resolver el conflicto subyacente. Dejó la lección de que la fuerza sin estrategia política es insuficiente.</div>
+      </div>
+
+      <h3>El dilema de la neutralidad mal aplicada</h3>
+      <p>Somalia y Ruanda demostraron que la <strong>neutralidad no puede ser un escudo para la inacción</strong> ante el crimen. La neutralidad del mantenimiento de la paz no significa equidistancia entre víctimas y victimarios: cuando hay crímenes de guerra o crímenes de lesa humanidad en curso, el personal de la ONU tiene la obligación de actuar dentro de su mandato.</p>
+
+      <h3>La Responsabilidad de Proteger (R2P)</h3>
+      <p>Como respuesta directa a los fracasos de Ruanda y Bosnia, la Cumbre Mundial de la ONU (2005) adoptó el principio de la <strong>Responsabilidad de Proteger</strong>: cuando un Estado falla en proteger a su población del genocidio, los crímenes de guerra, la limpieza étnica o los crímenes de lesa humanidad, la comunidad internacional tiene la responsabilidad de actuar.</p>
+
+      <div class="card">
+        <div class="card-n">Los 3 Pilares de la R2P</div>
+        <div class="card-t">Documento Final Cumbre Mundial ONU (2005)</div>
+        <div class="card-row"><span class="tag tag-a">Párrafos 138-139</span></div>
+        <div class="card-txt">Pilar I: Responsabilidad primaria del Estado de proteger a su población. Pilar II: Asistencia internacional para fortalecer esa capacidad. Pilar III: Respuesta oportuna y decisiva de la comunidad internacional cuando el Estado falla o es el perpetrador.</div>
+      </div>
+
+      <div class="bib">Fuente: Informe UNOSOM II (S/1995/231) · Documento Final A/RES/60/1 (2005) · Evans & Sahnoun — The Responsibility to Protect (2001)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA D — RESPONSABILIDAD Y CONCLUSIONES              -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>Responsabilidad y Conclusiones</h2>
+      <div class="div"></div>
+      <p>Módulo 6 · CIDDHHURL</p>
+    </div>
+    <div class="cs-right">
+      <p>La tensión entre seguridad y dignidad, entre soberanía e intervención, entre impunidad y justicia es el núcleo de este módulo. Comprender las reglas que gobiernan las operaciones militares no es solo una exigencia técnica: es una condición para ejercer con integridad cualquier labor de defensa, gestión o educación en derechos humanos.</p>
+      <p>La formación rigurosa en estos estándares permite a defensores y gestores de derechos humanos identificar cuándo las instituciones cumplen su mandato y cuándo fallan sistemáticamente, habilitando la incidencia, la supervisión y la transformación de realidades marcadas por el conflicto y la violencia.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: Cadena de responsabilidad -->
+    <div class="panel pv">
+      <div class="pbg">R</div>
+      <div class="lbl">Responsabilidad penal y disciplinaria</div>
+      <h2>La Cadena de Mando y la Responsabilidad Individual</h2>
+      <div class="div"></div>
+
+      <div class="req-card">
+        <div class="req-num">Nivel 1 · Soldado</div>
+        <div class="req-titulo">Responsabilidad directa por actos propios</div>
+        <div class="req-desc">Cada efectivo es personalmente responsable de sus actos. La obediencia debida no exime de responsabilidad penal cuando la orden es manifiestamente ilegal. El Estatuto de Roma (Art. 33) establece que las órdenes de cometer genocidio o crímenes de lesa humanidad son manifiestamente ilegales.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Nivel 2 · Comandante</div>
+        <div class="req-titulo">Responsabilidad del superior jerárquico</div>
+        <div class="req-desc">El Art. 28 del Estatuto de Roma establece la "responsabilidad del mando": el comandante es penalmente responsable si sabía o debía saber que sus subordinados cometían crímenes y no tomó las medidas necesarias para prevenirlos o reprimirlos y para someterlos a las autoridades competentes.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Nivel 3 · Estado</div>
+        <div class="req-titulo">Responsabilidad estatal internacional</div>
+        <div class="req-desc">Los Estados de origen de los contingentes son internacionalmente responsables de las conductas de sus fuerzas. La CIJ (Actividades Armadas en el Congo, 2005) estableció que los Estados deben investigar, sancionar y reparar las violaciones cometidas por su personal en misiones internacionales.</div>
+      </div>
+
+      <h3>El problema de la jurisdicción dual</h3>
+      <p>Mientras el Estado de origen conserva jurisdicción exclusiva sobre sus tropas, la ONU depende de la cooperación de esos mismos Estados para obtener justicia. Sin acuerdos robustos de status de fuerzas (SOFA) que incluyan mecanismos de rendición de cuentas, la impunidad puede perpetuarse.</p>
+
+      <div class="bib">Fuente: Estatuto de Roma, Arts. 28, 33 · CIJ — Actividades Armadas en el Congo (2005) · ONU — Circulares del SG sobre Derecho Humanitario (ST/SGB/1999/13)</div>
+    </div>
+
+    <!-- Columna 2: Buenas prácticas -->
+    <div class="panel pc">
+      <div class="lbl">Mejores prácticas identificadas</div>
+      <h2>Hacia Operaciones Militares que Honren los Derechos Humanos</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-n">Práctica 1</div>
+        <div class="card-t">Formación continua en DDHH y DIH antes del despliegue</div>
+        <div class="card-row"><span class="tag tag-a">Prevención estructural</span></div>
+        <div class="card-txt">Los países que invierten en formación pre-despliegue sistemática —incluyendo módulos específicos sobre explotación sexual, uso de la fuerza y protección de civiles— registran significativamente menos incidentes disciplinarios durante las misiones. Ruanda (post-genocidio), Uruguay y Ghana son reconocidos por la calidad de sus programas.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Práctica 2</div>
+        <div class="card-n">Práctica 2</div>
+        <div class="card-t">Integración civil-militar (CIMIC) robusta</div>
+        <div class="card-row"><span class="tag tag-b">Coordinación efectiva</span></div>
+        <div class="card-txt">La coordinación efectiva entre unidades militares, agencias humanitarias y autoridades locales mejora tanto la seguridad operacional como la legitimidad de la misión. Las misiones exitosas crean plataformas conjuntas de análisis de situación donde participa la sociedad civil local.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Práctica 3</div>
+        <div class="card-t">Mecanismos de queja accesibles y seguros</div>
+        <div class="card-row"><span class="tag tag-a">Rendición de cuentas</span></div>
+        <div class="card-txt">Las poblaciones afectadas deben tener canales confiables para reportar abusos del personal de paz. El sistema de quejas comunitarias de la ONU ha mejorado desde 2005, pero sigue siendo insuficiente en contextos de alta vulnerabilidad donde las víctimas temen represalias.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Práctica 4</div>
+        <div class="card-t">Tecnología y monitoreo en tiempo real</div>
+        <div class="card-row"><span class="tag tag-b">Innovación operacional</span></div>
+        <div class="card-txt">El uso de drones de vigilancia, sistemas de alerta temprana y plataformas digitales de documentación de violaciones permite respuestas más rápidas y una trazabilidad probatoria más sólida, tanto para la protección de civiles como para la investigación de incidentes.</div>
+      </div>
+
+      <div class="bib">Fuente: DPKO — Policy on Integrated Assessment and Planning (2013) · Informe del SG A/73/764 (2019) · GCSP — Peacekeeping Best Practices (2022)</div>
+    </div>
+
+    <!-- Columna 3: Síntesis y reflexión final -->
+    <div class="panel pvm">
+      <div class="pbg">M6</div>
+      <div class="lbl">Síntesis del Módulo 6 · CIDDHHURL</div>
+      <h2>Por Qué Este Tema es Central en la Certificación</h2>
+      <div class="div"></div>
+
+      <p>Estudiar las operaciones militares desde una perspectiva de derechos humanos revela la <strong>tensión estructural</strong> entre los instrumentos de fuerza y los imperativos de dignidad. Esta tensión no se resuelve eligiendo uno sobre el otro, sino comprendiendo que la fuerza legítima solo puede existir cuando está subordinada al derecho y al respeto a la persona humana.</p>
+
+      <h3>Ejes temáticos fundamentales del Módulo</h3>
+      <ul>
+        <li><strong>El DIH como límite:</strong> Las normas de los Convenios de Ginebra no obstaculizan las operaciones militares eficaces; las hacen legítimas ante la comunidad internacional y ante la historia.</li>
+        <li><strong>La impunidad como problema sistémico:</strong> No es un fenómeno individual; requiere respuestas institucionales, normativas y políticas coordinadas a nivel nacional e internacional.</li>
+        <li><strong>El género como categoría analítica:</strong> Integrar la perspectiva de género no es una concesión política; es un imperativo operacional que mejora los resultados de las misiones.</li>
+        <li><strong>Las lecciones de Ruanda y Srebrenica:</strong> Son el fundamento empírico de la Responsabilidad de Proteger y de toda reforma posterior de las misiones de paz.</li>
+        <li><strong>La responsabilidad penal individual:</strong> Ningún rango protege frente al Estatuto de Roma cuando se trata de crímenes de guerra o lesa humanidad.</li>
+      </ul>
+
+      <div class="acumulativo">
+        <div class="acum-item"><div class="acum-n">DIH</div><div class="acum-t">Marco jurídico</div></div>
+        <div class="acum-item"><div class="acum-n">DDHH</div><div class="acum-t">Estándar ético</div></div>
+        <div class="acum-item"><div class="acum-n">Género</div><div class="acum-t">Enfoque diferencial</div></div>
+      </div>
+      <div class="acum-eq">Integrados en la operación ↓</div>
+      <div class="acum-result-ok">✅ MISIÓN LEGÍTIMA Y EFECTIVA</div>
+
+      <div class="bib">Fuente: Síntesis basada en ONU DPKO · Estatuto de Roma · Convenios de Ginebra · Resoluciones CS 1265, 1325, 1820 · Doctrina Capstone (2008)</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Tríptico · Módulo 6 — Operaciones Militares y DDHH · CIDDHHURL</span>
+  <span class="ft">DIH · Carta ONU · Estatuto de Roma · Resoluciones CS 1265, 1325, 1820, 1888 · Doctrina Capstone</span>
+  <span class="ft">Casos: Guatemala · Liberia · Timor · Ruanda · Srebrenica · Somalia · zonas de operaciones de paz de la ONU</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

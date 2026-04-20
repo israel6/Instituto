@@ -1,4 +1,5 @@
 import { X, MapPin, Phone, Mail } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   isOpen: boolean;
@@ -6,6 +7,8 @@ interface Props {
 }
 
 export default function ContactosModal({ isOpen, onClose }: Props) {
+  const { t } = useTranslation();
+
   if (!isOpen) return null;
 
   return (
@@ -30,11 +33,8 @@ export default function ContactosModal({ isOpen, onClose }: Props) {
           <div className="flex items-center gap-3">
             <Mail size={22} style={{ color: '#c8a94a' }} />
             <h2 className="text-xl font-bold tracking-widest uppercase" style={{ color: '#e6c96a' }}>
-              Contactos
+              {t('contact.title')}
             </h2>
-            <br></br>
-            <br></br>
-
           </div>
 
           <button
@@ -52,11 +52,11 @@ export default function ContactosModal({ isOpen, onClose }: Props) {
               <MapPin size={20} style={{ color: '#c8a94a' }} />
             </div>
             <div>
-              <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#c8a94a' }}>Direccion</p>
-              <p className="text-stone-300 text-sm leading-relaxed">
+              <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#c8a94a' }}>{t('contact.address')}</p>
+              <p className="text-stone-300 text-sm leading-relaxed translate-no notranslate">
                 3603 Greenlee Drive<br />
                 San Jose, California<br />
-                <span style={{ color: '#e6c96a' }}>Codigo Postal: 95117</span>
+                <span style={{ color: '#e6c96a' }}>{t('contact.zip')}: 95117</span>
               </p>
             </div>
           </div>
@@ -68,20 +68,18 @@ export default function ContactosModal({ isOpen, onClose }: Props) {
               <Phone size={20} style={{ color: '#c8a94a' }} />
             </div>
             <div>
-              <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#c8a94a' }}>Telefono</p>
+              <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#c8a94a' }}>{t('contact.phone')}</p>
               <p className="text-stone-300 text-sm">
                 <a
                   href="tel:+13059272566"
-                  className="transition-colors hover:text-amber-400"
+                  className="transition-colors hover:text-amber-400 notranslate"
                   style={{ color: '#e6c96a' }}
+                  translate="no"
                 >
                   +1 (305) 927-2566
                 </a>
-
               </p>
-              <br></br>
             </div>
-            <br></br>
           </div>
 
           <div className="h-px" style={{ background: 'linear-gradient(90deg, transparent, #c8a94a30, transparent)' }} />

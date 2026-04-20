@@ -5,20 +5,15 @@ import LanguageModal from './LanguageModal';
 import { useNavigate, Link } from 'react-router-dom';
 import { Menu, X, ChevronDown, User as UserIcon, LayoutDashboard, LogOut, Globe } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useTranslation } from 'react-i18next';
 
 interface HeaderProps {
   onRegister: () => void;
   onLogin: () => void;
 }
 
-function setGoogleTranslateLang(lang: string) {
-  const domain = window.location.hostname === 'localhost' ? 'localhost' : window.location.hostname;
-  document.cookie = `googtrans=/es/${lang}; path=/; domain=${domain}`;
-  document.cookie = `googtrans=/es/${lang}; path=/`;
-  window.location.reload();
-}
-
 export default function Header({ onRegister, onLogin }: HeaderProps) {
+  const { t, i18n } = useTranslation();
   const { state, logout } = useApp();
   const [showQuienesSomos, setShowQuienesSomos] = useState(false);
   const [showContactos, setShowContactos] = useState(false);
@@ -27,6 +22,12 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const setLanguage = (lang: string) => {
+    i18n.changeLanguage(lang);
+    setShowLanguage(false);
+    setIsMenuOpen(false);
+  };
 
   // Cerrar menú al hacer clic fuera
   useEffect(() => {
@@ -47,9 +48,14 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
 
   return (
     <>
-      <header className="relative w-full z-50" style={{ background: 'linear-gradient(135deg, #2a3a10 0%, #3d5218 15%, #4a6a1e 25%, #2d4012 35%, #3a5015 45%, #4d6820 55%, #2a3a10 65%, #3d5218 75%, #2d4012 85%, #3a5015 100%)' }}>
+      <header className="relative w-full z-50 transition-all duration-300" style={{
+        backgroundImage: 'linear-gradient(rgba(42, 58, 16, 0.4), rgba(26, 42, 8, 0.5)), url("/img/header-bg.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}>
         <div
-          className="absolute inset-0 opacity-40"
+          className="absolute inset-0 opacity-20"
           style={{
             backgroundImage: `
               radial-gradient(ellipse 80px 60px at 5% 20%, #1a2a08 0%, transparent 100%),
@@ -68,13 +74,13 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
         />
 
         <div className="relative z-10 px-6 py-4">
-          <div className="grid grid-cols-3 items-center">
+          <div className="flex justify-between lg:grid lg:grid-cols-3 items-center">
             {/* IZQUIERDA: LOGO PEACE CORPS */}
             <div className="flex items-center justify-start">
               <img
                 src="/peace_corps.png"
                 alt="Peace Corps"
-                className="h-16 md:h-20 w-auto object-contain drop-shadow-lg"
+                className="h-24 md:h-32 w-auto object-contain drop-shadow-lg"
               />
             </div>
 
@@ -92,41 +98,66 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
                   boxShadow: '0 0 15px rgba(200,169,74,0.3)'
                 }}
               >
-                Quienes Somos
+                {t('nav.about')}
               </button>
             </div>
 
-            {/* DERECHA: LOGO COMPACT + HAMBURGUESA / IDIOMA */}
+            {/* DERECHA: LOGO COMPACT + IDIOMA */}
             <div className="flex items-center justify-end gap-5">
-              <button 
+              <button
                 onClick={() => setShowLanguage(true)}
-                className="hidden lg:flex items-center gap-2 text-amber-500 font-bold tracking-widest uppercase text-[10px] border border-amber-600/30 px-3 py-1.5 hover:bg-amber-600/10 transition-colors"
+                style={{
+                  background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                  color: '#1a2a08',
+                }}
+                className="min-w-[100px] min-h-[30px] hidden lg:flex items-center justify-center gap-2 text-amber-500 font-bold tracking-widest uppercase text-[10px] px-4 py-1.5 hover:bg-amber-600/10 transition-all rounded-full shadow-md"
               >
-                <Globe size={14} /> Idioma
+                <Globe size={14} /> {i18n.language === 'es' ? 'Idioma' : 'Language'}
               </button>
 
               <img
                 src="/compct.png"
                 alt="UN Global Compact"
-                className="h-16 md:h-20 w-auto object-contain drop-shadow-lg"
+                className="h-24 md:h-32 w-auto object-contain drop-shadow-lg"
                 style={{ filter: 'brightness(1.2) contrast(1.1)' }}
               />
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden p-2 text-amber-500">
-                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-              </button>
             </div>
           </div>
 
+          <div className="header-mobile-toggle flex lg:hidden flex-col items-center justify-center mt-4 pt-4 border-t border-amber-500/20 gap-3">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="min-w-[220px] flex items-center justify-center gap-3 font-bold tracking-[0.1em] uppercase text-xs px-6 py-3 transition-all active:scale-95 shadow-lg"
+              style={{
+                background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                color: '#1a2a08',
+                clipPath: 'polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%)',
+                boxShadow: '0 5px 20px rgba(0,0,0,0.4)'
+              }}
+            >
+              {isMenuOpen ? (
+                <>
+                  <X size={18} /> {i18n.language === 'es' ? 'Cerrar Menú' : 'Close Menu'}
+                </>
+              ) : (
+                <>
+                  <Menu size={18} /> {i18n.language === 'es' ? 'Menú Principal' : 'Main Menu'}
+                </>
+              )}
+            </button>
+          </div>
+
           <nav className="hidden lg:flex items-center justify-center gap-6 mt-3 pt-3 border-t border-amber-700/40">
-            <br></br>
-            <br></br>
-            <br></br>
             <button
               className="min-w-[150px] min-h-[35px] px-5 py-1.5 text-sm font-semibold tracking-wider uppercase text-stone-300 hover:text-amber-400 transition-all duration-300"
-              style={{ letterSpacing: '0.1em' }}
+              style={{
+                background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                color: '#1a2a08',
+                clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
+              }}
               onClick={() => navigate('/')}
             >
-              Inicio
+              {t('nav.home')}
             </button>
 
             {!state.isAuthenticated ? (
@@ -140,23 +171,21 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
                     clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
                   }}
                 >
-                  Registrate
+                  {t('nav.register')}
                 </button>
                 <button
                   onClick={() => navigate('/login')}
                   className="min-w-[150px] min-h-[35px] px-5 py-1.5 text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:scale-105"
                   style={{
-                    background: 'transparent',
-                    color: '#e6c96a',
-                    border: '1px solid #c8a94a',
+                    background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                    color: '#1a2a08',
                     clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
                   }}
                 >
-                  Inicia Sesion
+                  {t('nav.login')}
                 </button>
               </>
             ) : (
-              /* MENÚ PERFIL (LOGIN EXITOSO) */
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
@@ -169,16 +198,17 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
                   }}
                 >
                   <UserIcon size={16} />
-                  Perfil <ChevronDown size={14} className={`transition-transform duration-300 ${showUserMenu ? 'rotate-180' : ''}`} />
+                  {t('nav.profile')} <ChevronDown size={14} className={`transition-transform duration-300 ${showUserMenu ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showUserMenu && (
                   <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-[100]">
                     <div className="bg-stone-900/95 border border-amber-500/30 shadow-2xl overflow-hidden backdrop-blur-xl rounded-sm">
-                      {/* Cabecera Estilo Original */}
                       <div className="p-5 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a2408 0%, #2d4012 100%)' }}>
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
-                        <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-1 opacity-80">Sesión Activa</p>
+                        <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-1 opacity-80">
+                          {i18n.language === 'es' ? 'Sesión Activa' : 'Active Session'}
+                        </p>
                         <p className="text-base font-bold text-stone-100 truncate">{state.user?.names}</p>
                       </div>
 
@@ -197,7 +227,7 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
                             className="flex items-center gap-4 px-6 py-4 text-sm font-bold tracking-widest uppercase text-stone-300 hover:bg-amber-500/10 hover:text-amber-400 transition-all duration-200 border-b border-white/5"
                             onClick={() => setShowUserMenu(false)}
                           >
-                            <LayoutDashboard size={18} className="text-amber-600" /> Dashboard
+                            <LayoutDashboard size={18} className="text-amber-600" /> {t('nav.dashboard')}
                           </Link>
                         )}
 
@@ -205,11 +235,9 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
                           onClick={handleLogout}
                           className="w-full flex items-center gap-4 px-6 py-4 text-sm font-bold tracking-widest uppercase text-stone-300 hover:bg-red-900/20 hover:text-red-400 transition-all duration-200"
                         >
-                          <LogOut size={18} className="text-red-500" /> Cerrar Sesión
+                          <LogOut size={18} className="text-red-500" /> {t('nav.logout')}
                         </button>
                       </div>
-
-                      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
                     </div>
                   </div>
                 )}
@@ -218,44 +246,60 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
 
             <button
               className="min-w-[150px] min-h-[35px] px-5 py-1.5 text-sm font-semibold tracking-wider uppercase text-stone-300 hover:text-amber-400 transition-all duration-300"
-              style={{ letterSpacing: '0.1em' }}
+              style={{
+                background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                color: '#1a2a08',
+                clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
+              }}
               onClick={() => navigate('/catalog')}
             >
-              Certificaciones
+              {t('nav.courses')}
             </button>
             <button
               onClick={() => setShowContactos(true)}
               className="min-w-[150px] min-h-[35px] px-5 py-1.5 text-sm font-semibold tracking-wider uppercase text-stone-300 hover:text-amber-400 transition-all duration-300"
-              style={{ letterSpacing: '0.1em' }}
+              style={{
+                background: 'linear-gradient(135deg, #b8941a, #e6c96a)',
+                color: '#1a2a08',
+                clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
+              }}
             >
-              Contactos
+              {t('nav.contacts')}
             </button>
           </nav>
 
           {/* Menú Móvil */}
           {isMenuOpen && (
-            <div className="lg:hidden mt-4 pt-4 border-t border-amber-700/40 flex flex-col gap-4">
-              <button onClick={() => { setShowQuienesSomos(true); setIsMenuOpen(false); }} className="text-amber-500 font-bold uppercase tracking-widest text-xs py-2">Quienes Somos</button>
-              <button onClick={() => { navigate('/'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">Inicio</button>
+            <div className="lg:hidden mt-4 pt-6 pb-6 px-4 border-t border-amber-700/40 flex flex-col gap-4 bg-black/70 backdrop-blur-lg shadow-2xl rounded-sm">
+              <button onClick={() => { navigate('/'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">{t('nav.home')}</button>
 
               {!state.isAuthenticated ? (
                 <>
-                  <button onClick={() => { navigate('/register'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">Registrate</button>
-                  <button onClick={() => { navigate('/login'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">Inicia Sesion</button>
+                  <button onClick={() => { navigate('/register'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">{t('nav.register')}</button>
+                  <button onClick={() => { navigate('/login'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">{t('nav.login')}</button>
                 </>
               ) : (
                 <>
-                  <div className="py-2 border-b border-white/5 px-2">
-                    <p className="text-[10px] text-amber-600 font-bold uppercase tracking-tighter">Hola, {state.user?.names}</p>
-                  </div>
-                  <button onClick={() => { navigate('/dashboard'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">Dashboard</button>
-                  <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="text-red-400 uppercase tracking-widest text-xs py-2">Cerrar Sesión</button>
+                  <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="text-red-400 uppercase tracking-widest text-xs py-2">{t('nav.logout')}</button>
+
                 </>
               )}
+              <button onClick={() => { navigate('/dashboard'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">{t('nav.dashboard')}</button>
 
-              <button onClick={() => { navigate('/catalog'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">Certificaciones</button>
-              <button onClick={() => { setShowContactos(true); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2">Contactos</button>
+              <button onClick={() => { navigate('/catalog'); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2 border-b border-white/5">{t('nav.courses')}</button>
+              <button onClick={() => { setShowContactos(true); setIsMenuOpen(false); }} className="text-stone-300 uppercase tracking-widest text-xs py-2">{t('nav.contacts')}</button>
+              <button onClick={() => { setShowQuienesSomos(true); setIsMenuOpen(false); }} className="text-amber-500 font-bold uppercase tracking-widest text-xs py-2">{t('nav.about')}</button>
+              <button
+                onClick={() => setShowLanguage(true)}
+                className="min-w-[180px] flex items-center justify-center gap-2 font-bold tracking-[0.15em] uppercase text-[10px] px-4 py-2 transition-all border border-amber-500/40 bg-black/40 text-amber-500 rounded-sm"
+                style={{
+                  clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)'
+                }}
+              >
+                <Globe size={14} /> {i18n.language === 'es' ? 'Cambiar Idioma' : 'Change Language'}
+              </button>
             </div>
+
           )}
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, #c8a94a, #e6c96a, #c8a94a, transparent)' }} />
@@ -263,10 +307,10 @@ export default function Header({ onRegister, onLogin }: HeaderProps) {
 
       <QuienesSomosModal isOpen={showQuienesSomos} onClose={() => setShowQuienesSomos(false)} />
       <ContactosModal isOpen={showContactos} onClose={() => setShowContactos(false)} />
-      <LanguageModal 
-        isOpen={showLanguage} 
-        onClose={() => setShowLanguage(false)} 
-        onSelectLanguage={setGoogleTranslateLang} 
+      <LanguageModal
+        isOpen={showLanguage}
+        onClose={() => setShowLanguage(false)}
+        onSelectLanguage={setLanguage}
       />
     </>
   );

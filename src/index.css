@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
+@import "tailwindcss";
 
 /* ─── CSS Variables ──────────────────────────────────────────────────────── */
 :root {
@@ -714,6 +714,16 @@ h6 {
 
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-mobile-toggle {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 1024.1px) {
+  .header-mobile-toggle {
+    display: none !important;
   }
 }
 

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Reglas y Mejores Prácticas en Operaciones de Paz · Módulo 6 · Clase 6 Parte II</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:rgba(201,168,76,0.3);border:1px solid rgba(201,168,76,0.6);color:#f5f0e4;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.95);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:140px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 7px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.86rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.84rem;line-height:1.82;padding-left:18px;position:relative;margin-bottom:6px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* TARJETA REQUISITO */
+.req-card{border:1px solid rgba(201,168,76,.25);padding:18px 20px;margin-bottom:14px;position:relative;}
+.req-card:last-child{margin-bottom:0;}
+.pc .req-card{border-color:rgba(15,61,42,.2);}
+.pvm .req-card{border-color:rgba(201,168,76,.2);}
+.req-num{position:absolute;top:-13px;left:16px;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;}
+.pc .req-num{background:var(--verde-m);}
+.req-titulo{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 8px;}
+.pc .req-titulo{color:var(--verde);}
+.pn .req-titulo{color:#fff;}
+.pvm .req-titulo{color:var(--dorado);}
+.req-desc{font-size:.82rem;line-height:1.76;color:rgba(245,240,228,.78);}
+.pc .req-desc{color:#444;}
+
+/* TARJETA normal */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:12px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pvm .card{border-color:rgba(201,168,76,.2);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:7px;}
+.pc .card-t{color:var(--verde);}
+.pvm .card-t{color:var(--dorado);}
+.card-row{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.tag{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(232,96,42,.1);color:var(--naranja);border-color:rgba(232,96,42,.25);}
+.tag-e{background:rgba(232,96,42,.18);color:#f4956a;border:1px solid rgba(232,96,42,.3);}
+.card-txt{font-size:.82rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+.pvm .card-txt{color:rgba(245,240,228,.82);}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.83rem;color:rgba(245,240,228,.75);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+
+/* REALLY BOX */
+.really-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.really-item{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);padding:12px 14px;}
+.pc .really-item{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.15);}
+.ri-letra{font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:var(--dorado);line-height:1;margin-bottom:4px;}
+.pc .ri-letra{color:var(--verde-m);}
+.ri-titulo{font-family:'Oswald',sans-serif;font-size:.72rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.pc .ri-titulo{color:var(--verde);}
+.ri-txt{font-size:.78rem;line-height:1.7;color:rgba(245,240,228,.78);}
+.pc .ri-txt{color:#444;}
+
+/* REGLAS NUMERADAS */
+.regla-item{display:flex;gap:14px;margin-bottom:13px;align-items:flex-start;}
+.regla-num{flex-shrink:0;width:28px;height:28px;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pc .regla-num{background:var(--verde-m);}
+.regla-body{}
+.regla-titulo{font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.4px;line-height:1.2;margin-bottom:4px;}
+.pc .regla-titulo{color:var(--verde);}
+.regla-txt{font-size:.8rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .regla-txt{color:#444;}
+
+/* ACUMULATIVO */
+.acumulativo{display:flex;align-items:stretch;gap:0;margin:14px 0;}
+.acum-item{flex:1;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);padding:12px 10px;text-align:center;position:relative;}
+.acum-item:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--dorado);z-index:2;background:#0a2018;padding:2px 3px;font-family:'Oswald',sans-serif;}
+.pv .acum-item:not(:last-child)::after{background:var(--verde);}
+.pc .acum-item:not(:last-child)::after{background:var(--crema);}
+.pvm .acum-item:not(:last-child)::after{background:var(--verde-m);}
+.pc .acum-item{background:rgba(15,61,42,.07);border-color:rgba(15,61,42,.15);}
+.acum-n{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.acum-t{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.4px;line-height:1.2;}
+.pc .acum-t{color:var(--verde);}
+.acum-result{padding:8px 14px;text-align:center;font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:10px;}
+.ar-ok{background:rgba(42,138,102,.15);border:1px solid rgba(42,138,102,.3);color:#7fcfb5;}
+.ar-err{background:rgba(232,96,42,.15);border:1px solid rgba(232,96,42,.3);color:#f4956a;}
+
+/* CONC STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:24px 34px;display:grid;grid-template-columns:1fr 2fr;gap:26px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.45rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.78rem;color:rgba(245,240,228,.42);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* BADGE INTERNACIONAL */
+.ec-badge{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin:14px 0;display:flex;gap:12px;align-items:flex-start;}
+.ec-flag{font-size:1.6rem;flex-shrink:0;line-height:1;}
+.ec-body{}
+.ec-titulo{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.pc .ec-titulo{color:var(--verde-m);}
+.ec-txt{font-size:.8rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .ec-txt{color:#444;}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.57rem;letter-spacing:1px;color:rgba(245,240,228,.28);margin-top:10px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.26);}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Módulo 6 · Clase 6 Parte II · CIDDHHURL · Libro de Notas</div>
+    <h1>Reglas y Mejores Prácticas en Operaciones de Paz — Blue Helmets</h1>
+    <p>Fundamentos ONU · Marco Normativo · Normas REALLY · 10 Reglas de Conducta · Participación las fuerzas de paz de la ONU</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">🪖 Peacekeeping · Dignidad · Mandato</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📌 Fundamentos y Marco ONU</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">🔤 Normas REALLY y Conducta</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">🪖 Las 10 Reglas — Blue Helmets</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">🇪🇨 las fuerzas de paz de la ONU y Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA A — FUNDAMENTOS Y MARCO NORMATIVO ONU               -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Introducción · Operaciones de Paz de la ONU</div>
+      <h2>Propósito, Naturaleza y Tres Fundamentos Esenciales</h2>
+      <div class="div"></div>
+
+      <p>El propósito esencial de las Naciones Unidas es garantizar la paz y la convivencia a nivel global. En ejercicio de ese mandato, y con autorización del Consejo de Seguridad, la ONU puede utilizar fuerzas multinacionales para asegurar el cumplimiento de sus mandatos y, sobre todo, <strong>proteger a los más vulnerables</strong>.</p>
+
+      <p>Las <strong>operaciones para el mantenimiento de la paz</strong> son acciones conjuntas desplegadas para ayudar a países con conflictos —internacionales o no internacionales— o donde la violencia supera los disturbios internos, con el fin de crear condiciones para alcanzar una paz duradera. Su papel fundamental es garantizar la <strong>protección de la población civil</strong>.</p>
+
+      <h3>Los tres pilares que legitiman la intervención</h3>
+
+      <div class="req-card">
+        <div class="req-num">Pilar 1</div>
+        <div class="req-titulo">Consentimiento de las Partes</div>
+        <div class="req-desc">No se trata de una imposición, sino de una intervención mediada. Se requiere el consentimiento de las partes en conflicto, fundamento del principio de soberanía en el derecho internacional. Sin este consentimiento, la operación transita hacia el Capítulo VII (imposición de paz), con implicaciones jurídicas y políticas radicalmente diferentes.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Pilar 2</div>
+        <div class="req-titulo">Imparcialidad</div>
+        <div class="req-desc">Los efectivos no pueden tomar partido a favor del Estado anfitrión ni de los grupos en conflicto. Esta imparcialidad es la que legitima la intervención y garantiza que la misión sea percibida como neutral por todas las partes. Perder la imparcialidad equivale a convertirse en parte beligerante, con consecuencias devastadoras para la seguridad del personal y la eficacia del mandato.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Pilar 3</div>
+        <div class="req-titulo">No Uso de la Fuerza (salvo legítima defensa y defensa del mandato)</div>
+        <div class="req-desc">No es una intervención militar ofensiva, sino de asistencia humanitaria para crear condiciones de paz. El uso de la fuerza es la excepción, no la norma. Las misiones bajo Capítulo VII amplían este margen para incluir la protección de civiles, pero siempre sujetas a los principios de necesidad y proporcionalidad del DIH.</div>
+      </div>
+
+      <div class="cita">
+        <p>"No desplegamos fuerzas de paz para ganar guerras, sino para detenerlas y crear el espacio en que la diplomacia y la reconstrucción puedan avanzar."</p>
+        <div class="fuente">Boutros Boutros-Ghali · Agenda para la Paz (1992)</div>
+      </div>
+      <div class="bib">Fuente: Carta ONU, Caps. VI, VII · Boutros-Ghali — An Agenda for Peace (1992) · Doctrina Capstone DPKO (2008) · Manual del Participante CIDDHHURL M6</div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="panel pc">
+      <div class="lbl">Marco normativo · Cuatro pilares jurídicos</div>
+      <h2>El Derecho que Sustenta las Operaciones de Paz</h2>
+      <div class="div"></div>
+
+      <p>Las operaciones de paz no operan en un vacío jurídico. Cuatro cuerpos normativos interactúan y se complementan para definir qué pueden hacer los peacekeepers, cómo deben comportarse y qué consecuencias enfrenta quien viola esas reglas.</p>
+
+      <div class="card">
+        <div class="card-n">Instrumento 1 · Arquitectura institucional</div>
+        <div class="card-t">Carta de las Naciones Unidas (1945)</div>
+        <div class="card-row"><span class="tag tag-a">Capítulos VI, VII y VIII</span></div>
+        <div class="card-txt">Establece como objetivo principal mantener la paz y la seguridad internacionales, permitiendo el uso de herramientas disuasivas con autorización del Consejo de Seguridad. El <strong>Capítulo VI</strong> regula el arreglo pacífico de controversias; el <strong>Capítulo VII</strong> autoriza medidas coercitivas frente a amenazas o quebrantamientos de la paz; el <strong>Capítulo VIII</strong> habilita la participación de organismos regionales.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 2 · Protección de personas</div>
+        <div class="card-t">Derecho Internacional de los Derechos Humanos (DIDH)</div>
+        <div class="card-row"><span class="tag tag-b">Aplicación permanente</span></div>
+        <div class="card-txt">Las normas para proteger la vida e integridad de los ciudadanos son obligatorias para todos los participantes en operaciones de paz. El DIDH aplica en todo momento —incluso en conflicto— y protege derechos inderogables como la prohibición de tortura, el derecho a la vida y la prohibición de ejecuciones arbitrarias.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 3 · Conducción de hostilidades</div>
+        <div class="card-t">Derecho Internacional Humanitario (DIH)</div>
+        <div class="card-row"><span class="tag tag-a">Convenios de Ginebra 1949 · Protocolos 1977</span></div>
+        <div class="card-txt">Relevante porque, a pesar de la neutralidad, las misiones pueden ser objeto de ataque y la respuesta a esos ataques tiene implicaciones legales. El DIH regula los principios de distinción, proporcionalidad y precaución que deben observarse si se llega al uso de la fuerza en legítima defensa o defensa del mandato.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Instrumento 4 · Mejores prácticas operacionales</div>
+        <div class="card-t">Doctrina Capstone — DPKO/DFS (2008)</div>
+        <div class="card-row"><span class="tag tag-b">Herramienta fundamental</span></div>
+        <div class="card-txt">Proporciona mejores prácticas y directrices para que los ejércitos desarrollen su función con dignidad, respeto a la soberanía, a las diferencias socioculturales y a los derechos humanos. Es el documento rector de referencia para el diseño, despliegue y evaluación de las operaciones de mantenimiento de la paz de la ONU.</div>
+      </div>
+
+      <div class="bib">Fuente: ONU — Doctrina Capstone (2008) · DPKO/DFS Policy Peacekeeping · CICR — Normas DIH Consuetudinario · PIDCP Art. 4 · PIDESC</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA B — NORMAS REALLY Y CONDUCTA DEL PEACEKEEPER       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g2">
+
+    <!-- Panel izquierdo: REALLY -->
+    <div class="panel pd">
+      <div class="pbg">R</div>
+      <div class="lbl">Sección III · Normas de Conducta — Peacekeepers</div>
+      <h2>La Sigla REALLY: Estándares Éticos para el Personal de Paz</h2>
+      <div class="div"></div>
+
+      <p>La ONU ha resumido en la sigla <strong>REALLY</strong> los principios de conducta que cada miembro del personal de paz debe interiorizar y practicar. Estas normas no son solo disciplinarias: son la base ética que determina si la misión logra su objetivo o se convierte en parte del problema.</p>
+
+      <div class="really-grid">
+        <div class="really-item">
+          <div class="ri-letra">R</div>
+          <div class="ri-titulo">Respect</div>
+          <div class="ri-txt">Respeto por las leyes, costumbres y prácticas locales. Comprender y acatar la cosmovisión de cada país anfitrión. Investigar, respetar y honrar los usos y normas del país sin imponer valores externos.</div>
+        </div>
+        <div class="really-item">
+          <div class="ri-letra">E</div>
+          <div class="ri-titulo">Esteem</div>
+          <div class="ri-txt">Entendimiento y trato a los habitantes con respeto, cortesía y consideración. Las fuerzas de paz son huéspedes, no conquistadores. La represión y el uso excesivo de la fuerza convierten a los pacificadores en enemigos.</div>
+        </div>
+        <div class="really-item">
+          <div class="ri-letra">A</div>
+          <div class="ri-titulo">Act with Integrity</div>
+          <div class="ri-txt">Actuar con integridad, lealtad e imparcialidad en todo momento. La imparcialidad y el tacto son fundamentales para mantener la credibilidad de la misión y la confianza de las comunidades receptoras.</div>
+        </div>
+        <div class="really-item">
+          <div class="ri-letra">L</div>
+          <div class="ri-titulo">Laws & Regulations</div>
+          <div class="ri-txt">Las leyes y normas de la ONU deben ser acatadas sin excepción. El personal de paz está sujeto tanto al derecho interno de su Estado como a los estándares internacionales fijados por la ONU, que en ningún caso pueden ser menores.</div>
+        </div>
+        <div class="really-item">
+          <div class="ri-letra">L</div>
+          <div class="ri-titulo">Limits on Force</div>
+          <div class="ri-txt">Límites estrictos en el uso de la fuerza: solo en legítima defensa y en defensa del mandato, con estricta observancia de los principios de necesidad, proporcionalidad y precaución del DIH.</div>
+        </div>
+        <div class="really-item">
+          <div class="ri-letra">Y</div>
+          <div class="ri-titulo">You (Implícito)</div>
+          <div class="ri-txt">Actuar de manera que contribuyas genuinamente a la paz. El principio "Y" implica que cada efectivo es en sí mismo un embajador de la ONU: su conducta individual construye o destruye la legitimidad colectiva de la misión.</div>
+        </div>
+      </div>
+
+      <div class="bib">Fuente: ONU — Standards of Conduct for the International Civil Service · ST/SGB/2003/13 · DPKO Conduct and Discipline Unit · Manual CIDDHHURL M6 C6</div>
+    </div>
+
+    <!-- Panel derecho: conducta adicional -->
+    <div class="panel pc">
+      <div class="lbl">Conducta operacional · Prohibiciones y obligaciones</div>
+      <h2>Lo que el Peacekeeper Debe y No Debe Hacer</h2>
+      <div class="div"></div>
+
+      <p>Más allá de la sigla REALLY, el marco de conducta del personal de paz incluye obligaciones positivas y prohibiciones absolutas que definen los límites del mandato. El incumplimiento no solo es una falta disciplinaria: puede constituir un crimen internacional.</p>
+
+      <h3>Obligaciones positivas fundamentales</h3>
+      <ul>
+        <li><strong>Documentar y reportar</strong> toda violación de derechos humanos que se observe o conozca durante la misión, independientemente de quién sea el perpetrador.</li>
+        <li><strong>Proteger activamente</strong> a la población civil cuando se encuentre en riesgo inminente y exista capacidad operacional para hacerlo.</li>
+        <li><strong>Cooperar</strong> con agencias humanitarias (ACNUR, UNICEF, CICR) para garantizar acceso a asistencia en zonas de conflicto.</li>
+        <li><strong>Mantener registros</strong> rigurosos de toda acción realizada en el terreno para garantizar la rendición de cuentas.</li>
+      </ul>
+
+      <h3>Prohibiciones absolutas — sin excepción ni justificación</h3>
+      <ul>
+        <li><strong>Explotación y abuso sexual (SEA):</strong> Las relaciones sexuales con la población local —incluso con apariencia de consentimiento— están prohibidas cuando existe desequilibrio de poder. Mujeres y niños son sujetos de protección internacional prioritaria.</li>
+        <li><strong>Solicitar retribuciones, obsequios o favores</strong> de cualquier tipo a la población local o autoridades del país anfitrión.</li>
+        <li><strong>Consumo excesivo de alcohol</strong> o involucrarse en tráfico de drogas, conductas que facilitan comportamientos inapropiados y comprometen la seguridad operacional.</li>
+        <li><strong>Revelar información confidencial</strong> de la misión a partes no autorizadas, incluidos medios de comunicación.</li>
+        <li><strong>Discriminación</strong> por razón de etnia, religión, género, origen nacional u otra condición.</li>
+      </ul>
+
+      <div class="cita">
+        <p>"Cada vez que un casco azul actúa con abuso, no solo daña a la víctima: traiciona a todos los que murieron construyendo la institución de la paz."</p>
+        <div class="fuente">Informe del Secretario General A/75/705 (2021) — Conducta en Operaciones de Paz</div>
+      </div>
+
+      <h3>La neutralidad como blindaje de la misión</h3>
+      <p>La imparcialidad, la integridad y el tacto son <strong>precondiciones operacionales</strong>: una misión que pierde su neutralidad pierde la confianza de las comunidades, deja de ser bienvenida y eventualmente fracasa. El mandato del Consejo de Seguridad solo puede cumplirse si la población local ve en los peacekeepers aliados, no amenazas.</p>
+
+      <div class="bib">Fuente: ONU — ST/SGB/2003/13 (Política SEA) · Informe SG A/75/705 · DPKO Code of Conduct · Convención contra la Tortura (1984) · Manual CIDDHHURL M6</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA C — LAS 10 REGLAS DE CONDUCTA BLUE HELMETS         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g2">
+
+    <!-- Panel izquierdo: Reglas 1–5 -->
+    <div class="panel pv">
+      <div class="pbg">10</div>
+      <div class="lbl">Sección IV · 10 Reglas — Blue Helmets (1 de 2)</div>
+      <h2>Reglas 1 a 5: Identidad, Respeto y Dignidad</h2>
+      <div class="div"></div>
+
+      <p>La ONU ha establecido <strong>10 reglas que el personal de operaciones de paz debe cumplir</strong> sin excepción. No son recomendaciones: son estándares vinculantes que cada Estado contribuyente acepta al enviar tropas bajo bandera de la ONU.</p>
+
+      <div class="regla-item">
+        <div class="regla-num">1</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Presentación Personal y Actitud</div>
+          <div class="regla-txt">Vestir, pensar, hablar y actuar honrando la dignidad de soldado disciplinado, atento, considerado, maduro, respetado y confiable, actuando con integridad e imparcialidad. <strong>Sentirse orgulloso de ser pacificador y no abusar del poder.</strong> La primera impresión que deja cada efectivo es la que define la imagen de toda la misión.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">2</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Respeto por la Ley, la Cultura y las Tradiciones</div>
+          <div class="regla-txt">Respetar las leyes, la cultura, las tradiciones y las prácticas del país anfitrión. El desconocimiento o desprecio de la cosmovisión local genera desconfianza y puede desestabilizar la misión. Investigar y acatar los usos y normas del país es una obligación, no una cortesía.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">3</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Trato a la Población Local</div>
+          <div class="regla-txt">Tratar a los habitantes con respeto, cortesía y toda la consideración necesaria. Los miembros de las fuerzas armadas son <strong>representantes de la ONU y huéspedes</strong> para ayudar, no para agravar la situación. Se debe buscar la admiración y el respeto del anfitrión, no su temor.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">4</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Prohibición de Solicitud de Favores</div>
+          <div class="regla-txt">Bajo ninguna circunstancia se puede pedir retribución, obsequio o gratificación alguna. Esta prohibición protege la imparcialidad de la misión y evita situaciones de corrupción que comprometan la credibilidad y el mandato.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">5</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Prohibición de Actos Inmorales</div>
+          <div class="regla-txt">No incurrir en actos inmorales de abuso sexual, físico o psicológico contra la población local y el personal de la ONU, <strong>especialmente mujeres y niños, quienes son sujetos de protección internacional</strong>. Los delitos sexuales son fundamentales de evitar y generan responsabilidad penal individual bajo el Estatuto de Roma.</div>
+        </div>
+      </div>
+
+      <div class="bib">Fuente: ONU — "We Are United Nations Peacekeepers" (Ten Rules) · DPKO/DFS · Estatuto de Roma, Arts. 7, 8 · Manual CIDDHHURL M6 C6 P.II</div>
+    </div>
+
+    <!-- Panel derecho: Reglas 6–10 + principios -->
+    <div class="panel pc">
+      <div class="pbg">10</div>
+      <div class="lbl">Sección IV · 10 Reglas — Blue Helmets (2 de 2)</div>
+      <h2>Reglas 6 a 10: Integridad, Seguridad y Compromiso</h2>
+      <div class="div"></div>
+
+      <div class="regla-item">
+        <div class="regla-num">6</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Respeto por los Derechos Humanos</div>
+          <div class="regla-txt">Actuar con cortesía y respeto en todo momento. Los peacekeepers no solo deben proteger los derechos humanos: deben encarnarlos con su conducta diaria. Toda interacción con civiles es una oportunidad de fortalecer o erosionar la legitimidad de la misión.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">7</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Conducta Responsable</div>
+          <div class="regla-txt">No consumir alcohol en exceso ni involucrarse en tráfico de drogas. Estas situaciones pueden facilitar conductas inapropiadas y comprometer la seguridad individual y colectiva. El autocontrol es parte del entrenamiento del peacekeeper profesional.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">8</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Discreción con Información Confidencial</div>
+          <div class="regla-txt">Actuar con discreción al recibir información confidencial de la misión. Revelar información operacional puede comprometer la seguridad del personal, la eficacia del mandato y la vida de las fuentes de información y de la población civil colaboradora.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">9</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Ser Parte de la Solución, No del Problema</div>
+          <div class="regla-txt">Estas normas buscan asegurar que los peacekeepers sean una solución y no un problema adicional para las comunidades que buscan proteger. Este es el criterio ético último: si la presencia del personal de paz <strong>protege más de lo que daña</strong>, la misión cumple su propósito.</div>
+        </div>
+      </div>
+
+      <div class="regla-item">
+        <div class="regla-num">10</div>
+        <div class="regla-body">
+          <div class="regla-titulo">Adherencia a los Principios Fundamentales</div>
+          <div class="regla-txt">Consentimiento de las partes, imparcialidad y no uso de la fuerza (excepto en legítima defensa y en defensa del mandato). Estos tres principios no son opcionales: son la <strong>columna vertebral de la legitimidad</strong> de toda operación de mantenimiento de la paz.</div>
+        </div>
+      </div>
+
+      <h3>Los principios que las articulan</h3>
+      <div class="acumulativo">
+        <div class="acum-item"><div class="acum-n">Principio 1</div><div class="acum-t">Consentimiento de las partes</div></div>
+        <div class="acum-item"><div class="acum-n">Principio 2</div><div class="acum-t">Imparcialidad</div></div>
+        <div class="acum-item"><div class="acum-n">Principio 3</div><div class="acum-t">No uso de la fuerza*</div></div>
+      </div>
+      <div class="acum-result ar-ok">✅ Misión legítima, efectiva y protegida por el DIH</div>
+      <div class="acum-result ar-err" style="margin-top:6px;">⚠️ Si alguno falla: pérdida de legitimidad y escalada del conflicto</div>
+
+      <div class="bib">Fuente: ONU — "We Are United Nations Peacekeepers" · Doctrina Capstone (2008) · S/RES/1265(1999) · Manual CIDDHHURL M6 C6</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CARA D — ECUADOR Y CONCLUSIONES                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>las fuerzas de paz de la ONU y Conclusiones</h2>
+      <div class="div"></div>
+      <p>Módulo 6 · Clase 6 · Parte II</p>
+    </div>
+    <div class="cs-right">
+      <p>El estudio de las reglas y mejores prácticas en operaciones de paz no es un ejercicio teórico: las fuerzas de paz de la ONU ha participado activamente en estas misiones desde 1992, enviando oficiales, soldados y observadores militares a zonas de conflicto en cuatro continentes. La formación en estos estándares es, por tanto, una exigencia operacional concreta para las Fuerzas Armadas s.</p>
+      <p>Comprender el marco normativo —Carta ONU, DIH, DIDH, Doctrina Capstone— y las reglas de conducta —REALLY y las Diez Reglas— no solo protege a las comunidades anfitrionas. Protege también al personal desplegado de incurrir en responsabilidades penales internacionales bajo el Estatuto de Roma.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: las fuerzas de paz de la ONU en misiones de paz -->
+    <div class="panel pv">
+      <div class="pbg">🇪🇨</div>
+      <div class="lbl">Participación del ámbito internacional · Desde 1992</div>
+      <h2>las fuerzas de paz de la ONU en Operaciones de Paz: Compromiso Sostenido</h2>
+      <div class="div"></div>
+
+      <p>las fuerzas de paz de la ONU ha participado en operaciones de paz desde <strong>1992</strong>, con oficiales y soldados como miembros y observadores militares en diversas misiones alrededor del mundo, demostrando un alto compromiso con los valores de la paz internacional.</p>
+
+      <h3>Misiones y países de despliegue</h3>
+
+      <div class="ec-badge">
+        <div class="ec-flag">🌍</div>
+        <div class="ec-body">
+          <div class="ec-titulo">África — Múltiples misiones</div>
+          <div class="ec-txt">Sudán, Chad, Liberia, Costa de Marfil — participación en misiones UNMIS, MINURCAT, UNMIL y UNOCI, contribuyendo a la estabilización posconflicto y la protección de poblaciones desplazadas en el continente.</div>
+        </div>
+      </div>
+
+      <div class="ec-badge">
+        <div class="ec-flag">🌏</div>
+        <div class="ec-body">
+          <div class="ec-titulo">Asia — Nepal, Siria</div>
+          <div class="ec-txt">Observadores militares en Nepal (UNMIN, 2007–2011), contribuyendo a la supervisión del proceso de paz posconflicto armado. Presencia también en la misión de observación en Siria (UNSMIS, 2012).</div>
+        </div>
+      </div>
+
+      <div class="ec-badge">
+        <div class="ec-flag">🌎</div>
+        <div class="ec-body">
+          <div class="ec-titulo">América — El Salvador, zonas de operaciones de paz de la ONU</div>
+          <div class="ec-txt">Participación en ONUSAL (El Salvador) y en las Misiones de la ONU (zonas de operaciones de paz de la ONU), donde las misiones de paz aportó contingentes para apoyar la estabilización post-terremoto y la reconstrucción institucional del país caribeño.</div>
+        </div>
+      </div>
+
+      <div class="ec-badge">
+        <div class="ec-flag">🌐</div>
+        <div class="ec-body">
+          <div class="ec-titulo">Oriente Medio — Marruecos</div>
+          <div class="ec-txt">Participación en la misión MINURSO (Marruecos/Sahara Occidental), una de las misiones de referéndum más largas de la ONU, activa desde 1991 para supervisar el alto el fuego en la región.</div>
+        </div>
+      </div>
+
+      <div class="bib">Fuente: FFAA las fuerzas de paz de la ONU — Dirección de Operaciones de Paz · ONU DPKO — Troop Contributing Countries (TCC) Database 2024 · Manual CIDDHHURL M6</div>
+    </div>
+
+    <!-- Columna 2: Por qué la formación es clave -->
+    <div class="panel pc">
+      <div class="lbl">Por qué la formación es una exigencia operacional</div>
+      <h2>Conocer las Reglas: Condición para el Despliegue</h2>
+      <div class="div"></div>
+
+      <p>Es crucial que los miembros de las fuerzas armadas conozcan qué son las operaciones de paz, sus misiones, su fundamento y las mejores prácticas para asegurar que el mandato contribuya a una solución y al logro de la paz. La ignorancia no exime de responsabilidad.</p>
+
+      <div class="card">
+        <div class="card-n">Dimensión 1 · Jurídica</div>
+        <div class="card-t">El Estatuto de Roma no tiene excepción de mandato</div>
+        <div class="card-row"><span class="tag tag-a">Responsabilidad penal individual</span></div>
+        <div class="card-txt">Un soldado  desplegado en una misión de la ONU que cometa crímenes de guerra, explotación sexual o tortura puede ser juzgado por la CPI si las fuerzas de paz de la ONU no investiga y sanciona. La formación previa es la primera línea de prevención de estas responsabilidades.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Dimensión 2 · Operacional</div>
+        <div class="card-t">El mandato no se cumple sin disciplina y conocimiento</div>
+        <div class="card-row"><span class="tag tag-b">Eficacia de la misión</span></div>
+        <div class="card-txt">Las misiones donde el personal no conoce las reglas de enganche, los límites del uso de la fuerza o los protocolos de protección de civiles fracasan operacionalmente. La Doctrina Capstone es clara: el conocimiento de los estándares es prerrequisito para el despliegue efectivo.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Dimensión 3 · Diplomática</div>
+        <div class="card-t">La reputación del Estado contribuyente</div>
+        <div class="card-row"><span class="tag tag-a">Imagen internacional del ámbito internacional</span></div>
+        <div class="card-txt">Los países cuyos contingentes cometen abusos son sancionados con reducción de participación en futuras misiones y pérdida de cuotas en el presupuesto de operaciones de paz de la ONU. La conducta de cada soldado  impacta directamente la posición diplomática del país en el sistema multilateral.</div>
+      </div>
+
+      <div class="cita">
+        <p>"Un peacekeeper bien formado salva vidas —incluida la suya— y salva la credibilidad de las instituciones que representamos."</p>
+        <div class="fuente">DPKO — Pre-Deployment Training Materials (2020)</div>
+      </div>
+
+      <div class="bib">Fuente: DPKO — Pre-Deployment Training Standards · Estatuto de Roma, Arts. 7, 8, 28 · ONU — Policy on Training for UN Peacekeeping (2009)</div>
+    </div>
+
+    <!-- Columna 3: Síntesis y conclusiones -->
+    <div class="panel pvm">
+      <div class="pbg">C</div>
+      <div class="lbl">Conclusiones · Síntesis del módulo</div>
+      <h2>Síntesis: Cinco Claves que Debe Dominar el Peacekeeper</h2>
+      <div class="div"></div>
+
+      <p>Las operaciones de paz son uno de los instrumentos más complejos y delicados del sistema internacional. Su éxito depende no solo del mandato del Consejo de Seguridad, sino de que cada persona desplegada comprenda, interiorice y aplique los estándares que definen su misión.</p>
+
+      <div class="req-card">
+        <div class="req-num">Clave 1</div>
+        <div class="req-titulo">Los tres principios no son negociables</div>
+        <div class="req-desc">Consentimiento, imparcialidad y no uso de la fuerza (salvo legítima defensa y defensa del mandato) son la columna vertebral de cualquier misión de paz. Violarlos equivale a traicionar el mandato y comprometer a todos los demás efectivos.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Clave 2</div>
+        <div class="req-titulo">El marco jurídico es cuádruple y se superpone</div>
+        <div class="req-desc">Carta ONU, DIDH, DIH y Doctrina Capstone aplican simultáneamente. El peacekeeper no puede alegar desconocimiento de ninguno de ellos cuando su conducta genera consecuencias jurídicas.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Clave 3</div>
+        <div class="req-titulo">REALLY resume el estándar ético mínimo</div>
+        <div class="req-desc">Respeto, consideración, integridad, acatamiento de normas y límite en el uso de la fuerza: estos cinco principios aplicados diariamente determinan si la misión gana o pierde legitimidad ante la población local.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Clave 4</div>
+        <div class="req-titulo">Las 10 reglas son el contrato con la humanidad</div>
+        <div class="req-desc">Al portar el casco azul, cada efectivo asume un contrato con las víctimas del conflicto: ser parte de la solución, no del problema. Cada regla existe porque en algún lugar del mundo su violación costó vidas inocentes.</div>
+      </div>
+
+      <div class="req-card">
+        <div class="req-num">Clave 5</div>
+        <div class="req-titulo">las fuerzas de paz de la ONU tiene responsabilidades concretas</div>
+        <div class="req-desc">Desde 1992, las fuerzas de paz de la ONU ha comprometido su nombre y su bandera en estas misiones. Cada nuevo contingente lleva consigo esa historia y la obligación de honrarla con conducta ejemplar ante el mundo.</div>
+      </div>
+
+      <div class="bib">Fuente: ONU DPKO/DFS — Doctrina Capstone (2008) · Carta ONU · DIH · DIDH · Estatuto de Roma · Manual CIDDHHURL M6 C6 Parte II</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Módulo 6 · Clase 6 Parte II — Reglas y Mejores Prácticas en Operaciones de Paz · CIDDHHURL</span>
+  <span class="ft">Carta ONU Caps. VI–VIII · DIH · DIDH · Doctrina Capstone 2008 · ST/SGB/2003/13</span>
+  <span class="ft">Sigla REALLY · 10 Reglas Blue Helmets · las fuerzas de paz de la ONU en Operaciones de Paz desde 1992</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 9 — Mecanismos de Prevención, Remediación y Responsabilidad Internacional · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--verde-oscuro:#0f3d2a;--verde-medio:#1e6b50;--crema:#f5f0e4;--naranja:#c9a84c;--dorado:#c9a84c;--negro:#111111;--texto-oscuro:#1a1a1a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#07251a;font-family:'Lora',serif;min-height:100vh;}
+  .header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+  .header>*{position:relative;z-index:2;}
+  .header::after{content:'';position:absolute;right:-45px;top:-45px;width:190px;height:190px;border-radius:50%;border:32px solid rgba(201,168,76,.04);pointer-events:none;}
+  .header-icon{width:54px;height:54px;background:var(--dorado);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 18px rgba(201,168,76,.4);}
+  .header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(1rem,2.8vw,1.55rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+  .header-text p{color:rgba(245,240,228,.95);font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+  .header-badge{margin-left:auto;background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5);color:#c9a84c;font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;white-space:nowrap;}
+  .progress-bar{height:4px;background:#0a2018;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--verde-medio),var(--dorado));transition:width .4s ease;width:20%;}
+  .nav-tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.18);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{flex:1;min-width:120px;padding:13px 14px;background:transparent;border:none;color:rgba(255,255,255,.38);font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:400;cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+  .nav-tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+  .nav-tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+  .seccion{display:none;animation:fadeIn .35s ease;}
+  .seccion.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .triptico{display:grid;min-height:580px;}
+  .t-3col{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+  .panel{padding:40px 38px;position:relative;overflow:hidden;}
+  .sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;}
+  .sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:.69rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:600;}
+  .panel.has-sidebar{padding-left:60px;}
+  .panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8.5rem;font-weight:700;right:8px;top:-8px;opacity:.055;color:#fff;line-height:1;pointer-events:none;user-select:none;}
+  .p-verde{background:var(--verde-oscuro);color:var(--crema);}
+  .p-verde .panel-label,.p-verde h2,.p-verde h3{color:#e8c86a;}
+  .p-verde p,.p-verde li{color: #ffffff;}
+  .p-verde .divider{background:var(--dorado);}
+  .p-verde strong{color:#ffffff;}
+  .p-verde-m{background:var(--verde-medio);color:var(--crema);}
+  .p-verde-m .panel-label,.p-verde-m h2,.p-verde-m h3{color:#e8c86a;}
+  .p-verde-m p,.p-verde-m li{color: #ffffff;}
+  .p-verde-m .divider{background:var(--dorado);}
+  .p-verde-m strong{color:#ffffff;}
+  .p-crema{background:var(--crema);color:var(--texto-oscuro);}
+  .p-crema .panel-label{color:var(--verde-medio);opacity:.75;}
+  .p-crema h2,.p-crema h3{color:var(--verde-oscuro);}
+  .p-crema p,.p-crema li{color:#2a2a2a;}
+  .p-crema .divider{background:var(--verde-oscuro);}
+  .p-crema strong{color:var(--verde-oscuro);}
+  .p-crema .sidebar-label{background:rgba(0,80,40,.1);}
+  .p-crema .panel-bgnum{color:#000;}
+  .p-crema li::before{color:var(--verde-medio);}
+  .p-naranja{background: #1a3520; color: #f5f0e4;}
+  .p-naranja .panel-label{color: rgba(201,168,76,0.9);}
+  .p-naranja h2,.p-naranja h3{color: #c9a84c;}
+  .p-naranja p,.p-naranja li{color: rgba(245,240,228,0.9);}
+  .p-naranja .divider{background: rgba(201,168,76,0.6);}
+  .p-naranja strong{color: #c9a84c;font-weight:700;}
+  .p-naranja .sidebar-label{background:rgba(0,0,0,.18);}
+  .p-naranja li::before{color: #c9a84c;}
+  .p-negro{background:var(--negro);color:var(--crema);}
+  .p-negro .panel-label,.p-negro h2,.p-negro h3{color:var(--dorado);}
+  .p-negro p,.p-negro li{color: #ffffff;}
+  .p-negro .divider{background:var(--dorado);}
+  .p-negro strong{color:var(--dorado);}
+  .panel-label{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+  .panel-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.3;}
+  h2{font-family:'Oswald',sans-serif;font-size:clamp(1.05rem,2.4vw,1.42rem);font-weight:700;line-height:1.15;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  h3{font-family:'Oswald',sans-serif;font-size:.87rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px;}
+  p{font-size:.83rem;line-height:1.72;margin-bottom:10px;}
+  ul{padding-left:0;list-style:none;margin:8px 0 12px;}
+  li{font-size:.81rem;line-height:1.65;padding:5px 0 5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.07);}
+  .p-crema li{border-bottom-color:rgba(0,0,0,.07);}
+  li::before{content:'▸';position:absolute;left:0;color:var(--dorado);font-size:.75rem;top:7px;}
+  .divider{width:48px;height:3px;margin:14px 0 20px;}
+  .portada-hero{background:linear-gradient(135deg,var(--verde-oscuro) 0%,#071d12 65%);padding:52px 48px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;min-height:440px;}
+  .portada-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(30,107,80,.28) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(201,168,76,.07) 0%,transparent 50%);}
+  .portada-eyebrow{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:#c9a84c;margin-bottom:18px;position:relative;z-index:1;}
+  .portada-titulo{font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;margin-bottom:16px;position:relative;z-index:1;}
+  .portada-titulo em{display:block;font-family:'Lora',serif;font-style:italic;font-size:.58em;color:rgba(255,255,255,.6);text-transform:none;letter-spacing:0;margin-top:6px;}
+  .portada-desc{font-size:.84rem;line-height:1.72;color:rgba(255,255,255,.62);max-width:520px;position:relative;z-index:1;margin-bottom:24px;}
+  .portada-chips{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;}
+  .chip{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.35);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;}
+  .card-item{background:rgba(0,0,0,.2);padding:13px 16px;margin-bottom:11px;border-left:3px solid var(--dorado);}
+  .card-item h4{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dorado);margin-bottom:5px;}
+  .card-item p{font-size:.79rem;margin:0;line-height:1.62;}
+  .p-crema .card-item{background:rgba(15,61,42,.07);border-left-color:var(--verde-oscuro);}
+  .p-crema .card-item h4{color:var(--verde-oscuro);}
+  .p-naranja .card-item{background:rgba(0,0,0,.15);border-left-color:rgba(255,255,255,.5);}
+  .p-naranja .card-item h4{color:#fff;}
+  .highlight-box{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.32);padding:13px 17px;margin:14px 0;}
+  .highlight-box p{font-size:.82rem;margin:0;line-height:1.65;}
+  .highlight-box strong{color:#c9a84c;}
+  .p-crema .highlight-box{background:rgba(201,168,76,.08);}
+  .p-verde .highlight-box strong,.p-negro .highlight-box strong{color:#ffb085;}
+  .gold-box{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);padding:13px 17px;margin:14px 0;}
+  .gold-box p{font-size:.82rem;margin:0;line-height:1.65;}
+  .p-crema .gold-box{background:rgba(201,168,76,.12);border-color:rgba(15,61,42,.3);}
+  .tl-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+  .p-crema .tl-item{border-bottom-color:rgba(0,0,0,.08);}
+  .tl-icon{font-size:1.2rem;min-width:32px;padding-top:2px;text-align:center;}
+  .tl-body{font-size:.82rem;line-height:1.65;margin:0;}
+  .step-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:flex-start;}
+  .p-crema .step-item{border-bottom-color:rgba(0,0,0,.08);}
+  .step-num{font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:700;color:var(--dorado);line-height:1;min-width:26px;}
+  .p-crema .step-num{color:var(--verde-oscuro);}
+  .step-body{font-size:.81rem;line-height:1.65;}
+  .prin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+  .prin-box{background:rgba(0,0,0,.18);border-top:2px solid var(--dorado);padding:10px 12px;}
+  .prin-box .pt{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;color:var(--dorado);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .prin-box .pd{font-size:.77rem;line-height:1.55;color:rgba(245,240,228,.8);}
+  .p-crema .prin-box{background:rgba(15,61,42,.07);border-top-color:var(--verde-oscuro);}
+  .p-crema .prin-box .pt{color:var(--verde-oscuro);}
+  .p-crema .prin-box .pd{color:#2a2a2a;}
+  .quote-block{border-left:4px solid var(--dorado);padding:10px 16px;margin:14px 0;background:rgba(0,0,0,.15);}
+  .p-crema .quote-block{background:rgba(15,61,42,.06);border-left-color:var(--verde-oscuro);}
+  .quote-block p{font-style:italic;font-size:.83rem;margin:0;line-height:1.7;}
+  .quote-attr{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;opacity:.65;}
+  .ref-item{font-size:.8rem;line-height:1.6;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);display:flex;gap:12px;}
+  .p-verde .ref-item,.p-verde-m .ref-item,.p-negro .ref-item{border-bottom-color:rgba(255,255,255,.1);}
+  .ref-num{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;color:#c9a84c;white-space:nowrap;padding-top:2px;font-weight:600;}
+  .pie{background:var(--negro);border-top:1px solid rgba(201,168,76,.2);padding:10px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .pie span{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.38);}
+  .pie-dot{display:inline-block;width:5px;height:5px;background:var(--dorado);border-radius:50%;margin-right:8px;vertical-align:middle;}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🌐</div>
+  <div class="header-text">
+    <h1>Módulo 9 — Prevención, Remediación y Responsabilidad Internacional</h1>
+    <p>CIDDHH · Acción Humanitaria · Psicología en Crisis · ONU · OEA · Dignidad Humana en Operaciones de Paz</p>
+  </div>
+  <div class="header-badge">Módulo 9</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:20%"></div></div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · Acción Humanitaria</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Humanismo y Principios</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Psicología en Crisis</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · ONU · OEA · Conclusión</button>
+</div>
+
+<!-- 1 · PORTADA -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Módulo 9 · Neuroimpact System · Material de Estudio</div>
+      <div class="portada-titulo">
+        Mecanismos de Prevención, Remediación y Responsabilidad Internacional
+        <em>Acción Humanitaria · Psicología en Crisis · Dignidad Humana en Operaciones de Paz</em>
+      </div>
+      <p class="portada-desc">El Módulo 9 integra la perspectiva humanitaria, psicológica e institucional de la protección de los DDHH. Aborda la Acción Humanitaria como defensa activa de la dignidad, los principios éticos del humanismo, la intervención psicosocial en emergencias y el rol de la ONU y la OEA en la lucha contra la impunidad.</p>
+      <div class="portada-chips">
+        <span class="chip">Acción Humanitaria</span>
+        <span class="chip">Dignidad Humana</span>
+        <span class="chip">Intervención en Crisis</span>
+        <span class="chip">Neuroimpact System</span>
+        <span class="chip">ONU · OEA</span>
+        <span class="chip">Corte IDH · CIDH</span>
+      </div>
+    </div>
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo 9</span></div>
+      <div class="panel-bgnum">9</div>
+      <div class="panel-label">Estructura del módulo</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">🤝</span><p class="tl-body"><strong>Acción Humanitaria:</strong> visión integral, continuum emergencia-desarrollo, prevención del riesgo y responsabilidad del Estado frente a violaciones de DDHH.</p></div>
+      <div class="tl-item"><span class="tl-icon">💡</span><p class="tl-body"><strong>Humanismo y principios éticos:</strong> raíces filosóficas, Médicos Sin Fronteras, los cinco principios básicos de la AH y la víctima como sujeto de derechos.</p></div>
+      <div class="tl-item"><span class="tl-icon">🧠</span><p class="tl-body"><strong>Psicología en Emergencias:</strong> intervención en crisis, Neuroimpact System, técnicas de estabilización y cuidado del personal humanitario.</p></div>
+      <div class="tl-item"><span class="tl-icon">🌐</span><p class="tl-body"><strong>ONU y OEA:</strong> gobernanza humanitaria global, Sistema Interamericano, Corte IDH, CIDH y el combate a la impunidad en Latinoamérica.</p></div>
+      <div class="tl-item"><span class="tl-icon">⚖️</span><p class="tl-body"><strong>Conclusión:</strong> la legitimidad del Estado y la confianza pública dependen del respeto a los DDHH y la ética en todas las operaciones de paz.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 9 · Portada</span><span><span class="pie-dot"></span>AH · Humanismo · Psicología en Crisis · ONU · OEA · CADH · Dignidad Humana</span></div>
+</div>
+
+<!-- 2 · ACCIÓN HUMANITARIA -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema I</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Qué es la Acción Humanitaria</div>
+      <h2>La Acción Humanitaria: Más Allá del Socorro</h2>
+      <div class="divider"></div>
+      <p>La AH busca asistir a las víctimas y aliviar su sufrimiento. Pero va mucho más allá: su núcleo es <strong>proteger los derechos fundamentales y defender la dignidad</strong>, incorporando la promoción (<em>advocacy</em>), el testimonio, la denuncia y la presión política (<em>lobby</em>) como herramientas esenciales.</p>
+      <p>Una visión integral implica trabajar para que las personas afectadas superen su vulnerabilidad y avancen hacia la <strong>autogestión</strong>, recuperando capacidades y el tejido social, familiar, político y organizativo.</p>
+      <h3>El continuum emergencia-desarrollo</h3>
+      <p>En contextos complejos, las necesidades de emergencia, rehabilitación y desarrollo <strong>coexisten</strong>. Las intervenciones deben articularse con las instituciones locales y nacionales con <strong>visión a largo plazo</strong>, orientadas a la construcción de espacios de paz, justicia social, reparación, lucha contra la impunidad y reconciliación.</p>
+      <div class="highlight-box"><p><strong>Participación y empoderamiento ciudadano</strong> son clave en todas las fases. Es fundamental potenciar los organismos locales y evitar crear nuevas instancias que dispersen recursos y debiliten la capacidad de resiliencia comunitaria.</p></div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema I.2</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Prevención y responsabilidad</div>
+      <h2>Prevención del Riesgo y Obligaciones del Estado</h2>
+      <div class="divider"></div>
+      <p>La prevención del riesgo en conflictos armados busca evitar violaciones de DDHH y DIH generando <strong>capacidades sociales e institucionales</strong> para la recuperación y reconstrucción del Estado Social y Democrático de Derecho.</p>
+      <div class="card-item"><h4>Transformación no violenta del conflicto</h4><p>Lo que debe prevenirse es la resolución violenta del conflicto, recuperando la <strong>política como mecanismo no violento de gestión</strong>. La estrategia de "sensibilidad a los conflictos" propone evitar impactos negativos ("no hacer daño") y maximizar la promoción de los derechos.</p></div>
+      <div class="card-item"><h4>Evitar la desviación de la ayuda</h4><p>Las organizaciones deben evaluar los contextos para <strong>evitar que la ayuda sea desviada</strong> por actores armados. La participación comunitaria real y evitar la imposición de modelos externos son cruciales para una respuesta efectiva y respetuosa.</p></div>
+      <div class="gold-box"><p><strong>Obligación del Estado:</strong> respetar y garantizar los DDHH, investigar seriamente las violaciones y sancionar a los responsables. El deber de prevención abarca medidas jurídicas, políticas, administrativas y culturales. El Estado responde por actos de particulares cuando hay <strong>falta de debida diligencia</strong> y conocía un riesgo real e inmediato.</p></div>
+      <div class="quote-block"><p>"Las víctimas de violaciones de DDHH tienen derecho a una reparación adecuada: restitución a la situación previa o, de no ser posible, justas indemnizaciones y otras reparaciones."</p><p class="quote-attr">— Módulo 9 · CIDDHH</p></div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema I.3</span></div>
+      <div class="panel-bgnum">I</div>
+      <div class="panel-label">Reparación y responsabilidad</div>
+      <h2>Reparación Integral a Víctimas y Responsabilidad por Omisión</h2>
+      <div class="divider"></div>
+      <p>Las víctimas de violaciones de DDHH tienen derecho a una <strong>reparación adecuada</strong>. El Estado tiene la obligación de adoptar todas las medidas necesarias para hacer efectiva esa reparación.</p>
+      <h3>Formas de reparación reconocidas</h3>
+      <ul>
+        <li><strong>Restitución:</strong> devolver a la víctima a la situación anterior a la violación</li>
+        <li><strong>Indemnización:</strong> compensación económica por daños materiales e inmateriales</li>
+        <li><strong>Rehabilitación:</strong> atención médica, psicológica, jurídica y social integral</li>
+        <li><strong>Satisfacción:</strong> reconocimiento público, disculpas, conmemoración</li>
+        <li><strong>Garantías de no repetición:</strong> reformas institucionales, formación en DDHH</li>
+      </ul>
+      <div class="gold-box"><p><strong>Responsabilidad por omisión:</strong> el Estado responde no solo por los actos directos de sus agentes, sino también cuando muestra <strong>falta de debida diligencia</strong> para prevenir violaciones por terceros, especialmente cuando conocía un riesgo real e inmediato y tenía posibilidades razonables de prevenirlo.</p></div>
+      <div class="ref-item" style="margin-top:10px;"><span class="ref-num">CADH</span>Art. 63.1 — Facultad de la Corte IDH de disponer la reparación de las consecuencias de las violaciones.</div>
+      <div class="ref-item"><span class="ref-num">DDHH</span>Arts. 1.1 y 2 CADH — Obligaciones de respetar, garantizar y adoptar medidas internas efectivas.</div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 9 · Tema I · Acción Humanitaria y Responsabilidad del Estado</span><span><span class="pie-dot"></span>AH · Continuum Emergencia-Desarrollo · Prevención · Reparación · Debida Diligencia</span></div>
+</div>
+
+<!-- 3 · HUMANISMO Y PRINCIPIOS -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Tema II</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Raíces filosóficas</div>
+      <h2>Humanismo, Filantropía y Fundamentos Éticos de la AH</h2>
+      <div class="divider"></div>
+      <p>El humanitarismo tiene raíces en concepciones occidentales de caridad y filantropía. Las ideas humanistas tempranas de <strong>Bartolomé de las Casas y Francisco de Vitoria</strong> cuestionaron la explotación y buscaron el reconocimiento de la <strong>dignidad de todos los individuos</strong>, sentando precedentes para los derechos humanos.</p>
+      <p>Estas ideas representan la <strong>reclamación de justicia social y derechos</strong>, en contraste con un humanitarismo inicial centrado en paliar secuelas sin abordar las causas estructurales.</p>
+      <div class="card-item"><h4>Médicos Sin Fronteras (MSF): un giro histórico</h4><p>MSF marcó un giro hacia un humanitarismo basado en los DDHH, combinando la actividad humanitaria con la <strong>denuncia pública de violaciones</strong>. Argumenta que los DDHH son más importantes que la soberanía y que el silencio ante atrocidades es moralmente inaceptable. Considera la AH como una <strong>acción política</strong> por su interacción con las fuerzas en conflicto.</p></div>
+      <div class="highlight-box"><p><strong>La víctima como sujeto de derechos:</strong> debe verse como un <strong>sujeto de derechos, ciudadanía política y constructor de paz</strong>, no como un mero objeto de ayuda. Esta visión transforma el enfoque de toda acción humanitaria e integra la perspectiva de DDHH.</p></div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema II.2</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Los cinco principios</div>
+      <h2>Los Cinco Principios Básicos de la Acción Humanitaria</h2>
+      <div class="divider"></div>
+      <p>Estos principios guían toda intervención humanitaria y constituyen la base del comportamiento profesional ético en este campo:</p>
+      <div class="prin-grid">
+        <div class="prin-box"><div class="pt">🤲 Humanidad</div><div class="pd">Respetar la dignidad humana y aliviar el sufrimiento sin discriminación alguna por ningún motivo.</div></div>
+        <div class="prin-box"><div class="pt">⚖️ Neutralidad</div><div class="pd">No tomar partido en hostilidades ni controversias políticas, religiosas o ideológicas entre las partes.</div></div>
+        <div class="prin-box"><div class="pt">🎯 Imparcialidad</div><div class="pd">Basarse solo en las necesidades de las personas. No discriminar. Actuar en favor de las víctimas por imperativos éticos.</div></div>
+        <div class="prin-box"><div class="pt">🔒 Independencia</div><div class="pd">Actuar autónomamente de los poderes políticos, económicos o militares en juego en la situación.</div></div>
+      </div>
+      <div class="card-item"><h4>🌍 Universalidad</h4><p>Socorrer a cualquier víctima en cualquier lugar del mundo, sin distinción de nacionalidad, etnia, religión u otras características personales.</p></div>
+      <div class="highlight-box"><p><strong>Debate sobre la neutralidad:</strong> se cuestiona su aplicación en contextos donde la violencia se dirige directamente contra la población civil. En estos casos, algunos argumentan que la <strong>imparcialidad debe primar</strong>, actuando en favor de las víctimas por imperativos éticos aunque implique cierto posicionamiento.</p></div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema II.3</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Gestión no violenta del conflicto</div>
+      <h2>Estrategias de Prevención y Gestión No Violenta</h2>
+      <div class="divider"></div>
+      <p>La estrategia de <strong>"sensibilidad a los conflictos"</strong> evalúa el impacto de toda intervención en el contexto, buscando evitar impactos negativos y maximizar los positivos como la promoción de los derechos y el fortalecimiento institucional.</p>
+      <h3>Niveles de prevención humanitaria</h3>
+      <div class="tl-item"><span class="tl-icon">🛡️</span><p class="tl-body"><strong>Prevención directa:</strong> anticiparse a la escalada de violencia con acciones jurídicas, políticas, administrativas y culturales que protejan los DDHH antes de que ocurran violaciones.</p></div>
+      <div class="tl-item"><span class="tl-icon">⚠️</span><p class="tl-body"><strong>Protección ante el daño inminente:</strong> actuación urgente cuando existe un riesgo real e inmediato para individuos identificados, con medidas proporcionales y razonables.</p></div>
+      <div class="tl-item"><span class="tl-icon">🔄</span><p class="tl-body"><strong>Restauración tras la violación:</strong> reparación integral, rehabilitación de víctimas y garantías de no repetición para reconstruir el tejido social e institucional.</p></div>
+      <div class="tl-item"><span class="tl-icon">🏛️</span><p class="tl-body"><strong>Reconstrucción institucional:</strong> recuperar la política como mecanismo no violento, impulsando dinámicas constructivas y apoyando actores sociales e institucionales legítimos.</p></div>
+      <div class="quote-block"><p>"El humanismo no es inmovilismo social: es la reclamación activa de justicia social y derechos, desde el reconocimiento de la dignidad de todos los individuos."</p><p class="quote-attr">— Módulo 9 · CIDDHH</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 9 · Tema II · Humanismo, Principios Éticos y Gestión No Violenta</span><span><span class="pie-dot"></span>MSF · Humanidad · Neutralidad · Imparcialidad · Independencia · Universalidad</span></div>
+</div>
+
+<!-- 4 · PSICOLOGÍA EN CRISIS -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema III</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Psicología en Emergencias</div>
+      <h2>Psicología en Emergencias y Desastres: Intervención Psicosocial</h2>
+      <div class="divider"></div>
+      <p>La <strong>Psicología en Emergencias y Desastres</strong> estudia las reacciones individuales y grupales ante crisis e implementa <strong>estrategias de intervención psicosocial</strong> para prevenir, optimizar la alerta y reducir respuestas disfuncionales. Las reacciones varían según el evento, experiencias previas, apoyo social, salud, cultura y edad.</p>
+      <h3>La intervención en crisis busca:</h3>
+      <ul>
+        <li>Detener la descompensación psíquica aguda</li>
+        <li>Aliviar el sufrimiento y restaurar el funcionamiento</li>
+        <li>Estabilizar al individuo y readaptarlo al entorno</li>
+        <li>Prevenir o mitigar el impacto postraumático</li>
+        <li>Iniciar nuevas formas de percibir, pensar y sentir</li>
+      </ul>
+      <div class="card-item"><h4>Elementos del estado crítico</h4><p>Evento peligroso → estado vulnerable → factor precipitante → estado de crisis activo.</p></div>
+      <div class="card-item"><h4>Fases de una crisis</h4><p>Evento precipitante → respuesta desorganizada → explosión → estabilización → adaptación.</p></div>
+      <div class="highlight-box"><p><strong>Neuroimpact System:</strong> aborda las respuestas emocionales y cognitivas al trauma desde su impacto neurológico y psicológico. Las técnicas buscan modular las respuestas psicológicas y fisiológicas incidiendo directamente sobre el sistema nervioso autónomo.</p></div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema III.2</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El psicólogo interviniente</div>
+      <h2>El Psicólogo Interviniente: Perfil, Actitudes y Técnicas</h2>
+      <div class="divider"></div>
+      <p>El rol requiere <strong>formación específica, habilidades de comunicación, estabilidad emocional, autocontrol, capacidad resolutiva, trabajo en equipo y respeto por el código ético.</strong></p>
+      <h3>Actitudes clave del interviniente</h3>
+      <ul>
+        <li>Aceptación, respeto y empatía genuina hacia el afectado</li>
+        <li>Escucha responsable, activa y sin juicio previo</li>
+        <li>Ser cortés, honesto, transparente y realista</li>
+        <li>Promover la dignidad y fortalecer la confianza y seguridad</li>
+        <li>Revisar constantemente las propias emociones e impactos</li>
+      </ul>
+      <h3>Técnicas de intervención en crisis</h3>
+      <div class="step-item"><span class="step-num">①</span><span class="step-body">Técnica de <strong>"enraizado" (grounding):</strong> conectar con la realidad externa para interrumpir la espiral disociativa o de pánico agudo.</span></div>
+      <div class="step-item"><span class="step-num">②</span><span class="step-body"><strong>Ejercicios de respiración:</strong> regulación del sistema nervioso autónomo para reducir la activación fisiológica del estrés agudo.</span></div>
+      <div class="step-item"><span class="step-num">③</span><span class="step-body"><strong>Ejercicio físico y escritura en diario:</strong> herramientas para externalizar emociones y mantener conexión con el presente.</span></div>
+      <div class="step-item"><span class="step-num">④</span><span class="step-body"><strong>Reencuadre de la situación:</strong> ofrecer nuevas perspectivas cognitivas que reduzcan la catastrofización y favorezcan la adaptación.</span></div>
+      <div class="gold-box"><p><strong>Manejo de emociones intensas:</strong> las técnicas buscan estabilizar a los afectados ayudando a manejar el coraje y el estrés extremo. La intervención oportuna reduce significativamente el riesgo de desarrollar trastorno de estrés postraumático (PTSD).</p></div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Tema III.3</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Cuidado del personal humanitario</div>
+      <h2>Defusing, Debriefing y Cuidado del Interviniente</h2>
+      <div class="divider"></div>
+      <p>El cuidado del <strong>personal humanitario y los psicólogos intervinientes</strong> es crucial. Quien ayuda en crisis también está expuesto a trauma vicario y agotamiento emocional; su protección es condición ética y operativa indispensable.</p>
+      <h3>Herramientas de apoyo psicológico grupal</h3>
+      <div class="tl-item"><span class="tl-icon">🌊</span><p class="tl-body"><strong>Desmovilización (defusing):</strong> apoyo grupal inmediato tras la intervención para normalizar reacciones, compartir experiencias y prevenir secuelas psicológicas en el equipo.</p></div>
+      <div class="tl-item"><span class="tl-icon">💬</span><p class="tl-body"><strong>Debriefing:</strong> proceso grupal estructurado y diferido, más profundo, para procesar la experiencia traumática colectiva y prevenir estrés postraumático en el personal interviniente.</p></div>
+      <div class="highlight-box"><p><strong>Base de ambas herramientas:</strong> los principios de la intervención en crisis. Permiten compartir experiencias, normalizar reacciones y prevenir secuelas en el personal que trabaja en entornos de alta tensión emocional y exposición a la violencia.</p></div>
+      <h3>Principios del cuidado institucional</h3>
+      <ul>
+        <li>No exponer al interviniente a riesgos innecesarios</li>
+        <li>Proveer supervisión y espacios de contención emocional regulares</li>
+        <li>Reconocer el estrés como reacción normal, no como debilidad</li>
+        <li>Facilitar la rotación y los relevos del personal en primera línea</li>
+      </ul>
+      <div class="ref-item" style="margin-top:10px;"><span class="ref-num">NIS</span>Neuroimpact System — protocolo de intervención psicológica en crisis con base en el impacto neurológico del trauma y el estrés agudo en operaciones humanitarias y de paz.</div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 9 · Tema III · Psicología en Emergencias y Cuidado del Interviniente</span><span><span class="pie-dot"></span>Intervención en Crisis · Grounding · Defusing · Debriefing · Neuroimpact · PTSD</span></div>
+</div>
+
+<!-- 5 · ONU, OEA Y CONCLUSIÓN -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Tema IV</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">ONU y gobernanza global</div>
+      <h2>La ONU: Gobernanza Humanitaria Global y sus Límites</h2>
+      <div class="divider"></div>
+      <p>El humanitarismo se ha consolidado como pilar de la gobernanza global, <strong>acogido en el seno de la ONU</strong> después de la Guerra Fría. La ONU fue creada para <strong>promover la paz, la cooperación y los DDHH</strong>, incluyendo la cooperación internacional en la solución de problemas humanitarios.</p>
+      <h3>Hitos institucionales de la ONU</h3>
+      <ul>
+        <li>Desde 1990 el Consejo de Seguridad emite resoluciones con retórica humanitaria</li>
+        <li>Creación del <strong>Departamento de Asuntos Humanitarios (DHA)</strong></li>
+        <li>Intervenciones militares bajo el auspicio de la ONU (Afganistán, etc.)</li>
+        <li>En 2018, la ONU incluyó a países en crisis humanitaria en su <strong>plan anual de ayuda humanitaria</strong> por primera vez</li>
+        <li>La OACNUDH instó a las autoridades venezolanas a atender la crisis humanitaria</li>
+      </ul>
+      <div class="highlight-box"><p><strong>Crisis de legitimidad:</strong> el sistema de la ONU atraviesa una grave crisis por su dependencia de los intereses de los grandes Estados. En países en crisis humanitaria (2018), no declaró oficialmente emergencia humanitaria aunque usó el término en sus resoluciones, evidenciando la tensión política-acción humanitaria.</p></div>
+      <div class="gold-box"><p><strong>Falta de coordinación:</strong> se señala una deficiente coordinación estratégica entre las agencias de cooperación humanitaria en contextos de postconflicto, incluso entre los propios componentes del sistema de Naciones Unidas.</p></div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Tema IV.2</span></div>
+      <div class="panel-bgnum">IV</div>
+      <div class="panel-label">OEA y Sistema Interamericano</div>
+      <h2>La OEA y el Sistema Interamericano: Combate a la Impunidad</h2>
+      <div class="divider"></div>
+      <p>El <strong>Sistema Interamericano</strong> es fundamental para desafiar los contextos de impunidad en Latinoamérica. Sus órganos de tutela —<strong>Corte IDH y CIDH</strong>— son actores clave en la protección y garantía de los DDHH en el continente.</p>
+      <div class="card-item"><h4>🏛️ Corte Interamericana de DDHH</h4><p>Según el art. 63.1 de la CADH, puede disponer la reparación de las consecuencias de las violaciones. Ha sido crucial en el análisis de violaciones, incluso previas a la ratificación de su competencia, a través del examen del cumplimiento de la obligación estatal de investigar, juzgar y sancionar. Ha declarado constantemente la <strong>incompatibilidad de las leyes de amnistía</strong> con las obligaciones internacionales.</p></div>
+      <div class="card-item"><h4>📋 Comisión Interamericana de DDHH (CIDH)</h4><p>Promueve la observancia y defensa de los DDHH en el continente. Recibe peticiones individuales, emite medidas cautelares, informes y recomendaciones. Actúa como filtro previo a la Corte IDH.</p></div>
+      <h3>Aportes jurisprudenciales clave de la Corte IDH</h3>
+      <ul>
+        <li>Estableció estándares para luchar contra la <strong>impunidad</strong> y reconfigurar la justicia transicional</li>
+        <li>Fijó estándares sobre responsabilidad del Estado por actos de particulares basados en <strong>falta de diligencia y tolerancia/complicidad</strong></li>
+        <li>Contribuyó al desarrollo del Derecho Internacional de los DDHH a través de su jurisprudencia</li>
+      </ul>
+      <div class="quote-block"><p>"La Convención Americana sobre Derechos Humanos es el marco normativo fundamental de protección en el derecho común regional americano."</p><p class="quote-attr">— Módulo 9 · CIDDHH</p></div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">V</div>
+      <div class="panel-label">Síntesis final</div>
+      <h2>Conclusión: Legitimidad, Ética y Dignidad en las Operaciones de Paz</h2>
+      <div class="divider"></div>
+      <p>Este módulo es <strong>indispensable</strong> porque equipa a los defensores y gestores de DDHH con el conocimiento necesario para dialogar eficazmente, evaluar y promover el respeto por los DDHH y el DIH dentro de las fuerzas armadas y en los espacios de paz.</p>
+      <div class="tl-item"><span class="tl-icon">⚖️</span><p class="tl-body"><strong>Legitimidad del Estado:</strong> la comprensión de prevención, remediación y responsabilidad es fundamental para asegurar que la fuerza del Estado se ejerza siempre de manera legítima, profesional y ética.</p></div>
+      <div class="tl-item"><span class="tl-icon">🌐</span><p class="tl-body"><strong>CADH y obligaciones:</strong> la responsabilidad internacional surge de la violación de las obligaciones de respetar y garantizar los DDHH consagradas en los artículos 1.1 y 2 de la CADH.</p></div>
+      <div class="tl-item"><span class="tl-icon">🧠</span><p class="tl-body"><strong>Enfoque integral:</strong> la protección efectiva de los DDHH requiere integrar la acción humanitaria, la intervención psicosocial y los mecanismos institucionales internacionales de manera articulada.</p></div>
+      <div class="tl-item"><span class="tl-icon">🏅</span><p class="tl-body"><strong>Confianza pública:</strong> la legitimidad de las acciones del Estado y la confianza ciudadana dependen directamente del respeto a los principios de DDHH, DIH y ética en todas las operaciones.</p></div>
+      <div class="ref-item" style="margin-top:14px;"><span class="ref-num">REF 01</span>CADH Arts. 1.1 y 2 — Obligaciones de respetar, garantizar y adoptar medidas de derecho interno efectivas.</div>
+      <div class="ref-item"><span class="ref-num">REF 02</span>CADH Art. 63.1 — Reparación por la Corte IDH de las consecuencias de las violaciones de derechos.</div>
+      <div class="ref-item"><span class="ref-num">REF 03</span>Corte IDH — Jurisprudencia sobre impunidad, justicia transicional y responsabilidad del Estado por actos de particulares.</div>
+      <div class="ref-item"><span class="ref-num">REF 04</span>Neuroimpact System — Protocolo de intervención psicológica en crisis aplicado al contexto humanitario y de operaciones de paz.</div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 9 · Tema IV-V · ONU · OEA · Corte IDH · CIDH · Conclusión</span><span><span class="pie-dot"></span>Sistema Interamericano · Impunidad · CADH · Justicia Transicional · Legitimidad · Ética</span></div>
+</div>
+
+<script>
+  const progresos={'1':'20%','2':'40%','3':'60%','4':'80%','5':'100%'};
+  function ir(idx,btn){
+    document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+    document.getElementById('s'+idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width=progresos[idx];
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

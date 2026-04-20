@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 11 — Talleres Prácticos y Simulaciones · DDHH Internacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul:         #1e2d10;
+    --azul-medio:   #3a4e20;
+    --azul-claro:   #5a6e2a;
+    --dorado:       #d4af37;
+    --crema:        #f5f0e8;
+    --negro:        #0a0a0a;
+    --accent:       #c0392b;   /* rojo institucional para acento */
+    --gris:         #3a3a3a;
+    --blanco:       #fdfaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a1a08;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background-color: #1e2d10;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');
+    background-size: 400px 200px;
+    background-repeat: repeat;
+    padding: 48px 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 80px
+    );
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--dorado);
+    opacity: 0.07;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    margin-bottom: 18px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    color: #c9a84c; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span { color: var(--dorado); font-style: italic; }
+  .hero-sub {
+    color: rgba(245,240,228,0.92);
+    font-size: 0.88rem;
+    letter-spacing: 1px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── TABS ─── */
+  .nav-tabs {
+    background: var(--negro);
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--verde-medio);
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--crema); background: rgba(255,255,255,0.04); }
+  .nav-tab.active {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+    background: rgba(212,175,55,0.06);
+  }
+
+  /* ─── PROGRESO ─── */
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul-claro), var(--dorado));
+    transition: width 0.4s ease;
+  }
+
+  /* ─── TRIPTICO ─── */
+  .triptico-wrap {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .triptico-wrap.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .triptico {
+    display: grid;
+    max-width: 100%;
+    min-height: 680px;
+  }
+
+  /* ─── PANEL BASE ─── */
+  .panel {
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 900;
+    position: absolute;
+    top: -10px; right: 16px;
+    line-height: 1;
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+    color: #000;
+  }
+  .panel-label {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+  .panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 20px 0 10px;
+  }
+  .panel p {
+    font-size: 0.87rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+  .panel ul {
+    list-style: none;
+    margin: 8px 0 14px;
+  }
+  .panel ul li {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+    font-weight: 300;
+  }
+  .panel ul li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    font-size: 0.45rem;
+    top: 6px;
+  }
+  .divider {
+    width: 40px;
+    height: 3px;
+    margin: 18px 0;
+    border-radius: 2px;
+  }
+
+  /* ─── VARIANTES DE PANEL ─── */
+
+  /* Azul oscuro */
+  .p-azul {
+    background: var(--azul);
+    color: var(--crema);
+  }
+  .p-azul .panel-label { color: var(--dorado); }
+  .p-azul h2, .p-azul h3 { color: #e8c86a; }
+  .p-azul p, .p-azul li { color: #ffffff; }
+  .p-azul li::before { color: var(--dorado); }
+  .p-azul .divider { background: var(--dorado); }
+  .p-azul .panel-num { color: #fff; }
+
+  /* Azul medio */
+  .p-medio {
+    background: var(--azul-medio);
+    color: var(--crema);
+  }
+  .p-medio .panel-label { color: var(--dorado); }
+  .p-medio h2, .p-medio h3 { color: #e8c86a; }
+  .p-medio p, .p-medio li { color: #ffffff; }
+  .p-medio li::before { color: var(--dorado); }
+  .p-medio .divider { background: var(--dorado); }
+  .p-medio .panel-num { color: #fff; }
+
+  /* Crema claro */
+  .p-crema {
+    background: var(--crema);
+    color: var(--gris);
+  }
+  .p-crema .panel-label { color: var(--verde-medio); }
+  .p-crema h2, .p-crema h3 { color: var(--verde-oscuro); }
+  .p-crema p, .p-crema li { color: #444; }
+  .p-crema li::before { color: var(--accent); }
+  .p-crema .divider { background: var(--accent); }
+
+  /* Dorado oscuro */
+  .p-dorado {
+    background: #12193a;
+    color: var(--crema);
+  }
+  .p-dorado .panel-label { color: var(--dorado); }
+  .p-dorado h2, .p-dorado h3 { color: var(--dorado); }
+  .p-dorado p, .p-dorado li { color: rgba(245,240,232,0.82); }
+  .p-dorado li::before { color: var(--accent); }
+  .p-dorado .divider { background: var(--dorado); }
+  .p-dorado .panel-num { color: #fff; }
+
+  /* Panel oscuro neutro */
+  .p-oscuro {
+    background: #0d1828;
+    color: var(--crema);
+  }
+  .p-oscuro .panel-label { color: var(--azul-claro); }
+  .p-oscuro h2, .p-oscuro h3 { color: #fff; }
+  .p-oscuro p, .p-oscuro li { color: rgba(245,240,232,0.82); }
+  .p-oscuro li::before { color: var(--azul-claro); }
+  .p-oscuro .divider { background: var(--azul-claro); }
+
+  /* Panel rojo/acento */
+  .p-accent {
+    background: var(--accent);
+    color: #fff;
+  }
+  .p-accent .panel-label { color: rgba(255,255,255,0.7); }
+  .p-accent h2, .p-accent h3 { color: #fff; }
+  .p-accent p, .p-accent li { color: rgba(255,255,255,0.92); }
+  .p-accent li::before { color: rgba(255,255,255,0.6); }
+  .p-accent .divider { background: rgba(255,255,255,0.5); }
+  .p-accent .panel-num { color: #fff; }
+
+  /* ─── QUOTE BOX ─── */
+  .quote-box {
+    border-left: 4px solid var(--dorado);
+    padding: 12px 18px;
+    margin: 16px 0;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.05);
+  }
+  .quote-box.alt {
+    border-color: var(--accent);
+    background: rgba(0,0,0,0.12);
+  }
+  .quote-author {
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 6px;
+  }
+
+  /* ─── PORTADA ESPECIAL ─── */
+  .portada-panel {
+    background: var(--azul);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portada-panel::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 60px solid var(--azul-medio);
+    opacity: 0.4;
+  }
+  .portada-panel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--dorado);
+    opacity: 0.08;
+    transform: translate(40%, 40%);
+  }
+  .portada-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-titulo em {
+    color: var(--dorado);
+    display: block;
+    font-style: italic;
+  }
+  .portada-desc {
+    color: rgba(245,240,232,0.7);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    max-width: 420px;
+    font-weight: 300;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .portada-tag {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── DATO TAG ─── */
+  .dato-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .dato-tag.gold {
+    background: var(--dorado);
+    color: var(--negro);
+  }
+  .dato-tag.blue {
+    background: var(--azul-claro);
+    color: #fff;
+  }
+
+  /* ─── CASO BOX ─── */
+  .caso-box {
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--dorado);
+    padding: 12px 14px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .caso-box .caso-titulo {
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .caso-box p {
+    margin-bottom: 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  .caso-box.rojo { border-color: var(--accent); }
+  .caso-box.azul { border-color: var(--azul-claro); }
+
+  /* ─── BIB ─── */
+  .bib-item {
+    font-size: 0.78rem;
+    line-height: 1.65;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-weight: 300;
+  }
+  .bib-item:last-child { border-bottom: none; }
+  .bib-item strong {
+    display: block;
+    font-weight: 500;
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  /* ─── GRIDS ─── */
+  .grid-portada { grid-template-columns: 1fr 1fr; }
+  .grid-tres    { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-dos     { grid-template-columns: 1fr 1fr; }
+
+  @media(max-width:900px) {
+    .grid-tres { grid-template-columns: 1fr; }
+  }
+  @media(max-width:700px) {
+    .grid-portada, .grid-dos { grid-template-columns: 1fr; }
+    .panel { padding: 32px 24px; }
+    .portada-panel { padding: 40px 28px; }
+  }
+
+  /* ─── FOOTER ─── */
+  .pie {
+    background: #040b16;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid rgba(212,175,55,0.15);
+  }
+  .pie span {
+    color: rgba(255,255,255,0.28);
+    font-size: 0.67rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .pie-dot {
+    width: 6px; height: 6px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 6px;
+  }
+
+  /* ─── STAT CARD ─── */
+  .stat-row {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 80px;
+    background: rgba(255,255,255,0.06);
+    padding: 10px 12px;
+    text-align: center;
+    border-top: 2px solid var(--dorado);
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dorado);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card .lbl {
+    font-size: 0.67rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Módulo 11 · Certificación Internacional en DDHH</div>
+  <h1>Talleres Prácticos<br><span>y Simulaciones</span></h1>
+  <p class="hero-sub">Dilemas éticos, liderazgo consciente y derechos humanos en contexto operativo</p>
+</div>
+
+<!-- PROGRESO -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width:20%"></div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="cambiar(0,this)">01 · Portada</button>
+  <button class="nav-tab" onclick="cambiar(1,this)">02 · Marco Ético</button>
+  <button class="nav-tab" onclick="cambiar(2,this)">03 · Casos 2025–26</button>
+  <button class="nav-tab" onclick="cambiar(3,this)">04 · Panorama Global</button>
+  <button class="nav-tab" onclick="cambiar(4,this)">05 · Bibliografía</button>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PÁGINA 1: PORTADA                 -->
+<!-- ═══════════════════════════════════ -->
+<div class="triptico-wrap active" id="tab0">
+  <div class="triptico grid-portada">
+
+    <div class="portada-panel">
+      <div class="dato-tag">Internacional · 2025–2026</div>
+      <div class="portada-titulo">
+        Dilemas Éticos<br>en Operaciones
+        <em>de Seguridad</em>
+      </div>
+      <p class="portada-desc">
+        Cuando la teoría se convierte en acción: escenarios reales, decisiones difíciles y el ejercicio del liderazgo ético bajo presión. Un espacio para aprender desde la experiencia, no solo desde la norma.
+      </p>
+      <span class="portada-tag">◆ Módulo 11 · Talleres y Simulaciones</span>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-num">I</div>
+      <div class="panel-label">Enfoque del Módulo</div>
+      <h2>Del Conocimiento a la Convicción</h2>
+      <div class="divider"></div>
+      <p>El Módulo 11 no evalúa respuestas correctas: activa procesos de reflexión ética, autorregulación emocional y liderazgo consciente. El aprendizaje ocurre en la tensión entre el deber institucional y la dignidad humana.</p>
+      <p>Los participantes se enfrentan a situaciones que espejean dilemas reales: ¿cómo reacciona nuestro cerebro ante la presión? ¿qué valores guían la decisión cuando no hay tiempo para consultar un manual?</p>
+      <div class="quote-box alt">
+        "Los derechos humanos no se enseñan, se encarnan. Y para encarnarlos, hay que tener el valor de mirar dentro de uno mismo."
+        <div class="quote-author">— Dr. Eduardo Carreón</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Módulo 11 · Talleres Prácticos y Simulaciones</span>
+    <span><span class="pie-dot"></span>Página 1 de 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PÁGINA 2: MARCO ÉTICO             -->
+<!-- ═══════════════════════════════════ -->
+<div class="triptico-wrap" id="tab1">
+  <div class="triptico grid-tres">
+
+    <div class="panel p-azul">
+      <div class="panel-num">II</div>
+      <div class="panel-label">Neuroimpact System</div>
+      <h2>El Cerebro Tripartito en Situaciones de Tensión</h2>
+      <div class="divider"></div>
+      <p>La neurobiología del liderazgo ético parte del modelo del cerebro tripartito: el cerebro <strong>reptil</strong> que reacciona instintivamente, el sistema <strong>límbico</strong> que siente, y la <strong>neocorteza</strong> que delibera y decide.</p>
+      <p>En escenarios de alta presión, los primeros dos sistemas dominan. El entrenamiento ético consiste en fortalecer la intervención de la neocorteza sin suprimir la empatía del sistema límbico.</p>
+      <div class="caso-box">
+        <div class="caso-titulo">Implicación práctica</div>
+        <p>Un oficial que conoce su propia respuesta neurológica puede liderar con más ecuanimidad y menos reactividad ante la adversidad.</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-label">Dilemas Éticos</div>
+      <h2>Preguntas que no se Responden con Teoría</h2>
+      <div class="divider"></div>
+      <p>Las simulaciones plantean preguntas que solo se enfrentan en la vivencia:</p>
+      <h3>Dilemas recurrentes en operaciones</h3>
+      <ul>
+        <li>¿Cómo actuar ante una orden que vulnera derechos civiles?</li>
+        <li>¿Cuándo la lealtad institucional entra en conflicto con la ética personal?</li>
+        <li>¿Qué parte del cerebro lidera cuando debemos decidir entre obedecer y proteger?</li>
+        <li>¿Cómo proteger a poblaciones vulnerables bajo reglas de enfrentamiento restrictivas?</li>
+      </ul>
+      <p>Estas preguntas no se resuelven en el aula. Se enfrentan viviéndolas, con disposición, apertura y coraje.</p>
+    </div>
+
+    <div class="panel p-oscuro">
+      <div class="panel-label">Actividades del Módulo</div>
+      <h2>Metodología de Aprendizaje Vivencial</h2>
+      <div class="divider"></div>
+      <ul>
+        <li><strong>Simulaciones narrativas</strong> que presentan dilemas éticos complejos en contextos de seguridad real.</li>
+        <li><strong>Reflexiones escritas</strong> orientadas al análisis emocional y estratégico de cada situación.</li>
+        <li><strong>Autoevaluaciones</strong> que permiten identificar fortalezas y áreas de mejora individual.</li>
+        <li><strong>Compromisos éticos finales</strong> donde cada participante define su "pacto de dignidad" personal.</li>
+      </ul>
+      <div class="quote-box">
+        El objetivo no es medir lo que saben, sino transformar cómo actúan.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Marco Ético y Metodología</span>
+    <span><span class="pie-dot"></span>Página 2 de 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PÁGINA 3: CASOS 2025–26           -->
+<!-- ═══════════════════════════════════ -->
+<div class="triptico-wrap" id="tab2">
+  <div class="triptico grid-tres">
+
+    <div class="panel p-medio">
+      <div class="panel-num">III</div>
+      <div class="panel-label">Contexto Global 2025</div>
+      <h2>Violaciones Documentadas en Conflictos Activos</h2>
+      <div class="divider"></div>
+      <p>Los organismos internacionales han documentado en 2025 patrones sistemáticos de violación de derechos en zonas de conflicto y operaciones antinarcóticos.</p>
+
+      <div class="caso-box rojo">
+        <div class="caso-titulo">Sudán — Crisis humanitaria activa</div>
+        <p>ACNUR y CICR reportaron en 2025 más de 10 millones de desplazados internos y uso documentado de civiles como escudos. Las fuerzas de seguridad de ambas partes fueron señaladas por el Consejo de DDHH de la ONU.</p>
+      </div>
+
+      <div class="caso-box azul">
+        <div class="caso-titulo">zonas de operaciones de paz de la ONU — Colapso institucional y DDHH</div>
+        <p>La misión multinacional de apoyo a la seguridad en zonas de operaciones de paz de la ONU (MAS), activa desde 2024, enfrentó en 2025 acusaciones por parte de Human Rights Watch sobre proporcionalidad en operaciones urbanas en Puerto Príncipe.</p>
+      </div>
+
+      <p>Estos casos se emplean como material de simulación en el módulo para identificar decisiones críticas y rutas de acción ética.</p>
+    </div>
+
+    <div class="panel p-crema">
+      <div class="panel-label">Región Andina 2025–2026</div>
+      <h2>Operaciones de Seguridad y Tensiones Éticas</h2>
+      <div class="divider"></div>
+
+      <div class="caso-box rojo">
+        <div class="caso-titulo">Postconflicto — Conflictos armados reactivados</div>
+        <p>En 2025, la ruptura del cese al fuego con el ELN resultó en operaciones militares que el CICR monitoreó de cerca. Se documentaron 28 casos de desplazamiento masivo en zonas de frontera entre enero y marzo.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">países con jurisprudencia internacional relevante — Operaciones antidrogas VRAEM</div>
+        <p>La Comisión Interamericana de DDHH emitió medidas cautelares en 2025 por alegaciones de uso desproporcionado de la fuerza en el Valle de los Ríos Apurímac. El caso es referencia en formación regional.</p>
+      </div>
+
+      <h3>Lección clave para simulaciones</h3>
+      <p>La legitimidad de una operación no depende solo de su legalidad, sino de cómo se ejerce la fuerza y se trata a la población civil durante su ejecución.</p>
+    </div>
+
+    <div class="panel p-oscuro">
+      <div class="panel-label">Corte IDH · 2025</div>
+      <h2>Sentencias Recientes de la Corte Interamericana</h2>
+      <div class="divider"></div>
+      <p>La Corte IDH continuó en 2025 su rol como árbitro regional clave:</p>
+
+      <div class="caso-box azul">
+        <div class="caso-titulo">Caso Cuscul Piramal vs. Guatemala</div>
+        <p>La Corte ordenó al Estado guatemalteco reformar protocolos de uso de la fuerza, reconociendo que el entrenamiento insuficiente en DDHH genera responsabilidad estatal directa.</p>
+      </div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">Supervisión de cumplimiento — Sistema Interamericano</div>
+        <p>En 2025 la Corte IDH supervisó el cumplimiento de al menos 4 sentencias internacionales de la Corte IDH, incluyendo casos sobre personas privadas de libertad y pueblos indígenasnicos.</p>
+      </div>
+
+      <div class="quote-box">
+        El entrenamiento deficiente en DDHH no es una excusa: es en sí mismo una violación del deber de garantía.
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Casos Documentados 2025–2026</span>
+    <span><span class="pie-dot"></span>Página 3 de 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PÁGINA 4: ECUADOR HOY             -->
+<!-- ═══════════════════════════════════ -->
+<div class="triptico-wrap" id="tab3">
+  <div class="triptico grid-tres">
+
+    <div class="panel p-crema">
+      <div class="panel-num">IV</div>
+      <div class="panel-label">Asia · Violaciones Documentadas</div>
+      <h2>Estado de Excepción y Derechos Humanos</h2>
+      <div class="divider"></div>
+      <p>Desde 2020, múltiples Estados han declarado estados de excepción ante el avance del crimen organizado transnacional. En 2025, las operaciones militares en zonas urbanas han generado un debate nacional sobre los límites del uso de la fuerza.</p>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="num">14</div>
+          <div class="lbl">Estados de excepción 2024–25</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">+80</div>
+          <div class="lbl">quejas ante la DPE en 2025</div>
+        </div>
+      </div>
+
+      <p>La Defensoría del Pueblo de los sistemas jurídicos internacionales (DPE) recibió en 2025 más de 80 denuncias relacionadas con presuntas violaciones de derechos durante operativos de seguridad, incluyendo allanamientos sin orden judicial y detenciones arbitrarias.</p>
+    </div>
+
+    <div class="panel p-azul">
+      <div class="panel-label">Marco Constitucional</div>
+      <h2>La Constitución de 2008 ante la Emergencia</h2>
+      <div class="divider"></div>
+      <p>La Constitución  —pionera en derechos de la naturaleza y del Buen Vivir— establece en su Art. 165 que incluso durante el estado de excepción ciertos derechos son intocables:</p>
+      <ul>
+        <li>Prohibición absoluta de tortura y tratos degradantes (Art. 66.3)</li>
+        <li>Garantías del debido proceso en cualquier circunstancia (Art. 76)</li>
+        <li>Derechos de las personas privadas de libertad (Art. 77)</li>
+        <li>Protección reforzada de niñas, niños y adolescentes (Art. 44–46)</li>
+      </ul>
+      <div class="case-box" style="margin-top:14px">
+        <div class="quote-box">
+          La emergencia no suspende la dignidad. Quien olvida esto pierde no solo su ética, sino también su legitimidad institucional.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel p-dorado">
+      <div class="panel-label">Casos Emblemáticos Internacionales</div>
+      <h2>Situaciones que Definen el Debate Internacional</h2>
+      <div class="divider"></div>
+
+      <div class="caso-box">
+        <div class="caso-titulo">Operativos en Durán y Guayaquil (2025)</div>
+        <p>La CIDH expresó preocupación por operativos de control territorial en zonas periurbanas de Guayaquil. Organizaciones de derechos humanos documentaron 12 casos de presunta ejecución extrajudicial bajo investigación fiscal.</p>
+      </div>
+
+      <div class="caso-box azul">
+        <div class="caso-titulo">Masacres carcelarias — Seguimiento</div>
+        <p>El Estado  continúa en 2025 bajo supervisión de la Corte IDH por las masacres carcelarias de 2021–2022. El cumplimiento de medidas de reparación integral avanza de forma parcial, según informe del MJDHC.</p>
+      </div>
+
+      <div class="caso-box rojo">
+        <div class="caso-titulo">Comunidades amazónicas (2025–2026)</div>
+        <p>El caso Waorani ante la Corte IDH sigue activo. En 2025 se sumaron denuncias de comunidades shuar por operaciones de extracción minera en zonas de protección ambiental con escolta militar.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>DDHH Internacional · Contexto 2025–2026</span>
+    <span><span class="pie-dot"></span>Página 4 de 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PÁGINA 5: BIBLIOGRAFÍA            -->
+<!-- ═══════════════════════════════════ -->
+<div class="triptico-wrap" id="tab4">
+  <div class="triptico grid-dos">
+
+    <div class="panel p-azul">
+      <div class="panel-num">V</div>
+      <div class="panel-label">Fuentes Primarias</div>
+      <h2>Instrumentos Normativos y Documentos Oficiales</h2>
+      <div class="divider"></div>
+
+      <div class="bib-item">
+        <strong>Naciones Unidas (1948)</strong>
+        Declaración Universal de los Derechos Humanos. Asamblea General, Res. 217 A (III). Nueva York: ONU.
+      </div>
+      <div class="bib-item">
+        <strong>OEA (1969)</strong>
+        Convención Americana sobre Derechos Humanos ("Pacto de San José"). San José, Costa Rica: OEA.
+      </div>
+      <div class="bib-item">
+        <strong>Constitución de los sistemas jurídicos internacionales (2008)</strong>
+        Asamblea Constituyente. Registro Oficial N.° 449. Montecristi: Asamblea Nacional.
+      </div>
+      <div class="bib-item">
+        <strong>Corte IDH (2025)</strong>
+        Informe Anual de Supervisión de Cumplimiento de Sentencias — Sistema Interamericano. San José: Corte Interamericana de Derechos Humanos.
+      </div>
+      <div class="bib-item">
+        <strong>CICR (2025)</strong>
+        Derecho Internacional Humanitario y Operaciones de Seguridad Interior: Guía Actualizada. Ginebra: Comité Internacional de la Cruz Roja.
+      </div>
+      <div class="bib-item">
+        <strong>Defensoría del Pueblo de los sistemas jurídicos internacionales — DPE (2025)</strong>
+        Informe Anual: Derechos Humanos en Contextos de Emergencia Pública. Quito: DPE.
+      </div>
+    </div>
+
+    <div class="panel p-oscuro">
+      <div class="panel-label">Fuentes Complementarias</div>
+      <h2>Doctrina, Informes y Recursos de Actualización</h2>
+      <div class="divider"></div>
+
+      <div class="bib-item">
+        <strong>Human Rights Watch (2025)</strong>
+        Informe Mundial 2025: Crisis de seguridad y derechos humanos globales. Nueva York: HRW. Disponible en hrw.org.
+      </div>
+      <div class="bib-item">
+        <strong>CIDH — Comisión Interamericana de DDHH (2025)</strong>
+        Comunicado de Prensa 062/25: Situación de derechos humanos a nivel internacional durante estados de excepción. Washington: CIDH.
+      </div>
+      <div class="bib-item">
+        <strong>Amnistía Internacional (2025–2026)</strong>
+        Ejecuciones extrajudiciales y detenciones arbitrarias en operativos de seguridad. Informe de Investigación. Londres: AI.
+      </div>
+      <div class="bib-item">
+        <strong>ACNUR (2025)</strong>
+        Monitoreo de flujos migratorios en fronteras críticas de la región. Ginebra: Alto Comisionado de las Naciones Unidas para los Refugiados.
+      </div>
+      <div class="bib-item">
+        <strong>Ministerio de Justicia, DDHH y Cultos — MJDHC (2025)</strong>
+        Plan Nacional de Derechos Humanos 2025–2029. Quito: Gobierno de los sistemas jurídicos internacionales.
+      </div>
+      <div class="bib-item">
+        <strong>Carreón, E. (2024)</strong>
+        <em>Neuroimpact System: Liderazgo ético y autorregulación emocional en contextos de alta tensión.</em> Instituto Interamericano de Derechos Humanos (IIDH).
+      </div>
+
+      <div class="dato-tag gold" style="margin-top: 18px;">Actualización: Marzo 2026</div>
+    </div>
+
+  </div>
+  <div class="pie">
+    <span>Bibliografía · Módulo 11 — DDHH Internacional</span>
+    <span><span class="pie-dot"></span>Página 5 de 5</span>
+  </div>
+</div>
+
+<script>
+  const progresos = ['20%','40%','60%','80%','100%'];
+
+  function cambiar(idx, btn) {
+    document.querySelectorAll('.triptico-wrap').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab' + idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width = progresos[idx];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -414,52 +414,51 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
           dispatch({ type: 'SET_ENROLLED_COURSES', payload: mapped });
 
-          // Sincronizar el progreso real de cada matrícula
-          Promise.allSettled(
-            mapped.map(e => enrollmentService.getProgress(Number(e.enrollmentId)))
-          ).then(results => {
-            results.forEach(res => {
-              if (res.status === 'fulfilled') {
-                const payload = res.value.data as { data?: { courseId: number; percentage: number } };
-                if (payload.data && typeof payload.data.percentage === 'number') {
+          // Evitamos lanzarle ráfagas de 20+ peticiones al servidor (Error 429)
+          // Solo sincronizamos el progreso si es realmente necesario o de forma controlada
+          const syncProgressSequentially = async () => {
+            // Solo sincronizamos los 5 más recientes para no saturar
+            const toSync = mapped.slice(0, 5);
+            for (const e of toSync) {
+              try {
+                const res = await enrollmentService.getProgress(Number(e.enrollmentId));
+                const payload = res.value?.data || res.data;
+                const progressData = payload?.data || payload;
+                if (progressData && typeof progressData.percentage === 'number') {
                   dispatch({
                     type: 'SET_PROGRESS',
-                    payload: {
-                      courseId: payload.data.courseId,
-                      progress: payload.data.percentage
-                    }
+                    payload: { courseId: progressData.courseId, progress: progressData.percentage }
                   });
                 }
-              }
-            });
-          });
+              } catch (e) { }
+              // Pequeña espera entre peticiones para ser gentiles con el firewall
+              await new Promise(r => setTimeout(r, 100));
+            }
+          };
+          syncProgressSequentially();
 
-          // Carga cursos por enrollment para evitar depender solo del catálogo paginado
+          // Solo pedimos detalles de cursos que NO tengamos en memoria
           const enrolledIds = Array.from(new Set(mapped.map((e) => e.courseId)));
           const existingIds = new Set(coursesRef.current.map((c) => c.id));
           const missingIds = enrolledIds.filter((id) => !existingIds.has(id));
 
-          if (missingIds.length === 0) return;
-
-          Promise.allSettled(
-            missingIds.map((id) => api.get(`/api/v1/courses/${id}`))
-          ).then((results) => {
-            const fetchedCourses: Course[] = [];
-
-            results.forEach((r, index) => {
-              if (r.status !== 'fulfilled') return;
-              const payload = r.value.data as { data?: unknown } | unknown;
-              const raw = (payload as { data?: unknown })?.data ?? payload;
-              const mappedCourse = mapApiCourseToCourse(raw as ApiCourse, index);
-              if (mappedCourse) fetchedCourses.push(mappedCourse);
-            });
-
-            if (fetchedCourses.length === 0) return;
-
-            const mergedById = new Map<number, Course>(coursesRef.current.map((c) => [c.id, c]));
-            fetchedCourses.forEach((c) => mergedById.set(c.id, c));
-            dispatch({ type: 'SET_COURSES', payload: Array.from(mergedById.values()) });
-          });
+          if (missingIds.length > 0) {
+            // Pedimos los faltantes uno por uno con delay
+            const fetchMissing = async () => {
+              for (const id of missingIds) {
+                try {
+                  const r = await api.get(`/api/v1/courses/${id}`);
+                  const raw = r.data?.data || r.data;
+                  const mappedCourse = mapApiCourseToCourse(raw as ApiCourse);
+                  if (mappedCourse) {
+                    dispatch({ type: 'SET_COURSES', payload: [...coursesRef.current, mappedCourse] });
+                  }
+                } catch (e) { }
+                await new Promise(r => setTimeout(r, 200));
+              }
+            };
+            fetchMissing();
+          }
         })
         .catch(err => {
           console.error('Error fetching enrolled courses', err);

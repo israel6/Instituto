@@ -3,9 +3,11 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Lock, Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { authService } from '../services/auth.service';
+import { useTranslation } from 'react-i18next';
 import './Login.css';
 
 export default function ResetPassword() {
+  const { t } = useTranslation();
   const { showToast } = useApp();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -18,13 +20,12 @@ export default function ResetPassword() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // If token is in URL, lock the input.
   const isTokenFixed = !!tokenFromUrl;
 
   const validate = () => {
-    if (!token) return 'El token es requerido.';
-    if (password.length < 8) return 'La contraseña debe tener mínimo 8 caracteres.';
-    if (password !== passwordConfirmation) return 'Las contraseñas no coinciden.';
+    if (!token) return t('auth.new_pwd.error_token');
+    if (password.length < 8) return t('auth.new_pwd.error_min');
+    if (password !== passwordConfirmation) return t('auth.new_pwd.error_match');
     return '';
   };
 
@@ -38,10 +39,10 @@ export default function ResetPassword() {
     
     try {
       const { data } = await authService.resetPassword(token, password);
-      showToast(data.message || 'Contraseña actualizada correctamente.', 'success');
+      showToast(data.message || t('auth.new_pwd.success_toast'), 'success');
       navigate('/login');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'El token ingresado es inválido o ha expirado.');
+      setError(err.response?.data?.message || t('auth.new_pwd.error_toast'));
     } finally {
       setLoading(false);
     }
@@ -53,19 +54,19 @@ export default function ResetPassword() {
       <div className="auth-card card animate-slide-up">
         <div className="auth-header">
           <div className="auth-emoji">🛡️</div>
-          <h1 className="auth-title font-display">Nueva Contraseña</h1>
-          <p className="auth-subtitle">Ingresa tu código de seguridad y tu nueva clave.</p>
+          <h1 className="auth-title font-display">{t('auth.new_pwd.title')}</h1>
+          <p className="auth-subtitle">{t('auth.new_pwd.subtitle')}</p>
         </div>
 
         {error && <div className="auth-error-box">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form" noValidate>
           <div className="form-group">
-            <label className="form-label">Código de Seguridad (Token)</label>
+            <label className="form-label">{t('auth.new_pwd.label_token')}</label>
             <input
               type="text"
               className="form-input"
-              placeholder="Ej: d83hbd82b..."
+              placeholder={t('auth.new_pwd.placeholder_token')}
               value={token}
               onChange={e => setToken(e.target.value)}
               disabled={isTokenFixed}
@@ -73,13 +74,13 @@ export default function ResetPassword() {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Nueva Contraseña</label>
+            <label className="form-label">{t('auth.new_pwd.label_pwd')}</label>
             <div className="input-with-icon">
               <Lock size={16} className="input-icon" />
               <input
                 type={showPwd ? 'text' : 'password'}
                 className="form-input"
-                placeholder="Mínimo 8 caracteres"
+                placeholder={t('auth.new_pwd.placeholder_pwd')}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 style={{ paddingRight: '44px' }}
@@ -91,13 +92,13 @@ export default function ResetPassword() {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Confirmar Contraseña</label>
+            <label className="form-label">{t('auth.new_pwd.label_confirm')}</label>
             <div className="input-with-icon">
               <Lock size={16} className="input-icon" />
               <input
                 type={showPwd ? 'text' : 'password'}
                 className="form-input"
-                placeholder="Mínimo 8 caracteres"
+                placeholder={t('auth.new_pwd.placeholder_pwd')}
                 value={passwordConfirmation}
                 onChange={e => setPasswordConfirmation(e.target.value)}
               />
@@ -106,7 +107,7 @@ export default function ResetPassword() {
 
           <button type="submit" className="btn btn-primary btn-lg auth-submit" disabled={loading}>
             {loading ? <span className="spinner" /> : null}
-            {loading ? 'Guardando...' : 'Actualizar Contraseña'}
+            {loading ? t('auth.new_pwd.saving') : t('auth.new_pwd.submit')}
           </button>
         </form>
       </div>

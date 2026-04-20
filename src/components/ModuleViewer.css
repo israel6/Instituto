@@ -17,7 +17,38 @@
 .module-viewer-title { margin: 0; font-size: 1.1rem; color: #fff; font-weight: 600; }
 .module-viewer-external { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #3b82f6; text-decoration: none; margin-top: 4px; }
 .module-viewer-external:hover { text-decoration: underline; }
-.module-viewer-meta { display: flex; align-items: center; gap: 10px; flex: 1; justify-content: flex-end; }
+.module-viewer-meta { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  flex: 1; 
+  justify-content: flex-end; 
+}
+
+@media (max-width: 640px) {
+  .module-viewer-header {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .module-viewer-title {
+    font-size: 0.9rem;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .module-viewer-timer {
+    font-size: 0.75rem;
+  }
+  .module-viewer-progress-bar {
+    display: none; /* Ocultar barra gráfica en móvil para ganar espacio */
+  }
+  .module-viewer-pct {
+    font-size: 0.75rem;
+    min-width: auto;
+  }
+}
+
 .module-viewer-timer { font-size: 0.9rem; color: #aaa; white-space: nowrap; font-family: monospace; }
 .module-viewer-timer.pulsing { color: #f59e0b; animation: timerPulse 1s infinite; }
 @keyframes timerPulse { 

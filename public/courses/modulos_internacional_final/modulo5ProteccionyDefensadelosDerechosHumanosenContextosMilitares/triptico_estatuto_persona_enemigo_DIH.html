@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríptico — Estatuto de la Persona que cae en poder del enemigo · DIH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0f3d2a;--verde-m:#1e6b50;--verde-c:#2a8a66;
+  --crema:#f5f0e4;--naranja:#f5f0e4;--dorado:#c9a84c;
+  --negro:#111111;--texto:#1c1c1c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lora',serif;background:#0a2018;color:var(--crema);}
+
+/* HEADER */
+.header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(15,25,10,0.52);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:1;}
+.header::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:36px solid rgba(201,168,76,.06);pointer-events:none;}
+.header-info{flex:1;}
+.mod-tag{display:inline-block;background:var(--naranja);color:#fff;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;padding:4px 13px;margin-bottom:7px;}
+.header-info h1{font-family:'Oswald',sans-serif;font-size:clamp(.95rem,2.3vw,1.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1.5px;line-height:1.1;}
+.header-info p{color:rgba(245,240,228,.5);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+/* TABS */
+.tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(201,168,76,.15);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:130px;padding:12px 14px;background:transparent;border:none;color:rgba(255,255,255,.35);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab:hover{color:var(--dorado);background:rgba(201,168,76,.04);}
+.tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(201,168,76,.07);font-weight:600;}
+
+/* SECTIONS */
+.sec{display:none;animation:fadeUp .35s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* PANELS */
+.panel{padding:36px 34px;position:relative;overflow:hidden;}
+.pbg{position:absolute;font-family:'Oswald',sans-serif;font-size:7.5rem;font-weight:700;opacity:.05;right:6px;top:-8px;line-height:1;pointer-events:none;user-select:none;}
+.pv{background:var(--verde);color:var(--crema);}
+.pvm{background:var(--verde-m);color:var(--crema);}
+.pc{background:var(--crema);color:var(--texto);}
+.pn{background:var(--naranja);color:#fff;}
+.pd{background:#0f2d1e;color:var(--crema);}
+.pk{background:var(--negro);color:var(--crema);}
+
+.pv .lbl,.pvm .lbl,.pd .lbl,.pk .lbl{color:var(--dorado);}
+.pc .lbl{color:var(--verde-m);}
+.pn .lbl{color:rgba(255,255,255,.75);}
+.pv h2,.pv h3,.pvm h2,.pvm h3,.pd h2,.pd h3,.pk h2,.pk h3{color:var(--dorado);}
+.pc h2,.pc h3{color:var(--verde);}
+.pn h2,.pn h3{color:#fff;}
+.pv p,.pv li,.pvm p,.pvm li,.pd p,.pd li,.pk p,.pk li{color:rgba(245,240,228,.84);}
+.pc p,.pc li{color:#333;}
+.pn p,.pn li{color:rgba(255,255,255,.92);}
+.pv li::before,.pvm li::before,.pd li::before,.pk li::before{color:var(--dorado);}
+.pc li::before{color:var(--naranja);}
+.pn li::before{color:rgba(255,255,255,.55);}
+.pv .div,.pvm .div,.pd .div,.pk .div{background:var(--dorado);}
+.pc .div{background:var(--naranja);}
+.pn .div{background:rgba(255,255,255,.55);}
+
+/* TIPO */
+.lbl{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.22;}
+.panel h2{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;margin-bottom:5px;}
+.panel h3{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:15px 0 6px;}
+.div{width:40px;height:3px;margin:10px 0 15px;}
+.panel p{font-size:.85rem;line-height:1.88;margin-bottom:11px;text-align:justify;}
+.panel ul{list-style:none;margin:6px 0 12px;}
+.panel ul li{font-size:.83rem;line-height:1.8;padding-left:18px;position:relative;margin-bottom:6px;}
+.panel ul li::before{content:'▸';position:absolute;left:0;font-size:.68rem;top:4px;}
+.panel ul li strong{font-weight:600;}
+
+/* TARJETA */
+.card{border:1px solid rgba(201,168,76,.22);padding:14px 16px;margin-bottom:12px;}
+.card:last-child{margin-bottom:0;}
+.pc .card{border-color:rgba(15,61,42,.18);}
+.pn .card{border-color:rgba(255,255,255,.22);}
+.pd .card{border-color:rgba(201,168,76,.15);}
+.card-n{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:4px;}
+.card-t{font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin-bottom:8px;}
+.pc .card-t{color:var(--verde);}
+.pn .card-t{color:#fff;}
+.pd .card-t{color:var(--dorado);}
+.card-row{display:flex;gap:9px;margin-bottom:5px;}
+.tag{font-family:'Oswald',sans-serif;font-size:.56rem;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;flex-shrink:0;margin-top:2px;height:fit-content;}
+.tag-a{background:rgba(201,168,76,.15);color:var(--dorado);border:1px solid rgba(201,168,76,.28);}
+.pc .tag-a{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.pd .tag-a{background:rgba(201,168,76,.1);color:var(--dorado);border-color:rgba(201,168,76,.2);}
+.tag-b{background:rgba(42,138,102,.15);color:#7fcfb5;border:1px solid rgba(42,138,102,.28);}
+.pc .tag-b{background:rgba(232,96,42,.1);color:var(--naranja);border-color:rgba(232,96,42,.25);}
+.card-txt{font-size:.81rem;line-height:1.72;color:rgba(245,240,228,.78);}
+.pc .card-txt{color:#444;}
+.pd .card-txt{color:rgba(245,240,228,.76);}
+.pn .card-txt{color:rgba(255,255,255,.9);}
+
+/* CITA */
+.cita{border-left:4px solid var(--dorado);padding:11px 15px;margin:14px 0;background:rgba(201,168,76,.06);}
+.cita p{font-style:italic;font-size:.82rem;color:rgba(245,240,228,.75);line-height:1.75;}
+.cita .fuente{font-style:normal;font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.38);margin-top:5px;text-transform:uppercase;}
+.pc .cita{border-left-color:var(--naranja);background:rgba(15,61,42,.06);}
+.pc .cita p{color:#555;}
+.pc .cita .fuente{color:rgba(0,0,0,.3);}
+.pd .cita{border-left-color:var(--naranja);background:rgba(232,96,42,.06);}
+.pd .cita p{color:rgba(245,240,228,.72);}
+
+/* BIB */
+.bib{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:1px;color:rgba(245,240,228,.3);margin-top:8px;line-height:1.5;}
+.pc .bib{color:rgba(0,0,0,.28);}
+
+/* FLUJO PROCESO */
+.flujo{display:flex;flex-direction:column;gap:0;margin:12px 0;}
+.fl-item{display:flex;gap:12px;position:relative;padding-bottom:14px;}
+.fl-item:last-child{padding-bottom:0;}
+.fl-item::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:rgba(201,168,76,.2);}
+.fl-item:last-child::before{display:none;}
+.fl-dot{width:32px;height:32px;flex-shrink:0;background:rgba(201,168,76,.1);border:2px solid var(--dorado);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:700;color:var(--dorado);border-radius:3px;}
+.fl-body{flex:1;}
+.fl-title{font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.fl-txt{font-size:.8rem;line-height:1.68;color:rgba(245,240,228,.72);}
+.pc .fl-dot{background:rgba(15,61,42,.1);border-color:var(--verde-m);color:var(--verde-m);}
+.pc .fl-item::before{background:rgba(15,61,42,.2);}
+.pc .fl-title{color:var(--verde);}
+.pc .fl-txt{color:#555;}
+
+/* TABLA */
+.tabla{width:100%;border-collapse:collapse;margin:12px 0;font-size:.8rem;}
+.tabla th{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);background:rgba(201,168,76,.08);padding:8px 10px;border:1px solid rgba(201,168,76,.18);text-align:left;}
+.tabla td{padding:7px 10px;border:1px solid rgba(201,168,76,.1);color:rgba(245,240,228,.78);vertical-align:top;line-height:1.6;}
+.tabla tr:hover td{background:rgba(201,168,76,.04);}
+.pc .tabla th{background:rgba(15,61,42,.1);color:var(--verde-m);border-color:rgba(15,61,42,.2);}
+.pc .tabla td{color:#444;border-color:rgba(15,61,42,.12);}
+
+/* CONCLUSIÓN STRIP */
+.conc-strip{background:var(--negro);border-top:4px solid var(--dorado);padding:26px 34px;display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:start;}
+@media(max-width:700px){.conc-strip{grid-template-columns:1fr;}}
+.cs-left h2{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.cs-left .div{background:var(--naranja);}
+.cs-left p{font-size:.8rem;color:rgba(245,240,228,.45);font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.cs-right p{font-size:.86rem;line-height:1.85;color:rgba(245,240,228,.78);}
+.cs-right p+p{margin-top:10px;}
+
+/* FOOTER */
+.footer{background:var(--verde);border-top:2px solid rgba(201,168,76,.2);padding:12px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.ft{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,228,.3);}
+
+@media print{.tabs{display:none;}.sec{display:block!important;}}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-info">
+    <div class="mod-tag">Tríptico · Derecho Internacional Humanitario</div>
+    <h1>Estatuto de la Persona que cae en poder del enemigo · DIH</h1>
+    <p>Paola Diana Reyes Parra · Anuario Mexicano de Derecho Internacional, vol. XXII, 2022, pp. 235-266</p>
+  </div>
+  <span style="font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;color:rgba(245,240,228,.35);text-transform:uppercase;flex-shrink:0;">⚔️ CG III · CG IV · PA I · DIH</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="mostrar('cara-a',this)">📜 Marco del DIH y PG</button>
+  <button class="tab" onclick="mostrar('cara-b',this)">⚔️ Combatiente Legítimo e Ilegítimo</button>
+  <button class="tab" onclick="mostrar('cara-c',this)">⚖️ Casos de Duda y CG IV</button>
+  <button class="tab" onclick="mostrar('cara-d',this)">🛡️ Art. 75 PA I y Conclusiones</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA A — MARCO DEL DIH Y ESTATUTO DEL PG              -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec active" id="cara-a">
+  <div class="g2">
+
+    <!-- Panel izquierdo -->
+    <div class="panel pv">
+      <div class="pbg">I</div>
+      <div class="lbl">Introducción y Marco</div>
+      <h2>El DIH y la Protección de las Personas Capturadas</h2>
+      <div class="div"></div>
+      <p>El derecho internacional humanitario (DIH) se aplica en las hostilidades armadas estableciendo un sistema de protección de personas que, como resultado de un conflicto armado, se encuentran en poder del adversario.</p>
+      <p>El DIH parte de la premisa que la protección proporcionada no es contra la violencia de la guerra en sí, sino contra el <strong>poder arbitrario</strong> que una parte obtiene, en el transcurso de un conflicto armado, sobre personas que pertenecen a la otra parte.</p>
+
+      <div class="cita">
+        <p>"La premisa clave es que las personas capturadas son combatientes (y se transforman en PG protegidos por el CG III) o no lo son (y se transforman en civiles protegidos por el CG IV). Así, todas las personas que caen en poder del enemigo durante un CAI están protegidas por el DIH."</p>
+        <div class="fuente">Reyes Parra, P. D. · Anuario Mexicano de DI, vol. XXII, 2022, p. 237</div>
+      </div>
+
+      <h3>Los cuatro Convenios de Ginebra de 1949</h3>
+      <ul>
+        <li><strong>I CG:</strong> Protege a los combatientes heridos o enfermos de las fuerzas armadas en campaña.</li>
+        <li><strong>II CG:</strong> Protege a heridos, enfermos y náufragos de las fuerzas armadas en el mar.</li>
+        <li><strong>III CG:</strong> Prevé las normas sobre prisioneros de guerra (PG): protección y trato.</li>
+        <li><strong>IV CG:</strong> Protección debida a personas civiles en tiempos de guerra.</li>
+      </ul>
+      <div class="bib">Fuente: Reyes Parra, P. D. — Anuario Mexicano de DI, pp. 237-238 · Kalshoven, F. y Zegveld, L. — Restricciones en la conducción de la guerra, CICR, 2003, p. 19</div>
+    </div>
+
+    <!-- Panel derecho: estatuto jurídico del PG -->
+    <div class="panel pc">
+      <div class="lbl">Sección II del artículo</div>
+      <h2>Estatuto Jurídico del Prisionero de Guerra</h2>
+      <div class="div"></div>
+      <p>El estatuto jurídico del PG se compone de <strong>obligaciones de no hacer</strong> (bajo el principio de humanidad) y <strong>obligaciones de hacer</strong> (sistema jurídico de protección de derechos inalienables).</p>
+
+      <div class="card">
+        <div class="card-n">Obligaciones de no hacer · Art. 13 CG III</div>
+        <div class="card-t">Lo que está prohibido respecto del PG</div>
+        <div class="card-row"><span class="tag tag-a">Principio de humanidad</span></div>
+        <div class="card-txt">No puede: i) ser asesinado ni sometido a tortura; ii) sufrir grave peligro para su salud o actos de violencia; iii) ser objeto de intimidación, insultos o curiosidad pública; iv) ser obligado a brindar información más allá de su nombre, grado, fecha de nacimiento y número de identificación.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Obligaciones de hacer · Arts. 12-16 CG III</div>
+        <div class="card-t">Sistema de protección positiva</div>
+        <div class="card-row"><span class="tag tag-b">Desde captura hasta repatriación</span></div>
+        <div class="card-txt">Sistema jurídico que cautela derechos inalienables, irrenunciables y mínimos: asistencia religiosa y médica, condiciones laborales, comunicación. El cautiverio no constituye una venganza ni un castigo, sino una custodia protectora cuyo único propósito es evitar que los PG participen nuevamente en la guerra.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Primer derecho del PG · Art. 118 CG III</div>
+        <div class="card-t">Liberación y repatriación sin demora</div>
+        <div class="card-row"><span class="tag tag-a">Al término de las hostilidades</span></div>
+        <div class="card-txt">El combatiente caído en poder del adversario no ha cometido otro "delito" que el de luchar por su Estado. La negativa o demora en la repatriación podría constituir infracción grave conforme al PA I (Art. 85, párr. 4, lit. b).</div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — p. 238 · Naqvi, Y. — "Doubtful prisoner-of-war-status", IRRC, vol. 84, núm. 847, 2002, pp. 571-595</div>
+    </div>
+  </div>
+
+  <!-- Franja inferior: evolución convencional -->
+  <div class="panel pvm">
+    <div class="lbl">Evolución normativa del estatuto del PG</div>
+    <h2>De La Haya 1907 a los Protocolos Adicionales de 1977</h2>
+    <div class="div"></div>
+    <div class="g3" style="gap:16px;margin-top:4px;">
+      <div class="card">
+        <div class="card-n">Instrumento 1 · 1907</div>
+        <div class="card-t">Reglamento de Guerra Terrestre anexo a la IV Convención de La Haya</div>
+        <div class="card-row"><span class="tag tag-a">Base histórica</span></div>
+        <div class="card-txt">Primer marco normativo del PG. Reconoce al ejército regular, milicias, cuerpos de voluntarios y levantamientos en masa como combatientes con derecho a ser PG, bajo cuatro condiciones. Sus disposiciones se aplicaron a los 7 millones de prisioneros de la Primera Guerra Mundial.</div>
+      </div>
+      <div class="card">
+        <div class="card-n">Instrumento 2 · 1929</div>
+        <div class="card-t">Convención de Ginebra de 1929 relativa al trato debido a los PG</div>
+        <div class="card-row"><span class="tag tag-b">2ª Guerra Mundial</span></div>
+        <div class="card-txt">Establece el principio de aplicación inmediata a partir del momento de la captura. Problema: no se aplicó a los oficiales alemanes y japoneses rendidos en 1945 por la capitulación de sus países, quienes quedaron sin estatuto jurídico alguno.</div>
+      </div>
+      <div class="card">
+        <div class="card-n">Instrumento 3 · 1949 / 1977</div>
+        <div class="card-t">III CG de 1949 y Protocolo Adicional I de 1977</div>
+        <div class="card-row"><span class="tag tag-a">Marco vigente</span></div>
+        <div class="card-txt">El CG III emplea "personas caídas en poder" (más amplio que "capturados"). El PA I fija equivalencia entre miembro de las fuerzas armadas y combatiente, y extiende el estatuto de PG a movimientos de liberación nacional que luchan contra dominación colonial u ocupación extranjera.</div>
+      </div>
+    </div>
+    <div class="bib" style="margin-top:10px;">Fuente: Reyes Parra, P. D. — pp. 239-246 · Doménech, J. — "La protección del prisionero de guerra", DI Humanitario, Tirant lo Blanch, 2007, p. 523</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA B — COMBATIENTE LEGÍTIMO E ILEGÍTIMO             -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-b">
+  <div class="g2">
+
+    <!-- Panel izquierdo: combatiente legítimo -->
+    <div class="panel pv">
+      <div class="pbg">II</div>
+      <div class="lbl">Combatiente Legítimo · CG III y PA I</div>
+      <h2>Categorías de Combatiente con Derecho al Estatuto de PG</h2>
+      <div class="div"></div>
+      <p>Según el artículo 4o. del CG III y el artículo 43 del PA I, las siguientes categorías de personas adquieren automáticamente el estatuto de PG al caer en poder del adversario:</p>
+
+      <div class="flujo">
+        <div class="fl-item">
+          <div class="fl-dot">1</div>
+          <div class="fl-body">
+            <div class="fl-title">Fuerzas armadas regulares (Art. 4.A.1 y 4.A.3 CG III)</div>
+            <div class="fl-txt">Miembros de las fuerzas armadas de una parte en conflicto, incluyendo milicias y voluntarios que formen parte de ellas, aunque sigan instrucciones de un gobierno no reconocido por el adversario. Combatientes regulares que combaten de forma tradicional.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">2</div>
+          <div class="fl-body">
+            <div class="fl-title">Milicias, voluntarios y movimientos de resistencia (Art. 4.A.2 CG III)</div>
+            <div class="fl-txt">Fuerzas irregulares que actúen dentro o fuera del propio territorio, incluso en territorio ocupado. Condiciones: i) mando responsable; ii) signo distintivo reconocible a tiro de fusil; iii) llevar abiertamente las armas; iv) respetar el DIH. Ejemplo: partisanos yugoslavos de Tito, Fuerzas Francesas Libres.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">3</div>
+          <div class="fl-body">
+            <div class="fl-title">Levantamiento en masa (Art. 4.A.6 CG III)</div>
+            <div class="fl-txt">Población de territorio no ocupado que toma espontáneamente las armas al acercarse el enemigo sin tiempo de organizarse. Condición: portar armas a la vista y respetar las leyes de la guerra. Origen: Revolución francesa 1792, reconocido en Código de Lieber 1863 (Art. 51).</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">4</div>
+          <div class="fl-body">
+            <div class="fl-title">Civiles que acompañan a las FFAA (Arts. 4.A.4 y 4.A.5 CG III)</div>
+            <div class="fl-txt">Personas que siguen a las fuerzas armadas sin formar parte de ellas con autorización (corresponsal de guerra, personal sanitario y religioso, tripulante civil de avión militar, marina mercante). Pueden ser detenidos incluso por todo el conflicto armado y tienen derecho al estatuto de PG.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">5</div>
+          <div class="fl-body">
+            <div class="fl-title">Movimientos de liberación nacional (Art. 1o. párr. 1 PA I)</div>
+            <div class="fl-txt">El PA I considera combatientes a quienes formen parte de un movimiento de liberación nacional que lucha contra dominación colonial, ocupación extranjera o régimen racista. Novedad significativa del Protocolo de 1977.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 242-246 · Henckaerts, J. y Doswald-Beck, L. — DIH consuetudinario, CICR, 2007, vol. I, p. 16</div>
+    </div>
+
+    <!-- Panel derecho: combatiente ilegítimo -->
+    <div class="panel pc">
+      <div class="lbl">Combatiente Ilegítimo · Ilegal · No Privilegiado</div>
+      <h2>Figuras sin Derecho al Estatuto de PG</h2>
+      <div class="div"></div>
+      <p>La figura del combatiente ilegítimo, ilegal o no privilegiado <strong>no se encuentra plasmada en el DIH</strong>, pero corresponde a la práctica estatal. Al caer en poder del enemigo, no tienen derecho al estatuto de PG y deben ser procesados bajo el derecho interno del Estado captor, aunque siempre con las garantías mínimas del artículo 75 del PA I.</p>
+
+      <div class="card">
+        <div class="card-n">Figura A · Código Lieber 1863 / Art. 46 PA I</div>
+        <div class="card-t">Espías</div>
+        <div class="card-row"><span class="tag tag-a">No tiene derecho al estatuto de PG</span></div>
+        <div class="card-txt">Individuo que obra clandestinamente o con pretextos falsos para recoger información en la zona de operaciones. La característica no es la clandestinidad sino el <strong>empleo del pretexto y el engaño</strong>. No es infractor del DIH, pero califica como civil protegido por el CG IV (con restricciones del Art. 5o.). Ejemplos: Nathan Hale (militar), Rudolf Roessler, Richard Sorge (civiles).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Figura B · Art. 47 PA I</div>
+        <div class="card-t">Mercenarios</div>
+        <div class="card-row"><span class="tag tag-b">6 condiciones acumulativas</span></div>
+        <div class="card-txt">Persona ajena al conflicto, reclutada para tomar parte en él, motivada por interés privado y retribución material superior a la prevista para combatientes similares. El PA I niega el estatuto de combatiente y de PG. Definición acumulativa: todas las seis condiciones del Art. 47 deben concurrir. Los Estados son libres de conceder el estatuto de PG aunque no están obligados.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Figura C · Norma 106 DIH Consuetudinario</div>
+        <div class="card-t">Francotirador (franc-tireur)</div>
+        <div class="card-row"><span class="tag tag-a">Sólo si no respeta distinción</span></div>
+        <div class="card-txt">Solo es combatiente ilegítimo cuando actúa a título individual sin formar parte de fuerzas armadas ni grupo organizado, o no cumple con el principio de distinción. El tirador selecto destacado por su unidad es combatiente legítimo. Su actuación ilícita puede constituir crimen de guerra.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Figura D · Por analogía con el espía</div>
+        <div class="card-t">Saboteador y desertores</div>
+        <div class="card-row"><span class="tag tag-b">Procesables bajo derecho interno</span></div>
+        <div class="card-txt"><strong>Saboteador:</strong> se inserta secretamente en territorio enemigo sin uniforme para destruir propiedad o atentar contra personal. Caso Swarka (Israel, 1974). <strong>Desertores:</strong> quienes se unen a las fuerzas enemigas no pueden reclamar el estatuto de PG si son recapturados; los que se rinden sin unirse al enemigo pueden ser asimilados a civiles (caso: combatientes iraquíes, Guerra de Kuwait).</div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 246-251 · Doménech, J. — op. cit. pp. 133-164 · Pfanner, T. — "Military Uniforms", IRRC, vol. 86, núm. 853, 2004, p. 115</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA C — CASOS DE DUDA Y CG IV                        -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-c">
+  <div class="g3">
+
+    <!-- Columna 1: Casos de duda - Art. 5 CG III -->
+    <div class="panel pv">
+      <div class="pbg">III</div>
+      <div class="lbl">Art. 5o. · III Convenio de Ginebra 1949</div>
+      <h2>Casos de Duda en el Estatuto de PG</h2>
+      <div class="div"></div>
+      <p>La distinción entre combatientes y civiles no es siempre evidente. El CG III sienta dos principios consuetudinarios sobre el trato a los PG: i) un PG no puede ser juzgado solo por haber participado en las hostilidades (Art. 99); ii) debe ser tratado humanamente desde que cae en poder del enemigo hasta su liberación (Arts. 12-16).</p>
+
+      <div class="cita">
+        <p>"Si a una persona no se le concede el estatuto de combatiente, se le puede juzgar por haber cometido un acto de beligerancia. En los casos que esta infracción penal se castigue con pena capital según la jurisdicción nacional, la ausencia del estatuto de prisionero de guerra puede ser un asunto de vida o muerte."</p>
+        <div class="fuente">Naqvi, Y. · IRRC, vol. 84, núm. 847, 2002, p. 571 · citado en Reyes Parra, p. 252</div>
+      </div>
+
+      <h3>El "tribunal competente"</h3>
+      <p>El art. 5o. párr. 2 del CG III dispone que, si hay duda sobre el estatuto de PG de una persona capturada que ha cometido un acto de beligerancia, corresponde a un <strong>tribunal competente</strong> determinar su estatuto. Hasta que ello ocurra, debe ser tratada como PG.</p>
+      <ul>
+        <li>La expresión "autoridad responsable" fue reemplazada por "tribunal militar" y luego por "tribunal competente" para garantizar imparcialidad e independencia.</li>
+        <li>La determinación debe realizarse en cada caso <strong>individual</strong> — la decisión genérica o por grupos no satisface esta regla.</li>
+        <li>El "tribunal competente" no tiene que ser necesariamente jurisdiccional, pero debe mantener imparcialidad e independencia respecto de la autoridad militar y política.</li>
+      </ul>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 251-255 · Preux, J. — La Convention de Genève relative au traitement des PG, CICR, 1958, p. 84</div>
+    </div>
+
+    <!-- Columna 2: Art. 45 PA I -->
+    <div class="panel pd">
+      <div class="pbg">IV</div>
+      <div class="lbl">Art. 45 · Protocolo I de 1977</div>
+      <h2>Sistema de Presunciones a Favor del Capturado</h2>
+      <div class="div"></div>
+      <p>A diferencia del CG III, que sólo se refiere al caso de duda, el art. 45 del PA I <strong>elimina la hipótesis de la duda</strong> e instaura un sistema de presunciones que funcionan a favor de la persona capturada, en dos niveles.</p>
+
+      <h3>Tres supuestos de presunción del estatuto de PG</h3>
+      <div class="card">
+        <div class="card-n">Supuesto 1</div>
+        <div class="card-t">Cuando el capturado reivindica el estatuto de PG</div>
+        <div class="card-row"><span class="tag tag-a">Basta su declaración</span></div>
+        <div class="card-txt">El PG no puede renunciar al derecho en sí, que en virtud del Art. 7o. del CG III es inalienable. Puede abstenerse de reivindicarlo para proteger a su grupo, pero aún en ese caso puede ser categorizado como civil.</div>
+      </div>
+      <div class="card">
+        <div class="card-n">Supuesto 2</div>
+        <div class="card-t">Cuando el interesado parezca tener derecho al estatuto de PG</div>
+        <div class="card-row"><span class="tag tag-a">Uniforme, armas o documento</span></div>
+        <div class="card-txt">El combatiente en uniforme capturado en batalla es considerado PG. Si la captura es fuera del combate, un documento de identidad es suficiente. En su defecto, se considera su presencia en un objetivo militar u otros indicios (listas de incorporación).</div>
+      </div>
+      <div class="card">
+        <div class="card-n">Supuesto 3</div>
+        <div class="card-t">Cuando la parte del interesado reclama el estatuto para este</div>
+        <div class="card-row"><span class="tag tag-a">Notificación a la potencia detenedora</span></div>
+        <div class="card-txt">La subordinación a un grupo organizado es elemento esencial del estatuto de combatiente. La reivindicación se efectúa mediante notificación a la potencia detenedora o protectora. Puede ser decisiva frente a cualquier duda.</div>
+      </div>
+
+      <h3>Tribunal judicial (Art. 45 párr. 2 PA I)</h3>
+      <p>Si subsiste la duda y el detenido es sospechoso de haber cometido actos de hostilidad, el PA I establece un "tribunal judicial" que brindarás garantías procedimentales y decidirá el estatuto antes de pronunciarse sobre la infracción.</p>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 255-257 · Sandoz, Y. et al. — Comentario PA I, CICR-Plaza & Janés, 2000, p. 762</div>
+    </div>
+
+    <!-- Columna 3: IV CG protección civil -->
+    <div class="panel pc">
+      <div class="lbl">IV Convenio de Ginebra 1949</div>
+      <h2>Protección de las Personas Civiles en Tiempos de Guerra</h2>
+      <div class="div"></div>
+      <p>Las personas protegidas bajo el CG IV son aquellas que <strong>"en cualquier momento y de la manera que sea, estén, en caso de conflicto o de ocupación, en poder de una parte en conflicto o de una Potencia ocupante de la cual no sean súbditas"</strong> (Art. 4o. CG IV).</p>
+
+      <div class="card">
+        <div class="card-n">Quiénes NO son personas protegidas (Art. 4o. párr. 2)</div>
+        <div class="card-t">Excepciones al ámbito de aplicación del CG IV</div>
+        <div class="card-row"><span class="tag tag-a">Cuatro exclusiones taxativas</span></div>
+        <div class="card-txt">i) Súbditos de un Estado no parte del CG; ii) súbditos de un Estado neutral en territorio beligerante; iii) súbditos de un Estado cobeligerante con representación diplomática; iv) personas protegidas por los CG I-III.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Art. 45.3 PA I — Vínculo CG IV y Art. 75</div>
+        <div class="card-t">Personas que tomaron parte en hostilidades sin estatuto de PG</div>
+        <div class="card-row"><span class="tag tag-b">Sin lagunas de protección</span></div>
+        <div class="card-txt">La persona que haya participado en las hostilidades y no tenga derecho al estatuto de PG ni disfrute de un trato más favorable conforme al CG IV, tendrá en todo momento derecho a la protección del Art. 75 del PA I. Así, la exclusión de la condición de combatiente implica la afirmación de la condición de civil.</div>
+      </div>
+
+      <div class="cita">
+        <p>"Todas las personas que estén en poder de una parte en conflicto o de una Potencia ocupante de la cual no sean súbditas son personas protegidas. No hay lagunas."</p>
+        <div class="fuente">Gasser, H. · "Protection of the Civilian Population" en Fleck (ed.), Handbook of Humanitarian Law, Oxford, 1995, p. 528 · citado en Reyes Parra, p. 259</div>
+      </div>
+
+      <h3>Derogaciones del Art. 5o. CG IV</h3>
+      <p>Aunque el CG IV no es absoluto, las personas protegidas "serán, sin embargo, tratadas con humanidad y, en caso de diligencias judiciales, no quedarán privadas de su derecho a un proceso equitativo y legítimo".</p>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 257-259 · Pictet, J. — Commentary: IV Geneva Convention, CICR, 1958, p. 47</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CARA D — ARTÍCULO 75 PA I Y CONCLUSIONES              -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="sec" id="cara-d">
+
+  <div class="conc-strip">
+    <div class="cs-left">
+      <h2>Artículo 75 PA I</h2>
+      <div class="div"></div>
+      <p>Derecho consuetudinario codificado · Garantías mínimas universales</p>
+    </div>
+    <div class="cs-right">
+      <p>El artículo 75 del PA I constituye, más incluso que el artículo 3o. común de los Convenios de Ginebra, una especie de <strong>"compendio de la ley"</strong> en el ámbito de las garantías judiciales. Prevé las garantías mínimas a aplicar a toda persona que esté en poder de una parte en conflicto. Sus protecciones forman parte del <strong>derecho internacional consuetudinario</strong>.</p>
+      <p>Para que sean aplicables, las personas deben: i) encontrarse en situación de conflicto armado o de ocupación; ii) estar en poder de una parte en conflicto; y iii) no disfrutar de un trato más favorable en virtud de los CCG o del PA I.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+
+    <!-- Columna 1: Contenido del Art. 75 -->
+    <div class="panel pv">
+      <div class="pbg">V</div>
+      <div class="lbl">Contenido del Art. 75 PA I</div>
+      <h2>Garantías del Artículo 75 Protocolo I 1977</h2>
+      <div class="div"></div>
+
+      <div class="card">
+        <div class="card-n">Párrafo 2 · Trato debido</div>
+        <div class="card-t">Prohibiciones absolutas</div>
+        <div class="card-row"><span class="tag tag-a">Vida e integridad</span></div>
+        <div class="card-txt">Quedan prohibidos: homicidio, tortura, penas corporales, mutilaciones, tratos humillantes y degradantes, atentados al pudor, toma de rehenes, penas colectivas, medidas de intimidación.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Párrafo 3 · Detención</div>
+        <div class="card-t">Prohibición de privación arbitraria de libertad</div>
+        <div class="card-row"><span class="tag tag-b">Norma 99 DIH Consuetudinario</span></div>
+        <div class="card-txt">Queda prohibida la privación arbitraria de la libertad. Toda detención debe estar conforme al DIH, caso contrario sería infracción grave. El detenido debe ser informado sin demora de las razones que motivaron las medidas.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Párrafo 4 · Garantías judiciales</div>
+        <div class="card-t">Proceso equitativo ante tribunal imparcial</div>
+        <div class="card-row"><span class="tag tag-a">Norma 100 DIH Consuetudinario</span></div>
+        <div class="card-txt">No se impondrá condena ni se ejecutará pena sino en virtud de sentencia de tribunal imparcial. Garantías: derecho a ser informado de la acusación; asistencia jurídica gratuita; juicio sin dilaciones; principios de legalidad, presunción de inocencia y non bis in idem; sentencia pública; recursos judiciales.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-n">Párrafo 6 y 8 · Alcance temporal y normativo</div>
+        <div class="card-t">Protección post-conflicto y norma de trato más favorable</div>
+        <div class="card-row"><span class="tag tag-b">Hasta liberación definitiva</span></div>
+        <div class="card-txt">Las garantías se aplican incluso después de la terminación del conflicto armado, hasta la liberación definitiva, repatriación o reasentamiento. El párr. 8 establece una cláusula de trato más favorable: ninguna disposición del Art. 75 puede limitar protecciones más amplias previstas en otras normas.</div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 260-262 · Henckaerts y Doswald-Beck — DIH Consuetudinario, CICR, 2007, pp. 392, 401</div>
+    </div>
+
+    <!-- Columna 2: Conclusiones -->
+    <div class="panel pvm">
+      <div class="pbg">VI</div>
+      <div class="lbl">Conclusiones del artículo</div>
+      <h2>Síntesis: Sin Lagunas de Protección en el DIH</h2>
+      <div class="div"></div>
+
+      <div class="flujo">
+        <div class="fl-item">
+          <div class="fl-dot">1</div>
+          <div class="fl-body">
+            <div class="fl-title">Combatiente autorizado → PG (CG III)</div>
+            <div class="fl-txt">Si está autorizado por una parte del CAI y es capturado, adquiere automáticamente el estatuto de PG: no puede ser juzgado por sus actos de hostilidad y debe ser tratado con humanidad desde la captura hasta su repatriación.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">2</div>
+          <div class="fl-body">
+            <div class="fl-title">Combatiente no autorizado → mínimo de garantías</div>
+            <div class="fl-txt">No tiene derecho al estatuto de PG; puede ser juzgado y sancionado según el derecho interno por beligerancia no privilegiada, aún si sus actos cumplieron con el DIH. Goza del mínimo de garantías del Art. 75 PA I.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">3</div>
+          <div class="fl-body">
+            <div class="fl-title">Duda en el estatuto → tribunal competente</div>
+            <div class="fl-txt">Art. 5.2 CG III: un tribunal competente determina el estatuto en cada caso individual. Art. 45 PA I: instaura un sistema de presunciones a favor del capturado. Mientras tanto, debe ser tratado como PG.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">4</div>
+          <div class="fl-body">
+            <div class="fl-title">No combatiente → civil protegido por CG IV</div>
+            <div class="fl-txt">La exclusión de la condición de combatiente implica la afirmación de la condición de civil. Si el tribunal competente niega el estatuto de PG, se activa la protección del CG IV (con posibles restricciones del Art. 5o.) y las garantías del Art. 75 PA I.</div>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-dot">5</div>
+          <div class="fl-body">
+            <div class="fl-title">Principio de cierre: no hay lagunas</div>
+            <div class="fl-txt">Toda persona que cae en poder del enemigo durante un CAI está protegida por el DIH. El sistema CG I-IV + PA I configura un régimen sin vacíos de protección. Quien no cabe en los CG I-III, es protegido por el CG IV y el Art. 75 PA I.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 262-263</div>
+    </div>
+
+    <!-- Columna 3: tabla resumen -->
+    <div class="panel pc">
+      <div class="lbl">Tabla resumen</div>
+      <h2>Estatuto Según la Situación de la Persona Capturada</h2>
+      <div class="div"></div>
+      <table class="tabla">
+        <tr><th>Situación al ser capturado</th><th>Estatuto / Protección</th></tr>
+        <tr><td>Combatiente regular autorizado por una parte del CAI</td><td>PG · CG III · Inmune a juicio por actos de hostilidad</td></tr>
+        <tr><td>Milicia / movimiento de resistencia (4 condiciones)</td><td>PG · CG III · Mismas garantías</td></tr>
+        <tr><td>Levantamiento en masa (lleva armas abiertamente)</td><td>PG · CG III</td></tr>
+        <tr><td>Civil que acompaña a FFAA con autorización</td><td>PG · CG III</td></tr>
+        <tr><td>Espía (clandestinidad / engaño)</td><td>NO PG · Civil CG IV (Art. 5o. restricciones) + Art. 75 PA I</td></tr>
+        <tr><td>Mercenario (Art. 47 PA I — 6 condiciones)</td><td>NO PG · Procesable bajo derecho interno + Art. 75 PA I</td></tr>
+        <tr><td>Francotirador sin signo distintivo (individual)</td><td>NO PG · Posible crimen de guerra</td></tr>
+        <tr><td>Saboteador (sin uniforme, territorio enemigo)</td><td>NO PG · Procesable + Art. 75 PA I</td></tr>
+        <tr><td>Persona de estatuto incierto (duda)</td><td>Tratada como PG hasta decisión de tribunal competente (Art. 5.2 CG III / Art. 45 PA I)</td></tr>
+        <tr><td>No combatiente (excluido de CG I-III)</td><td>Civil protegido CG IV + Art. 75 PA I</td></tr>
+      </table>
+      <div class="cita" style="margin-top:14px;">
+        <p>"Todas las personas que caen en poder del enemigo durante un conflicto armado internacional están protegidas por el derecho humanitario."</p>
+        <div class="fuente">Reyes Parra, P. D. · Anuario Mexicano de DI, vol. XXII, 2022, p. 236</div>
+      </div>
+      <div class="bib">Fuente: Reyes Parra, P. D. — pp. 263 · Dörmann, K. — "The legal situation of unlawful/unprivileged combatants", IRRC, vol. 85, núm. 849, 2003</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="ft">Estatuto de la Persona que cae en poder del enemigo · DIH</span>
+  <span class="ft">Paola Diana Reyes Parra · Anuario Mexicano de DI, vol. XXII, 2022, pp. 235-266</span>
+  <span class="ft">CG III · CG IV · Protocolo Adicional I 1977 · CICR</span>
+</div>
+
+<script>
+function mostrar(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>

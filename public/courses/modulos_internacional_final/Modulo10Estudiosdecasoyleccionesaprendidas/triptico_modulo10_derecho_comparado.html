@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 10 — Estudios de Caso: Derecho Comparado · CIDDHH</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--verde-oscuro:#1e2d10;--verde-medio:#3a4e20;--crema:#f5f0e4;--naranja:#c9a84c;--dorado:#d4af37;--negro:#0a0a0a;--texto-oscuro:#1a1a1a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#060f1e;font-family:'Lora',serif;min-height:100vh;}
+  .header{background-color:#1e2d10;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADICAYAAADGFbfiAAAFUklEQVR42u3dP04cSRTA4cFqoRERQhtYLLKGxJmjJTIkXGDlcM/ggGydWCKwtPfYkFuQQMYdZoIxkYWIECJhLzDBW3jiVVd/X9yaP00NP1XwurY+fNp9nhU4ONwNXXf29UvouvPvF6HrHp8eZy2bb8+b/nyt37/WRdd9tsVip+R9V6uHSX3fqKvL2y7W8zs/aQAEBAABAUBAABAQABAQAAQEAAEBQEAA6NdWdBK9aoL218+ayeeqievWJ9F/+z33862X9138kKp+H1FVk9lVE9cnp/tdrKuqSf7o79IOBIAXERAABAQAAQFAQAAQEAAQEAAEBAABAWAchtYnaKtEJ8KjE+tTmzCPiq6/XibWq0Qnmls/Szzq5vou9fWOjvcmtV6iv0s7EABeREAAEBAABAQAAQFAQABAQAAQEAAEBIBx2Pr85+K54o2rzjqPyp7Mrvq+VRPmra+XqjPv2az1JzVEZU+sV52JbgcCgIAAICAACAgAAgIAAgKAgAAgIAAICADMBregb9EJ7qqJ9aoJ/ewz79kserZ2lV7OgLcDAUBAABAQABAQAAQEAAEBQEAAEBAAEBAA0qVPord+1vnURCep18u2/269nJnN22h9wvzm+i50XdUTIuxAABAQAAQEAAEBQEAAQEAAEBAABAQAAQGA/En01icnq9Tdlz7+Hp5wME7RifDV6iH19bJFJ8er1n3V/xc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6NiQPdkZnSiF/yN70tZk+2Ynp/sl75v9f6hqcrxKdD0fHe/ZgQBQT0AAEBAABAQAAQFAQABAQAAQEAAEBIBxSD8T3WQ7laLrL3udXl3eNn1fqibMs/UyYf74lPskhPm2M9EBGBEBAUBAABAQAAQEAAEBAAEBQEAAEBAAxmFo/QNWnV2dfQZ31Hp5X/K+B4e7Ta+D7MnxbNFJ7+jEei+T41HRJ05EJ7irJrOzJ8ztQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDKDW/A6VZPjVd+jasK39Un0qF4mzKOT41WmNhFuBwKAgAAgIAAgIAAICAACAoCAACAgACAgAKQbbq7vQhceHe918YWrzjpvXfaZ6FVn2bNZ65Pj2IEAICAAICAACAgAAgKAgAAgIAAgIAAICACN2fr4x/vnHr5I6xPmrU9mV92/7PvSyxMTpjY5vl7e+2+8QfYTIhaLndB10SeU2IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMPgFrxOL2d/R79H9sR69PWcsc4YnJzuh65r/UkD0Sc62IEA8CICAoCAACAgAAgIAAICAAICgIAAICAAjMOQPVk8tcnsqWl9Yj16lnPV2elTO+u8F9EJ86jo2eStrxc7EAAEBAABAUBAABAQABAQAAQEAAEBQEAA6Fj6mejZE8hRZ1+/hK47/37hr/4GWp9Yz3Z1eZv6egeHuxYR4Yn16PpbL+/tQACoJyAACAgAAgKAgAAgIAAgIAAICAACAsA4DK2f/f3jn7+6uNGPT7n3eb497+L7rpc16y97Irfq85lYfxvRSe/ss9PtQAAQEAAQEAAEBAABAUBAABAQABAQAAQEgDJD1RtXTZhXve+3v/9Nfb3opHf2xHr2RD2vEz0zu3WtPxkAOxAABAQAAQFAQAAQEAAQEAAEBAABAUBAAJicYWpndffChDk9yT7bvfUJ/egZ63YgAHRJQAAQEAAEBAABAUBAAEBAABAQAAQEgHFIPxO99Ynm7LPJs5nkZzaLT2avVg+h63o5Ox07EAAEBAABAQABAUBAABAQAAQEAAEBAAEB4I38BxDkFVcX56c+AAAAAElFTkSuQmCC');background-size:400px 200px;background-repeat:repeat;border-bottom:4px solid var(--dorado);padding:22px 40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:rgba(10,20,5,0.38);pointer-events:none;z-index:0;}
+.header>*{position:relative;z-index:2;}
+  .header-icon{width:54px;height:54px;background:var(--dorado);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 0 18px rgba(212,175,55,.4);}
+  .header-text h1{font-family:'Oswald',sans-serif;font-size:clamp(1rem,2.8vw,1.55rem);font-weight:700;color:#c9a84c;text-shadow:0 1px 6px rgba(0,0,0,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.8);letter-spacing:2px;text-transform:uppercase;line-height:1.15;}
+  .header-text p{color:rgba(245,240,228,.95);font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:4px;font-family:'Oswald',sans-serif;}
+  .header-badge{margin-left:auto;background: rgba(201,168,76,0.25); border:1px solid rgba(201,168,76,0.5);color:#c9a84c;font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;white-space:nowrap;}
+  .progress-bar{height:4px;background:#050e1c;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--verde-medio),var(--dorado));transition:width .4s ease;}
+  .nav-tabs{background:var(--negro);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid rgba(212,175,55,.18);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{flex:1;min-width:130px;padding:13px 14px;background:transparent;border:none;color:rgba(255,255,255,.38);font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:400;cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+  .nav-tab:hover{color:var(--dorado);background:rgba(212,175,55,.04);}
+  .nav-tab.active{color:var(--dorado);border-bottom-color:var(--dorado);background:rgba(212,175,55,.07);font-weight:600;}
+  .seccion{display:none;animation:fadeIn .35s ease;}
+  .seccion.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .triptico{display:grid;min-height:580px;}
+  .t-3col{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:860px){.t-3col{grid-template-columns:1fr;}}
+  .panel{padding:40px 38px;position:relative;overflow:hidden;}
+  .sidebar-label{position:absolute;left:0;top:0;bottom:0;width:42px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;}
+  .sidebar-label span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Oswald',sans-serif;font-size:.69rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:600;}
+  .panel.has-sidebar{padding-left:60px;}
+  .panel-bgnum{position:absolute;font-family:'Oswald',sans-serif;font-size:8.5rem;font-weight:700;right:8px;top:-8px;opacity:.055;color:#fff;line-height:1;pointer-events:none;user-select:none;}
+  /* Panel themes */
+  .p-verde{background:var(--verde-oscuro);color:var(--crema);}
+  .p-verde .panel-label,.p-verde h2,.p-verde h3{color:#e8c86a;}
+  .p-verde p,.p-verde li{color:#ffffff;}
+  .p-verde .divider{background:var(--dorado);}
+  .p-verde strong{color:#ffffff;}
+  .p-verde-m{background:var(--verde-medio);color:var(--crema);}
+  .p-verde-m .panel-label,.p-verde-m h2,.p-verde-m h3{color:#e8c86a;}
+  .p-verde-m p,.p-verde-m li{color: #ffffff;}
+  .p-verde-m .divider{background:var(--dorado);}
+  .p-verde-m strong{color:#ffffff;}
+  .p-crema{background:var(--crema);color:var(--texto-oscuro);}
+  .p-crema .panel-label{color:var(--verde-medio);opacity:.75;}
+  .p-crema h2,.p-crema h3{color:var(--verde-oscuro);}
+  .p-crema p,.p-crema li{color:#2a2a2a;}
+  .p-crema .divider{background:var(--verde-oscuro);}
+  .p-crema strong{color:var(--verde-oscuro);}
+  .p-crema .sidebar-label{background:rgba(11,31,58,.1);}
+  .p-crema .panel-bgnum{color:#000;}
+  .p-crema li::before{color:var(--verde-medio);}
+  .p-naranja{background:var(--naranja);color:#111;}
+  .p-naranja .panel-label{color: rgba(201,168,76,0.9);}
+  .p-naranja h2,.p-naranja h3{color:#1e2d10;}
+  .p-naranja p,.p-naranja li{color: rgba(245,240,228,0.9);}
+  .p-naranja .divider{background: rgba(201,168,76,0.6);}
+  .p-naranja strong{color:#1e2d10;font-weight:700;}
+  .p-naranja .sidebar-label{background:rgba(0,0,0,.12);}
+  .p-naranja .sidebar-label span{color:#1e2d10;}
+  .p-naranja li::before{color:#1e2d10;}
+  .p-naranja .panel-bgnum{color:#fff;}
+  .p-negro{background:var(--negro);color:var(--crema);}
+  .p-negro .panel-label,.p-negro h2,.p-negro h3{color:var(--dorado);}
+  .p-negro p,.p-negro li{color:rgba(245,240,228,.82);}
+  .p-negro .divider{background:var(--dorado);}
+  .p-negro strong{color:var(--dorado);}
+  /* Typography */
+  .panel-label{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+  .panel-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.3;}
+  h2{font-family:'Oswald',sans-serif;font-size:clamp(1.05rem,2.4vw,1.42rem);font-weight:700;line-height:1.15;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  h3{font-family:'Oswald',sans-serif;font-size:.87rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px;}
+  p{font-size:.83rem;line-height:1.72;margin-bottom:10px;}
+  ul{padding-left:0;list-style:none;margin:8px 0 12px;}
+  li{font-size:.81rem;line-height:1.65;padding:5px 0 5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.07);}
+  .p-crema li{border-bottom-color:rgba(0,0,0,.07);}
+  li::before{content:'▸';position:absolute;left:0;color:var(--dorado);font-size:.75rem;top:7px;}
+  .divider{width:48px;height:3px;margin:14px 0 20px;}
+  /* Hero portada */
+  .portada-hero{background:linear-gradient(135deg,var(--verde-oscuro) 0%,#04101f 65%);padding:52px 48px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;min-height:440px;}
+  .portada-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(31,63,107,.32) 0%,transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(212,175,55,.07) 0%,transparent 50%);}
+  .portada-eyebrow{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--naranja);margin-bottom:18px;position:relative;z-index:1;}
+  .portada-titulo{font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:700;color:var(--dorado);text-transform:uppercase;letter-spacing:1px;line-height:1.1;margin-bottom:16px;position:relative;z-index:1;}
+  .portada-titulo em{display:block;font-family:'Lora',serif;font-style:italic;font-size:.58em;color:rgba(255,255,255,.6);text-transform:none;letter-spacing:0;margin-top:6px;}
+  .portada-desc{font-size:.84rem;line-height:1.72;color:rgba(255,255,255,.62);max-width:520px;position:relative;z-index:1;margin-bottom:24px;}
+  .portada-chips{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;}
+  .chip{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:var(--dorado);font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;}
+  /* Components */
+  .card-item{background:rgba(0,0,0,.2);padding:13px 16px;margin-bottom:11px;border-left:3px solid var(--dorado);}
+  .card-item h4{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dorado);margin-bottom:5px;}
+  .card-item p{font-size:.79rem;margin:0;line-height:1.62;}
+  .p-crema .card-item{background:rgba(11,31,58,.07);border-left-color:var(--verde-oscuro);}
+  .p-crema .card-item h4{color:var(--verde-oscuro);}
+  .p-naranja .card-item{background:rgba(0,0,0,.1);border-left-color:rgba(11,31,58,.5);}
+  .p-naranja .card-item h4{color:#1e2d10;}
+  .highlight-box{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);padding:13px 17px;margin:14px 0;}
+  .highlight-box p{font-size:.82rem;margin:0;line-height:1.65;}
+  .highlight-box strong{color:var(--naranja);}
+  .p-crema .highlight-box{background:rgba(245,158,11,.08);}
+  .p-verde .highlight-box strong,.p-negro .highlight-box strong{color:#fcd34d;}
+  .gold-box{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);padding:13px 17px;margin:14px 0;}
+  .gold-box p{font-size:.82rem;margin:0;line-height:1.65;}
+  .p-crema .gold-box{background:rgba(212,175,55,.12);border-color:rgba(11,31,58,.3);}
+  .tl-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+  .p-crema .tl-item{border-bottom-color:rgba(0,0,0,.08);}
+  .tl-icon{font-size:1.2rem;min-width:32px;padding-top:2px;text-align:center;}
+  .tl-body{font-size:.82rem;line-height:1.65;margin:0;}
+  .step-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:flex-start;}
+  .p-crema .step-item{border-bottom-color:rgba(0,0,0,.08);}
+  .step-num{font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:700;color:var(--dorado);line-height:1;min-width:26px;}
+  .p-crema .step-num{color:var(--verde-oscuro);}
+  .step-body{font-size:.81rem;line-height:1.65;}
+  .quote-block{border-left:4px solid var(--dorado);padding:10px 16px;margin:14px 0;background:rgba(0,0,0,.15);}
+  .p-crema .quote-block{background:rgba(11,31,58,.06);border-left-color:var(--verde-oscuro);}
+  .quote-block p{font-style:italic;font-size:.83rem;margin:0;line-height:1.7;}
+  .quote-attr{font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;opacity:.65;}
+  .ref-item{font-size:.78rem;line-height:1.6;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);display:flex;gap:12px;}
+  .p-verde .ref-item,.p-verde-m .ref-item,.p-negro .ref-item{border-bottom-color:rgba(255,255,255,.1);}
+  .p-naranja .ref-item{border-bottom-color:rgba(0,0,0,.15);}
+  .ref-num{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:2px;color:var(--naranja);white-space:nowrap;padding-top:2px;font-weight:600;}
+  .p-naranja .ref-num{color:#1e2d10;background:rgba(0,0,0,.12);padding:1px 6px;}
+  .cifra-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+  .cifra-box{background:rgba(0,0,0,.25);border-top:2px solid var(--dorado);padding:10px 12px;}
+  .cifra-box .cv{font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:700;color:var(--dorado);letter-spacing:1px;}
+  .cifra-box .cl{font-size:.72rem;line-height:1.4;color:rgba(245,240,228,.75);margin-top:2px;}
+  .p-crema .cifra-box{background:rgba(11,31,58,.09);border-top-color:var(--verde-oscuro);}
+  .p-crema .cifra-box .cv{color:var(--verde-oscuro);}
+  .p-crema .cifra-box .cl{color:#3a3a3a;}
+  .pais-tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border:1px solid;margin-bottom:10px;}
+  .pais-mx{color:#4fc87a;border-color:#4fc87a;background:rgba(79,200,122,.1);}
+  .pais-co{color:#f0c040;border-color:#f0c040;background:rgba(240,192,64,.1);}
+  .pais-ec{color:#60b4e8;border-color:#60b4e8;background:rgba(96,180,232,.1);}
+  .pais-int{color:var(--naranja);border-color:var(--naranja);background:rgba(201,168,76,.1);}
+  .pie{background:var(--negro);border-top:1px solid rgba(212,175,55,.2);padding:10px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .pie span{font-family:'Oswald',sans-serif;font-size:.63rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.38);}
+  .pie-dot{display:inline-block;width:5px;height:5px;background:var(--dorado);border-radius:50%;margin-right:8px;vertical-align:middle;}
+
+  /* ═══ CORRECCIÓN DE CONTRASTE — ACCESIBILIDAD ═══
+     Garantiza legibilidad en todos los paneles y elementos */
+  
+  /* Verde oscuro: siempre texto claro */
+  .p-verde, [class*="p-verde"],
+  .header, .hero, .nav-tabs, .footer,
+  [style*="background:#1a5c4a"], [style*="background:#1e2d10"],
+  [style*="background:#0f3d2a"], [style*="background:#1a3320"],
+  [style*="background: var(--verde)"],
+  [style*="background:var(--verde)"] {
+    color: #f5f0e8 !important;
+  }
+  
+  /* Crema/naranja claro: siempre texto oscuro */
+  .p-crema p, .p-crema li, .p-crema span,
+  .p-naranja p, .p-naranja li, .p-naranja span,
+  [class*="p-crema"] p, [class*="p-crema"] li,
+  [class*="p-naranja"] p, [class*="p-naranja"] li {
+    color: #2a2a2a !important;
+  }
+  
+  /* Paneles oscuros: garantizar texto visible */
+  .p-oscuro p, .p-oscuro li, .p-oscuro span,
+  .p-dark p, .p-dark li {
+    color: rgba(245,240,232,0.92) !important;
+  }
+  
+  /* htag/badge sobre verde oscuro */
+  .htag, .hero-badge, .header-badge {
+    color: #1a2e10 !important;
+    background: #c9a84c !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CORRECCIÓN GLOBAL DE CONTRASTE — ACCESIBILIDAD TOTAL
+     Sobreescribe CUALQUIER combinación fondo oscuro + letra oscura
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── PANELES VERDE / NARANJA OSCURO: texto siempre claro ── */
+  .p-naranja p, .p-naranja li, .p-naranja span, .p-naranja div,
+  .pn p, .pn li, .pn span,
+  .p-verde p, .p-verde li, .p-verde span, .p-verde div,
+  .p-verde-m p, .p-verde-m li, .p-verde-m span,
+  .p-negro p, .p-negro li, .p-negro span,
+  .p-oscuro p, .p-oscuro li, .p-oscuro span {
+    color: rgba(245, 240, 228, 0.92) !important;
+  }
+  .p-naranja h2, .p-naranja h3, .p-naranja h4, .p-naranja strong,
+  .pn h2, .pn h3, .pn h4, .pn strong {
+    color: #e8c86a !important;
+  }
+
+  /* ── CUERPO GENERAL sobre fondo oscuro ── */
+  body p, body li, body span, body td, body th,
+  .step-body, .step-body p, .step-body li,
+  .obj-box p, .highlight-box p,
+  .card-item p, .prin-box .pd,
+  .portada-desc, .portada-desc p,
+  .eval-card p, .sf-value,
+  .folder-body p, .folder-body li {
+    color: rgba(245, 240, 228, 0.88) !important;
+  }
+
+  /* ── EXCEPCIÓN: paneles CREMA tienen texto oscuro ── */
+  .p-crema p, .p-crema li, .p-crema span, .p-crema div,
+  .p-crema strong, .p-crema td, .p-crema th,
+  .pc p, .pc li, .pc span {
+    color: #2a2a2a !important;
+  }
+  .p-crema h2, .p-crema h3, .p-crema h4 {
+    color: #0f3d2a !important;
+  }
+  .p-crema strong { color: #0f3d2a !important; }
+
+  /* ── EXCEPCIÓN: cuerpos de texto en contenedores claros ── */
+  .wrap p, .wrap li, .wrap span { color: rgba(245, 240, 228, 0.88) !important; }
+
+  /* ── Inputs y form elements ── */
+  input, textarea, select { color: #f5f0e4 !important; }
+
+  /* ── Legibilidad forzada en CUALQUIER fondo verde/oscuro ── */
+  [style*="background:#1a3520"] p,
+  [style*="background:#1a3520"] li,
+  [style*="background:#1e2d10"] p,
+  [style*="background:#1e2d10"] li,
+  [style*="background:#0f3d2a"] p,
+  [style*="background:#0f3d2a"] li,
+  [style*="background:#07251a"] p,
+  [style*="background:#07251a"] li {
+    color: rgba(245, 240, 228, 0.9) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">⚖️</div>
+  <div class="header-text">
+    <h1>Módulo 10 — Estudios de Caso: Derecho Internacional y DDHH en Contextos de Conflicto</h1>
+    <p>CIDDHH · África · Europa · Américas · Perspectiva Internacional · Neuroimpact System</p>
+  </div>
+  <div class="header-badge">Módulo 10</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:17%"></div></div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="ir(1,this)">I · Portada</button>
+  <button class="nav-tab"        onclick="ir(2,this)">II · África y Oriente Medio</button>
+  <button class="nav-tab"        onclick="ir(3,this)">III · Europa y Asia</button>
+  <button class="nav-tab"        onclick="ir(4,this)">IV · Américas</button>
+  <button class="nav-tab"        onclick="ir(5,this)">V · Perspectiva Global 2025</button>
+  <button class="nav-tab"        onclick="ir(6,this)">VI · Conclusión y Bibliografía</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1 · PORTADA -->
+<!-- ============================================================ -->
+<div class="seccion active" id="s1">
+  <div class="triptico t-3col">
+    <div class="portada-hero" style="grid-column:1/3;">
+      <div class="portada-eyebrow">CIDDHH · Módulo 10 · Neuroimpact System · Material de Estudio</div>
+      <div class="portada-titulo">
+        Estudios de Caso: Derecho Comparado
+        <em>DDHH en Acción — África · Europa · Américas · Contexto Global 2025</em>
+      </div>
+      <p class="portada-desc">Este módulo lleva la teoría al terreno. A través de casos reales en contextos de crimen organizado transnacional, contextos de postconflicto, el ámbito internacional y el escenario internacional más reciente, exploramos las tensiones entre el deber institucional, la conciencia ética y la defensa de la dignidad humana. No se trata de analizar fríamente: se trata de decidir quién serás cuando el sistema te pida mirar hacia otro lado.</p>
+      <div class="portada-chips">
+        <span class="chip">🇲🇽 países con alta inseguridad</span>
+        <span class="chip">🇨🇴 contextos de postconflicto</span>
+        <span class="chip">🇪🇨 el ámbito internacional</span>
+        <span class="chip">Derecho Comparado</span>
+        <span class="chip">Neuroimpact System</span>
+        <span class="chip">Ética Militar</span>
+      </div>
+    </div>
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Módulo 10</span></div>
+      <div class="panel-bgnum">10</div>
+      <div class="panel-label">Estructura del módulo</div>
+      <h2>¿Qué aprenderás?</h2>
+      <div class="divider"></div>
+      <div class="tl-item"><span class="tl-icon">🇲🇽</span><p class="tl-body"><strong>países con alta inseguridad:</strong> guerra contra el crimen organizado, dilema entre obediencia debida y conciencia individual, zonas grises jurídicas y el papel del Neuroimpact System.</p></div>
+      <div class="tl-item"><span class="tl-icon">🇨🇴</span><p class="tl-body"><strong>contextos de postconflicto:</strong> falsos positivos, conflicto armado de seis décadas, JEP y el camino hacia la paz total. El militar como actor de transformación.</p></div>
+      <div class="tl-item"><span class="tl-icon">🇪🇨</span><p class="tl-body"><strong>el ámbito internacional:</strong> conflicto armado interno declarado en 2024, caso Las Malvinas, crisis penitenciaria y militarización de la seguridad pública.</p></div>
+      <div class="tl-item"><span class="tl-icon">🌐</span><p class="tl-body"><strong>Perspectiva global 2025:</strong> Gaza, Sudán, Myanmar y la respuesta del derecho internacional ante nuevas formas de conflicto.</p></div>
+      <div class="tl-item"><span class="tl-icon">📚</span><p class="tl-body"><strong>Conclusión y bibliografía:</strong> síntesis de lecciones aprendidas, cifras actualizadas y fuentes documentales de referencia.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Módulo 10 · Portada</span><span><span class="pie-dot"></span>Derecho Comparado · DDHH en Acción · Conciencia Ética · Liderazgo Transformador · 2025</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2 · MÉXICO -->
+<!-- ============================================================ -->
+<div class="seccion" id="s2">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>países con alta inseguridad</span></div>
+      <div class="panel-bgnum">MX</div>
+      <span class="pais-tag pais-mx">🇲🇽 países con alta inseguridad</span>
+      <div class="panel-label">Entre la guerra interna y la esperanza institucional</div>
+      <h2>El Soldado Mexicano en el Corazón del Conflicto Social</h2>
+      <div class="divider"></div>
+      <p>Desde principios del siglo XXI, países con alta inseguridad vive una guerra no declarada contra el crimen organizado. Las Fuerzas Armadas han asumido funciones de seguridad pública, colocando al soldado en barrios, comunidades indígenas y zonas fronterizas — enfrentando no solo la violencia organizada, sino la pobreza estructural y la desconfianza ciudadana.</p>
+      <p>La historia reciente ofrece dos rostros coexistentes: el de las violaciones documentadas y el del oficial que desobedeció órdenes inhumanas para proteger una vida. <strong>Ambos deben estudiarse con honestidad.</strong></p>
+      <h3>Casos emblemáticos documentados</h3>
+      <ul>
+        <li><strong>Tlatlaya (2014):</strong> ejecución extrajudicial de 22 personas en Estado de escenarios con crimen organizado; CNDH documentó irregularidades graves en el operativo militar.</li>
+        <li><strong>Ayotzinapa (2014):</strong> desaparición forzada de 43 estudiantes; la Comisión de la Verdad confirmó participación de elementos del Estado en 2022.</li>
+        <li><strong>Nuevo Laredo (2022–2023):</strong> informes de Human Rights Watch sobre detenciones arbitrarias y tortura en operativos antinarco con presencia militar.</li>
+      </ul>
+      <div class="highlight-box"><p><strong>Dato 2024:</strong> Según el Registro Nacional de Personas Desaparecidas, países con alta inseguridad superó las <strong>112.000 personas desaparecidas</strong>, muchas en contextos donde operan o han operado fuerzas de seguridad.</p></div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Dilema ético</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Obediencia, juicio y humanidad</div>
+      <h2>Cuando la Orden Vulnera la Conciencia</h2>
+      <div class="divider"></div>
+      <p>Uno de los principales dilemas en contextos con crimen organizado transnacional es el choque entre <strong>la obediencia debida y la conciencia individual</strong>. ¿Hasta dónde puede un militar seguir una orden cuando esta vulnera derechos fundamentales? ¿En qué momento la disciplina se convierte en complicidad moral?</p>
+      <p>países con alta inseguridad ha sido escenario de <strong>zonas grises jurídicas</strong>: operativos sin protocolos claros, detenciones sin órdenes, uso excesivo de la fuerza en contextos de protesta. En muchos casos, el militar no actúa por maldad, sino por desinformación, presión institucional o ausencia de acompañamiento ético.</p>
+      <div class="card-item">
+        <h4>El rol del Neuroimpact System</h4>
+        <p>Cuando un militar actúa desde el cerebro reptiliano —supervivencia y reacción automática— el riesgo de violación de derechos aumenta. La formación neuroémocional permite activar la corteza prefrontal: la zona de la reflexión, la ética y la toma de decisiones complejas. El uniforme deja de ser herramienta de violencia para convertirse en instrumento de contención.</p>
+      </div>
+      <h3>Lecciones desde países con alta inseguridad</h3>
+      <div class="step-item"><span class="step-num">1</span><span class="step-body"><strong>Las órdenes no deben obedecerse sin ética.</strong> La legalidad sin moral puede justificar horrores.</span></div>
+      <div class="step-item"><span class="step-num">2</span><span class="step-body"><strong>El uniforme no exonera la conciencia.</strong> Cada decisión en el terreno deja huella personal, histórica y social.</span></div>
+      <div class="step-item"><span class="step-num">3</span><span class="step-body"><strong>La prevención se construye con formación.</strong> Un militar neuroimpactado es un agente de paz en medio de la tormenta.</span></div>
+      <div class="step-item"><span class="step-num">4</span><span class="step-body"><strong>La empatía no es debilidad: es estrategia.</strong> Escuchar, mediar y contener son actos de liderazgo real.</span></div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Reflexión</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Marco jurídico y perspectiva crítica</div>
+      <h2>El Marco Legal Frente al Peso de la Realidad</h2>
+      <div class="divider"></div>
+      <p>países con alta inseguridad cuenta con un sólido andamiaje jurídico: la Constitución de 1917 reconoce derechos fundamentales, y el país ha ratificado los principales instrumentos internacionales de DDHH —Pacto de San José, Convención contra la Tortura, Estatuto de Roma—. Sin embargo, la brecha entre norma y práctica sigue siendo profunda.</p>
+      <div class="gold-box"><p><strong>Reforma constitucional 2024:</strong> la integración formal de la Guardia Nacional bajo mando militar generó debate en organismos internacionales, que advirtieron sobre los riesgos de la militarización de la seguridad pública (CIDH, Informe Temático 2024).</p></div>
+      <h3>Instrumentos aplicables al caso mexicano</h3>
+      <ul>
+        <li>Convención Americana sobre Derechos Humanos (CADH), Arts. 4, 5 y 7</li>
+        <li>Declaración sobre la Protección de Todas las Personas contra la Desaparición Forzada (ONU, 1992)</li>
+        <li>Principios Básicos sobre el Empleo de la Fuerza (ONU, 1990)</li>
+        <li>Protocolo de Minnesota sobre Investigación de Muertes Potencialmente Ilícitas</li>
+      </ul>
+      <div class="quote-block">
+        <p>"En países con alta inseguridad, los derechos humanos no se debaten solo en los congresos. Se deciden todos los días, en las calles, en los retenes, en los gritos de auxilio que alguien elige —o no— escuchar."</p>
+        <p class="quote-attr">— Módulo 10 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie"><span>Módulo 10 · Caso países con alta inseguridad</span><span><span class="pie-dot"></span>Obediencia Debida · Zonas Grises · Desaparición Forzada · Neuroimpact · Tlatlaya · Ayotzinapa</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3 · COLOMBIA -->
+<!-- ============================================================ -->
+<div class="seccion" id="s3">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>contextos de postconflicto</span></div>
+      <div class="panel-bgnum">CO</div>
+      <span class="pais-tag pais-co">🇨🇴 contextos de postconflicto</span>
+      <div class="panel-label">Conflicto armado y búsqueda de la paz total</div>
+      <h2>Cicatrices Profundas, Memoria Viva, Transformación Pendiente</h2>
+      <div class="divider"></div>
+      <p>Por más de seis décadas, contextos de postconflicto ha sido escenario de uno de los conflictos armados internos más prolongados del mundo. Guerrillas, paramilitares, fuerzas del Estado y estructuras criminales han dejado un saldo devastador: <strong>más de 9 millones de víctimas registradas</strong>, más de 200.000 muertos, reclutamiento de menores y violencia sexual como arma de guerra.</p>
+      <div class="cifra-grid">
+        <div class="cifra-box"><div class="cv">9M+</div><div class="cl">Víctimas registradas del conflicto armado interno</div></div>
+        <div class="cifra-box"><div class="cv">6.400+</div><div class="cl">Ejecuciones extrajudiciales documentadas por la JEP (2002–2008)</div></div>
+        <div class="cifra-box"><div class="cv">80.000+</div><div class="cl">Desaparecidos forzados confirmados según el Centro Nacional de Memoria Histórica</div></div>
+        <div class="cifra-box"><div class="cv">2016</div><div class="cl">Firma del Acuerdo de Paz con las FARC-EP en La Habana</div></div>
+      </div>
+      <h3>El escándalo de los "Falsos Positivos"</h3>
+      <p>Durante la política de "Seguridad Democrática" (2002–2010), civiles fueron presentados como combatientes muertos en combate para inflar estadísticas operativas. La JEP investiga más de 6.400 casos. Este fenómeno expone cómo la presión institucional por resultados puede deshumanizar al adversario y al propio ejecutor.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>JEP y paz total</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Justicia transicional y retos actuales</div>
+      <h2>La JEP: Justicia Sin Impunidad, Paz Sin Olvido</h2>
+      <div class="divider"></div>
+      <p>La <strong>Jurisdicción Especial para la Paz (JEP)</strong>, creada por el Acuerdo de 2016 e institucionalizada en 2017, es el mecanismo de justicia transicional más ambicioso de América Latina. Su mandato es investigar, juzgar y sancionar las graves violaciones de DDHH cometidas durante el conflicto, priorizando la verdad, la reparación y las garantías de no repetición.</p>
+      <div class="card-item">
+        <h4>Macrocaso 03 — Falsos Positivos</h4>
+        <p>En 2021, la JEP reconoció que al menos 6.402 civiles fueron asesinados ilegítimamente por miembros de la Fuerza Pública y presentados como bajas en combate. Es uno de los casos más graves de violación sistemática de DDHH por parte de fuerzas estatales en el hemisferio occidental.</p>
+      </div>
+      <div class="card-item">
+        <h4>Paz Total 2023–2025</h4>
+        <p>El gobierno del presidente Gustavo Petro impulsó negociaciones simultáneas con el ELN, disidencias de las FARC y organizaciones criminales. Al cierre de 2024, los diálogos con el ELN enfrentaban tensiones por el incumplimiento de ceses al fuego, mientras la violencia en territorios como Catatumbo recrudeció con más de 80 desplazados masivos reportados en enero de 2025.</p>
+      </div>
+      <h3>Lecciones desde contextos de postconflicto</h3>
+      <div class="step-item"><span class="step-num">1</span><span class="step-body"><strong>La memoria no es enemiga de las FFAA.</strong> Es su oportunidad de transformación y legitimación.</span></div>
+      <div class="step-item"><span class="step-num">2</span><span class="step-body"><strong>Las órdenes sin conciencia generan traumas colectivos.</strong> Y también destruyen a quienes las ejecutan.</span></div>
+      <div class="step-item"><span class="step-num">3</span><span class="step-body"><strong>La paz no se firma solo en La Habana.</strong> Se construye en cada gesto de humanidad en el terreno.</span></div>
+    </div>
+
+    <div class="panel p-verde-m has-sidebar">
+      <div class="sidebar-label"><span>Neuroimpact</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El aporte del Neuroimpact System</div>
+      <h2>Reprogramar la Ética: De Ejecutor a Protector Estratégico</h2>
+      <div class="divider"></div>
+      <p>contextos de postconflicto representa el escenario ideal para aplicar el Neuroimpact System como herramienta de reconfiguración institucional y personal. En entornos marcados por el trauma acumulado, la violencia sistemática y el desgaste moral, el cerebro tiende a operar desde la desensibilización.</p>
+      <p>El Neuroimpact System busca <strong>activar la empatía, fortalecer el juicio ético y restaurar el vínculo humano</strong>, revirtiéndola desensibilización provocada por años de exposición al conflicto.</p>
+      <div class="gold-box">
+        <p><strong>¿Por qué es clave en contextos de postconflicto?</strong> El militar colombiano necesita no solo entrenamiento físico y estratégico, sino una reprogramación emocional y ética que permita distinguir entre el deber constitucional y la obediencia ciega, y entre el enemigo y el ciudadano en vulnerabilidad.</p>
+      </div>
+      <h3>El dilema ético permanente</h3>
+      <p>¿Cómo operar en territorios donde el enemigo no viste uniforme? ¿Cómo proteger a la población sin ser percibido como opresor? ¿Cómo preservar la disciplina institucional sin deshumanizar al adversario? Estas preguntas no tienen respuesta en los manuales de táctica. Solo en la conciencia entrenada.</p>
+      <div class="quote-block">
+        <p>"contextos de postconflicto no necesita soldados perfectos. Necesita seres humanos dispuestos a dejar de reproducir el dolor para comenzar a defender la esperanza."</p>
+        <p class="quote-attr">— Módulo 10 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie"><span>Módulo 10 · Caso contextos de postconflicto</span><span><span class="pie-dot"></span>JEP · Falsos Positivos · Paz Total · Memoria Histórica · Neuroimpact · Justicia Transicional</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4 · ECUADOR -->
+<!-- ============================================================ -->
+<div class="seccion" id="s4">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>el ámbito internacional</span></div>
+      <div class="panel-bgnum">EC</div>
+      <span class="pais-tag pais-ec">🇪🇨 el ámbito internacional</span>
+      <div class="panel-label">Crisis de seguridad y desafío de los DDHH</div>
+      <h2>Del Estado de Excepción al Estado de Conciencia</h2>
+      <div class="divider"></div>
+      <p>En enero de 2024, el ámbito internacional declaró un <strong>"conflicto armado interno"</strong> bajo el gobierno del presidente Daniel Noboa, otorgando a las Fuerzas Armadas un rol protagónico en la seguridad ciudadana y el control penitenciario. Esta decisión —inédita en la historia republicana reciente— ha generado tanto resultados operativos como graves cuestionamientos en materia de derechos humanos.</p>
+      <div class="cifra-grid">
+        <div class="cifra-box"><div class="cv">1.200+</div><div class="cl">Muertes violentas en el primer trimestre de 2024 vinculadas a operaciones militares (CIDH)</div></div>
+        <div class="cifra-box"><div class="cv">4</div><div class="cl">Niños asesinados en el Caso Las Malvinas, Guayaquil, diciembre 2024</div></div>
+        <div class="cifra-box"><div class="cv">11</div><div class="cl">Militares fallecidos en la emboscada de Alto Punino, 9 de mayo de 2025</div></div>
+        <div class="cifra-box"><div class="cv">HRW</div><div class="cl">Human Rights Watch documentó abusos en zonas de control militar en 2024–2025</div></div>
+      </div>
+      <h3>Caso Las Malvinas — Diciembre 2024</h3>
+      <p>En diciembre de 2024, cuatro niños fueron detenidos por militares en el sector Las Malvinas de Guayaquil, torturados y encontrados calcinados en un paraje rural. El caso desencadenó un escándalo nacional, acusaciones de desaparición forzada y tortura, y recibió atención de organismos internacionales como la CIDH y Amnistía Internacional.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Crisis penitenciaria</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Prisiones, violencia y derechos vulnerados</div>
+      <h2>El Sistema Penitenciario: Epicentro de la Crisis</h2>
+      <div class="divider"></div>
+      <p>Las prisiones s han vivido una profunda crisis desde 2021: amotinamientos con cientos de muertos, violencia masiva entre bandas y medidas de control militar que han vulnerado derechos legales y sanitarios de los internos. La CIDH, InSight Crime y otros organismos han documentado estas condiciones como constitutivas de <strong>trato cruel, inhumano o degradante.</strong></p>
+      <div class="card-item">
+        <h4>Penitenciaria del Litoral — Guayaquil</h4>
+        <p>Entre 2021 y 2023, se registraron más de 400 muertes violentas de internos en esta cárcel, en lo que se considera uno de los episodios de violencia penitenciaria más graves de América Latina. La intervención militar posterior, aunque redujo los enfrentamientos, fue acompañada de denuncias por malos tratos y aislamiento extremo.</p>
+      </div>
+      <div class="card-item">
+        <h4>La militarización emergente: ¿solución o nuevo problema?</h4>
+        <p>el ámbito internacional no solo requiere resultados operativos contra el crimen organizado: también necesita un <strong>liderazgo militar consciente</strong>, entrenado para actuar con ética, pausa estratégica, empatía y autocontrol. La militarización sin formación neuroemocional puede producir ceguera institucional y agravar la desconfianza ciudadana.</p>
+      </div>
+      <h3>Lecciones preliminares</h3>
+      <div class="step-item"><span class="step-num">1</span><span class="step-body">La guerra <strong>no puede legitimar</strong> la vulneración de DDHH: tortura y desaparición forzada son crímenes imprescriptibles.</span></div>
+      <div class="step-item"><span class="step-num">2</span><span class="step-body">Las operaciones en cárceles y zonas vulnerables demandan <strong>formación neuroemocional</strong>, no solo táctica.</span></div>
+      <div class="step-item"><span class="step-num">3</span><span class="step-body">Restaurar la <strong>confianza ciudadana</strong> depende de la acción con humanidad, no solo con fuerza.</span></div>
+    </div>
+
+    <div class="panel p-naranja has-sidebar">
+      <div class="sidebar-label"><span>Neuroimpact el ámbito internacional</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">El aporte del Neuroimpact System</div>
+      <h2>Guardias Conscientes: El Nuevo Paradigma Ecuatoriano</h2>
+      <div class="divider"></div>
+      <p>En un país marcado por la militarización emergente y una tensión constante entre orden y humanidad, el Neuroimpact System —desarrollado por el Dr. Eduardo Carreón— no llega como teoría abstracta, sino como herramienta viva. Su valor radica en ofrecer <strong>un nuevo modelo de entrenamiento mental, emocional y ético</strong> para los líderes de uniforme que operan en tiempos de crisis.</p>
+      <div class="card-item" style="background:rgba(0,0,0,.1);border-left-color:rgba(11,31,58,.5);">
+        <h4 style="color:#1e2d10;">Premisa central</h4>
+        <p>"Antes de actuar con fuerza, hay que pensar con conciencia." Frente a reflejos reptilianos activados por el miedo o la presión institucional, este modelo enseña a autorregularse, empatizar incluso en entornos hostiles y activar el pensamiento estratégico del neocórtex.</p>
+      </div>
+      <h3>El militar neuroimpactado a nivel internacional</h3>
+      <ul>
+        <li>No niega la disciplina, pero la llena de ética</li>
+        <li>No reprime el miedo, pero lo convierte en brújula</li>
+        <li>No actúa por orden ciega, sino por responsabilidad iluminada</li>
+        <li>No busca solo resultados operativos: construye legitimidad institucional</li>
+      </ul>
+      <div class="quote-block" style="background:rgba(0,0,0,.1);border-left-color:rgba(11,31,58,.5);">
+        <p>"En el ámbito internacional, donde el dolor aún es reciente y la esperanza parece frágil, este modelo no es solo útil: es urgente."</p>
+        <p class="quote-attr" style="color:rgba(11,31,58,.65);">— Módulo 10 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie"><span>Módulo 10 · Caso el ámbito internacional</span><span><span class="pie-dot"></span>Conflicto Armado Interno · Caso Las Malvinas · Crisis Penitenciaria · Neuroimpact · CIDH · HRW · 2024–2025</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5 · PERSPECTIVA GLOBAL 2025 -->
+<!-- ============================================================ -->
+<div class="seccion" id="s5">
+  <div class="triptico t-3col">
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Global 2025</span></div>
+      <div class="panel-bgnum">GL</div>
+      <span class="pais-tag pais-int">🌐 Perspectiva Internacional</span>
+      <div class="panel-label">Conflictos actuales y derecho internacional</div>
+      <h2>El Mundo Herido: DDHH en los Conflictos de 2024–2025</h2>
+      <div class="divider"></div>
+      <p>Los casos de escenarios con crimen organizado, contextos de postconflicto y el ámbito internacional no son excepciones. Son reflejo de una tendencia global donde el uso de la fuerza estatal y no estatal desafía constantemente los límites del derecho internacional humanitario y los derechos humanos fundamentales.</p>
+      <h3>🇵🇸 Gaza — Conflicto en curso</h3>
+      <p>Desde octubre de 2023, el conflicto en Gaza ha generado más de <strong>45.000 muertos</strong> (OMS, marzo 2025), la destrucción masiva de infraestructura civil y una crisis humanitaria catalogada por la CIJ como de riesgo de genocidio. La Corte Internacional de Justicia emitió medidas cautelares en enero de 2024 ordenando a Israel garantizar la protección de civiles y el acceso humanitario. El debate sobre los límites del uso de la fuerza en zonas urbanas densamente pobladas marca la agenda del DIH en 2025.</p>
+      <h3>🇸🇩 Sudán — Crisis olvidada</h3>
+      <p>Desde abril de 2023, el enfrentamiento entre las Fuerzas Armadas de Sudán y las Fuerzas de Apoyo Rápido (RSF) ha desplazado a <strong>más de 10 millones de personas</strong>, la mayor crisis de desplazamiento interno del mundo (ACNUR, 2024). Amnistía Internacional documentó el uso de violencia sexual como arma de guerra a gran escala.</p>
+    </div>
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Asia · Europa</span></div>
+      <div class="panel-bgnum">II</div>
+      <div class="panel-label">Myanmar, Ucrania y nuevas formas de conflicto</div>
+      <h2>Nuevas Guerras, Viejas Violaciones: El Reto del DIH Contemporáneo</h2>
+      <div class="divider"></div>
+      <h3>🇲🇲 Myanmar — Golpe y represión continua</h3>
+      <p>Tras el golpe militar de 2021, la junta birmana ha llevado a cabo operaciones que han provocado más de <strong>50.000 muertos</strong> y 2 millones de desplazados (ONU, 2024). El Tribunal Penal Internacional investiga crímenes de lesa humanidad. En 2025, las fuerzas de resistencia étnicas han intensificado los combates, generando nuevas violaciones masivas en Shan y Kayah.</p>
+      <h3>🇺🇦 Ucrania — Guerra de desgaste y DIH</h3>
+      <p>El conflicto iniciado con la invasión rusa de febrero de 2022 continúa generando violaciones documentadas del DIH por ambas partes. La CPI emitió órdenes de arresto en 2023 y 2024. El debate sobre la responsabilidad individual de mandos militares en crímenes de guerra ha adquirido relevancia práctica sin precedentes.</p>
+      <div class="gold-box">
+        <p><strong>Dato clave 2024:</strong> Según Amnistía Internacional, más de <strong>80 países</strong> reportaron violaciones sistemáticas de derechos humanos en el último año. El número de conflictos armados activos alcanzó un máximo histórico desde la Segunda Guerra Mundial (IISS, 2025).</p>
+      </div>
+      <h3>Tendencia preocupante: la militarización de la seguridad interna</h3>
+      <p>No solo a nivel internacional: <strong>Brasil, El Salvador, Honduras y zonas de operaciones de paz de la ONU</strong> han expandido el rol de las FFAA en la seguridad pública durante 2024–2025, con patrones similares de abusos documentados y debilitamiento de controles civiles.</p>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Derecho comparado</span></div>
+      <div class="panel-bgnum">III</div>
+      <div class="panel-label">Lecciones del derecho comparado</div>
+      <h2>¿Qué Nos Enseña el Derecho Comparado?</h2>
+      <div class="divider"></div>
+      <p>El análisis comparado entre países con alta inseguridad, contextos de postconflicto, el ámbito internacional y los conflictos internacionales revela patrones estructurales que trascienden las fronteras. Los problemas no son únicos: son sistémicos y responden a lógicas institucionales, culturales y neurológicas similares.</p>
+      <div class="card-item">
+        <h4>Patrón 1: La banalidad del mal institucional</h4>
+        <p>En la mayoría de los casos, las violaciones no son cometidas por "monstruos", sino por personas ordinarias que actúan bajo presión institucional, sin formación ética, desde el piloto automático del cerebro reptiliano. Hannah Arendt lo anticipó con los nazis. El Neuroimpact System lo convierte en pedagogía aplicada.</p>
+      </div>
+      <div class="card-item">
+        <h4>Patrón 2: Impunidad estructural</h4>
+        <p>Sin mecanismos de rendición de cuentas independientes, las violaciones se perpetúan. La JEP en contextos de postconflicto, la CPI a nivel global y los sistemas de control interno son herramientas indispensables, pero insuficientes sin voluntad política.</p>
+      </div>
+      <div class="card-item">
+        <h4>Patrón 3: Las víctimas como sujetos de derechos</h4>
+        <p>En todos los casos analizados, el reconocimiento de las víctimas como sujetos activos de derechos —no como cifras ni daños colaterales— es el punto de inflexión entre la justicia real y la impunidad disfrazada de legalidad.</p>
+      </div>
+      <div class="quote-block">
+        <p>"Cada vez que un militar elige no disparar, no humillar, no abusar, está haciendo más por la humanidad que cualquier tratado internacional."</p>
+        <p class="quote-attr">— Módulo 10 · CIDDHH</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="pie"><span>Módulo 10 · Perspectiva Global 2025</span><span><span class="pie-dot"></span>Gaza · Sudán · Myanmar · Ucrania · DIH · CPI · Amnistía Internacional · IISS · 2024–2025</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 6 · CONCLUSIÓN Y BIBLIOGRAFÍA -->
+<!-- ============================================================ -->
+<div class="seccion" id="s6">
+  <div class="triptico t-3col">
+
+    <div class="panel p-verde has-sidebar">
+      <div class="sidebar-label"><span>Conclusión</span></div>
+      <div class="panel-bgnum">VI</div>
+      <div class="panel-label">Síntesis final del módulo</div>
+      <h2>Cuando los Derechos Humanos Duelen: Conclusión Final</h2>
+      <div class="divider"></div>
+      <p>Después de recorrer los casos de escenarios con crimen organizado, contextos de postconflicto, el ámbito internacional y el escenario global, una certeza emerge: <strong>los derechos humanos no son un discurso. Son un campo de batalla.</strong> Y a veces ese campo está plagado de silencios, omisiones, miedos y decisiones equivocadas.</p>
+      <p>Ser militar hoy no puede significar obedecer ciegamente. Debe significar <strong>liderar con conciencia, actuar con justicia y defender la vida incluso cuando es más fácil callar o someterse.</strong> El mundo ya no necesita soldados que disparen rápido. Necesita líderes que piensen lento, pero profundo.</p>
+      <div class="gold-box">
+        <p><strong>La Realidad en Cifras (2024):</strong><br>
+        • Amnistía Internacional: más de 80 países con violaciones sistemáticas de DDHH<br>
+        • países con alta inseguridad: 112.000+ personas desaparecidas (RNPDNO)<br>
+        • contextos de postconflicto: 6.400+ ejecuciones extrajudiciales documentadas por la JEP<br>
+        • el ámbito internacional: 1.200+ muertes en el primer trimestre de 2024 (CIDH)<br>
+        • Mundo: máximo histórico de conflictos armados activos (IISS, 2025)</p>
+      </div>
+      <div class="quote-block">
+        <p>"El futuro de los derechos humanos no depende solo de jueces o activistas. Depende de ti. De cómo actúas cuando nadie te ve. Porque al final, el honor no se mide por las medallas. Se mide por las vidas que pudiste destruir… y elegiste proteger."</p>
+        <p class="quote-attr">— Módulo 10 · CIDDHH · Conclusión</p>
+      </div>
+    </div>
+
+    <div class="panel p-crema has-sidebar">
+      <div class="sidebar-label"><span>Bibliografía</span></div>
+      <div class="panel-bgnum">B</div>
+      <div class="panel-label">Fuentes documentales — Parte I</div>
+      <h2>Bibliografía y Fuentes de Referencia</h2>
+      <div class="divider"></div>
+      <h3>Instrumentos Internacionales</h3>
+      <div class="ref-item"><span class="ref-num">REF 01</span>Convención Americana sobre Derechos Humanos (CADH). OEA, 1969. Arts. 1.1, 2, 4, 5, 7 y 63.1.</div>
+      <div class="ref-item"><span class="ref-num">REF 02</span>Estatuto de Roma de la Corte Penal Internacional. ONU, 1998. Arts. 7 y 8 (crímenes de lesa humanidad y de guerra).</div>
+      <div class="ref-item"><span class="ref-num">REF 03</span>Convenios de Ginebra (1949) y Protocolos Adicionales I y II (1977). CICR.</div>
+      <div class="ref-item"><span class="ref-num">REF 04</span>Declaración sobre la Protección de Todas las Personas contra la Desaparición Forzada. ONU, 1992.</div>
+      <div class="ref-item"><span class="ref-num">REF 05</span>Principios Básicos sobre el Empleo de la Fuerza y Uso de Armas de Fuego. ONU, 1990.</div>
+      <h3>Informes de Organismos Internacionales</h3>
+      <div class="ref-item"><span class="ref-num">REF 06</span>Amnistía Internacional. <em>Informe Anual 2024: El estado de los derechos humanos en el mundo.</em> Londres, 2024.</div>
+      <div class="ref-item"><span class="ref-num">REF 07</span>Human Rights Watch. <em>World Report 2025.</em> Nueva York, 2025.</div>
+      <div class="ref-item"><span class="ref-num">REF 08</span>Comisión Interamericana de Derechos Humanos (CIDH). <em>Informe Temático sobre la Militarización de la Seguridad Pública en América Latina.</em> OEA, 2024.</div>
+      <div class="ref-item"><span class="ref-num">REF 09</span>ACNUR. <em>Informe de Desplazamiento Forzado Global 2024.</em> Ginebra, 2024.</div>
+    </div>
+
+    <div class="panel p-negro has-sidebar">
+      <div class="sidebar-label"><span>Bibliografía II</span></div>
+      <div class="panel-bgnum">B2</div>
+      <div class="panel-label">Fuentes por país y académicas</div>
+      <h2>Referencias por País y Marco Académico</h2>
+      <div class="divider"></div>
+      <h3>países con alta inseguridad</h3>
+      <div class="ref-item"><span class="ref-num">MX 01</span>Comisión Nacional de los Derechos Humanos (CNDH). <em>Informe especial sobre el caso Tlatlaya.</em> países con alta inseguridad D.F., 2014.</div>
+      <div class="ref-item"><span class="ref-num">MX 02</span>Comisión para la Verdad y Acceso a la Justicia del Caso Ayotzinapa. <em>Informe Final.</em> países con alta inseguridad, 2022.</div>
+      <div class="ref-item"><span class="ref-num">MX 03</span>Registro Nacional de Personas Desaparecidas y No Localizadas (RNPDNO). <em>Estadísticas actualizadas.</em> Gobierno de escenarios con crimen organizado, 2024.</div>
+      <h3>contextos de postconflicto</h3>
+      <div class="ref-item"><span class="ref-num">CO 01</span>Jurisdicción Especial para la Paz (JEP). <em>Caso 03 — Muertes ilegítimamente presentadas como bajas en combate.</em> Bogotá, 2021.</div>
+      <div class="ref-item"><span class="ref-num">CO 02</span>Centro Nacional de Memoria Histórica. <em>¡Basta Ya! contextos de postconflicto: Memorias de guerra y dignidad.</em> Bogotá, 2013.</div>
+      <div class="ref-item"><span class="ref-num">CO 03</span>InSight Crime. <em>Informe sobre los diálogos de Paz Total y la violencia en Catatumbo.</em> Enero 2025.</div>
+      <h3>el ámbito internacional</h3>
+      <div class="ref-item"><span class="ref-num">EC 01</span>CIDH / OEA. <em>Resolución sobre la situación de derechos humanos a nivel internacional en el contexto del conflicto armado interno.</em> 2024.</div>
+      <div class="ref-item"><span class="ref-num">EC 02</span>InSight Crime. <em>el ámbito internacional: descenso al caos.</em> 2024.</div>
+      <div class="ref-item"><span class="ref-num">EC 03</span>Arendt, Hannah. <em>Eichmann en Jerusalén: Un estudio sobre la banalidad del mal.</em> 1963. [Referencia teórica transversal al módulo.]</div>
+      <div class="ref-item"><span class="ref-num">NIS</span>Carreón, Eduardo. <em>Neuroimpact System — Metodología de entrenamiento neuroemocional y ético para líderes en contextos de alta presión.</em> CIDDHH, 2024.</div>
+    </div>
+
+  </div>
+  <div class="pie"><span>Módulo 10 · Conclusión y Bibliografía</span><span><span class="pie-dot"></span>CADH · JEP · CNDH · CIDH · HRW · Amnistía · Neuroimpact System · Derecho Comparado · 2025</span></div>
+</div>
+
+<script>
+  const progresos={'1':'17%','2':'34%','3':'51%','4':'68%','5':'85%','6':'100%'};
+  function ir(idx,btn){
+    document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+    document.getElementById('s'+idx).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('progress').style.width=progresos[idx];
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+
+<div style="background:rgba(0,0,0,.18);border-top:2px solid #d4af37;padding:22px 38px;margin-top:0;">
+  <div style="font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37;margin-bottom:13px;">📚 Bibliografía Internacional de Referencia</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">ONU/ACNUDH</strong> — Protocolo de Estambul: Manual sobre la Documentación Efectiva de la Tortura (2004). NY: NNUU.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CICR</strong> — Henckaerts & Doswald-Beck (2005). <em>DIH Consuetudinario</em>. Ginebra: CICR.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">CPI</strong> — Estatuto de Roma (1998). Elementos del crimen. La Haya: CPI.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Cassese, A.</strong> — <em>International Criminal Law</em> (3ª ed., 2013). Oxford: OUP.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Corte IDH</strong> — Compendio jurisprudencial 2008–2023. San José: CIDH.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">HRW</strong> — World Report 2024. Nueva York: Human Rights Watch.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Sikkink, K.</strong> — <em>The Justice Cascade</em> (2011). Nueva York: W.W. Norton.</div>
+    <div style="font-size:.74rem;color:rgba(245,240,228,.82);line-height:1.6;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);"><strong style="color:#e8c86a;">Nowak, M.</strong> — CCPR Commentary (2ª ed., 2005). Kehl: N.P. Engel.</div>
+  </div>
+</div>
+</body>
+</html>
