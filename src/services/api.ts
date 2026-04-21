@@ -1,9 +1,7 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
-// La URL base usualmente viene de variables de entorno, default a '/api/v1'
-// pero en tu app React asumo que vite o el proxy ya direcciona '/api/v1'.
-// Por si acaso, configuramos para que tome la default de tu server Localhost:8080 si lo necesitas
-const baseURL = '/api';
+// La URL base usualmente viene de variables de entorno
+const baseURL = import.meta.env.VITE_API_URL || '/api';
 
 export const api: AxiosInstance = axios.create({
   baseURL,
