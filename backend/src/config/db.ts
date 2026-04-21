@@ -1,55 +1,83 @@
-import mysql from 'mysql2/promise';
-import dotenv from 'dotenv';
+import sqlite3 from 'sqlite3';
+import { open, Database } from 'sqlite';
 import path from 'path';
+import fs from 'fs';
 
-// Cargar variables de entorno desde la raíz del backend
-dotenv.config({ path: path.join(__dirname, '../../.env') });
+const dataDir = path.join(__dirname, '../../data');
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+let db: Database | null = null;
 
 export async function testConnection() {
   try {
-    const connection = await pool.getConnection();
-    console.log('✅ Conexión a MySQL exitosa (' + process.env.DB_HOST + ')');
-    connection.release();
+    db = await open({
+      filename: path.join(dataDir, 'database.sqlite'),
+      driver: sqlite3.Database
+    });
+    console.log('✅ Conexión a SQLite exitosa (archivo local)');
     return true;
   } catch (error) {
-    console.error('❌ Error conectando a MySQL:', error);
+    console.error('❌ Error conectando a SQLite:', error);
     return false;
   }
 }
 
-// Función para inicializar las tablas necesarias si no existen
 export async function initializeDatabase() {
-  const connection = await pool.getConnection();
+  if (!db) return;
   try {
     console.log('📦 Inicializando esquema de base de datos...');
     
-    // Tabla de Inscripciones (Enrollments) - Apuntando a app_user (ID numérico BIGINT)
-    await connection.query(`
+    // Tabla de usuarios
+    await db.exec(`
+      CREATE TABLE IF NOT EXISTS app_user (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        is_account_non_expired INTEGER,
+        is_account_non_locked INTEGER,
+        is_credentials_non_expired INTEGER,
+        is_enabled INTEGER,
+        username TEXT,
+        email TEXT UNIQUE,
+        names TEXT,
+        password TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    // Tabla de inscripciones
+    await db.exec(`
       CREATE TABLE IF NOT EXISTS enrollments (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        userId BIGINT NOT NULL,
-        courseId INT NOT NULL,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        userId INTEGER NOT NULL,
+        courseId INTEGER NOT NULL,
         enrolledAt DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (userId) REFERENCES app_user(id) ON DELETE CASCADE
       )
     `);
 
-    console.log('✅ Base de datos lista (usando app_user existente).');
+    console.log('✅ Base de datos lista (SQLite local activo).');
   } catch (error) {
     console.error('❌ Error al inicializar la base de datos:', error);
-  } finally {
-    connection.release();
   }
 }
+
+// Simulamos la interfaz de MySQL Pool para no romper 'store.ts'
+const pool = {
+  execute: async <T = any>(sql: string, params: any[] = []): Promise<[T]> => {
+    if (!db) throw new Error('DB not initialized');
+    
+    // Adaptar consultas SELECT
+    if (sql.trim().toUpperCase().startsWith('SELECT')) {
+      const rows = await db.all(sql, params);
+      return [rows as unknown as T];
+    } 
+    // Adaptar consultas INSERT/UPDATE/DELETE
+    else {
+      await db.run(sql, params);
+      return [[] as unknown as T];
+    }
+  }
+};
 
 export default pool;
